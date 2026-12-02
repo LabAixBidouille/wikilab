@@ -236,6 +236,27 @@ export default function ProjectPage({ project }: { project: ProjectInfo }): Reac
               )}
             </div>
           )}
+
+          {project.fundingNote && (
+            <div className="wikilab-funders__block wikilab-project-funding">
+              {project.funders && project.funders.length > 0 && (
+                <div className="wikilab-funders__logos-row">
+                  {project.funders.map((f) => (
+                    <a
+                      key={f.name}
+                      href={f.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="wikilab-funders__logo-link"
+                    >
+                      <img src={f.logo} alt={f.name} className="wikilab-funders__logo" />
+                    </a>
+                  ))}
+                </div>
+              )}
+              <p className="wikilab-project-funding__note">{project.fundingNote}</p>
+            </div>
+          )}
         </section>
 
         {/* ── Photos ── */}
