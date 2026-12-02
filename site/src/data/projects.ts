@@ -7,6 +7,12 @@ export interface Partner {
   url?: string;
 }
 
+export interface Funder {
+  name: string;
+  logo: string;
+  url: string;
+}
+
 export interface ProjectInfo {
   id: Project;
   name: string;
@@ -30,6 +36,10 @@ export interface ProjectInfo {
   headerLight?: boolean;
   externalUrl?: string;
   funding: string;
+  /** Mention exigée par les financeurs, affichée sous la carte « Financement »
+   * avec les logos de `funders`. */
+  fundingNote?: string;
+  funders?: Funder[];
   duration?: string;
   projectNumber?: string;
   guidePdf?: string;
@@ -498,7 +508,27 @@ export const projectsInfo: Record<Project, ProjectInfo> = {
     header: '/img/headersprojects/Steami.png',
     headerLight: true,
     externalUrl: 'https://campus-industriefutur-sud.com/i-novmicro/',
-    funding: 'France 2030 — Campus des Métiers et des Qualifications',
+    funding: "France 2030 — AMI Compétences et Métiers d'Avenir",
+    fundingNote:
+      "Le développement de ce projet a été financé dans le cadre du projet I-NOVMICRO #2. Opération soutenue par l'État dans le cadre de l'AMI Compétences et Métiers d'Avenir du Programme France 2030, opéré par la Caisse des Dépôts, avec le soutien de la Région Sud.",
+    funders: [
+      {
+        name: 'France 2030',
+        logo: '/img/logos/france-2030.png',
+        url: 'https://www.gouvernement.fr/france-2030',
+      },
+      {
+        name: 'Banque des Territoires',
+        logo: '/img/logos/banque-territoires.png',
+        url: 'https://www.banquedesterritoires.fr',
+      },
+      { name: 'Région Sud', logo: '/img/logos/region-sud.png', url: 'https://www.maregionsud.fr' },
+      {
+        name: "Campus d'excellence Industrie du Futur",
+        logo: '/img/logos/campus-excellence.png',
+        url: 'https://campus-industriefutur-sud.com',
+      },
+    ],
     duration: '2021–2026',
     projectNumber: '',
   },

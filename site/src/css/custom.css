@@ -756,6 +756,18 @@ article > table:first-of-type {
   border-radius: 0 8px 8px 0;
 }
 
+/* ── Pages projet — Mention des financeurs ── */
+
+.wikilab-project-funding {
+  margin-top: 1.5rem;
+}
+
+.wikilab-project-funding__note {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin: 0;
+}
+
 /* ── Pages projet — Partenaires ── */
 
 .wikilab-project-partners {
