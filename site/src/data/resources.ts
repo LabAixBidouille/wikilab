@@ -112,8 +112,10 @@ export interface Resource {
   // le chemin complet sert de titre de groupe, rendu « Kit
   // cybersécurité : I. Découverte ». Une section à un seul niveau
   // reste valable.
-  // Les fiches sans `section` gardent leur place et leur ordre. La
-  // catégorie apparaît à la position de sa première fiche.
+  // Les fiches sans `section` gardent leur place et leur ordre dans la
+  // sidebar ; sur la page projet, elles passent en premier, sans titre,
+  // avant les groupes de sections. La catégorie de la sidebar apparaît
+  // à la position de sa première fiche.
   // `sectionIndex` : cette fiche est la page d'accueil de la section
   // (dernier niveau du chemin). Elle devient le lien de la catégorie
   // dans la sidebar et n'y figure pas en doublon comme enfant.
