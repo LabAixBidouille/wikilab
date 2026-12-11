@@ -487,6 +487,8 @@ from machine import Pin
 # ...
 ```
 
+Les programmes inclus au build depuis micropython-steami-sample (bloc de code avec `file=.external/micropython-steami-sample/...`) n'ont pas à porter cette ligne dans la source : le build l'ajoute en tête, avec la version épinglée dans `site/micropython.json` (sans le `v` initial). L'audit hebdomadaire lit ce fichier dès qu'une fiche inclut un programme du sample, et la fiche est alors à retester quand l'épinglage retarde sur la dernière version.
+
 (Le mot _firmware_ est toléré ici dans un commentaire de code parce qu'il s'adresse aux personnes qui modifient le code, pas à celles qui lisent la fiche.)
 
 ### Noms de broches parlants

@@ -3,6 +3,9 @@ import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+// Plugins CommonJS (voir plugins/) : inclusion de fichiers `file=` et encadré « Essayer ».
+const remarkCodeFile = require('./plugins/remark-code-file.cjs');
+const remarkExempleEncadre = require('./plugins/remark-exemple-encadre.cjs');
 
 const config: Config = {
   title: 'Wiki@LAB',
@@ -87,7 +90,7 @@ const config: Config = {
             keywords: ['question', 'hypothese'],
             extendDefaults: true,
           },
-          remarkPlugins: [remarkMath],
+          remarkPlugins: [remarkMath, remarkCodeFile, remarkExempleEncadre],
           rehypePlugins: [rehypeKatex],
         },
         blog: false,
@@ -162,6 +165,7 @@ const config: Config = {
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
+      additionalLanguages: ['python', 'c', 'cpp', 'bash', 'json'],
     },
   } satisfies Preset.ThemeConfig,
 };
