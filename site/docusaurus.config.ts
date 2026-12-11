@@ -3,8 +3,10 @@ import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
-// Plugins CommonJS (voir plugins/) : inclusion de fichiers `file=` et encadré « Essayer ».
+// Plugins CommonJS (voir plugins/) : inclusion de fichiers `file=`, bouton « Essayer »
+// et encadré « Essayer ».
 const remarkCodeFile = require('./plugins/remark-code-file.cjs');
+const remarkMicropythonRun = require('./plugins/remark-micropython-run.cjs');
 const remarkExempleEncadre = require('./plugins/remark-exemple-encadre.cjs');
 
 const config: Config = {
@@ -67,6 +69,8 @@ const config: Config = {
   },
 
   plugins: [
+    // Liste des croquis Bluetooth du sample (bouton « Vérifier la pile radio »).
+    './plugins/croquis-ble.cjs',
     [
       '@docusaurus/plugin-content-docs',
       {
@@ -90,7 +94,7 @@ const config: Config = {
             keywords: ['question', 'hypothese'],
             extendDefaults: true,
           },
-          remarkPlugins: [remarkMath, remarkCodeFile, remarkExempleEncadre],
+          remarkPlugins: [remarkMath, remarkCodeFile, remarkMicropythonRun, remarkExempleEncadre],
           rehypePlugins: [rehypeKatex],
         },
         blog: false,
