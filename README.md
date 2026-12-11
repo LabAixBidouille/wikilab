@@ -2,7 +2,7 @@
 
 Wiki des ressources pédagogiques du **L.A.B — Laboratoire d'Aix-périmentation et de Bidouille**.
 
-Catalogue de 185 fiches issues de projets éducatifs, créatifs et makers (programmation, robotique, IA, fabrication numérique, débranché, théâtre des sciences…), publiées sous **Creative Commons BY-SA 4.0**.
+Catalogue de 185 fiches issues de projets éducatifs, créatifs et makers (programmation, robotique, IA, fabrication numérique, débranché, théâtre des sciences…), publiées sous **Creative Commons BY-SA 4.0 sauf mention contraire**.
 
 🌐 **Site en ligne** : <https://wiki.labaixbidouille.com>
 
@@ -86,6 +86,6 @@ Le site est déployé automatiquement sur **GitHub Pages** via [`.github/workflo
 
 ## Licence
 
-Contenu : **Creative Commons BY-SA 4.0** — <https://creativecommons.org/licenses/by-sa/4.0/deed.fr>
+Contenu : **Creative Commons BY-SA 4.0 sauf mention contraire** — <https://creativecommons.org/licenses/by-sa/4.0/deed.fr>
 
 Code du site : voir le repo.

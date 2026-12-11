@@ -1,0 +1,170 @@
+---
+id: c00-kit-cybersecurite
+title: Kit cybersécurité avec la STeaMi
+sidebar_label: 'Kit cybersécurité avec la STeaMi'
+sidebar_position: 20
+---
+
+<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
+
+<div style={{flex: 1}}>
+
+# Kit cybersécurité avec la STeaMi
+
+<div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem'}}>
+  <span className="badge badge--primary">Informatique</span>
+  <span className="badge badge--primary">Technologie</span>
+  <span className="badge badge--primary">Sciences</span>
+  <span className="badge badge--info">SteaMi</span>
+  <span className="badge badge--info">Radio</span>
+  <span className="badge badge--info">Cybersécurité</span>
+  <span className="badge badge--info">Servomoteur</span>
+  <span className="badge badge--warning">Vittascience</span>
+  <span className="badge badge--warning">MicroPython</span>
+  <span className="badge badge--warning">Arduino</span>
+</div>
+
+| Projet        | Durée              | Difficulté | Âge       | Logiciel STeaMi testé |
+| ------------- | ------------------ | ---------- | --------- | --------------------- |
+| I-Novmicro #2 | Plusieurs séances  | Progressive | 11-99 ans | 0.70.0                |
+
+## Matériel
+
+- 3 cartes STeaMi par équipe (V1b ou V1c), reliées chacune à un ordinateur ou à une alimentation USB
+- 1 câble USB de données par carte (micro-USB pour la STeaMi V1, USB-C pour la STeaMi V2)
+- 1 ordinateur avec un navigateur récent pour l'éditeur Vittascience
+- 1 servomoteur à 3 fils par équipe, pour la partie III (rouge sur 3V, noir sur GND, jaune sur P10)
+
+</div>
+
+<img src="/img/ressources/inovmicro-exao/c00-kit-cybersecurite/icone.png" alt="Puce électronique bleue avec ses broches et un engrenage au centre (icône provisoire, la même que celle de la fiche Repérer la STeaMi)" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+
+</div>
+
+---
+
+## De quoi parle-t-on ?
+
+Le kit montre comment des messages peuvent être écoutés, devinés, détournés ou falsifiés, et comment s'en protéger. Chaque partie raconte une attaque, puis la parade qui lui répond : lire une conversation en clair, la chiffrer, casser un mot de passe, le protéger, injecter du code, vérifier l'identité de son interlocuteur.
+
+Tout se joue par radio entre des cartes STeaMi. Une équipe reçoit **trois cartes** qui tiennent chacune un rôle : un client, un serveur et, selon l'activité, une carte malveillante ou une autorité de certification. Aucune carte n'est reliée à une autre par un fil, ce qui rend l'espionnage possible : toutes les cartes à portée entendent tout.
+
+Pour que les équipes d'une même salle ne se parlent pas par erreur, **chaque équipe choisit son propre groupe radio**, un numéro de 0 à 255 réglé de la même façon sur ses trois cartes. Les cartes d'un même groupe s'entendent, celles de deux groupes différents s'ignorent.
+
+Chaque programme existe dans trois langages, au choix de l'élève ou de l'enseignant·e :
+
+- **les blocs** de l'éditeur Vittascience, pour commencer sans écrire de code ;
+- **MicroPython**, le même programme à lire et à modifier ;
+- **Arduino**, pour celles et ceux qui programment la carte en C++.
+
+Dans chaque fiche, le bouton « Essayer sur la carte » envoie le programme du rôle sur la carte branchée : en MicroPython il s'exécute dans la mémoire de la carte sans être enregistré, en Arduino il est installé sur la carte et y reste.
+
+:::info[Source du kit]
+Le kit reprend les activités du livret de Vittascience écrit pour la carte micro:bit. Les scénarios, les rôles et les noms des requêtes restent ceux du livret. Seul ce que la carte impose change : radio Bluetooth Low Energy, écran rond, servomoteur sur la broche P10.
+:::
+
+---
+
+## Objectifs d'apprentissage
+
+À la fin de la série, l'élève sera capable de :
+
+- **Expliquer** pourquoi un message envoyé par radio peut être lu par toute carte à portée.
+- **Chiffrer** un message avec une clé de César et **déchiffrer** celui d'une autre équipe.
+- **Comparer** un mot de passe transmis en clair, deviné par dictionnaire, puis protégé par un hachage.
+- **Reconnaître** ce qu'est une injection de code et **filtrer** les entrées d'un programme.
+- **Décrire** le rôle d'un certificat et d'une autorité de certification.
+- **Associer** une attaque à la bonne protection.
+
+---
+
+## Les parcours
+
+La série suit les six parties du livret. Chaque ligne indique les chapitres, le niveau de difficulté et les fiches.
+
+| Partie                                       | Chapitres      | Difficulté                          | Fiches                      |
+| -------------------------------------------- | -------------- | ----------------------------------- | --------------------------- |
+| I. Découverte du matériel et de Vittascience | 1 à 3          | 1 étoile sur 3                      | c01, c02, c03               |
+| II. Écoute des communications                | 4 à 6          | 1 étoile sur 3                      | c04, c05, c06               |
+| III. Cassage de mots de passe                | 7 à 9          | 1,5 étoile sur 3                    | c07, c08, c09               |
+| IV. Injection de code                        | 10 à 12        | environ 2 étoiles sur 3 (estimation) | c10, c11, c12               |
+| V. Certificats et tiers de confiance         | 13 à 15        | environ 3 étoiles sur 3 (estimation) | c13, c14, c15               |
+| VI. Culture et métiers de la cybersécurité   | sans programme | à lire et à discuter                | c16                         |
+
+### Partie I : découverte du matériel et de Vittascience
+
+- [Repérer la STeaMi dans le kit cybersécurité](/ressources/inovmicro-exao/c01-carte-steami) : l'écran, les boutons, le connecteur de bord et la radio.
+- [Ouvrir l'éditeur Vittascience pour le kit cybersécurité](/ressources/inovmicro-exao/c02-editeur-vittascience) : les commandes de l'éditeur et les blocs de radio.
+- [Envoyer un premier message par radio](/ressources/inovmicro-exao/c03-premier-programme-radio) : un appui sur le bouton A fait parler deux cartes.
+
+### Partie II : écoute des communications
+
+- c04, messages en clair : un client interroge un serveur, sans rien cacher.
+- c05, récupération de données en clair : une carte malveillante écoute l'échange.
+- c06, chiffrement par clé de César : le message devient illisible pour qui n'a pas la clé.
+
+### Partie III : cassage de mots de passe
+
+- c07, mots de passe par radio : un coffre-fort à servomoteur s'ouvre avec le bon mot de passe.
+- c08, attaque par dictionnaire : une carte essaie des mots jusqu'à trouver le bon.
+- c09, hachage des mots de passe : le mot de passe ne circule plus en clair.
+
+### Partie IV : injection de code
+
+- c10, calculatrice à distance : un serveur calcule ce que le client lui envoie.
+- c11, injection de code : un message bien choisi fait exécuter autre chose que prévu au serveur.
+- c12, filtrage des entrées : le serveur vérifie ce qu'il accepte.
+
+### Partie V : certificats et tiers de confiance
+
+- c13, messages chiffrés : deux cartes échangent des clés, puis des messages.
+- c14, faux certificat : une carte malveillante se fait passer pour le serveur.
+- c15, autorité de certification : un tiers de confiance signe les certificats.
+
+### Partie VI : culture et métiers de la cybersécurité
+
+- c16, culture et métiers : lexique, fiches métier et bonnes pratiques.
+
+---
+
+## Comment utiliser la série
+
+1. Commencer par la partie I, qui présente la carte, l'éditeur et le groupe radio.
+2. Former des équipes de trois cartes et attribuer un groupe radio à chacune.
+3. Suivre les parties dans l'ordre : chacune reprend ce que la précédente a montré.
+4. Terminer par la partie VI pour mettre des mots et des métiers sur ce qui a été joué.
+
+:::info[Notes pour l'enseignant·e]
+
+- **Un groupe radio par équipe.** Les programmes corrigés utilisent le groupe 0. Avant de jouer dans une salle partagée, changer le groupe, de 0 à 255, sur les trois cartes de chaque équipe.
+- **L'envoi prend du temps.** La carte n'entend rien pendant qu'elle émet. Un envoi la bloque environ 0,6 s par trame, et jusqu'à 3 s de plus si d'autres cartes émettent en même temps. Les programmes testent donc « le bouton a été appuyé » plutôt que « est appuyé ». Prévoir des échanges plus lents qu'avec la micro:bit.
+- **Messages courts.** Les messages du kit ne dépassent pas 128 octets.
+- **Pas de radio dans le simulateur.** Le simulateur de l'éditeur ne simule pas plusieurs cartes : il ne permet pas d'essayer une communication radio. Les activités se jouent avec de vraies cartes.
+- **Salle à plusieurs équipes.** Le groupe radio filtre la réception, pas l'encombrement : toutes les cartes de la salle partagent le même espace radio. Avant la partie V, faire un essai dans la salle avec au moins six cartes qui émettent en même temps. Les fiches de cette partie le rappelleront.
+- **Difficulté.** Le livret indique 1 étoile sur 3 pour les parties I et II et 1,5 pour la partie III. Les pages lues du livret ne donnent pas de niveau pour les parties IV et V : les niveaux de ce tableau sont une estimation d'après le contenu (exécution de code à distance, puis chiffrement à clé publique et certificats).
+- **Cartes compatibles.** Le kit vise les cartes V1b et V1c de série. Une carte dont la puce n'a que 256 Kio de mémoire flash ne peut pas recevoir MicroPython, donc ni le parcours MicroPython ni celui en blocs.
+- **Écart au livret.** Le servomoteur se branche sur la broche P10, et non P0 comme sur la micro:bit.
+
+:::
+
+---
+
+## Aller plus loin
+
+### Pour comprendre
+
+- **[Cryptographie (Wikipédia)](https://fr.wikipedia.org/wiki/Cryptographie)** : l'art de protéger un message, des chiffres antiques aux clés publiques.
+- **[Chiffrement par décalage (Wikipédia)](https://fr.wikipedia.org/wiki/Chiffrement_par_d%C3%A9calage)** : le chiffre de César, premier algorithme de la série.
+- **[Certificat électronique (Wikipédia)](https://fr.wikipedia.org/wiki/Certificat_%C3%A9lectronique)** : ce qui prouve qu'une clé publique appartient bien à son propriétaire.
+
+### Pour s'inspirer
+
+- **[Découvrir la carte STeaMi](/ressources/inovmicro-exao/decouverte-steami)** : tous les composants de la carte.
+- **[Dépanner la STeaMi](/ressources/inovmicro-exao/depannage)** : câble, port série, programme qui ne démarre pas.
+- **[Cybermalveillance.gouv.fr](https://www.cybermalveillance.gouv.fr/)** : le dispositif public d'aide aux victimes d'attaques informatiques, avec des fiches pratiques pour tous les âges.
+
+---
+
+_Cette série fait partie du projet [I-Novmicro #2 : Action EXAO](/projets/inovmicro-exao). Informations basées sur la [documentation officielle STeaMi](https://wiki.steami.cc/)._
+
+_Adapté du livret *Kit cybersécurité* de Vittascience (A. Escriva, P. Flores), licence [CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr), disponible sur [le site de Vittascience](https://fr.vittascience.com/). Modifications : parcours regroupés en fiches par partie, activités transposées de la micro:bit à la carte STeaMi (radio, écran, servomoteur sur P10) et proposées en blocs, en MicroPython et en Arduino._
