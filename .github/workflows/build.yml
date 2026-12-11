@@ -67,6 +67,9 @@ jobs:
 
       - run: npm ci
 
+      - name: Tests du site (node --test et unittest)
+        run: npm test
+
       - run: npm run typecheck
 
       - run: npm run build
