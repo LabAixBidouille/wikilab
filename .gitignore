@@ -8,6 +8,17 @@ site/.cache-loader/
 
 # Artefacts de compilation TypeScript (tsc) — le projet utilise .ts/.tsx en source
 site/**/*.js
+# Seule exception : la bibliothèque dapjs fournie telle quelle (tâche 4)
+!site/static/vendor/dapjs-2.3.0/dap.umd.js
+
+# Téléchargés au prebuild (voir TESTING.md, « Tests du site »)
+site/.external/
+site/static/micropython/
+site/static/daplink/
+site/static/pile-radio/
+site/static/exemples-arduino-sample/
+site/src/data/croquis-ble.json
+site/blocs-echecs.md
 
 # Caches outillage racine
 .cache/
@@ -22,3 +33,6 @@ site/**/*.js
 # Claude Code working artifacts (les compétences partagées restent versionnées)
 .claude/*
 !.claude/skills/
+
+# Caches Python des tests du site
+__pycache__/

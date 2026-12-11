@@ -70,6 +70,31 @@ En cas d'erreur, c'est presque toujours :
 - Une valeur en dehors des unions de types (`Discipline`, `Tool`, `Software`, `Project`, `Format`, `Category`)
 - Un import cassé après refactor
 
+### Tests du site (`npm test` dans `site/`)
+
+```bash
+cd site
+npm ci
+npm test            # = npm run test:js && npm run test:scripts
+npm run test:js     # node --test sur src/, plugins/ et scripts/ (*.test.mjs)
+npm run test:scripts # python3 -m unittest sur scripts/tests/
+```
+
+Sans fichier `*.test.mjs` correspondant, `node --test` ne lance rien et réussit (Node 24). Les tests Python des scripts de téléchargement utilisent un faux `curl` et un faux `git` : ils ne touchent pas au réseau. Ils demandent `bash`, `git`, `flock` et `unzip`.
+
+### Téléchargements du `prebuild` (exemples et firmwares STeaMi)
+
+`npm run build` et `npm start` lancent d'abord `prebuild`, qui télécharge depuis GitHub les versions épinglées dans `site/` :
+
+| Fichier d'épinglage                | Contenu récupéré                                   | Destination                                                           |
+| ---------------------------------- | -------------------------------------------------- | --------------------------------------------------------------------- |
+| `exemples-micropython-sample.json` | programmes MicroPython (micropython-steami-sample) | `.external/micropython-steami-sample/`                                |
+| `exemples-arduino-sample.json`     | croquis et `.bin` Arduino (arduino-steami-sample)  | `.external/arduino-steami-sample/`, `static/exemples-arduino-sample/` |
+| `micropython.json`, `daplink.json` | MicroPython et DAPLink pour la carte               | `static/micropython/`, `static/daplink/`                              |
+| `pile-radio.json`                  | pile radio (fichiers `.hex`)                       | `static/pile-radio/`                                                  |
+
+Les destinations sont ignorées par git. Le `prebuild` a besoin d'un accès à `github.com` et ne retélécharge rien quand la version épinglée est déjà présente (`FORCER_PROGRAMMES_MICROPYTHON=1`, `FORCER_EXEMPLES_ARDUINO=1`, `FORCER_FIRMWARES=1` pour forcer). En cas d'échec, le message dit quel fichier d'épinglage vérifier. Pour travailler hors ligne, lancer d'abord `npm run prebuild` une fois, puis `npx docusaurus start`.
+
 ### Build complet (`npm run site:build`)
 
 Le build Docusaurus :
@@ -129,8 +154,9 @@ Sur chaque push `main` et chaque pull request :
 4. `npm run lint:spell` (cspell)
 5. `npm run lint:crosslinks` (réciprocité Let's STEAM ↔ I-NOVMICRO)
 6. `npm run lint:assets` (images référencées présentes, extension conforme au contenu)
-7. `npm run site:typecheck` (TypeScript)
-8. `npm run site:build` (Docusaurus)
+7. `npm test` dans `site/` (tests du site : `node --test` et `unittest`)
+8. `npm run site:typecheck` (TypeScript)
+9. `npm run site:build` (Docusaurus, qui lance d'abord le `prebuild`)
 
 **Si la CI échoue** : ne pas merger avant correction. Logs dans l'onglet Actions.
 

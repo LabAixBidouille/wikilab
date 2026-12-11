@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
-    "start": "docusaurus start",
+    "prebuild": "bash scripts/fetch-micropython-sample.sh && bash scripts/fetch-arduino-examples.sh sample && bash scripts/fetch-firmwares.sh",
+    "start": "npm run prebuild && docusaurus start",
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
@@ -12,7 +13,10 @@
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "test": "npm run test:js && npm run test:scripts",
+    "test:js": "node --test --test-timeout=10000 \"src/**/*.test.mjs\" \"plugins/**/*.test.mjs\" \"scripts/**/*.test.mjs\"",
+    "test:scripts": "python3 -m unittest discover -s scripts/tests"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.1",
