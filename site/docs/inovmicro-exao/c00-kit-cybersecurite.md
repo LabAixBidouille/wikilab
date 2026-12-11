@@ -89,7 +89,7 @@ La série suit les six parties du livret. Chaque ligne indique les chapitres, le
 | III. Cassage de mots de passe                | 7 à 9          | 1,5 étoile sur 3                    | c07, c08, c09               |
 | IV. Injection de code                        | 10 à 12        | environ 2 étoiles sur 3 (estimation) | c10, c11, c12               |
 | V. Certificats et tiers de confiance         | 13 à 15        | environ 3 étoiles sur 3 (estimation) | c13, c14, c15               |
-| VI. Culture et métiers de la cybersécurité   | sans programme | à lire et à discuter                | c16                         |
+| VI. Culture et métiers de la cybersécurité   | sans programme | à lire et à discuter                | [c16](/ressources/inovmicro-exao/c16-culture-cybersecurite) |
 
 ### Partie I : découverte du matériel et de Vittascience
 
@@ -123,7 +123,7 @@ La série suit les six parties du livret. Chaque ligne indique les chapitres, le
 
 ### Partie VI : culture et métiers de la cybersécurité
 
-- c16, culture et métiers : lexique, fiches métier et bonnes pratiques.
+- [Culture et métiers de la cybersécurité](/ressources/inovmicro-exao/c16-culture-cybersecurite) : lexique, fiches métier et bonnes pratiques.
 
 ---
 
