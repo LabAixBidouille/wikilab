@@ -442,7 +442,10 @@ describe('morceauxTexte (renvoi vers EasyFlash)', () => {
 
   it('le lien cite le titre de la page de wiki_steami et vise sa section', () => {
     assert.ok(LIBELLE_RENVOI.includes('« Installer la pile »'));
-    assert.equal(CIBLE_RENVOI, 'https://wiki.steami.cc/docs/software/pile-radio#installer-la-pile');
+    assert.equal(
+      CIBLE_RENVOI,
+      'https://wiki.steami.cc/docs/software/preparer/pile-radio#installer-la-pile',
+    );
   });
 
   it('texte absent : aucun morceau', () => {
