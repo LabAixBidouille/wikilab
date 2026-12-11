@@ -99,9 +99,9 @@ La série suit les six parties du livret. Chaque ligne indique les chapitres, le
 
 ### Partie II : écoute des communications
 
-- c04, messages en clair : un client interroge un serveur, sans rien cacher.
-- c05, récupération de données en clair : une carte malveillante écoute l'échange.
-- c06, chiffrement par clé de César : le message devient illisible pour qui n'a pas la clé.
+- [Interroger un serveur par radio](/ressources/inovmicro-exao/c04-messages-en-clair) : un client interroge un serveur, sans rien cacher.
+- [Écouter une conversation radio](/ressources/inovmicro-exao/c05-ecoute) : une carte malveillante écoute l'échange.
+- [Chiffrer un message avec le chiffre de César](/ressources/inovmicro-exao/c06-chiffrement-cesar) : le message devient illisible pour qui n'a pas la clé.
 
 ### Partie III : cassage de mots de passe
 

@@ -4,5 +4,47 @@
     "source": "main-vittascience.py",
     "empreinte": "8b7dab07fa9f4654f9befa0e85e1188b046d160a5d570f4f094f563765797151",
     "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch04-client": {
+    "page": "inovmicro-exao/c04-messages-en-clair.md",
+    "source": "main-vittascience.py",
+    "empreinte": "015ef835dec097cc227baf8894978aa0d90ebe6a9f6890aebf8d7825f2745adc",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch04-serveur": {
+    "page": "inovmicro-exao/c04-messages-en-clair.md",
+    "source": "main-vittascience.py",
+    "empreinte": "6ef9814e4f517611cec5588ecae11fdca061cc4ab7698c958087eee8e2b3991e",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch05-malveillante": {
+    "page": "inovmicro-exao/c05-ecoute.md",
+    "source": "main-vittascience.py",
+    "empreinte": "03a5a54e5fa9bcfef0512e374b33f0de10316aaac5fcc6bb1aa49b1891a96c38",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch06-client": {
+    "page": "inovmicro-exao/c06-chiffrement-cesar.md",
+    "source": "main-vittascience.py",
+    "empreinte": "e7c8554ef368c0807ae35d8341351c52699ed774bf8eec1188601b5dd464fb5b",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch06-client-depart": {
+    "page": "inovmicro-exao/c06-chiffrement-cesar.md",
+    "source": "main-vittascience.py",
+    "empreinte": "015ef835dec097cc227baf8894978aa0d90ebe6a9f6890aebf8d7825f2745adc",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch06-serveur": {
+    "page": "inovmicro-exao/c06-chiffrement-cesar.md",
+    "source": "main-vittascience.py",
+    "empreinte": "baff8822714c1ea86d7a1de8e2340bcc1d32cf4edc28df059d94c26f66e51497",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch06-serveur-depart": {
+    "page": "inovmicro-exao/c06-chiffrement-cesar.md",
+    "source": "main-vittascience.py",
+    "empreinte": "6ef9814e4f517611cec5588ecae11fdca061cc4ab7698c958087eee8e2b3991e",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
   }
 }
