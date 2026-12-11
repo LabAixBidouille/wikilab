@@ -88,7 +88,7 @@ La série suit les six parties du livret. Chaque ligne indique les chapitres, le
 | II. Écoute des communications                | 4 à 6          | 1 étoile sur 3                      | c04, c05, c06               |
 | III. Cassage de mots de passe                | 7 à 9          | 1,5 étoile sur 3                    | c07, c08, c09               |
 | IV. Injection de code                        | 10 à 12        | environ 2 étoiles sur 3 (estimation) | c10, c11, c12               |
-| V. Certificats et tiers de confiance         | 13 à 15        | environ 3 étoiles sur 3 (estimation) | c13, c14, c15               |
+| V. Certificats et tiers de confiance         | 13 à 15        | environ 3 étoiles sur 3 (estimation) | [c13](/ressources/inovmicro-exao/c13-messages-chiffres-rsa), [c14](/ressources/inovmicro-exao/c14-faux-certificat), [c15](/ressources/inovmicro-exao/c15-autorite-de-certification) |
 | VI. Culture et métiers de la cybersécurité   | sans programme | à lire et à discuter                | [c16](/ressources/inovmicro-exao/c16-culture-cybersecurite) |
 
 ### Partie I : découverte du matériel et de Vittascience
@@ -117,9 +117,9 @@ La série suit les six parties du livret. Chaque ligne indique les chapitres, le
 
 ### Partie V : certificats et tiers de confiance
 
-- c13, messages chiffrés : deux cartes échangent des clés, puis des messages.
-- c14, faux certificat : une carte malveillante se fait passer pour le serveur.
-- c15, autorité de certification : un tiers de confiance signe les certificats.
+- [Échanger des messages chiffrés avec des clés publiques](/ressources/inovmicro-exao/c13-messages-chiffres-rsa) : deux cartes échangent des clés, puis des messages.
+- [Usurper l'identité du serveur avec un faux certificat](/ressources/inovmicro-exao/c14-faux-certificat) : une carte malveillante se fait passer pour le serveur.
+- [Faire signer les certificats par une autorité de confiance](/ressources/inovmicro-exao/c15-autorite-de-certification) : un tiers de confiance signe les certificats.
 
 ### Partie VI : culture et métiers de la cybersécurité
 
