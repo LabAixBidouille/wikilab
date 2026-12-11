@@ -41,7 +41,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 </div>
 
-<img src="/img/ressources/inovmicro-exao/c10-calculatrice-a-distance/icone.png" alt="Circuit électrique avec une ampoule, une pile, une résistance et les symboles plus et moins" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/inovmicro-exao/c10-calculatrice-a-distance/icone.png" alt="Calculatrice jaune, orange, rouge et bleue avec les signes plus, moins, fois et divisé" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 

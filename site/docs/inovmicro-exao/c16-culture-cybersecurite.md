@@ -31,7 +31,7 @@ sidebar_position: 40
 
 </div>
 
-<img src="/img/ressources/inovmicro-exao/c16-culture-cybersecurite/icone.png" alt="Bulle de message contenant des points et des tirets (icône provisoire, la même que celle de la fiche Chiffrer un message avec le chiffre de César)" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/inovmicro-exao/c16-culture-cybersecurite/icone.png" alt="Trois personnes souriantes côte à côte" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 

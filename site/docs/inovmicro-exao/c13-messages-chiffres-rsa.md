@@ -41,7 +41,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 </div>
 
-<img src="/img/ressources/inovmicro-exao/c13-messages-chiffres-rsa/icone.png" alt="Une main appuie du bout du doigt sur un gros bouton rond rose, posé sur une plaque verte" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/inovmicro-exao/c13-messages-chiffres-rsa/icone.png" alt="Clé jaune sous une bulle de message bleue contenant des chiffres binaires" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 

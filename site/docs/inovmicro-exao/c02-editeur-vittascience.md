@@ -34,7 +34,7 @@ sidebar_position: 22
 
 </div>
 
-<img src="/img/ressources/inovmicro-exao/c02-editeur-vittascience/icone.png" alt="Fenêtre de code accompagnée du logo de Vittascience" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/inovmicro-exao/c02-editeur-vittascience/icone.png" alt="Fenêtre de programmation rouge avec des chevrons de code et des lignes colorées" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 

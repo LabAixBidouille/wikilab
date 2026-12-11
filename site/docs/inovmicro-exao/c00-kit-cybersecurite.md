@@ -37,7 +37,7 @@ sidebar_position: 20
 
 </div>
 
-<img src="/img/ressources/inovmicro-exao/c00-kit-cybersecurite/icone.png" alt="Puce électronique bleue avec ses broches et un engrenage au centre (icône provisoire, la même que celle de la fiche Repérer la STeaMi)" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/inovmicro-exao/c00-kit-cybersecurite/icone.png" alt="Bouclier bleu orné d'un cadenas jaune fermé" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 

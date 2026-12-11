@@ -39,7 +39,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 </div>
 
-<img src="/img/ressources/inovmicro-exao/c05-ecoute/icone.png" alt="Diagrammes circulaires et courbes de données" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/inovmicro-exao/c05-ecoute/icone.png" alt="Oreille accompagnée d'une bulle de message jaune" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 
