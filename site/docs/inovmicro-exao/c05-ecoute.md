@@ -60,7 +60,7 @@ L'écran et la radio sont déjà sur la STeaMi. Aucun montage à faire : on prog
 ### Glossaire
 
 - **Écoute passive** : lire des messages sans les modifier ni en envoyer.
-- **Console** : la zone de texte où un programme écrit des messages à destination de l'ordinateur, utile pour surveiller ce qu'il se passe.
+- **Console** : la zone de texte de l'ordinateur où la carte écrit des messages, utile pour suivre ce que fait un programme.
 - **Texte** : une suite de caractères, que l'on peut assembler avec d'autres pour en faire un seul (par exemple un identifiant, deux-points, puis un solde).
 
 ---
@@ -97,13 +97,13 @@ La carte qui écoute n'envoie rien. Elle fait deux choses.
 
 ## Étape 2 : Programmer la carte qui écoute
 
-Le programme est le même quels que soient les deux autres cartes. Au démarrage, la carte règle son groupe radio et affiche son titre « Malveillante » et son nom radio. Ensuite, en boucle, pour chaque message reçu :
+Le programme est le même quel que soit le langage des deux autres cartes. Au démarrage, la carte règle son groupe radio et affiche son titre « Malveillante » et son nom radio. Ensuite, en boucle, pour chaque message reçu :
 
 1. écrire `nom : valeur` dans la console ;
 2. si le nom est `demande_solde`, ranger la valeur dans la variable `identifiant` ;
 3. si le nom est `reponse_solde`, ranger la valeur dans la variable `solde`, composer `identifiant : solde`, l'écrire dans la console et le faire défiler sur l'écran.
 
-Pour trouver la solution seul, essayer d'écrire ce programme avant d'ouvrir la correction.
+Pour trouver la solution sans aide, essayer d'écrire ce programme avant d'ouvrir la correction.
 
 **Correction**
 
@@ -112,7 +112,7 @@ Pour trouver la solution seul, essayer d'écrire ce programme avant d'ouvrir la 
 
 <Blocs sample="kit-cyber/ch05-malveillante" alt="Programme en blocs de la carte malveillante. Au démarrage : la radio est configurée sur le groupe 0, les variables solde et identifiant sont vides, puis l'écran affiche le titre Malveillante, le nom Bluetooth de la carte et l'activité radio. En boucle : si une valeur est reçue, son nom, deux-points et sa valeur sont écrits dans la console ; si le nom est demande_solde, la valeur est rangée dans la variable identifiant ; si le nom est reponse_solde, la valeur est rangée dans la variable solde, un texte composé de l'identifiant, de deux-points et du solde est écrit dans la console et défile sur l'écran ; une courte attente termine chaque tour." />
 
-Dans Vittascience, la console se trouve sous l'éditeur.
+Dans Vittascience, la console se trouve sous l'éditeur : la carte qui écoute doit rester branchée à l'ordinateur pour que les messages s'y affichent.
 
 </TabItem>
 <TabItem value="micropython" label="MicroPython">
@@ -146,7 +146,7 @@ En Arduino, la console est le moniteur série de l'Arduino IDE, réglé sur 1152
    - En Arduino, « Essayer sur la carte » installe sur la carte le programme déjà compilé, qui reste après le débranchement. Ouvrir ensuite le moniteur série de l'Arduino IDE pour lire les messages.
 3. Vérifier que les trois cartes sont dans le même groupe : le titre « Malveillante » apparaît sur l'écran de la carte qui écoute.
 4. Appuyer une fois sur le bouton A du client, puis patienter.
-5. Observer la carte qui écoute : le texte `abcdef : cent vingt cinq` défile sur son écran, et la console affiche les messages de l'échange en clair.
+5. Observer la carte qui écoute : le texte composé `abcdef : cent vingt cinq` défile sur son écran, et la console affiche chaque message de l'échange en clair. Pour lire la console, la carte qui écoute doit rester branchée à l'ordinateur.
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
   <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
@@ -159,7 +159,7 @@ En Arduino, la console est le moniteur série de l'Arduino IDE, réglé sur 1152
   </figure>
 </div>
 
-Le client n'a rien fait de différent et le serveur non plus : ils ne savent pas qu'une carte les écoute. Comme à la fiche précédente, la carte est bloquée de 1,6 à 3 s pendant qu'elle envoie ; la carte qui écoute, elle, n'émet jamais.
+Le client n'a rien fait de différent et le serveur non plus : ils ne savent pas qu'une carte les écoute. Comme à la fiche précédente, le client et le serveur sont bloqués de 1,6 à 3 s pendant qu'ils envoient ; la carte qui écoute, elle, n'émet jamais.
 
 :::info[Essayer un autre compte]
 Changer l'identifiant du client (par exemple `ghijkl`) et refaire l'essai : le texte qui défile sur la carte qui écoute devient `ghijkl : quarante six`.
@@ -212,6 +212,7 @@ Le programme Arduino de la page est déjà compilé et fixé sur le groupe 0 : p
 
 - **[Interroger un serveur par radio](/ressources/inovmicro-exao/c04-messages-en-clair)** : le client et le serveur que cette carte écoute.
 - **[Chiffrer un message avec le chiffre de César](/ressources/inovmicro-exao/c06-chiffrement-cesar)** : la suite, pour que l'écoute ne serve plus à rien.
+- **[HTTPS (Wikipédia)](https://fr.wikipedia.org/wiki/HyperText_Transfer_Protocol_Secure)** : la version protégée du Web, qui chiffre les échanges et vérifie qu'ils n'ont pas été modifiés en route, une idée que la suite du kit reprend.
 - **[Cybermalveillance.gouv.fr](https://www.cybermalveillance.gouv.fr/)** : conseils publics pour se protéger en ligne.
 
 ---

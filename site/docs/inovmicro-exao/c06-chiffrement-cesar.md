@@ -268,7 +268,7 @@ Dans le programme du client, remplacer l'identifiant par un autre qui n'existe p
 
 ### À essayer
 
-- Changer le décalage sur les trois cartes (de 3 à 5, par exemple) et vérifier que l'échange fonctionne toujours.
+- Changer le décalage sur le client et sur le serveur (de 3 à 5, par exemple) et vérifier que l'échange fonctionne toujours.
 - Déchiffrer à la main, sans connaître le décalage, le texte `iyhcv cvbz hclg ayvbcl`.
 - Mettre le client sur un décalage et le serveur sur un autre, puis observer ce qui arrive.
 - Ajouter au serveur un compte avec un solde en lettres de votre choix, et l'interroger depuis le client.
@@ -277,12 +277,18 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 
 :::info[Notes pour l'enseignant·e]
 
-- Les programmes utilisent le groupe 0 et un décalage de 3. Avec plusieurs équipes dans la salle, attribuer un numéro de groupe par équipe avant la séance (bloc « configurer Groupe », constante `GROUPE`, ou recompilation en Arduino). Le décalage peut aussi varier d'une équipe à l'autre, tant que ses trois cartes sont d'accord.
-- Valeurs vérifiées sur les cartes : le client affiche les mêmes soldes qu'en clair (`abcdef` donne « cent vingt cinq »), le serveur répond « erreur » à un identifiant inconnu, et la carte qui écoute ne voit que du texte chiffré (`fhqw ylqjw flqt` pour « cent vingt cinq »). Un serveur Arduino a bien répondu à un client MicroPython.
+- Les programmes utilisent le groupe 0 et un décalage de 3. Avec plusieurs équipes dans la salle, attribuer un numéro de groupe par équipe avant la séance (bloc « configurer Groupe », constante `GROUPE`, ou recompilation en Arduino). Le décalage peut aussi varier d'une équipe à l'autre, tant que le client et le serveur de l'équipe sont d'accord.
+- Valeurs vérifiées sur les cartes : le client affiche les mêmes soldes qu'en clair (`abcdef` donne « cent vingt cinq »), le serveur répond « erreur » à un identifiant inconnu, et la carte qui écoute ne voit que du texte chiffré (`fhqw ylqjw flqt` pour « cent vingt cinq »). Un serveur Arduino répond à un client MicroPython (vérifié sur cartes).
 - Écart au livret : dans la correction, le serveur répond `erreur` à un identifiant inconnu, là où la fiche précédente répondait `-999`. Le chiffre de César ne changeant pas les chiffres, un `-999` aurait voyagé en clair. Le programme de départ du serveur garde `-999` : l'élève peut le constater et le corriger.
 - En MicroPython, le programme de départ n'a pas la fonction de César, alors que le livret fournit un bloc : les élèves peuvent l'écrire eux-mêmes ou lire la correction. En blocs, le bloc existe déjà.
 - Un envoi bloque la carte de 1,6 à 3 s, et jusqu'à 3 s de plus si d'autres cartes émettent. Les programmes testent « a été appuyé » : inviter à appuyer une seule fois et à patienter.
-- Réponses à « Pour réfléchir » : sans chiffrer le nom, la carte qui écoute devinerait de quoi parle chaque message, et une demande qui reste en clair se reconnaît ; avec des décalages différents, le serveur ne retrouve pas `demande_solde` après déchiffrement, ignore la demande et le client ne reçoit rien ; César ne change pas les chiffres, d'où les soldes en lettres ; au plus 25 décalages à essayer (le 26e redonne le texte d'origine), donc une personne patiente ou un programme casse le chiffre en un instant, d'autant que la fréquence des lettres trahit le décalage ; `erreur` est du texte, donc chiffrable ; pour partager la clé sans qu'elle soit entendue, il faut une autre méthode que celle de cette fiche, un sujet que la suite du kit aborde.
+- Réponses à « Pour réfléchir » :
+  - Sans chiffrer le nom, la carte qui écoute devinerait de quoi parle chaque message, et une demande qui reste en clair se reconnaît.
+  - Avec des décalages différents, le serveur ne retrouve pas `demande_solde` après déchiffrement, ignore la demande et le client ne reçoit aucune réponse.
+  - César ne change pas les chiffres, d'où les soldes en lettres.
+  - Au plus 25 décalages à essayer (le 26e redonne le texte d'origine), donc une personne patiente ou un programme casse le chiffre en un instant, d'autant que la fréquence des lettres trahit le décalage.
+  - `erreur` est du texte, donc chiffrable.
+  - Pour partager la clé sans qu'elle soit entendue, il faut une autre méthode que celle de cette fiche, un sujet que la suite du kit aborde.
 - Réponse à « À essayer » : `iyhcv cvbz hclg ayvbcl` est « bravo vous avez trouve », avec un décalage de 7. Le bloc « forcer le chiffrement César » de la même catégorie essaie tous les décalages d'un texte, mais il n'est pas utilisé dans les programmes du kit.
 - Pour recompiler en Arduino, la bibliothèque STeaMi doit être en version 0.75.0 ou plus récente (fonction de défilement du texte).
 - Le simulateur ne simule pas plusieurs cartes. Cette séance demande trois vraies cartes.

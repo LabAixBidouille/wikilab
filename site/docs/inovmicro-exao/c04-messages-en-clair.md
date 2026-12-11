@@ -115,7 +115,7 @@ Le client doit faire deux choses, dans une boucle sans fin :
 1. quand le bouton A **a été appuyé**, envoyer la valeur `demande_solde` avec l'identifiant `abcdef` ;
 2. quand un message arrive, ne retenir que celui qui s'appelle `reponse_solde` et faire défiler sa valeur sur l'écran. Tout autre message est ignoré.
 
-Au démarrage, la carte règle son groupe radio, affiche son titre « Client » et son nom radio. Pour trouver la solution seul, essayer d'écrire ce programme avant d'ouvrir la correction.
+Au démarrage, la carte règle son groupe radio, affiche son titre « Client » et son nom radio. Pour trouver la solution sans aide, essayer d'écrire ce programme avant d'ouvrir la correction.
 
 Un conseil pour déboguer : écrire le nom et la valeur reçus dans la console pour voir ce qui arrive vraiment.
 
@@ -208,7 +208,7 @@ Le serveur n'a pas de bouton : il attend. Pour chaque message reçu :
   </figure>
 </div>
 
-Un envoi bloque la carte de 1,6 à 3 s : le client ne regarde plus ses boutons pendant ce temps, et le serveur non plus ne peut pas écouter quand il répond. Appuyer une seule fois sur A et attendre la réponse.
+Un envoi bloque la carte de 1,6 à 3 s, car le message compte plusieurs trames de [environ 0,6 s chacune](/ressources/inovmicro-exao/c03-premier-programme-radio). Le client ne regarde plus ses boutons pendant ce temps, et le serveur, lui non plus, ne peut pas écouter pendant qu'il répond. Appuyer une seule fois sur A et attendre la réponse.
 
 :::info[Essayer un autre compte]
 Pour interroger un autre compte, changer l'identifiant du client : `ghijkl` donne « quarante six ». Avec un identifiant que le serveur ne connaît pas, le client reçoit `-999`.
@@ -239,7 +239,10 @@ Le programme Arduino de la page est déjà compilé et fixé sur le groupe 0, av
 - Les programmes utilisent le groupe 0. Avec plusieurs équipes dans la salle, attribuer un numéro par équipe (bloc « configurer Groupe », constante `GROUPE` en MicroPython, ou recompilation en Arduino). Deux équipes sur le même numéro se répondent mutuellement.
 - Un envoi bloque la carte de 1,6 à 3 s, et jusqu'à 3 s de plus si d'autres cartes émettent. Les programmes testent « a été appuyé » : le bouton garde la trace d'un appui même si la carte était occupée. Inviter à appuyer une seule fois et à patienter.
 - Valeurs vérifiées sur les cartes : l'identifiant `abcdef` donne « cent vingt cinq », `ghijkl` donne « quarante six », un identifiant inconnu donne `-999`.
-- Réponses à « Pour réfléchir » : le serveur répond `-999` pour que le client ne reste pas sans nouvelles et pour signaler l'erreur au lieu de se taire ; sans le bloc « essayer », la recherche d'un identifiant absent provoque une erreur qui arrête le programme du serveur, qui ne répond alors plus à personne ; toute carte du même groupe lit la demande et le solde, puisque les messages circulent en clair (suite dans la fiche suivante).
+- Réponses à « Pour réfléchir » :
+  - Le serveur répond `-999` pour que le client ne reste pas sans nouvelles et pour signaler l'erreur au lieu de se taire.
+  - Sans le bloc « essayer », la recherche d'un identifiant absent provoque une erreur qui arrête le programme du serveur, qui ne répond alors plus à personne.
+  - Toute carte du même groupe lit la demande et le solde, puisque les messages circulent en clair (suite dans la fiche suivante).
 - Une carte en Arduino et une carte en MicroPython se comprennent : le client Arduino peut interroger un serveur MicroPython, et inversement, tant que le groupe est le même.
 - Pour recompiler en Arduino, la bibliothèque STeaMi doit être en version 0.75.0 ou plus récente (fonction de défilement du texte).
 - Le simulateur ne simule pas plusieurs cartes. Cette séance demande de vraies cartes, au moins deux.
