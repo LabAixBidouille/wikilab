@@ -111,9 +111,9 @@ La série suit les six parties du livret. Chaque ligne indique les chapitres, le
 
 ### Partie IV : injection de code
 
-- c10, calculatrice à distance : un serveur calcule ce que le client lui envoie.
-- c11, injection de code : un message bien choisi fait exécuter autre chose que prévu au serveur.
-- c12, filtrage des entrées : le serveur vérifie ce qu'il accepte.
+- [Faire calculer un serveur à distance](/ressources/inovmicro-exao/c10-calculatrice-a-distance) : un serveur calcule ce que le client lui envoie.
+- [Comprendre l'injection de code](/ressources/inovmicro-exao/c11-injection-de-code) : un message bien choisi fait exécuter autre chose que prévu au serveur.
+- [Filtrer les entrées d'un programme](/ressources/inovmicro-exao/c12-filtrage-des-entrees) : le serveur vérifie ce qu'il accepte.
 
 ### Partie V : certificats et tiers de confiance
 

@@ -46,5 +46,41 @@
     "source": "main-vittascience.py",
     "empreinte": "6ef9814e4f517611cec5588ecae11fdca061cc4ab7698c958087eee8e2b3991e",
     "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch10-client": {
+    "page": "inovmicro-exao/c10-calculatrice-a-distance.md",
+    "source": "main-vittascience.py",
+    "empreinte": "4d3a2158380ea578c39091d909f72c3245e21739dfcf241230811cf8a9a7624f",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch10-serveur": {
+    "page": "inovmicro-exao/c10-calculatrice-a-distance.md",
+    "source": "main-vittascience.py",
+    "empreinte": "07461bc5f7b181928e6d61ef6decd11c07a5d5c2d04bd9a49fc5c2482fba066c",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch11-malveillante": {
+    "page": "inovmicro-exao/c11-injection-de-code.md",
+    "source": "main-vittascience.py",
+    "empreinte": "346c82c7ef56354575ecb5fd841051f8ba5fc93b88d58e9f4a7086979a68700a",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch11-malveillante-depart": {
+    "page": "inovmicro-exao/c11-injection-de-code.md",
+    "source": "main-vittascience.py",
+    "empreinte": "5e932fb4c4c14ec7df80321af5c7262ce60047975bc7613464fb183bf195985d",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch12-serveur": {
+    "page": "inovmicro-exao/c12-filtrage-des-entrees.md",
+    "source": "main-vittascience.py",
+    "empreinte": "426c43da3827ee8b51473a4f44606c727566a3ef5d8dd59ba6d4a460a9172dae",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch12-serveur-depart": {
+    "page": "inovmicro-exao/c12-filtrage-des-entrees.md",
+    "source": "main-vittascience.py",
+    "empreinte": "07461bc5f7b181928e6d61ef6decd11c07a5d5c2d04bd9a49fc5c2482fba066c",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
   }
 }
