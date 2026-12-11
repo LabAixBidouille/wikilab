@@ -82,5 +82,101 @@
     "source": "main-vittascience.py",
     "empreinte": "07461bc5f7b181928e6d61ef6decd11c07a5d5c2d04bd9a49fc5c2482fba066c",
     "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch13-client": {
+    "page": "inovmicro-exao/c13-messages-chiffres-rsa.md",
+    "source": "main-vittascience.py",
+    "empreinte": "75aa6c2d0f3cd3b7ceb096a5712c1c157f5944d585adb951ad7daf72dd180e1e",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch13-client-cles": {
+    "page": "inovmicro-exao/c13-messages-chiffres-rsa.md",
+    "source": "main-vittascience.py",
+    "empreinte": "b8c53df1b341699af68a9a41e3354ca73c5171e2a5788071614f2788278dc40d",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch13-client-depart": {
+    "page": "inovmicro-exao/c13-messages-chiffres-rsa.md",
+    "source": "main-vittascience.py",
+    "empreinte": "ae6113c1d18ca209f06ccb4fd402965697cf14f24c4a3c49fec8d843ed8bd409",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch13-serveur": {
+    "page": "inovmicro-exao/c13-messages-chiffres-rsa.md",
+    "source": "main-vittascience.py",
+    "empreinte": "772db44d23b10f8046cbeaa8611b747951f081d231ba97c9012b880e983f7dfa",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch13-serveur-cles": {
+    "page": "inovmicro-exao/c13-messages-chiffres-rsa.md",
+    "source": "main-vittascience.py",
+    "empreinte": "b54cbdc0e95fe1cd1d316c7b93edb5883358be384afd689d5988fc894f30d540",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch13-serveur-depart": {
+    "page": "inovmicro-exao/c13-messages-chiffres-rsa.md",
+    "source": "main-vittascience.py",
+    "empreinte": "22e6ecd5ba3bff301f514cdaf12ec4f0208f918684e39194c7ea033e3e6c995e",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch14-client": {
+    "page": "inovmicro-exao/c14-faux-certificat.md",
+    "source": "main-vittascience.py",
+    "empreinte": "bf06e517266aea474be16aad7783802197c0300343d98bda750b15394616af0a",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch14-client-depart": {
+    "page": "inovmicro-exao/c14-faux-certificat.md",
+    "source": "main-vittascience.py",
+    "empreinte": "75aa6c2d0f3cd3b7ceb096a5712c1c157f5944d585adb951ad7daf72dd180e1e",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch14-malveillante": {
+    "page": "inovmicro-exao/c14-faux-certificat.md",
+    "source": "main-vittascience.py",
+    "empreinte": "34cdc8e21328977fd0e860ccd9260ab2f5e9cd4a2eede1507a21ae25c4b55467",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch14-malveillante-depart": {
+    "page": "inovmicro-exao/c14-faux-certificat.md",
+    "source": "main-vittascience.py",
+    "empreinte": "3a9271f03ba53a12668cded1f19abdbdef58ead24e87ced48da5c6fc87085f20",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch14-serveur": {
+    "page": "inovmicro-exao/c14-faux-certificat.md",
+    "source": "main-vittascience.py",
+    "empreinte": "bbf28c13b40582bd71a8a752de910bd4fb2a7654ac96b12e5738246676320cf6",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch14-serveur-depart": {
+    "page": "inovmicro-exao/c14-faux-certificat.md",
+    "source": "main-vittascience.py",
+    "empreinte": "772db44d23b10f8046cbeaa8611b747951f081d231ba97c9012b880e983f7dfa",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch15-client": {
+    "page": "inovmicro-exao/c15-autorite-de-certification.md",
+    "source": "main-vittascience.py",
+    "empreinte": "2bb024eaee0b8904e45c3d3ca593c5d4f5f6ee02f8ed71a5384f063c6a4f4531",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch15-client-depart": {
+    "page": "inovmicro-exao/c15-autorite-de-certification.md",
+    "source": "main-vittascience.py",
+    "empreinte": "984e90a4224109f2e852a9e770ae469b04f9a94c221de4864b001eda0e75ea0e",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch15-serveur": {
+    "page": "inovmicro-exao/c15-autorite-de-certification.md",
+    "source": "main-vittascience.py",
+    "empreinte": "89e43a9d8a3a13cf57c90a2a669acea77648037591c88889384b5bf72339d76c",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch15-serveur-depart": {
+    "page": "inovmicro-exao/c15-autorite-de-certification.md",
+    "source": "main-vittascience.py",
+    "empreinte": "bbf28c13b40582bd71a8a752de910bd4fb2a7654ac96b12e5738246676320cf6",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
   }
 }
