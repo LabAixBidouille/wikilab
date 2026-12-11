@@ -1,7 +1,7 @@
 ---
 id: c03-premier-programme-radio
 title: Envoyer un premier message par radio
-sidebar_label: 'Envoyer un premier message par radio'
+sidebar_label: "3. Envoyer un premier message"
 sidebar_position: 23
 ---
 

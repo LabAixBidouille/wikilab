@@ -1,7 +1,7 @@
 ---
 id: c05-ecoute
 title: Écouter une conversation radio
-sidebar_label: 'Écouter une conversation radio'
+sidebar_label: "5. Écouter une conversation"
 sidebar_position: 25
 ---
 

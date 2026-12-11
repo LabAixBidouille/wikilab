@@ -1,7 +1,7 @@
 ---
 id: c12-filtrage-des-entrees
 title: Filtrer les entrées d'un programme
-sidebar_label: "Filtrer les entrées d'un programme"
+sidebar_label: "12. Filtrer les entrées"
 sidebar_position: 32
 ---
 

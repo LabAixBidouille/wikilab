@@ -1,7 +1,7 @@
 ---
 id: c02-editeur-vittascience
 title: Ouvrir l'éditeur Vittascience pour le kit cybersécurité
-sidebar_label: "Ouvrir l'éditeur Vittascience pour le kit cybersécurité"
+sidebar_label: "2. Ouvrir l'éditeur Vittascience"
 sidebar_position: 22
 ---
 

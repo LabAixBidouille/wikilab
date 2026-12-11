@@ -1,7 +1,7 @@
 ---
 id: c10-calculatrice-a-distance
 title: Faire calculer un serveur à distance
-sidebar_label: 'Faire calculer un serveur à distance'
+sidebar_label: "10. Faire calculer un serveur"
 sidebar_position: 30
 ---
 

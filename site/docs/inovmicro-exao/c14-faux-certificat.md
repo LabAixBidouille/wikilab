@@ -1,7 +1,7 @@
 ---
 id: c14-faux-certificat
 title: Usurper l'identité du serveur avec un faux certificat
-sidebar_label: "Usurper l'identité du serveur avec un faux certificat"
+sidebar_label: "14. Usurper avec un faux certificat"
 sidebar_position: 34
 ---
 

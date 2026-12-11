@@ -77,28 +77,27 @@ export default function ProjectPage({ project }: { project: ProjectInfo }): Reac
   );
 
   // Si au moins une ressource du projet porte un champ `section`, on
-  // groupe par section au lieu d'afficher une liste plate. L'ordre des
-  // sections nommées est celui de leur première apparition dans
-  // `resources` ; les ressources sans section sont collectées dans une
-  // catégorie « Autres ressources » qui est forcée en dernier, quel
-  // que soit l'ordre d'apparition (cas migration partielle : une fiche
-  // sans `section` peut précéder une fiche avec `section` dans la
-  // liste).
+  // groupe par section au lieu d'afficher une liste plate. Les
+  // ressources sans section forment d'abord un groupe sans titre (la
+  // liste habituelle du projet), suivi des sections nommées dans l'ordre
+  // de leur première apparition dans `resources`. Une section peut être
+  // un chemin « Niveau 1/Niveau 2 » : la clé de groupe reste le chemin
+  // complet, affiché « Niveau 1 : Niveau 2 ».
   const sectionedResources = useMemo<{ name: string; items: Resource[] }[] | null>(() => {
     const hasSections = projectResources.some((r) => r.section);
     if (!hasSections) return null;
-    const FALLBACK = 'Autres ressources';
+    const NONE = '';
     const namedOrder: string[] = [];
     const buckets = new Map<string, Resource[]>();
     for (const r of projectResources) {
-      const key = r.section ?? FALLBACK;
+      const key = r.section ?? NONE;
       if (!buckets.has(key)) {
         buckets.set(key, []);
-        if (key !== FALLBACK) namedOrder.push(key);
+        if (key !== NONE) namedOrder.push(key);
       }
       buckets.get(key)!.push(r);
     }
-    const order = buckets.has(FALLBACK) ? [...namedOrder, FALLBACK] : namedOrder;
+    const order = buckets.has(NONE) ? [NONE, ...namedOrder] : namedOrder;
     return order.map((name) => ({ name, items: buckets.get(name)! }));
   }, [projectResources]);
 
@@ -317,7 +316,14 @@ export default function ProjectPage({ project }: { project: ProjectInfo }): Reac
           ) : sectionedResources ? (
             sectionedResources.map((s) => (
               <div key={s.name} className="wikilab-project-section-group">
-                <h3 className="wikilab-project-section-group__title">{s.name}</h3>
+                {s.name && (
+                  <h3 className="wikilab-project-section-group__title">
+                    {s.name
+                      .split('/')
+                      .map((x) => x.trim())
+                      .join(' : ')}
+                  </h3>
+                )}
                 <div className="wikilab-project-resources">
                   {s.items.map((r) => renderResourceCard(r, 'h4'))}
                 </div>

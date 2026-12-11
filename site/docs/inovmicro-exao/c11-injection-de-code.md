@@ -1,7 +1,7 @@
 ---
 id: c11-injection-de-code
 title: Comprendre l'injection de code
-sidebar_label: "Comprendre l'injection de code"
+sidebar_label: "11. Comprendre l'injection"
 sidebar_position: 31
 ---
 

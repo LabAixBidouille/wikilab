@@ -106,6 +106,20 @@ export interface Resource {
   // fiches structurées (ex. I-NOVMICRO : Découverte / Prise en main /
   // Apprentissage / Ressources transverses).
   section?: string;
+  // Chemin de section à deux niveaux (ou plus), séparé par « / » :
+  // « Kit cybersécurité/I. Découverte ». Dans la sidebar, chaque
+  // niveau devient une sous-catégorie imbriquée ; sur la page projet,
+  // le chemin complet sert de titre de groupe, rendu « Kit
+  // cybersécurité : I. Découverte ». Une section à un seul niveau
+  // reste valable.
+  // Les fiches sans `section` gardent leur place et leur ordre dans la
+  // sidebar ; sur la page projet, elles passent en premier, sans titre,
+  // avant les groupes de sections. La catégorie de la sidebar apparaît
+  // à la position de sa première fiche.
+  // `sectionIndex` : cette fiche est la page d'accueil de la section
+  // (dernier niveau du chemin). Elle devient le lien de la catégorie
+  // dans la sidebar et n'y figure pas en doublon comme enfant.
+  sectionIndex?: boolean;
 }
 
 export const resources: Resource[] = [
@@ -4929,6 +4943,8 @@ export const resources: Resource[] = [
     title: 'Kit cybersécurité avec la STeaMi',
     slug: '/ressources/inovmicro-exao/c00-kit-cybersecurite',
     project: 'inovmicro-exao',
+    section: 'Kit cybersécurité',
+    sectionIndex: true,
     summary:
       'Présentation de la série du kit cybersécurité : trois cartes STeaMi par équipe, un groupe radio par équipe, six parties (écoute, mots de passe, injection de code, certificats, culture et métiers) avec leur difficulté, en blocs, en MicroPython ou en Arduino.',
     disciplines: ['informatique', 'technologie', 'sciences'],
@@ -4960,6 +4976,7 @@ export const resources: Resource[] = [
     title: 'Repérer la STeaMi dans le kit cybersécurité',
     slug: '/ressources/inovmicro-exao/c01-carte-steami',
     project: 'inovmicro-exao',
+    section: 'Kit cybersécurité/I. Découverte',
     summary:
       "Repérer sur la STeaMi l'écran, les boutons, le connecteur de bord et la radio dont le kit cybersécurité a besoin, et les comparer à la carte micro:bit du livret d'origine.",
     disciplines: ['informatique', 'technologie', 'sciences'],
@@ -4987,6 +5004,7 @@ export const resources: Resource[] = [
     title: "Ouvrir l'éditeur Vittascience pour le kit cybersécurité",
     slug: '/ressources/inovmicro-exao/c02-editeur-vittascience',
     project: 'inovmicro-exao',
+    section: 'Kit cybersécurité/I. Découverte',
     summary:
       "Ouvrir l'éditeur Vittascience de la STeaMi, repérer ses commandes (blocs, texte, simulateur, téléversement) et retrouver les blocs de radio du kit cybersécurité.",
     disciplines: ['informatique', 'technologie', 'sciences'],
@@ -5014,6 +5032,7 @@ export const resources: Resource[] = [
     title: 'Envoyer un premier message par radio',
     slug: '/ressources/inovmicro-exao/c03-premier-programme-radio',
     project: 'inovmicro-exao',
+    section: 'Kit cybersécurité/I. Découverte',
     summary:
       "Faire parler deux cartes STeaMi par radio : un appui sur le bouton A envoie « Bonjour ! », l'autre carte le fait défiler sur son écran. Découverte des blocs de radio et du groupe radio que chaque équipe choisit, en blocs, en MicroPython ou en Arduino.",
     disciplines: ['informatique', 'technologie', 'sciences'],
@@ -5044,6 +5063,7 @@ export const resources: Resource[] = [
     title: 'Interroger un serveur par radio',
     slug: '/ressources/inovmicro-exao/c04-messages-en-clair',
     project: 'inovmicro-exao',
+    section: 'Kit cybersécurité/II. Écoute',
     summary:
       "Faire dialoguer deux cartes STeaMi comme une application bancaire et sa banque : un appui sur le bouton A envoie une demande avec un identifiant, le serveur cherche le compte dans une liste et renvoie le solde, qui défile sur l'écran du client. Messages radio en clair, en blocs, en MicroPython ou en Arduino.",
     disciplines: ['informatique', 'technologie'],
@@ -5075,6 +5095,7 @@ export const resources: Resource[] = [
     title: 'Écouter une conversation radio',
     slug: '/ressources/inovmicro-exao/c05-ecoute',
     project: 'inovmicro-exao',
+    section: 'Kit cybersécurité/II. Écoute',
     summary:
       "Programmer une troisième carte STeaMi qui écoute sans rien envoyer l'échange du client et du serveur, l'affiche dans la console et fait défiler « identifiant : solde » sur son écran. Montre qu'un message radio en clair est lisible par toute carte du même groupe, en blocs, en MicroPython ou en Arduino.",
     disciplines: ['informatique', 'technologie'],
@@ -5105,6 +5126,7 @@ export const resources: Resource[] = [
     title: 'Chiffrer un message avec le chiffre de César',
     slug: '/ressources/inovmicro-exao/c06-chiffrement-cesar',
     project: 'inovmicro-exao',
+    section: 'Kit cybersécurité/II. Écoute',
     summary:
       "Protéger l'échange du client et du serveur avec le chiffre de César : chaque message est chiffré à l'envoi et déchiffré à l'arrivée, alors que la carte qui écoute ne voit plus que du texte incompréhensible. Programmes de départ et corrections en blocs, en MicroPython et en Arduino, limites d'un décalage à 25 clés.",
     disciplines: ['informatique', 'technologie', 'mathematiques'],
@@ -5135,6 +5157,7 @@ export const resources: Resource[] = [
     title: 'Faire calculer un serveur à distance',
     slug: '/ressources/inovmicro-exao/c10-calculatrice-a-distance',
     project: 'inovmicro-exao',
+    section: 'Kit cybersécurité/IV. Injection de code',
     summary:
       "Programmer un client et un serveur STeaMi qui forment une calculatrice à distance : le client envoie par radio un calcul écrit en texte, le serveur l'exécute et renvoie le résultat. Montre le principe de l'exécution de texte reçu et le risque qu'il porte, en blocs, en MicroPython ou en Arduino (serveur avec un mini-interpréteur).",
     disciplines: ['informatique', 'technologie', 'mathematiques'],
@@ -5166,6 +5189,7 @@ export const resources: Resource[] = [
     title: "Comprendre l'injection de code",
     slug: '/ressources/inovmicro-exao/c11-injection-de-code',
     project: 'inovmicro-exao',
+    section: 'Kit cybersécurité/IV. Injection de code',
     summary:
       "Comprendre l'injection de code en jouant, entre deux cartes de l'équipe, le rôle d'une carte malveillante : un message qui ressemble à un calcul contient aussi des instructions, que le serveur exécute et qui font apparaître une tête de mort sur son écran. Un mécanisme à comprendre pour s'en protéger, en blocs, en MicroPython ou en Arduino.",
     disciplines: ['informatique', 'technologie'],
@@ -5195,6 +5219,7 @@ export const resources: Resource[] = [
     title: "Filtrer les entrées d'un programme",
     slug: '/ressources/inovmicro-exao/c12-filtrage-des-entrees',
     project: 'inovmicro-exao',
+    section: 'Kit cybersécurité/IV. Injection de code',
     summary:
       "Protéger le serveur de la calculatrice avec une fonction de validation : seul un texte fait de chiffres, d'opérateurs et de parenthèses est exécuté, le reste est refusé. Le message injecté est refusé, les calculs ordinaires continuent de marcher. Programme de départ en blocs et en MicroPython, corrections en blocs, en MicroPython et en Arduino.",
     disciplines: ['informatique', 'technologie', 'mathematiques'],
@@ -5225,6 +5250,7 @@ export const resources: Resource[] = [
     title: 'Échanger des messages chiffrés avec des clés publiques',
     slug: '/ressources/inovmicro-exao/c13-messages-chiffres-rsa',
     project: 'inovmicro-exao',
+    section: 'Kit cybersécurité/V. Certificats',
     summary:
       'Faire échanger leurs clés publiques à deux cartes STeaMi, puis chiffrer et déchiffrer un mot de passe avec la méthode RSA, en version réduite à 8 bits : le client confie un mot de passe au serveur et une carte qui écoute ne voit que des nombres. En blocs, en MicroPython ou en Arduino.',
     disciplines: ['informatique', 'mathematiques', 'technologie'],
@@ -5256,6 +5282,7 @@ export const resources: Resource[] = [
     title: "Usurper l'identité du serveur avec un faux certificat",
     slug: '/ressources/inovmicro-exao/c14-faux-certificat',
     project: 'inovmicro-exao',
+    section: 'Kit cybersécurité/V. Certificats',
     summary:
       "Jouer, avec trois cartes STeaMi, une usurpation d'identité : une carte malveillante envoie son propre certificat à la place de celui du serveur, le client garde le premier qu'il reçoit et lui confie son mot de passe. Montre pourquoi un certificat qu'on ne vérifie pas ne protège rien, en blocs, en MicroPython ou en Arduino.",
     disciplines: ['informatique', 'mathematiques', 'technologie'],
@@ -5287,6 +5314,7 @@ export const resources: Resource[] = [
     title: 'Faire signer les certificats par une autorité de confiance',
     slug: '/ressources/inovmicro-exao/c15-autorite-de-certification',
     project: 'inovmicro-exao',
+    section: 'Kit cybersécurité/V. Certificats',
     summary:
       "Ajouter une autorité de certification au jeu à trois cartes : elle signe le certificat du serveur, le client vérifie la signature et refuse un certificat qui n'est pas signé, comme celui de la carte malveillante. La signature, ce qu'elle couvre et ce qu'elle ne couvre pas, est une piste de discussion. Serveur et client en blocs, en MicroPython ou en Arduino ; autorité en MicroPython ou en Arduino seulement.",
     disciplines: ['informatique', 'mathematiques', 'technologie'],
@@ -5318,6 +5346,7 @@ export const resources: Resource[] = [
     title: 'Culture et métiers de la cybersécurité',
     slug: '/ressources/inovmicro-exao/c16-culture-cybersecurite',
     project: 'inovmicro-exao',
+    section: 'Kit cybersécurité/VI. Culture et métiers',
     summary:
       'Dernière fiche du kit cybersécurité, sans programme : un lexique des mots du kit relié aux fiches où ils servent, six métiers de la cybersécurité avec leurs formations et huit bonnes pratiques à adopter, chacune rattachée à une attaque jouée avec les cartes.',
     disciplines: ['informatique', 'technologie', 'education-civique'],
