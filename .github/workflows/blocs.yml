@@ -1,0 +1,158 @@
+# =====================================================================
+# blocs.yml : régénère, à la demande, les blocs des programmes du sample
+# micropython-steami-sample cités par les pages du wiki
+# (<Blocs sample="<page>/<exemple>">) : site/static/blocs/<page>__<exemple>.py
+# (code régénéré par Vittascience), site/static/blocs/<page>__<exemple>.svg
+# (image des blocs) et le manifeste site/static/blocs/blocs.json.
+#
+# Le travail est fait par site/scripts/blocs/generer.sh avec les outils de
+# steamicc/interfaces (py2vitta.py, render-blocks.mjs) au commit que le sample
+# épingle dans son interfaces.json (racine de l'archive de la version épinglée
+# par site/exemples-micropython-sample.json).
+#
+# S'il y a un changement dans site/static/blocs/, le workflow pousse la branche
+# chore/blocs-<run_id> et ouvre une PR, dont le corps liste les programmes en
+# échec (site/blocs-echecs.md). Un programme en échec garde ses anciens
+# fichiers. Pas de fusion automatique : la PR est relue et fusionnée à la main.
+#
+# La branche et la PR passent par GITHUB_TOKEN (aucune GitHub App). Conséquence :
+# une PR ouverte avec ce jeton ne déclenche pas build.yml ; pour lancer les
+# vérifications, fermer puis rouvrir la PR, ou pousser un commit dessus. Il
+# faut aussi que le dépôt autorise les workflows à créer des PR (Settings >
+# Actions > General > Workflow permissions).
+#
+# Neutralisé dans les forks.
+# =====================================================================
+name: blocs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# Une seule régénération à la fois.
+concurrency:
+  group: blocs
+  cancel-in-progress: false
+
+jobs:
+  blocs:
+    name: Régénération des blocs
+    # Ne pas tourner dans les forks.
+    if: github.repository == 'LabAixBidouille/wikilab'
+    runs-on: ubuntu-latest
+    steps:
+      # Le wiki et interfaces côte à côte : le checkout d'interfaces ne pollue
+      # pas l'arbre du wiki.
+      - uses: actions/checkout@v5
+        with:
+          path: wiki
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: wiki/site/package-lock.json
+
+      # Même version de Python que la CI de steamicc/interfaces (py2vitta.py).
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.15.2'
+
+      - name: Installe les dépendances
+        working-directory: wiki/site
+        run: npm ci
+
+      # Archive épinglée du sample : les programmes cités et interfaces.json.
+      - name: Lit le commit d'interfaces épinglé par le sample
+        id: epinglage
+        working-directory: wiki/site
+        run: |
+          set -euo pipefail
+          bash scripts/fetch-micropython-sample.sh
+          commit=$(node -p "require('./.external/micropython-steami-sample/interfaces.json').commit")
+          if ! [[ "$commit" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::interfaces.json du sample : commit « $commit » invalide"
+            exit 1
+          fi
+          echo "Commit d'interfaces : $commit"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v5
+        with:
+          repository: steamicc/interfaces
+          ref: ${{ steps.epinglage.outputs.commit }}
+          path: interfaces
+          fetch-depth: 1
+          persist-credentials: false
+
+      # Code de sortie 0 même avec des programmes en échec (listés dans
+      # blocs-echecs.md). Échec du job si tous les programmes cités échouent :
+      # outillage en panne.
+      - name: Régénère les blocs
+        id: generation
+        working-directory: wiki/site
+        run: bash scripts/blocs/generer.sh ../../interfaces
+
+      # Les échecs sont visibles dans le résumé du run, même sans PR.
+      - name: Résume les échecs
+        if: always() && steps.generation.outcome != 'skipped'
+        working-directory: wiki/site
+        run: |
+          set -euo pipefail
+          if [ -f blocs-echecs.md ]; then
+            {
+              echo "## Blocs"
+              echo
+              cat blocs-echecs.md
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Cherche un changement
+        id: diff
+        working-directory: wiki
+        run: |
+          set -euo pipefail
+          if [ -n "$(git status --porcelain -- site/static/blocs)" ]; then
+            git status --short -- site/static/blocs
+            echo "change=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Rien n'a changé : pas de PR."
+            echo "change=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Pousse la branche et ouvre la PR
+        if: steps.diff.outputs.change == 'true'
+        working-directory: wiki
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCHE: chore/blocs-${{ github.run_id }}
+          # Pas de hooks husky en CI.
+          HUSKY: 0
+          COMMIT: ${{ steps.epinglage.outputs.commit }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCHE"
+          git add -- site/static/blocs
+          git commit -m "chore(inovmicro-exao): régénération des blocs"
+          git push origin "$BRANCHE"
+          corps="$RUNNER_TEMP/corps.md"
+          {
+            echo "Régénération des blocs des programmes cités par les pages du wiki (workflow \`blocs\`, run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})."
+            echo
+            echo "Outils de steamicc/interfaces au commit \`$COMMIT\`, épinglé par le sample."
+            echo
+            if [ -f site/blocs-echecs.md ]; then
+              cat site/blocs-echecs.md
+              echo
+            fi
+            echo "Pas de fusion automatique : relire les images et le code de \`site/static/blocs/\` avant de fusionner. Cette PR est ouverte avec \`GITHUB_TOKEN\` : fermer puis rouvrir la PR pour lancer les vérifications."
+          } > "$corps"
+          url=$(gh pr create --base main --head "$BRANCHE" \
+            --title "chore(inovmicro-exao): régénération des blocs" \
+            --body-file "$corps")
+          echo "PR ouverte : $url"

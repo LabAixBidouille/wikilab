@@ -16,7 +16,8 @@
     "typecheck": "tsc",
     "test": "npm run test:js && npm run test:scripts",
     "test:js": "node --test --test-timeout=10000 \"src/**/*.test.mjs\" \"plugins/**/*.test.mjs\" \"scripts/**/*.test.mjs\"",
-    "test:scripts": "python3 -m unittest discover -s scripts/tests"
+    "test:scripts": "python3 -m unittest discover -s scripts/tests",
+    "lint:blocs": "node scripts/blocs/verifier.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.1",
