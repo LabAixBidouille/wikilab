@@ -83,7 +83,8 @@ export default function ProjectPage({ project }: { project: ProjectInfo }): Reac
   // catégorie « Autres ressources » qui est forcée en dernier, quel
   // que soit l'ordre d'apparition (cas migration partielle : une fiche
   // sans `section` peut précéder une fiche avec `section` dans la
-  // liste).
+  // liste). Une section peut être un chemin « Niveau 1/Niveau 2 » : la
+  // clé de groupe reste le chemin complet, affiché « Niveau 1 : Niveau 2 ».
   const sectionedResources = useMemo<{ name: string; items: Resource[] }[] | null>(() => {
     const hasSections = projectResources.some((r) => r.section);
     if (!hasSections) return null;
@@ -317,7 +318,12 @@ export default function ProjectPage({ project }: { project: ProjectInfo }): Reac
           ) : sectionedResources ? (
             sectionedResources.map((s) => (
               <div key={s.name} className="wikilab-project-section-group">
-                <h3 className="wikilab-project-section-group__title">{s.name}</h3>
+                <h3 className="wikilab-project-section-group__title">
+                  {s.name
+                    .split('/')
+                    .map((x) => x.trim())
+                    .join(' : ')}
+                </h3>
                 <div className="wikilab-project-resources">
                   {s.items.map((r) => renderResourceCard(r, 'h4'))}
                 </div>

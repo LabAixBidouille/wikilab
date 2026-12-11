@@ -1,7 +1,7 @@
 ---
 id: c06-chiffrement-cesar
 title: Chiffrer un message avec le chiffre de César
-sidebar_label: 'Chiffrer un message avec le chiffre de César'
+sidebar_label: "6. Chiffrer avec César"
 sidebar_position: 26
 ---
 

@@ -1,7 +1,7 @@
 ---
 id: c00-kit-cybersecurite
 title: Kit cybersécurité avec la STeaMi
-sidebar_label: 'Kit cybersécurité avec la STeaMi'
+sidebar_label: "Kit cybersécurité"
 sidebar_position: 20
 ---
 

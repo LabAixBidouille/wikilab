@@ -1,7 +1,7 @@
 ---
 id: c16-culture-cybersecurite
 title: Culture et métiers de la cybersécurité
-sidebar_label: 'Culture et métiers de la cybersécurité'
+sidebar_label: "16. Culture et métiers"
 sidebar_position: 40
 ---
 

@@ -1,7 +1,7 @@
 ---
 id: c13-messages-chiffres-rsa
 title: Échanger des messages chiffrés avec des clés publiques
-sidebar_label: "Échanger des messages chiffrés avec des clés publiques"
+sidebar_label: "13. Échanger avec des clés publiques"
 sidebar_position: 33
 ---
 

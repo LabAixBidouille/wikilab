@@ -1,7 +1,7 @@
 ---
 id: c15-autorite-de-certification
 title: Faire signer les certificats par une autorité de confiance
-sidebar_label: "Faire signer les certificats par une autorité de confiance"
+sidebar_label: "15. Faire signer les certificats"
 sidebar_position: 35
 ---
 

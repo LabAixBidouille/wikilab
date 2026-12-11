@@ -30,15 +30,57 @@ const PROJECT_ORDER: Project[] = [
 // est stable, donc l'ordre source est préservé ; `sidebarOrder` ne
 // sert que d'exception pour forcer une position (ex. `depannage: 99`
 // reste en bas malgré sa place dans le tableau).
-const projectSections = PROJECT_ORDER.map((proj) => {
-  const items = resources
+// Sections imbriquées : une fiche qui porte `section` (chemin séparé par
+// « / », ex. « Kit cybersécurité/I. Découverte ») est rangée dans une
+// sous-catégorie par niveau du chemin, créée à la première fiche qui la
+// cite (donc à cette position dans la liste). Les fiches sans `section`
+// gardent leur place et leur ordre. Une fiche `sectionIndex: true` est
+// le lien de clic de la catégorie (type `doc`) et n'est pas répétée
+// parmi ses enfants. Les sous-catégories sont repliées ; Docusaurus
+// déplie celle qui contient la page affichée. La pagination
+// précédent/suivant suit l'ordre de la sidebar.
+type SidebarNode =
+  | string
+  | {
+      type: 'category';
+      label: string;
+      collapsed: boolean;
+      link?: { type: 'doc'; id: string };
+      items: SidebarNode[];
+    };
+
+function buildItems(proj: Project): SidebarNode[] {
+  const top: SidebarNode[] = [];
+  resources
     .filter((r) => r.project === proj)
-    .map((r) => ({
-      id: r.slug.replace(/^\/ressources\//, ''),
-      order: r.sidebarOrder ?? 0,
-    }))
+    .map((r) => ({ r, order: r.sidebarOrder ?? 0 }))
     .sort((a, b) => a.order - b.order)
-    .map((x) => x.id);
+    .forEach(({ r }) => {
+      const id = r.slug.replace(/^\/ressources\//, '');
+      if (!r.section) {
+        top.push(id);
+        return;
+      }
+      let items = top;
+      let node: Extract<SidebarNode, object> | undefined;
+      for (const label of r.section.split('/').map((x) => x.trim())) {
+        node = items.find(
+          (x): x is Extract<SidebarNode, object> => typeof x !== 'string' && x.label === label,
+        );
+        if (!node) {
+          node = { type: 'category', label, collapsed: true, items: [] };
+          items.push(node);
+        }
+        items = node.items;
+      }
+      if (r.sectionIndex && node) node.link = { type: 'doc', id };
+      else items.push(id);
+    });
+  return top;
+}
+
+const projectSections = PROJECT_ORDER.map((proj) => {
+  const items = buildItems(proj);
   const info = projectsInfo[proj];
   return {
     type: 'category' as const,

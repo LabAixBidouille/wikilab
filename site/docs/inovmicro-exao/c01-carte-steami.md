@@ -1,7 +1,7 @@
 ---
 id: c01-carte-steami
 title: Repérer la STeaMi dans le kit cybersécurité
-sidebar_label: 'Repérer la STeaMi dans le kit cybersécurité'
+sidebar_label: "1. Repérer la STeaMi"
 sidebar_position: 21
 ---
 

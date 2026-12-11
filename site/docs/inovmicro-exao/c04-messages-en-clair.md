@@ -1,7 +1,7 @@
 ---
 id: c04-messages-en-clair
 title: Interroger un serveur par radio
-sidebar_label: 'Interroger un serveur par radio'
+sidebar_label: "4. Interroger un serveur"
 sidebar_position: 24
 ---
 
