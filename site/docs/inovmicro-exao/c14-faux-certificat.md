@@ -307,7 +307,7 @@ Il n'y a pas de programme de départ en Arduino. Partir du croquis du serveur de
 
 Dans cette activité, on essaie volontairement une attaque, sur les cartes de l'équipe seulement.
 
-La carte malveillante l'emporte le plus souvent quand le client démarre **pendant sa rafale** (deux essais sur trois sur cartes) : les dix envois durent de 16 à 30 s, et l'icône d'activité radio reste visible sur l'écran de Mallory. Après la rafale, les réponses de Mallory et celles du vrai serveur arrivent dans un ordre qui dépend du hasard.
+La carte malveillante l'emporte le plus souvent quand le client démarre **pendant sa rafale** (deux essais sur trois sur de vraies cartes) : les dix envois durent de 16 à 30 s, et l'icône d'activité radio reste visible sur l'écran de Mallory. Après la rafale, les réponses de Mallory et celles du vrai serveur arrivent dans un ordre qui dépend du hasard.
 
 1. Mettre un programme par carte : le serveur, la carte malveillante et le client. Choisir le langage de chaque carte. Préparer le client dans l'éditeur, prêt à être envoyé, avant de lancer Mallory.
    - Avec Vittascience, téléverser chaque programme en l'enregistrant sous le nom `main.py`, comme dans la fiche [Prendre en main la STeaMi sur l'éditeur Vittascience](/ressources/inovmicro-exao/t05-vittascience) : il démarre alors dès que la carte est alimentée.

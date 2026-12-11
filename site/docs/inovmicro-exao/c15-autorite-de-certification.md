@@ -140,7 +140,7 @@ Pour se débloquer : recopier exactement la paire de clés et le mot de passe, l
 <Tabs groupId="langage" defaultValue="blocs">
 <TabItem value="blocs" label="Blocs">
 
-Construire l'autorité avec les blocs vus plus haut (génération et chiffrement RSA, séparer le texte, envoi et réception radio) : la correction n'existe qu'en MicroPython et en Arduino. On peut aussi utiliser l'onglet MicroPython, que l'éditeur Vittascience envoie à la carte. Le serveur et le client, plus bas, ont leurs blocs.
+Cette carte n'a pas de version en blocs : utiliser l'onglet MicroPython, que l'éditeur Vittascience envoie à la carte, ou l'onglet Arduino. Les blocs du tableau de l'étape 1 (séparer le texte, chiffrer) montrent comment l'autorité fonctionne. Le serveur et le client, plus bas, ont leurs blocs.
 
 </TabItem>
 <TabItem value="micropython" label="MicroPython">
