@@ -57,7 +57,7 @@ C'est cet ancrage dans la fabrication et la médiation scientifique qui nous a a
 
 ## Licence
 
-L'ensemble des contenus est diffusé sous licence [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). Vous êtes libre de les partager et de les adapter, y compris à des fins commerciales, à condition de créditer les auteurs et de conserver la même licence.
+L'ensemble des contenus est diffusé sous licence [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/deed.fr), sauf mention contraire. Vous êtes libre de les partager et de les adapter, y compris à des fins commerciales, à condition de créditer les auteurs et de conserver la même licence.
 
 ## Financement
 
