@@ -8,6 +8,11 @@ name: Audit firmware STeaMi
 #
 # Source de vérité de la release : steamicc/micropython-steami-lib (releases).
 #
+# Les programmes inclus au build depuis micropython-steami-sample
+# (bloc de code avec file=.external/micropython-steami-sample/...) reçoivent cette ligne
+# avec la version épinglée dans `site/micropython.json` : l'audit la compte
+# quand une fiche en inclut un.
+#
 # Le fichier `_template/_template.md` est volontairement exclu : sa version
 # d'exemple est figée et sert d'illustration de la convention, pas de fiche
 # à retester.
@@ -54,6 +59,13 @@ jobs:
             --exclude-dir='_template' \
             | sed 's/Testée avec firmware STeaMi //' \
             | sort -u || true)
+          # Programmes inclus depuis le sample : leur ligne de version est ajoutée
+          # au build (remark-code-file) avec la version épinglée du site.
+          if grep -rqE 'file=\.external/micropython-steami-sample/' \
+            site/docs/inovmicro-exao/ --include='*.md' --include='*.mdx' --exclude-dir='_template'; then
+            pinned=$(jq -r '.version' site/micropython.json | sed 's/^v//')
+            versions=$(printf '%s\n%s\n' "$versions" "$pinned" | sed '/^$/d' | sort -u)
+          fi
           if [ -z "$versions" ]; then
             echo "Aucune mention de version trouvée dans les fiches."
           else
@@ -114,6 +126,15 @@ jobs:
                 | while read -r f; do
                   echo "- [\`$f\`](https://github.com/${REPO}/blob/main/$f)"
                 done
+              # Fiches dont les programmes sont inclus : version de site/micropython.json.
+              if [ "$v" = "$(jq -r '.version' site/micropython.json | sed 's/^v//')" ]; then
+                grep -rlE 'file=\.external/micropython-steami-sample/' site/docs/inovmicro-exao/ \
+                  --include='*.md' --include='*.mdx' --exclude-dir='_template' \
+                  | sort -u \
+                  | while read -r f; do
+                    echo "- [\`$f\`](https://github.com/${REPO}/blob/main/$f) (programmes inclus, version de \`site/micropython.json\`)"
+                  done
+              fi
               echo ""
             done
             echo "### Action attendue"
