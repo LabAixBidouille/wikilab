@@ -15,7 +15,7 @@ sidebar_position: 40
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
   <span className="badge badge--primary">Éducation civique</span>
-  <span className="badge badge--info">SteaMi</span>
+  <span className="badge badge--info">STeaMi</span>
   <span className="badge badge--info">Radio</span>
   <span className="badge badge--info">Cybersécurité</span>
 </div>
@@ -39,7 +39,7 @@ sidebar_position: 40
 
 ## De quoi parle-t-on ?
 
-Une serrure, un coffre-fort ou un cadenas ne servent à rien si la clé reste sur la porte, si le code est écrit sur un post-it ou si personne ne vérifie qui se présente. La cybersécurité obéit à la même logique : les outils comptent, les habitudes de ceux qui s'en servent comptent autant. Et derrière chaque attaque jouée avec les cartes, il y a des personnes dont le métier est justement de la repérer, de la reproduire pour mieux la bloquer, ou de réparer après coup.
+Une serrure, un coffre-fort ou un cadenas ne servent à rien si la clé reste sur la porte, si le code est écrit sur un post-it ou si personne ne vérifie qui se présente. La cybersécurité obéit à la même logique : les outils comptent, les habitudes de ceux qui s'en servent comptent autant. Derrière chaque attaque jouée avec les cartes, il existe des métiers dont c'est justement le travail de la repérer ou de la bloquer.
 
 Cette fiche termine la série. Elle ne contient aucun programme. Elle rassemble trois choses :
 
@@ -59,15 +59,15 @@ Le lexique se consulte au fil des activités, quand un mot manque. Les métiers 
 
 - **Retrouver** le sens d'un mot du kit (certificat, injection, sniffing) et la fiche où il a été utilisé.
 - **Décrire** ce que font au moins trois métiers de la cybersécurité.
-- **Situer** les formations qui y mènent, du BTS au master.
-- **Associer** chaque bonne pratique à l'attaque du kit qu'elle empêche.
+- **Situer** des formations qui y mènent, du BTS au master.
+- **Associer** une bonne pratique à l'attaque du kit qu'elle empêche, quand le kit en montre une.
 - **Appliquer** deux ou trois de ces pratiques à ses propres comptes et appareils.
 
 ---
 
 ## Lexique
 
-Les termes sont rangés par ordre alphabétique. Quand le terme est joué dans une fiche déjà publiée, un lien y renvoie. Les autres termes arrivent avec les parties III et V.
+Les termes sont rangés par ordre alphabétique. Quand le terme est joué dans une fiche déjà publiée, un lien y renvoie. Les autres sont indiqués par la partie du kit qui les utilise : III (mots de passe) ou V (certificats).
 
 - **Autorité de certification** : un tiers en qui tout le monde a confiance. Elle signe les certificats avec sa propre clé privée, ce qui permet à chacun de vérifier qu'un certificat n'a pas été fabriqué par un tiers malveillant (partie V).
 - **Carte client** : la carte qui pose la question. Elle envoie une requête et attend la réponse, par exemple une opération à faire calculer (voir [Interroger un serveur par radio](/ressources/inovmicro-exao/c04-messages-en-clair) et [Faire calculer un serveur à distance](/ressources/inovmicro-exao/c10-calculatrice-a-distance)).
@@ -95,65 +95,53 @@ Le livret d'origine, écrit pour la carte micro:bit, parle d'un « canal et grou
 
 ## Métiers de la cybersécurité
 
-Six métiers, du plus proche du terrain au plus proche de la direction. Les formations citées sont celles du livret d'origine : plusieurs voies mènent presque toujours au même métier, et un master n'est pas toujours exigé.
+Six métiers, du plus proche du terrain au plus proche de la direction. Compétences, formations et évolutions sont celles que cite le livret d'origine : ce sont des exemples de parcours, pas une liste complète.
 
 ### Analyste SOC
 
-Un SOC (centre opérationnel de sécurité) est l'équipe qui surveille jour et nuit les systèmes d'une organisation. L'analyste lit les alertes, repère celles qui annoncent une vraie attaque et déclenche la réponse. C'est le métier de celui qui aurait vu passer la carte qui écoutait, dans la fiche [Écouter une conversation radio](/ressources/inovmicro-exao/c05-ecoute).
+Un SOC (centre opérationnel de sécurité) est l'équipe qui surveille en continu les systèmes d'une organisation. L'analyste détecte les attaques, comme celle de la carte qui écoute dans la fiche [Écouter une conversation radio](/ressources/inovmicro-exao/c05-ecoute).
 
-- **Compétences** : réseaux, lecture de journaux d'événements, outils de supervision (les SIEM, qui rassemblent les alertes de tous les équipements).
-- **Formations** : BTS SIO option SISR, BUT Réseaux et télécommunications, licence professionnelle en cybersécurité.
-- **Évolutions** : responsable de SOC, chasse aux menaces, investigation numérique, renseignement sur les menaces.
+Il s'appuie sur les réseaux et sur les SIEM, des outils qui rassemblent les alertes de tous les équipements. On y arrive par un BTS SIO option SISR, un BUT Réseaux et télécommunications ou une licence professionnelle en cybersécurité, puis on peut évoluer vers responsable de SOC, chasse aux menaces, investigation numérique ou renseignement sur les menaces.
 
 ### Pentester
 
-Le pentester (testeur d'intrusion) attaque, avec l'accord de son client, les systèmes qu'il est chargé de tester, pour trouver les failles avant qu'un vrai pirate ne le fasse. On parle de hacker éthique. C'est exactement ce que fait la carte malveillante de la fiche [Comprendre l'injection de code](/ressources/inovmicro-exao/c11-injection-de-code), mais avec une autorisation et un rapport à la fin.
+Le pentester, ou hacker éthique, teste les systèmes en les attaquant pour trouver les failles avant qu'un vrai pirate ne les exploite. La carte malveillante de la fiche [Comprendre l'injection de code](/ressources/inovmicro-exao/c11-injection-de-code) joue ce rôle, mais en classe.
 
-- **Compétences** : systèmes d'exploitation, protocoles réseau, programmation, y compris proche de la machine.
-- **Formations** : BTS SIO, BUT Informatique, école d'ingénieurs, master.
-- **Évolutions** : équipe d'attaque simulée (red team), sécurité des applications, chasse aux failles contre récompense (bug bounty), sécurité du cloud.
+Il travaille sur les systèmes, les protocoles et la programmation proche de la machine. Les formations citées sont le BTS SIO, le BUT Informatique, l'école d'ingénieurs et le master ; les évolutions, l'équipe d'attaque simulée (red team), la sécurité des applications, la chasse aux failles contre récompense (bug bounty) et la sécurité du cloud.
 
 ### Ingénieur ou technicien en sécurité des systèmes
 
-Il installe, règle et maintient les protections : pare-feu, antivirus, accès au cloud, droits des utilisateurs. Son travail est de rendre les attaques difficiles avant qu'elles n'arrivent, comme le filtre de la fiche [Filtrer les entrées d'un programme](/ressources/inovmicro-exao/c12-filtrage-des-entrees).
+Il met en place et gère les protections : pare-feu, antivirus, cloud. Le filtre de la fiche [Filtrer les entrées d'un programme](/ressources/inovmicro-exao/c12-filtrage-des-entrees) est une protection de ce genre, à très petite échelle.
 
-- **Compétences** : systèmes et réseaux, configuration d'équipements de sécurité, scripts.
-- **Formations** : BTS SIO, BUT Réseaux et télécommunications, école d'ingénieurs, master.
-- **Évolutions** : architecte sécurité, DevSecOps (la sécurité intégrée à la fabrication des logiciels), gestion des identités et des accès.
+Les formations citées sont le BTS SIO, le BUT Réseaux et télécommunications, l'école d'ingénieurs et le master. Il peut devenir architecte sécurité, se spécialiser en DevSecOps (la sécurité intégrée à la fabrication des logiciels) ou en gestion des identités et des accès.
 
 ### RSSI
 
-Le responsable de la sécurité des systèmes d'information fixe la stratégie de sécurité d'une organisation, veille au respect des règles (RGPD, normes ISO) et rend compte à la direction. Il organise plus qu'il ne manipule : il décide quels risques accepter, lesquels réduire et avec quel budget.
+Le responsable de la sécurité des systèmes d'information définit la stratégie de sécurité d'une organisation et veille au respect du RGPD et des normes ISO.
 
-- **Compétences** : gestion des risques, droit et réglementation, communication, vision d'ensemble des systèmes.
-- **Formations** : école d'ingénieurs, master en cybersécurité, le plus souvent après plusieurs années d'expérience.
-- **Évolutions** : directeur de la cybersécurité, conformité et gestion des risques.
+Le livret cite l'école d'ingénieurs et le master en cybersécurité. Il mène à des postes de directeur de la cybersécurité ou à la conformité et la gestion des risques.
 
 ### Expert en réponse à incident et en investigation numérique
 
-Après une cyberattaque, il arrive pour comprendre ce qui s'est passé : par où l'attaquant est entré, ce qu'il a touché, comment le chasser et comment éviter que cela recommence. Il analyse des traces, des disques et parfois des logiciels malveillants.
+Après une cyberattaque, il analyse ce qui s'est passé. Ses outils sont la forensique (l'investigation numérique) et la rétro-ingénierie, qui consiste à étudier un logiciel pour comprendre son fonctionnement.
 
-- **Compétences** : investigation numérique (forensique), analyse de programmes malveillants, gestion de crise, rigueur dans la conservation des preuves.
-- **Formations** : BUT Informatique, master.
-- **Évolutions** : responsable d'équipe de réponse à incident, membre ou animateur de cellule de crise.
+Les formations citées sont le BUT Informatique et le master. Il peut devenir responsable d'équipe de réponse à incident ou membre d'une cellule de crise.
 
 ### Consultant ou auditeur
 
-Il intervient chez des clients pour auditer leur sécurité et leur conseiller des améliorations. Il vérifie que les règles annoncées sont bien appliquées, rédige un diagnostic et propose un plan d'action.
+Il réalise des audits et donne des conseils aux organisations pour améliorer leur sécurité.
 
-- **Compétences** : méthodes d'audit, gestion des risques, qualités d'écoute et de rédaction.
-- **Formations** : BUT Informatique ou Réseaux et télécommunications, école d'ingénieurs, master en gestion des risques.
-- **Évolutions** : manager, responsable d'un pôle, RSSI ou architecte.
+Les formations citées sont le BUT Informatique ou Réseaux et télécommunications, l'école d'ingénieurs et le master en gestion des risques. Il peut évoluer vers manager, responsable d'un pôle, RSSI ou architecte.
 
 :::info[Et les salaires ?]
-Le livret d'origine donne une fourchette de salaire net par mois pour chaque métier, sans préciser l'année de ces chiffres. Les rémunérations changent vite avec le marché et l'expérience : ils ne sont donc pas repris ici. Les fiches métiers de l'ONISEP et les études de l'APEC donnent des repères à jour.
+Le livret d'origine donne une fourchette de salaire net par mois pour chaque métier, sans préciser l'année de ces chiffres. Ils ne sont donc pas repris ici. Les fiches métiers de l'ONISEP et les études de l'APEC donnent des repères à jour.
 :::
 
 ---
 
 ## Bonnes pratiques
 
-Chaque habitude ci-dessous répond à une attaque que les cartes ont fait voir. Les cartes la montrent à petite échelle, la vie courante à grande échelle.
+La plupart des habitudes ci-dessous répondent à une attaque que les cartes ont fait voir ; quand le kit n'en illustre aucune, la ligne le dit.
 
 - **Choisir de bons mots de passe.** Au moins 12 caractères, ou mieux une phrase de passe. Jamais le même mot de passe sur deux comptes. Un gestionnaire de mots de passe aide à les retenir, et la double authentification (un code en plus du mot de passe) bloque celui qui l'aurait deviné. *Dans le kit* : la partie III, avec l'attaque par dictionnaire, montre à quelle vitesse un mot de passe courant tombe.
 - **Garder l'esprit critique sur Internet.** Vérifier l'adresse d'un site avant d'y saisir quoi que ce soit, se méfier des liens et des pièces jointes inattendus ou des offres trop belles. Régler les paramètres de confidentialité de ses comptes et, en cas de doute, utiliser une adresse électronique jetable. *Dans le kit* : la carte malveillante de la partie V se fait passer pour le serveur, comme un faux site se fait passer pour une vraie banque.
@@ -162,17 +150,17 @@ Chaque habitude ci-dessous répond à une attaque que les cartes ont fait voir. 
 - **Se méfier des arnaques.** Ne pas donner d'informations personnelles inutiles, vérifier qui est vraiment à l'autre bout, se méfier des appels, SMS ou messages qui pressent de répondre vite. *Dans le kit* : [Comprendre l'injection de code](/ressources/inovmicro-exao/c11-injection-de-code) montre qu'un message soigneusement écrit peut faire faire à un programme (ou à une personne) ce qu'il ne devrait pas.
 - **Faire des sauvegardes.** Copier régulièrement ses données importantes sur un disque externe chiffré ou dans un espace en ligne sûr, puis vérifier de temps en temps qu'on sait bien les relire. Le kit n'illustre pas cette habitude : c'est elle qui permet de s'en sortir après une attaque qui a tout effacé.
 - **Acheter en ligne avec précaution.** Préférer les sites connus, vérifier le cadenas et le `https://` dans l'adresse, payer avec une carte virtuelle ou un service sécurisé. *Dans le kit* : le cadenas repose sur les certificats de la partie V.
-- **Faire le ménage numérique.** Supprimer les comptes qu'on n'utilise plus, vider cookies et historique, fermer ses sessions sur un appareil partagé, et expliquer ces gestes à son entourage. *Dans le kit* : [Filtrer les entrées d'un programme](/ressources/inovmicro-exao/c12-filtrage-des-entrees) rappelle qu'on n'accepte que ce dont on a besoin.
+- **Faire le ménage numérique.** Supprimer les comptes qu'on n'utilise plus, vider cookies et historique, fermer ses sessions sur un appareil partagé, et expliquer ces gestes à son entourage. Le kit ne l'illustre pas : c'est une habitude à prendre, comme les sauvegardes.
 
 ---
 
 :::info[Notes pour l'enseignant·e]
 
-- **Un lexique à consulter.** Le laisser ouvert pendant les fiches plutôt que le faire apprendre. Les termes de la partie III et de la partie V seront reliés aux fiches correspondantes quand elles seront publiées.
+- **Un lexique à consulter.** Le laisser ouvert pendant les fiches plutôt que le faire apprendre.
 - **Discussion en classe.** Demander à chaque élève de choisir un métier et de dire, en deux phrases, quelle fiche du kit l'a mis en situation. Une autre piste : classer les huit bonnes pratiques de la plus facile à la plus pénible à tenir, puis chercher pourquoi.
 - **Salaires.** Ils ne sont pas repris du livret : ses chiffres ne sont pas datés. Si la question est posée, renvoyer vers l'ONISEP ou l'APEC pour des valeurs à jour.
 - **Écart au livret.** Le livret parle de « canal et groupe radio » ; la STeaMi n'a qu'un groupe radio de 0 à 255.
-- **Parcours des élèves.** Les formations listées viennent du livret. Elles ne couvrent pas toutes les voies, notamment l'apprentissage et la reconversion : à compléter avec le ou la professeur·e d'orientation.
+- **Parcours des élèves.** Les formations listées viennent du livret : ce sont des exemples, pas toutes les voies possibles. À compléter avec le ou la professeur·e d'orientation.
 
 :::
 

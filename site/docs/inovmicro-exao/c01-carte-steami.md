@@ -15,7 +15,7 @@ sidebar_position: 21
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
   <span className="badge badge--primary">Sciences</span>
-  <span className="badge badge--info">SteaMi</span>
+  <span className="badge badge--info">STeaMi</span>
   <span className="badge badge--info">Écran</span>
   <span className="badge badge--info">Boutons</span>
   <span className="badge badge--info">Radio</span>
