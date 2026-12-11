@@ -28,6 +28,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 echo appel >> "$FAUX_CURL_JOURNAL"
+[ -n "${FAUX_CURL_ECHEC:-}" ] && exit 22
 cp "$FAUX_CURL_ARCHIVE" "$out"
 """
 
@@ -140,6 +141,13 @@ class TestFetchMicropythonSample(unittest.TestCase):
         self.assertTrue((self.dest() / "examples/io/seul/main.py").is_file())
         self.assertFalse((self.dest() / "examples/activites").exists())
         self.assertEqual(self.restes(), [])
+
+    def test_archive_introuvable_indique_le_fichier_d_epinglage(self):
+        code, _, err = self.executer(FAUX_CURL_ECHEC="1")
+        self.assertEqual(code, 1)
+        self.assertIn("archive introuvable", err)
+        self.assertIn("Vérifier le réseau (github.com)", err)
+        self.assertIn("version épinglée dans exemples-micropython-sample.json", err)
 
     def test_epinglage_absent(self):
         (self.work / "exemples-micropython-sample.json").unlink()

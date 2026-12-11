@@ -88,7 +88,7 @@ mkdir -p "$TMP/dl" "$TMP/out"
 
 echo "Téléchargement de l'archive des exemples Arduino ${VERSION}..."
 if ! curl -fL --retry 3 --retry-all-errors --silent --show-error -o "$TMP/dl/$ZIP" "$URL"; then
-  echo "Erreur : archive introuvable (${URL})" >&2
+  echo "Erreur : archive introuvable (${URL}). Vérifier le réseau (github.com) et la version épinglée dans ${PIN}" >&2
   exit 1
 fi
 
@@ -167,6 +167,30 @@ installer() {
     mv "$nouveau" "$cible"
   fi
 }
+
+# Chaque croquis des sources (examples/<page>/<exemple>/<exemple>.ino) doit avoir
+# son entrée dans index.json (et donc son .bin, vérifié plus haut) : sinon le
+# bouton « Essayer » de la page échouerait au clic au lieu de la construction.
+SOURCES_CROQUIS="${NEW_SRC:-$SRC_DIR}"
+if ! MANQUANTS=$(node -e '
+const fs = require("fs");
+const [index, racine] = process.argv.slice(1);
+const ids = new Set(JSON.parse(fs.readFileSync(index, "utf8")).exemples.map((e) => e.id));
+const manquants = [];
+const base = racine + "/examples";
+if (fs.existsSync(base)) {
+  for (const page of fs.readdirSync(base).sort()) {
+    if (!fs.statSync(base + "/" + page).isDirectory()) continue;
+    for (const ex of fs.readdirSync(base + "/" + page).sort()) {
+      if (fs.existsSync(base + "/" + page + "/" + ex + "/" + ex + ".ino") && !ids.has(page + "/" + ex)) manquants.push(page + "/" + ex);
+    }
+  }
+}
+if (manquants.length) { console.log(manquants.join(", ")); process.exit(1); }
+' "$TMP/out/index.json" "$SOURCES_CROQUIS" 2>&1); then
+  echo "Erreur : croquis sans entrée (donc sans .bin) dans l'index de l'archive : ${MANQUANTS}. Vérifier le réseau (github.com) et la version épinglée dans ${PIN} : la release doit contenir les .bin de tous les croquis" >&2
+  exit 1
+fi
 
 # Tout ce qui peut échouer est fait : échange des cibles par renommage.
 installer "$TMP/out" "$DEST" "$TMP/old-dest"

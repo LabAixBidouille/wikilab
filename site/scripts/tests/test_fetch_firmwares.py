@@ -89,6 +89,23 @@ class TestFetchFirmwares(unittest.TestCase):
             text=True,
         )
 
+    def verifier_introuvable(self, fichier, pin):
+        fichier.unlink()
+        res = self.run_script()
+        self.assertNotEqual(res.returncode, 0)
+        self.assertIn("introuvable", res.stderr)
+        self.assertIn("Vérifier le réseau (github.com)", res.stderr)
+        self.assertIn(f"version épinglée dans {pin}", res.stderr)
+
+    def test_micropython_introuvable_indique_micropython_json(self):
+        self.verifier_introuvable(self.mpy_file, "micropython.json")
+
+    def test_daplink_introuvable_indique_daplink_json(self):
+        self.verifier_introuvable(self.dap_file, "daplink.json")
+
+    def test_pile_radio_introuvable_indique_pile_radio_json(self):
+        self.verifier_introuvable(self.pile_dir / "wb55_operator.hex", "pile-radio.json")
+
     def test_sha_incorrect_echoue_sans_rien_remplacer(self):
         ok = self.run_script()
         self.assertEqual(ok.returncode, 0, ok.stderr)

@@ -35,6 +35,7 @@ while [ $# -gt 0 ]; do
 done
 echo appel >> "$FAUX_CURL_JOURNAL"
 sleep "${FAUX_CURL_PAUSE:-0}"
+[ -n "${FAUX_CURL_ECHEC:-}" ] && exit 22
 cp "$FAUX_CURL_ARCHIVE" "$out"
 """
 
@@ -90,10 +91,15 @@ class TestFetchArduinoExamples(unittest.TestCase):
             (self.bin / nom).chmod(0o755)
         self.journal = self.tmp / "curl.log"
 
-    def creer_depot(self, nom, readme):
+    def creer_depot(self, nom, readme, croquis=()):
         depot = self.tmp / nom
         depot.mkdir()
         (depot / "README.md").write_text(readme)
+        for ident in croquis:
+            page, exemple = ident.split("/")
+            dossier = depot / "examples" / page / exemple
+            dossier.mkdir(parents=True)
+            (dossier / f"{exemple}.ino").write_text("void setup() {}\nvoid loop() {}\n")
         git = [REAL_GIT, "-C", str(depot), "-c", "user.name=t", "-c", "user.email=t@t"]
         subprocess.run([REAL_GIT, "init", "-q", str(depot)], check=True)
         subprocess.run(git + ["add", "."], check=True)
@@ -351,6 +357,53 @@ class TestFetchArduinoExamples(unittest.TestCase):
         code, _, err = self.executer("bibliotheque")
         self.assertEqual(code, 2)
         self.assertIn("Usage", err)
+
+    def test_archive_introuvable_indique_le_fichier_d_epinglage(self):
+        code, _, err = self.executer("sample", FAUX_CURL_ECHEC="1")
+        self.assertEqual(code, 1)
+        self.assertIn("archive introuvable", err)
+        self.assertIn("Vérifier le réseau (github.com)", err)
+        self.assertIn("version épinglée dans exemples-arduino-sample.json", err)
+
+    def preparer_croquis(self, croquis, index_ids):
+        """Dépôt de sources avec `croquis` et archive dont l'index liste `index_ids`."""
+        self.depot_sample = self.creer_depot("depot-croquis", "sources\n", croquis)
+        index = {
+            "version": VERSION,
+            "exemples": [{"id": i, "bin": f"{i}.bin"} for i in index_ids],
+        }
+        self.epingler_archive("sample", index, tuple(f"{i}.bin" for i in index_ids))
+
+    def test_croquis_sans_entree_dans_l_index_refuse(self):
+        self.preparer_croquis(
+            ("kit-cyber/ch01-a", "kit-cyber/ch02-b"), ("kit-cyber/ch01-a",)
+        )
+        code, _, err = self.executer("sample")
+        self.assertEqual(code, 1)
+        self.assertIn("croquis sans entrée", err)
+        self.assertIn("kit-cyber/ch02-b", err)
+        self.assertNotIn("kit-cyber/ch01-a,", err)
+        self.assertIn("version épinglée dans exemples-arduino-sample.json", err)
+        self.assertFalse((self.work / "static/exemples-arduino-sample").exists())
+        self.assertFalse((self.work / ".external/arduino-steami-sample").exists())
+
+    def test_croquis_dont_le_bin_manque_refuse(self):
+        # L'entrée existe dans l'index mais le .bin n'est pas dans l'archive.
+        self.depot_sample = self.creer_depot("depot-croquis", "s\n", ("kit-cyber/ch01-a",))
+        index = {
+            "version": VERSION,
+            "exemples": [{"id": "kit-cyber/ch01-a", "bin": "kit-cyber/ch01-a.bin"}],
+        }
+        self.epingler_archive("sample", index, ())
+        code, _, err = self.executer("sample")
+        self.assertEqual(code, 1)
+        self.assertIn("binaire absent", err)
+
+    def test_tous_les_croquis_ont_leur_entree_accepte(self):
+        ids = ("kit-cyber/ch01-a", "kit-cyber/ch02-b")
+        self.preparer_croquis(ids, ids)
+        code, _, err = self.executer("sample")
+        self.assertEqual(code, 0, err)
 
     def test_source_inconnue(self):
         code, _, err = self.executer("autre")

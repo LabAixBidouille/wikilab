@@ -93,7 +93,7 @@ Sans fichier `*.test.mjs` correspondant, `node --test` ne lance rien et réussit
 | `micropython.json`, `daplink.json` | MicroPython et DAPLink pour la carte               | `static/micropython/`, `static/daplink/`                              |
 | `pile-radio.json`                  | pile radio (fichiers `.hex`)                       | `static/pile-radio/`                                                  |
 
-Les destinations sont ignorées par git. Le `prebuild` a besoin d'un accès à `github.com` et ne retélécharge rien quand la version épinglée est déjà présente (`FORCER_PROGRAMMES_MICROPYTHON=1`, `FORCER_EXEMPLES_ARDUINO=1`, `FORCER_FIRMWARES=1` pour forcer). En cas d'échec, le message dit quel fichier d'épinglage vérifier. Pour travailler hors ligne, lancer d'abord `npm run prebuild` une fois, puis `npx docusaurus start`.
+Les destinations sont ignorées par git. Le `prebuild` a besoin d'un accès à `github.com` et ne retélécharge rien quand la version épinglée est déjà présente (`FORCER_PROGRAMMES_MICROPYTHON=1`, `FORCER_EXEMPLES_ARDUINO=1`, `FORCER_FIRMWARES=1` pour forcer). En cas d'échec de téléchargement, le message invite à vérifier le réseau (github.com) et la version épinglée dans le fichier d'épinglage concerné. Le `prebuild` échoue aussi si un croquis des sources Arduino (`examples/<page>/<exemple>/<exemple>.ino`) n'a pas d'entrée dans l'`index.json` de la release, en listant les identifiants manquants. Pour travailler hors ligne, lancer d'abord `npm run prebuild` une fois, puis `npx docusaurus start`.
 
 ### Build complet (`npm run site:build`)
 
