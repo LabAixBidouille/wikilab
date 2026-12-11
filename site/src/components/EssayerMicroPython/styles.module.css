@@ -1,0 +1,26 @@
+/* Compléments aux styles d'EssayerExemple (boutons, console, messages,
+   encarts), repris tels quels par le composant. Couleurs d'Infima : elles
+   changent avec le thème clair ou sombre. */
+
+.sansWebUSB {
+  margin: 0;
+}
+
+/* Erreur Python dans la console : même contraste que les messages d'erreur
+   (au moins 4,5:1). */
+.traceback {
+  color: var(--ifm-color-danger-darkest);
+  font-weight: bold;
+}
+
+[data-theme='dark'] .traceback {
+  color: var(--ifm-color-danger-lighter);
+}
+
+/* Lien « Tester sur Vittascience » présenté comme un bouton secondaire. */
+.lien,
+.lien:hover {
+  display: inline-block;
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
