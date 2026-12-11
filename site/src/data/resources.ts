@@ -5196,7 +5196,7 @@ export const resources: Resource[] = [
     slug: '/ressources/inovmicro-exao/c12-filtrage-des-entrees',
     project: 'inovmicro-exao',
     summary:
-      "Protéger le serveur de la calculatrice avec une fonction de validation : seul un texte fait de chiffres, d'opérateurs et de parenthèses est exécuté, le reste est refusé. Le message injecté est refusé, les calculs ordinaires continuent de marcher. Programme de départ et corrections en blocs, en MicroPython et en Arduino.",
+      "Protéger le serveur de la calculatrice avec une fonction de validation : seul un texte fait de chiffres, d'opérateurs et de parenthèses est exécuté, le reste est refusé. Le message injecté est refusé, les calculs ordinaires continuent de marcher. Programme de départ en blocs et en MicroPython, corrections en blocs, en MicroPython et en Arduino.",
     disciplines: ['informatique', 'technologie', 'mathematiques'],
     tools: ['steami'],
     software: ['python', 'vittascience'],

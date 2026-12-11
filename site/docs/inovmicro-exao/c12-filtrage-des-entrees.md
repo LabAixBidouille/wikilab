@@ -40,7 +40,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 </div>
 
-<img src="/img/ressources/inovmicro-exao/c12-filtrage-des-entrees/icone.png" alt="Un trait bleu foncé qui traverse un bloc jaune et orange au milieu, avec une flèche qui l'y fait entrer (icône provisoire, la même que celle de la fiche Contrôler avec un potentiomètre)" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/inovmicro-exao/c12-filtrage-des-entrees/icone.png" alt="Un trait bleu foncé qui traverse un bloc jaune et orange au milieu, avec une flèche qui l'y fait entrer" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 
@@ -81,7 +81,7 @@ L'écran, les boutons et la radio sont déjà sur la STeaMi. Aucun montage à fa
 
 ### Une idée qui ne suffit pas
 
-On pourrait ne garder que la première ligne du texte reçu : l'injection de la fiche précédente se trouvait sur les lignes suivantes. Mais l'attaquant peut très bien mettre l'instruction en première ligne, à la place du calcul : `steami_screen.face('skull')`. Le serveur la lirait comme un calcul et l'exécuterait. Il faut donc vérifier le contenu du texte, et pas seulement sa forme.
+On pourrait ne garder que la première ligne du texte reçu : l'injection de la fiche précédente se trouvait sur les lignes suivantes. Cette idée est fragile : elle suppose une instruction par ligne, alors qu'en Python un attaquant peut écrire toutes les instructions sur une seule ligne, séparées par des points-virgules (`1+1;steami_screen.face('skull');steami_screen.show()`). Et si l'instruction prend la place du calcul, le serveur la lit comme un calcul et l'exécute. Pour qu'un visage s'affiche, il faut `face()` puis `show()` : un `face()` seul n'affiche rien sur la STeaMi. Il faut donc vérifier le contenu du texte, et pas seulement sa forme.
 
 ### La fonction `est_valide`
 
@@ -169,7 +169,7 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 
 ### Fonctionnement du programme
 
-- `est_valide` rend « faux » à la première lettre, au premier espace, au premier point ou saut de ligne : le texte de la fiche précédente est refusé dès le `s` de `steami_screen`.
+- `est_valide` rend « faux » à la première lettre, au premier espace, au premier point ou saut de ligne : le texte de la fiche précédente est refusé dès le saut de ligne qui suit `1+1`, au quatrième caractère.
 - Un calcul ordinaire comme `3*(2+7)` ne contient que des caractères autorisés : il passe le filtre et le serveur répond 27, comme avant.
 - Quand le texte est refusé, le serveur n'exécute rien et répond `erreur` : la tête de mort n'apparaît pas.
 - Un texte qui passe le filtre peut rester un calcul faux (`3+`) : le `try` de la fiche précédente est donc conservé, il répond aussi `erreur`.
@@ -185,12 +185,12 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
    - En Arduino, « Essayer sur la carte » installe sur la carte le programme déjà compilé, qui reste après le débranchement.
 2. Vérifier que les deux cartes sont dans le même groupe radio.
 3. Démarrer le serveur, puis le client. Le client affiche toujours `27` : le filtre laisse passer un calcul ordinaire.
-4. Remplacer le programme du client par celui de la carte malveillante de la fiche [Comprendre l'injection de code](/ressources/inovmicro-exao/c11-injection-de-code), sans toucher au serveur. Patienter quelques secondes : l'écran du serveur reste vide, aucune tête de mort ne s'affiche, et `erreur` défile sur l'écran de la carte malveillante.
+4. Remplacer le programme du client par celui de la carte malveillante de la fiche [Comprendre l'injection de code](/ressources/inovmicro-exao/c11-injection-de-code), sans toucher au serveur. Patienter quelques secondes : l'écran du serveur ne change pas, aucune tête de mort ne s'affiche, et `erreur` défile sur l'écran de la carte malveillante.
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
   <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
     <img src="/img/ressources/inovmicro-exao/c12-filtrage-des-entrees/serveur-demarrage.png" alt="Écran rond du serveur filtré après le démarrage : le titre Serveur en haut, le nom radio de la carte en bas, le centre vide" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Le serveur filtré. Après l'injection, son écran reste identique.</figcaption>
+    <figcaption style={{margin: 0}}>Le serveur filtré. Après l'injection, son écran ne change pas.</figcaption>
   </figure>
   <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
     <img src="/img/ressources/inovmicro-exao/c12-filtrage-des-entrees/malveillante-erreur.png" alt="Écran rond de la carte malveillante : le titre Malveillante reste en haut, le mot erreur défile au milieu" style={{width: '100%', height: 'auto'}} />
@@ -226,12 +226,12 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 :::info[Notes pour l'enseignant·e]
 
 - Les programmes utilisent le groupe 0. Avec plusieurs équipes dans la salle, attribuer un numéro de groupe par équipe avant la séance.
-- Valeurs vérifiées sur les cartes : le serveur filtré répond 27 au client de la fiche [Faire calculer un serveur à distance](/ressources/inovmicro-exao/c10-calculatrice-a-distance), et il répond `erreur` au texte de la carte malveillante, sans afficher la tête de mort. La carte malveillante, elle, fait défiler `erreur`. Un serveur Arduino filtré refuse lui aussi l'injection, avec la même réponse `erreur`.
+- Valeurs vérifiées sur cartes : le serveur filtré répond 27 au client de la fiche [Faire calculer un serveur à distance](/ressources/inovmicro-exao/c10-calculatrice-a-distance), et il répond `erreur` au texte de la carte malveillante, sans afficher la tête de mort. La carte malveillante, elle, fait défiler `erreur`. Un serveur Arduino filtré refuse lui aussi l'injection, avec la même réponse `erreur`. Les autres réponses de cette fiche découlent du code.
 - Écart au livret : le livret dit que le serveur ne répond pas à un texte refusé. La correction du livret et les programmes du kit répondent `erreur`, pour que l'émetteur ne reste pas à attendre. La question de ce choix est posée dans « Pour réfléchir ».
 - Écart au livret : le client renvoie aussi son calcul sur le bouton A, ce qui permet de refaire l'essai sans redémarrer la carte.
 - Écart au livret : en Arduino, `estValide` précède le mini-interpréteur de la fiche précédente, qui exécute volontairement tout ce qu'il comprend. Hors du kit, il refuse `**`, `//`, `%` et les nombres décimaux (réponse `erreur`), là où Python les accepte.
-- Le filtre contrôle les caractères, pas le sens du calcul. Avec des chiffres et des opérateurs, on peut encore envoyer un calcul très long à effectuer (des puissances en cascade avec `**` en MicroPython, par exemple) qui occupe le serveur. Ce cas n'a pas été essayé sur carte : c'est une piste de discussion sur les limites d'un filtre et sur l'intérêt de limiter aussi la taille et la durée du calcul.
-- Les espaces sont refusés par le filtre : `3 + 4` donne `erreur`. C'est le comportement du code, non mesuré sur carte.
+- Le filtre contrôle les caractères, pas le sens du calcul. Avec des chiffres et des opérateurs, on peut encore envoyer un calcul très long à effectuer (des puissances en cascade avec `**` en MicroPython, par exemple) qui occupe le serveur. C'est une piste de discussion sur les limites d'un filtre et sur l'intérêt de limiter aussi la taille et la durée du calcul.
+- Les espaces sont refusés par le filtre, en MicroPython comme en Arduino : `estValide` a la même liste de caractères dans les deux langages. Seul l'interpréteur de la fiche précédente accepte les espaces, parce qu'il n'est pas filtré.
 - Cadre à rappeler aux élèves : l'objectif est de se protéger. Ne tester une injection que sur les cartes de l'équipe, jamais sur le système d'autrui (articles 323-1 et suivants du Code pénal).
 - Un envoi bloque la carte de 1,6 à 3 s, et jusqu'à 3 s de plus si d'autres cartes émettent. Les programmes testent « a été appuyé » : inviter à appuyer une seule fois et à patienter.
 - Réponses à « Pour réfléchir » :
@@ -241,7 +241,7 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
   - Le `try` autour de l'exécution : l'erreur est attrapée et le serveur répond `erreur`.
   - Champs de formulaire (code postal, numéro de téléphone, âge), distributeur de pièces, saisie d'un code PIN : chacun limite ce qu'on peut entrer.
   - Non : il laisse passer des calculs valides mais très lourds (voir la note précédente). Il faut aussi limiter la taille et la durée.
-- Réponses à « À essayer » : avec l'espace autorisé, `3 + 4` donne 7 en MicroPython (comportement du code, non mesuré sur carte) ; pour le code à quatre chiffres, tester que la longueur vaut 4 et que chaque caractère est un chiffre ; `3a+4` donne `erreur` car la lettre `a` est refusée.
+- Réponses à « À essayer » : avec l'espace autorisé dans la liste, `3 + 4` donne 7 en MicroPython, et en Arduino après recompilation ; pour le code à quatre chiffres, tester que la longueur vaut 4 et que chaque caractère est un chiffre ; `3a+4` donne `erreur` car la lettre `a` est refusée.
 - Pour recompiler en Arduino, la bibliothèque STeaMi doit être en version 0.75.0 ou plus récente (fonction de défilement du texte).
 - Le simulateur ne simule pas plusieurs cartes. Cette séance demande deux vraies cartes.
 - Les cartes dont la puce n'a que 256 Kio de mémoire flash ne peuvent pas recevoir MicroPython, donc ni les programmes en blocs ni ceux en MicroPython.

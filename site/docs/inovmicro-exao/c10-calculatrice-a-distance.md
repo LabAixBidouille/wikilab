@@ -41,7 +41,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 </div>
 
-<img src="/img/ressources/inovmicro-exao/c10-calculatrice-a-distance/icone.png" alt="Circuit électrique avec une ampoule, une pile, une résistance et les symboles plus et moins (icône provisoire, la même que celle de la fiche Construire un premier circuit sur breadboard)" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/inovmicro-exao/c10-calculatrice-a-distance/icone.png" alt="Circuit électrique avec une ampoule, une pile, une résistance et les symboles plus et moins" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 
@@ -99,7 +99,7 @@ Le texte reçu est une chaîne de caractères, pas encore un calcul. Pour obteni
 | créer le texte ( ... , ... )           | Colle plusieurs textes bout à bout : ici `resultat = ` et le calcul reçu.      |
 | essayer ... en cas d'exception ...     | Tente d'exécuter les blocs ; en cas d'erreur, passe à la partie « exception ». |
 
-Le bloc « essayer » se trouve dans la catégorie **Exceptions**. Il évite que la carte s'arrête si le texte reçu n'est pas un calcul valable : le serveur répond alors `erreur`.
+Le bloc d'exécution se trouve dans la catégorie **Entrées/Sorties**, le bloc « essayer » dans la catégorie **Exceptions**. Ce dernier évite que la carte s'arrête si le texte reçu n'est pas un calcul valable : le serveur répond alors `erreur`.
 
 ---
 
@@ -121,7 +121,7 @@ Pour le **serveur** :
 3. essayer d'exécuter le texte `resultat = ` suivi du calcul reçu, puis envoyer `RESULTAT` avec la variable `resultat` ;
 4. si l'exécution échoue, envoyer `RESULTAT` avec le texte `erreur`.
 
-Pour se débloquer : n'exécuter le calcul que si le nom reçu est bien `CALCUL`, ne pas oublier les guillemets autour de `resultat = `, envoyer la variable `resultat` et non le texte du calcul, et afficher le nom et la valeur reçus dans la console pour voir ce qui arrive.
+Pour se débloquer : n'exécuter le calcul que si le nom reçu est bien `CALCUL`, composer `resultat = ` et la valeur reçue sans ajouter de guillemets autour du calcul, envoyer la variable `resultat` et non le texte du calcul, et afficher le nom et la valeur reçus dans la console pour voir ce qui arrive.
 
 ---
 
@@ -238,7 +238,7 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 :::info[Notes pour l'enseignant·e]
 
 - Les programmes utilisent le groupe 0. Avec plusieurs équipes dans la salle, attribuer un numéro de groupe par équipe avant la séance (bloc « configurer Groupe », constante `GROUPE`, ou recompilation en Arduino).
-- Valeurs vérifiées sur les cartes : le client envoie `3*(2+7)` au démarrage et à chaque appui sur le bouton A, le serveur répond 27 et le client le fait défiler. Un serveur Arduino répond à un client MicroPython, et réciproquement (vérifié sur cartes).
+- Valeurs vérifiées sur les cartes : le client envoie `3*(2+7)` au démarrage et à chaque appui sur le bouton A, le serveur répond 27 et le client le fait défiler. Un serveur Arduino répond à un client MicroPython, et réciproquement (vérifié sur cartes). Les autres réponses de cette fiche découlent du code.
 - Écart au livret : le client renvoie aussi son calcul quand le bouton A a été appuyé, alors que le livret n'envoie le calcul qu'au démarrage. Cela permet de relancer l'essai sans redémarrer la carte.
 - Écart au livret : en Arduino, le serveur ne peut pas exécuter de Python. Un mini-interpréteur (`calculatrice.h`) joue ce rôle : il accepte l'arithmétique sur la première ligne, puis quelques instructions reconnues. Il est volontairement naïf ici (il exécute tout ce qu'il comprend) et filtré à la fiche [Filtrer les entrées d'un programme](/ressources/inovmicro-exao/c12-filtrage-des-entrees). Hors des calculs du kit, il refuse ce qu'il ne connaît pas : `**`, `//`, `%` et les nombres décimaux donnent `erreur`, alors que Python les accepte.
 - Un envoi bloque la carte de 1,6 à 3 s, et jusqu'à 3 s de plus si d'autres cartes émettent. Les programmes testent « a été appuyé » : inviter à appuyer une seule fois et à patienter.
@@ -249,7 +249,9 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
   - Rien : le serveur exécute n'importe quel texte du nom `CALCUL`, même s'il ne ressemble pas à un calcul.
   - Toute carte du même groupe peut envoyer ce message : le serveur ne peut pas savoir si l'expéditeur est le client attendu ni si le texte est honnête, donc il ne doit pas lui faire confiance.
   - Exemples : un moteur de recherche (formule), un tableur (formule), une base de données (requête SQL), un robot de messagerie (commande). Ils doivent limiter ce qui est accepté.
-- Réponses à « À essayer » : `5+4` donne 9, `2*(3+4)` donne 14, `100-1` donne 99. Pour `3+`, la réponse attendue est `erreur` (le `try` en MicroPython et en blocs, l'interpréteur en Arduino) ; ce cas découle du code et n'a pas été mesuré sur carte.
+- Réponses à « À essayer » : `5+4` donne 9, `2*(3+4)` donne 14, `100-1` donne 99. Pour `3+`, la réponse est `erreur` (le `try` en MicroPython et en blocs, l'interpréteur en Arduino).
+- Il n'y a pas de programme de départ pour cette fiche : le livret fait écrire le client et le serveur, et la page donne les consignes puis la correction. Pour garder l'exercice, ne montrer les corrections qu'après la tentative.
+- Pour recompiler en Arduino, la bibliothèque STeaMi doit être en version 0.75.0 ou plus récente (fonction de défilement du texte).
 - Le simulateur ne simule pas plusieurs cartes. Cette séance demande deux vraies cartes.
 - Les cartes dont la puce n'a que 256 Kio de mémoire flash ne peuvent pas recevoir MicroPython, donc ni les programmes en blocs ni ceux en MicroPython.
 
@@ -262,6 +264,7 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 ### Pour comprendre
 
 - **[Eval (Wikipédia)](https://fr.wikipedia.org/wiki/Eval)** : la fonction qui exécute un texte comme du code, présente dans beaucoup de langages.
+- **[Exécution de code arbitraire (Wikipédia, en anglais)](https://en.wikipedia.org/wiki/Arbitrary_code_execution)** : l'exécution de code à distance, le risque que cette fiche annonce.
 - **[Interpréteur (Wikipédia)](https://fr.wikipedia.org/wiki/Interpr%C3%A8te_(informatique))** : le programme qui lit des instructions et les exécute, comme `exec` ou le mini-interpréteur d'Arduino.
 - **[Client-serveur (Wikipédia)](https://fr.wikipedia.org/wiki/Client-serveur)** : le modèle où un programme demande et un autre répond.
 

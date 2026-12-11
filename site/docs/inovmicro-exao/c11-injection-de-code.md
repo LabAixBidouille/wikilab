@@ -40,7 +40,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 </div>
 
-<img src="/img/ressources/inovmicro-exao/c11-injection-de-code/icone.png" alt="Fenêtre de commandes violette avec une flèche d'invite et le logo Python (icône provisoire, la même que celle de la fiche Découvrir les bases de MicroPython)" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/inovmicro-exao/c11-injection-de-code/icone.png" alt="Fenêtre de commandes violette avec une flèche d'invite et le logo Python" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 
@@ -54,7 +54,7 @@ Ces quatre histoires ont la même cause : le programme **mélange des données e
 
 L'objectif n'est pas d'apprendre à attaquer, mais de comprendre le mécanisme pour savoir s'en protéger : c'est ce que fait la fiche suivante.
 
-:::warning[Entre les cartes de la classe seulement]
+:::info[Entre les cartes de la classe seulement]
 L'essai se fait entre les deux cartes de l'équipe, avec le serveur de l'équipe. Envoyer du code à l'ordinateur ou au service d'une autre personne, sans son accord, est une infraction.
 :::
 
@@ -117,7 +117,7 @@ Le programme de départ est le client de la fiche [Faire calculer un serveur à 
 2. un saut de ligne, puis l'instruction `steami_screen.face('skull')` ;
 3. un saut de ligne, puis l'instruction `steami_screen.show()`.
 
-Pour se débloquer : écrire exactement les noms des instructions (une faute de frappe fait échouer l'exécution), mettre un seul saut de ligne entre deux morceaux, utiliser le serveur de la fiche précédente et non un autre, et vérifier que les deux cartes sont dans le même groupe radio.
+Pour se débloquer : écrire exactement les noms des instructions (une faute de frappe fait échouer l'exécution), séparer chaque morceau du suivant par un saut de ligne (écrit `\n` en MicroPython et en C++), utiliser le serveur de la fiche précédente et non un autre, et vérifier que les deux cartes sont dans le même groupe radio.
 
 ### Le départ
 
@@ -187,7 +187,7 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
    - En Arduino, « Essayer sur la carte » installe sur la carte le programme déjà compilé, qui reste après le débranchement.
 2. Vérifier que les deux cartes sont dans le même groupe radio.
 3. Démarrer le serveur en premier, puis la carte malveillante. Si le message part avant que le serveur écoute, appuyer sur le bouton A de la carte malveillante.
-4. Patienter quelques secondes. Sur l'écran du serveur, une tête de mort jaune apparaît. Sur l'écran de la carte malveillante, `2` défile : c'est la réponse du serveur à son « calcul ».
+4. Patienter quelques secondes. Sur l'écran du serveur, une tête de mort apparaît. Sur l'écran de la carte malveillante, `2` défile : c'est la réponse du serveur à son « calcul ».
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
   <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
@@ -212,7 +212,7 @@ Dans le programme de la carte malveillante, remplacer `skull` par un autre nom d
 
 - Le serveur a-t-il fait une erreur de calcul ? Alors pourquoi cette tête de mort apparaît-elle ?
 - Pourquoi la réponse renvoyée à la carte malveillante n'a-t-elle rien d'inquiétant ?
-- Que changerait-il si le message contenait des instructions plus dangereuses, par exemple arrêter le serveur ou lui faire envoyer d'autres messages ?
+- Qu'est-ce que cela changerait si le message contenait des instructions plus dangereuses, par exemple arrêter le serveur ou lui faire envoyer d'autres messages ?
 - Où est la faille : dans la carte malveillante, dans la radio ou dans le serveur ?
 - Que faudrait-il vérifier, côté serveur, avant d'exécuter un texte reçu ?
 - Une base de données reçoit le nom d'un utilisateur et l'insère dans une requête. Quel rapport avec cette fiche ?
@@ -228,8 +228,9 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 :::info[Notes pour l'enseignant·e]
 
 - Les programmes utilisent le groupe 0. Avec plusieurs équipes dans la salle, attribuer un numéro de groupe par équipe avant la séance.
-- Valeurs vérifiées sur les cartes : la carte malveillante envoie exactement `1+1`, `steami_screen.face('skull')` et `steami_screen.show()` sur trois lignes ; le serveur de la fiche précédente affiche la tête de mort et répond 2, et toutes les cartes du groupe reçoivent cette réponse, la carte malveillante comprise. Une carte Arduino malveillante injecte un serveur MicroPython (tête de mort), et une carte MicroPython malveillante injecte un serveur Arduino de la fiche précédente (réponse 2).
-- Écart au livret : le livret compose le message avec les blocs « créer le texte » et « saut(s) de ligne ». Le programme du kit utilise un seul bloc de texte de trois lignes, que l'éditeur abrège sur une ligne ; les élèves peuvent construire le même message avec les blocs du livret. La tête de mort du livret est une icône de la matrice de LED de la micro:bit (`display.show(Image.SKULL)`). Sur la STeaMi, c'est le visage `skull` de l'écran rond, dessiné par `steami_screen.face('skull')` puis `steami_screen.show()`. Les autres visages (`happy`, `sad`, `love`) viennent de la bibliothèque et n'ont pas été essayés un par un sur cartes.
+- Attention au groupe 0 partagé : si toutes les cartes sont sur le groupe 0, une carte malveillante injecte tous les serveurs à portée, y compris ceux des autres équipes. Les programmes Arduino de la page sont précompilés sur le groupe 0 : les équipes Arduino doivent recompiler avec un groupe d'équipe, ou la classe joue l'activité une équipe à la fois. Décider avant la séance si les effets entre équipes font partie de la leçon.
+- Valeurs vérifiées sur cartes : la carte malveillante envoie exactement `1+1`, `steami_screen.face('skull')` et `steami_screen.show()` sur trois lignes ; le serveur de la fiche précédente affiche la tête de mort et répond 2, et toutes les cartes du groupe reçoivent cette réponse, la carte malveillante comprise. Une carte Arduino malveillante injecte un serveur MicroPython (tête de mort), et une carte MicroPython malveillante injecte un serveur Arduino de la fiche précédente (réponse 2). Les autres réponses de cette fiche découlent du code.
+- Écart au livret : le livret compose le message avec les blocs « créer le texte » et « saut(s) de ligne ». Le programme du kit utilise un seul bloc de texte de trois lignes, que l'éditeur abrège sur une ligne ; les élèves peuvent construire le même message avec les blocs du livret. La tête de mort du livret est une icône de la matrice de LED de la micro:bit (`display.show(Image.SKULL)`). Sur la STeaMi, c'est le visage `skull` de l'écran rond, dessiné par `steami_screen.face('skull')` puis `steami_screen.show()`. Les autres visages (`happy`, `sad`, `love`) viennent de la bibliothèque. Un appel `face()` sans `show()` n'affiche rien sur la STeaMi. Sur les V1a et V1b, l'écran est monochrome : la tête de mort n'y est pas jaune.
 - Écart au livret : en Arduino, le serveur est le mini-interpréteur de la fiche précédente. Il exécute volontairement tout ce qu'il reconnaît : le calcul de la première ligne, puis les trois formes `face`, `show` et `clear`. Une instruction inconnue donne la réponse `erreur`.
 - Cadre à rappeler aux élèves : l'injection se joue entre les cartes de l'équipe, jamais sur le système d'autrui. Pénétrer dans un système informatique, ou y introduire des données sans y être autorisé, est puni par les articles 323-1 et suivants du Code pénal. L'objectif de la séance est de comprendre pour mieux se protéger.
 - Un envoi bloque la carte de 1,6 à 3 s, et jusqu'à 3 s de plus si d'autres cartes émettent. Les programmes testent « a été appuyé » : inviter à appuyer une seule fois et à patienter.
