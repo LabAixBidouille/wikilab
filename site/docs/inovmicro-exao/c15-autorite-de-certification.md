@@ -51,7 +51,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 Une carte d'identité n'est pas fabriquée par son propriétaire : elle est délivrée par la préfecture, un organisme que tout le monde reconnaît, avec un tampon que personne d'autre ne peut imiter. Le contrôleur ne connaît pas toutes les personnes de France, mais il connaît le tampon.
 
-Dans la fiche précédente, le client acceptait n'importe quel certificat, et Mallory en a profité. Ici, on ajoute une quatrième voix : une **autorité de certification**, que le livret appelle Trent, un tiers en qui tout le monde a confiance. Le serveur lui demande de **signer** son certificat. Le client, lui, connaît d'avance la clé publique de l'autorité, comme le contrôleur connaît le tampon : il n'accepte qu'un certificat signé par elle.
+Dans la fiche précédente, le client acceptait n'importe quel certificat, et Mallory en a profité. Ici, on ajoute un quatrième rôle : une **autorité de certification**, que le livret appelle Trent, un tiers en qui tout le monde a confiance. Le serveur lui demande de **signer** son certificat. Le client, lui, connaît d'avance la clé publique de l'autorité, comme le contrôleur connaît le tampon : il n'accepte qu'un certificat signé par elle.
 
 La signature utilise les deux clés de la fiche [Échanger des messages chiffrés avec des clés publiques](/ressources/inovmicro-exao/c13-messages-chiffres-rsa), mais à l'envers. L'autorité chiffre l'identité du serveur avec sa clé **privée**. N'importe qui la déchiffre avec la clé **publique** de l'autorité, et ce qui sort est le nom attendu. Seule l'autorité sait fabriquer une signature qui passe ce contrôle.
 
@@ -123,13 +123,13 @@ Le certificat signé est un texte plat : l'identité `SRV`, la clé publique en 
 
 ## Étape 2 : Écrire l'autorité de certification
 
-Il n'y a pas de programme de départ pour l'autorité. Le travail consiste à :
+Il n'y a pas de programme de départ pour l'autorité (les exercices du livret sont des squelettes vides). Le travail consiste à :
 
 1. écrire dans le programme la paire de clés de l'autorité, la même clé publique que celle du client, et le mot de passe `saucisse` ;
 2. afficher le titre `CA` et le nom radio de la carte ;
 3. à la réception d'une requête `CVALIDER`, séparer la valeur au point-virgule en identité, clé et mot de passe ;
 4. si le mot de passe est le bon, répondre par une requête `SVALIDER` qui contient l'identité, la clé et la signature, séparées par des points-virgules, et faire défiler `certificat signe : SRV` sur l'écran ;
-5. sinon, répondre `SVALIDER` avec `validation echouee`.
+5. sinon, répondre `SVALIDER` avec `validation echouee` et faire défiler ce texte sur l'écran.
 
 La signature est l'identité chiffrée avec la clé privée de l'autorité.
 
@@ -140,7 +140,7 @@ Pour se débloquer : recopier exactement la paire de clés et le mot de passe, l
 <Tabs groupId="langage" defaultValue="blocs">
 <TabItem value="blocs" label="Blocs">
 
-Cette carte n'a pas de version en blocs. Pour l'autorité, utiliser l'onglet MicroPython, que l'éditeur Vittascience envoie aussi à la carte. Le serveur et le client, plus bas, ont leurs blocs.
+Construire l'autorité avec les blocs vus plus haut (génération et chiffrement RSA, séparer le texte, envoi et réception radio) : la correction n'existe qu'en MicroPython et en Arduino. On peut aussi utiliser l'onglet MicroPython, que l'éditeur Vittascience envoie à la carte. Le serveur et le client, plus bas, ont leurs blocs.
 
 </TabItem>
 <TabItem value="micropython" label="MicroPython">
@@ -298,8 +298,8 @@ L'autorité est reprogrammée en carte malveillante, parce que sa clé publique 
 
 1. Laisser le serveur allumé, avec son certificat signé. Mettre sur la carte de l'autorité le programme de la carte malveillante de la fiche [Usurper l'identité du serveur avec un faux certificat](/ressources/inovmicro-exao/c14-faux-certificat).
 2. Démarrer cette carte malveillante, puis relancer le client pendant sa rafale.
-3. Le client affiche le titre `Refuse` : le certificat de Mallory n'est pas signé. Sa console en donne le motif, `certificat refuse : ...`. Le client reste en attente.
-4. Quand le certificat signé du vrai serveur arrive, le client l'accepte et fait défiler `certificat serveur valide`. Appuyer sur le bouton A : le client fait défiler `MDP SAUVEGARDE`, et l'écran de Mallory n'affiche aucun mot de passe.
+3. Le client affiche le titre `Refuse` : le certificat de Mallory n'est pas signé. Sa console en donne le motif, `certificat refuse : SRV;n e`. Le client reste en attente.
+4. Quand le certificat signé du vrai serveur arrive, le client l'accepte et fait défiler `certificat serveur valide`. Appuyer sur le bouton A : le client fait défiler `MDP SAUVEGARDE`, et, d'après le code, Mallory ne reçoit aucun mot de passe : son écran n'en affiche pas.
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
   <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
@@ -346,12 +346,14 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 - Les programmes utilisent le groupe 0. Avec plusieurs équipes dans la salle, attribuer un numéro de groupe par équipe avant la séance. Les programmes Arduino de la page sont précompilés sur le groupe 0 : les équipes Arduino doivent recompiler avec un groupe d'équipe.
 - Attention au groupe 0 partagé : les certificats et les demandes de signature d'une équipe sont entendus par les autres. Décider avant la séance si les effets entre équipes font partie de la leçon, ou jouer l'activité une équipe à la fois.
 - Cette fiche a été essayée avec trois cartes. L'essai avec toute une salle, avec au moins six cartes qui émettent en même temps, n'a pas encore été fait : plusieurs équipes dans la même salle partagent la radio, et les échanges peuvent durer plus longtemps que ceux décrits ici. Ne pas promettre de durée ni de résultat pour une classe entière.
-- Valeurs vérifiées sur cartes : l'autorité signe le certificat du serveur (la signature de `SRV` est `27530 41047 14252` avec `n` = 50429) ; le client refuse un certificat sans signature, avec le titre `Refuse` et le motif dans la console, puis accepte le certificat signé et fait défiler `MDP SAUVEGARDE` et `saucisse`. Une autorité Arduino signe le certificat d'un serveur MicroPython avec la même signature, et le client MicroPython l'accepte. Les autres réponses de cette fiche découlent du code.
+- Valeurs vérifiées sur cartes : l'autorité signe le certificat du serveur (la signature de `SRV` est `27530 41047 14252` avec `n` = 50429) ; avec une carte malveillante (celle de la fiche précédente) allumée en même temps que l'autorité, le serveur et le client, le client refuse son certificat sans signature (motif `certificat refuse : SRV;n e` dans la console, titre `Refuse`), puis accepte le certificat signé du vrai serveur et fait défiler `certificat serveur valide`, `MDP SAUVEGARDE` et `saucisse`. Que l'écran de Mallory n'affiche rien découle du code. Une autorité Arduino signe le certificat d'un serveur MicroPython avec la même signature, et le client MicroPython l'accepte. Les autres réponses de cette fiche découlent du code.
 - Écart au livret : le livret emploie quatre cartes : l'autorité, le serveur, le client et la carte malveillante. La fiche se joue à trois cartes : l'autorité est reprogrammée en carte malveillante après la signature, car la clé publique de l'autorité est écrite dans le client. Avec quatre cartes ou plus, la version à quatre rôles simultanés reste possible.
 - Écart au livret : le certificat est un texte plat, `SRV;n e` avant la signature et `SRV;n e;signature` après, lu sans exécution de texte (le livret relit une liste). La demande à l'autorité est `SRV;n e;mot de passe`. L'identité est courte (`SRV`), les clés RSA sont de 8 bits et les messages restent sous 128 octets.
+- Écart au livret : la réponse `validation echouee`, que l'autorité envoie et fait défiler quand le mot de passe est faux, est un ajout de ce portage.
+- Pas de programme de départ pour l'autorité : les exercices du livret sont des squelettes vides. Montrer les corrections seulement après un essai des élèves.
 - Écart au livret : un client qui refuse un certificat continue d'attendre au lieu de s'arrêter, et l'écran change seulement de titre, sans défiler, pour ne pas manquer le bon certificat. La raison du refus est dans la console.
 - Pas de blocs pour l'autorité : le programme de la carte n'est pas dans les blocs vérifiés, car le code régénéré par l'éditeur diffère de celui du programme MicroPython par une ligne d'importation. L'autorité se joue donc en MicroPython, y compris dans le parcours Vittascience.
-- Piste de discussion : la signature ne couvre que l'identité `SRV`, comme dans le livret. Mallory peut recopier le certificat signé du vrai serveur, remplacer la clé par la sienne, et le renvoyer : le client déchiffre la signature, trouve `SRV` et accepte la clé de Mallory. Dans les systèmes réels, la signature couvre le certificat entier, clé comprise. C'est un point à discuter avec les élèves, pas un défaut à cacher.
+- Piste de discussion : la signature ne couvre que l'identité `SRV`, comme dans le livret. Mallory peut recopier le certificat signé du vrai serveur, remplacer la clé par la sienne, et le renvoyer : le client déchiffre la signature, trouve `SRV` et accepte la clé de Mallory. Dans les systèmes réels, la signature couvre le certificat entier, clé comprise. C'est un point à discuter avec les élèves.
 - Piste de discussion : la clé privée de l'autorité est écrite dans son programme, comme la paire de clés dans le livret. Qui lit le programme de la carte peut signer ce qu'il veut. Dans la réalité, la clé privée d'une autorité est gardée dans un matériel protégé. Le mot de passe partagé simplifie aussi la vérification d'identité : une vraie autorité vérifie son demandeur autrement.
 - Réponses à « Pour réfléchir » :
   - Si la clé de l'autorité arrivait par radio, Mallory pourrait envoyer la sienne : on retomberait dans la faille de la fiche précédente. La confiance de départ doit venir d'ailleurs que de la radio.

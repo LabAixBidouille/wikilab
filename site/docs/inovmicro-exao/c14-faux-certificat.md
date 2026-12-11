@@ -133,7 +133,7 @@ Dans le programme du client, rien ne dit qui a envoyé le certificat. C'est la f
 
 ## Étape 2 : Écrire le client, le serveur et Mallory
 
-Les programmes de départ sont ceux de la fiche précédente : chaque carte échange sa clé avec `CLE`, sans certificat.
+Les programmes de départ du client et du serveur sont ceux de la fiche précédente : chaque carte échange sa clé avec `CLE`, sans certificat. Celui de Mallory est le serveur de la correction, déjà écrit.
 
 Pour le serveur :
 
@@ -148,7 +148,7 @@ Pour le client :
 3. écrire le certificat reçu dans la console ;
 4. ajouter les préfixes `C` et `S` aux requêtes.
 
-Pour Mallory : le serveur de départ, sous le titre `Malveillante`, auquel il reste à :
+Pour Mallory : le programme de départ est le serveur de la correction (`CCERTIFICAT`, `SCERTIFICAT`, certificat déjà construit), sous le titre `Malveillante`. Il reste à :
 
 1. envoyer dix fois `SCERTIFICAT` avec son certificat, au démarrage ;
 2. faire défiler le mot de passe volé quand `CMDP_SET` arrive.
@@ -307,7 +307,7 @@ Il n'y a pas de programme de départ en Arduino. Partir du croquis du serveur de
 
 Dans cette activité, on essaie volontairement une attaque, sur les cartes de l'équipe seulement.
 
-La carte malveillante l'emporte de façon fiable quand le client démarre **pendant sa rafale** : les dix envois durent de 16 à 30 s, et l'icône d'activité radio reste visible sur l'écran de Mallory. Après la rafale, les réponses de Mallory et celles du vrai serveur arrivent dans un ordre qui dépend du hasard.
+La carte malveillante l'emporte le plus souvent quand le client démarre **pendant sa rafale** (deux essais sur trois sur cartes) : les dix envois durent de 16 à 30 s, et l'icône d'activité radio reste visible sur l'écran de Mallory. Après la rafale, les réponses de Mallory et celles du vrai serveur arrivent dans un ordre qui dépend du hasard.
 
 1. Mettre un programme par carte : le serveur, la carte malveillante et le client. Choisir le langage de chaque carte. Préparer le client dans l'éditeur, prêt à être envoyé, avant de lancer Mallory.
    - Avec Vittascience, téléverser chaque programme en l'enregistrant sous le nom `main.py`, comme dans la fiche [Prendre en main la STeaMi sur l'éditeur Vittascience](/ressources/inovmicro-exao/t05-vittascience) : il démarre alors dès que la carte est alimentée.
@@ -361,10 +361,11 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 - Attention au groupe 0 partagé : une carte malveillante dans le groupe 0 peut tromper les clients des autres équipes. Décider avant la séance si les effets entre équipes font partie de la leçon, ou jouer l'activité une équipe à la fois.
 - Cette fiche a été essayée avec trois cartes. L'essai avec toute une salle, avec au moins six cartes qui émettent en même temps, n'a pas encore été fait : plusieurs équipes dans la même salle partagent la radio, et les échanges peuvent durer plus longtemps que ceux décrits ici. Ne pas promettre de durée ni de résultat pour une classe entière.
 - Valeurs vérifiées sur cartes : Mallory démarrée avant le client, avec un client démarré pendant sa rafale de dix envois, voit le client garder son certificat ; elle fait défiler le mot de passe volé, `saucisse`. Sur trois essais sur cartes, deux ont réussi dans cet ordre, le troisième a échoué sans laisser de trace exploitable. Les autres réponses de cette fiche découlent du code.
-- Écart au livret : Mallory l'emporte de façon fiable seulement si le client démarre pendant sa rafale, qui dure de 16 à 30 s. Après, les réponses de Mallory et du vrai serveur arrivent dans un ordre qui dépend du hasard. C'est une condition à faire respecter dans la séance, et à présenter comme telle aux élèves.
+- Écart au livret : Mallory l'emporte le plus souvent, et seulement si le client démarre pendant sa rafale, qui dure de 16 à 30 s. Après, les réponses de Mallory et du vrai serveur arrivent dans un ordre qui dépend du hasard. C'est une condition à faire respecter dans la séance, et à présenter comme telle aux élèves.
 - Écart au livret : le certificat est un texte plat `SRV;n e`, lu en séparant le texte puis en convertissant le deuxième morceau en clé. Le livret écrit une liste `[nom, clé]` relue par exécution de texte, la faille des fiches sur l'injection de code. L'identité est courte (`SRV`) pour tenir dans les 128 octets.
 - Écart au livret : les clés RSA sont de 8 bits (voir la fiche [Échanger des messages chiffrés avec des clés publiques](/ressources/inovmicro-exao/c13-messages-chiffres-rsa)), et le mot de passe a 10 caractères au plus.
 - Écart au livret : les boutons du client ne font rien tant que la clé du serveur n'est pas arrivée. Le livret planterait à cet endroit.
+- Le programme de départ de Mallory contient la correction du serveur : ne le distribuer qu'une fois le serveur des élèves écrit.
 - Cadre à rappeler aux élèves : l'objectif est de comprendre l'attaque pour s'en protéger. Ne la jouer que sur les cartes de l'équipe, jamais sur le système d'autrui (articles 323-1 et suivants du Code pénal).
 - Réponses à « Pour réfléchir » :
   - Il garde le premier certificat reçu, sans vérifier qui l'a envoyé ni si le certificat est authentique.

@@ -5288,7 +5288,7 @@ export const resources: Resource[] = [
     slug: '/ressources/inovmicro-exao/c15-autorite-de-certification',
     project: 'inovmicro-exao',
     summary:
-      "Ajouter une autorité de certification au jeu à trois cartes : elle signe le certificat du serveur, le client vérifie la signature et refuse un certificat qui n'est pas signé, comme celui de la carte malveillante. La signature, ce qu'elle couvre et ce qu'elle ne couvre pas, est une piste de discussion. En blocs, en MicroPython ou en Arduino.",
+      "Ajouter une autorité de certification au jeu à trois cartes : elle signe le certificat du serveur, le client vérifie la signature et refuse un certificat qui n'est pas signé, comme celui de la carte malveillante. La signature, ce qu'elle couvre et ce qu'elle ne couvre pas, est une piste de discussion. Serveur et client en blocs, en MicroPython ou en Arduino ; autorité en MicroPython ou en Arduino seulement.",
     disciplines: ['informatique', 'mathematiques', 'technologie'],
     tools: ['steami'],
     software: ['python', 'vittascience'],

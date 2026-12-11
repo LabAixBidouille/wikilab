@@ -203,7 +203,7 @@ Le nom de la requête et son contenu sont chiffrés tous les deux : on ne voit p
 
 À la réponse `MDP_SET`, le client fait défiler `MDP SAUVEGARDE`. À la réponse `MDP_GET`, il fait défiler le mot de passe reçu.
 
-Le programme de départ de chaque carte est celui de l'étape 2 : il échange déjà les clés. Il reste à écrire le reste.
+Le programme de départ de chaque carte est celui de l'étape 2 à peu de chose près (il ne fait pas défiler la clé reçue) : il échange déjà les clés. Il reste à écrire le reste.
 
 Pour le client :
 
@@ -382,6 +382,7 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 :::info[Notes pour l'enseignant·e]
 
 - Les programmes utilisent le groupe 0. Avec plusieurs équipes dans la salle, attribuer un numéro de groupe par équipe avant la séance. Les programmes Arduino de la page sont précompilés sur le groupe 0 : les équipes Arduino doivent recompiler avec un groupe d'équipe.
+- Pas de programme de départ pour l'échange de clés (étape 2) : les exercices du livret sont des squelettes vides. Montrer les corrections seulement après un essai des élèves.
 - Cette fiche a été essayée avec deux cartes. L'essai avec toute une salle, avec au moins six cartes qui émettent en même temps, n'a pas encore été fait : plusieurs équipes dans la même salle partagent la radio, et les échanges peuvent durer plus longtemps que ceux décrits ici. Ne pas promettre de durée pour une classe entière.
 - Valeurs vérifiées sur cartes : chaque carte reçoit la clé publique de l'autre, avec un `n` différent d'une carte à l'autre ; `MDP_SET` et `MDP_GET`, chiffrés, sont déchiffrés par le serveur ; le client fait défiler `MDP SAUVEGARDE` puis `saucisse` ; une carte qui écoute ne voit passer que des nombres. Un serveur Arduino fonctionne avec un client MicroPython. Les autres réponses de cette fiche découlent du code.
 - Écart au livret : le livret génère des clés avec des nombres premiers de 16 bits. Le message `MDP_SET` du livret, avec son nom et son mot de passe chiffrés, dépasse alors 160 octets, au-delà de la limite de 128 octets fixée pour la radio de la STeaMi (plus un message est long, plus l'envoi prend de secondes). Le kit prend 8 bits : chaque lettre chiffrée tient dans 6 octets au plus, et les messages restent sous 128 octets avec un mot de passe de 10 caractères au plus.
