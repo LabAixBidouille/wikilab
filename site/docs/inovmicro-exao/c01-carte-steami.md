@@ -31,7 +31,7 @@ sidebar_position: 21
 ## Matériel
 
 - 1 carte STeaMi par élève, ou 3 cartes par équipe pour la suite du kit
-- 1 câble USB de données (micro-USB pour la STeaMi V1, USB-C pour la STeaMi V2). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
+- 1 câble USB de données (micro-USB pour une STeaMi V1a ou V1b, USB-C pour une V1c). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
 - 1 ordinateur avec le navigateur Chrome, Edge ou un autre navigateur basé sur Chromium
 - 1 étiquette autocollante par carte et un feutre
 
@@ -81,7 +81,7 @@ Le kit reprend les activités du livret de Vittascience écrit pour la carte mic
 La photo montre les deux faces d'une STeaMi V1c. Les numéros ne marquent que les éléments dont le kit se sert. Prendre sa carte en main et retrouver chaque numéro dessus, en la retournant pour la face arrière.
 
 <figure style={{ margin: '1rem auto', textAlign: 'center' }}>
-  <img src="/img/ressources/inovmicro-exao/c01-carte-steami/carte-v1c-reperes.webp" alt="Photo des deux faces d'une STeaMi V1c avec des repères jaunes numérotés. Face avant : 1 l'écran rond, 2 le bouton A, 3 le bouton B, 4 la LED RGB, 5 le petit contact P10 du connecteur de bord, entre les anneaux 1 et 2, 6 l'anneau 3V, 7 l'anneau GND. Face arrière : 8 le port USB, 9 l'antenne radio en zigzag en haut, 10 le buzzer au centre, 11 le bouton Reset à sa droite." style={{ maxWidth: '100%', height: 'auto', margin: '0 auto' }} />
+  <img src="/img/ressources/inovmicro-exao/c01-carte-steami/carte-v1c-reperes.webp" alt="Photo des deux faces d'une STeaMi V1c avec des repères jaunes numérotés. Face avant : 1 l'écran rond, 2 le bouton A, 3 le bouton B, 4 la LED RGB, 5 le petit contact P10 du connecteur de bord, entre les anneaux 1 et 2, 6 l'anneau 3V, 7 l'anneau GND. Face arrière : 8 le port USB, 9 la zone de l'antenne radio en haut, 10 le buzzer au centre, 11 le bouton Reset à sa droite." style={{ maxWidth: '100%', height: 'auto', margin: '0 auto' }} />
   <figcaption style={{ margin: 0 }}>Photos : <a href="https://wiki.steami.cc/docs/hardware">wiki STeaMi</a>, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>, repères ajoutés.</figcaption>
 </figure>
 
@@ -95,7 +95,7 @@ La photo montre les deux faces d'une STeaMi V1c. Les numéros ne marquent que le
 | 6   | Anneau 3V                   | Alimente le servomoteur (fil rouge).                                                                           |
 | 7   | Anneau GND                  | La masse, le retour du courant (fil noir du servomoteur).                                                      |
 | 8   | Port USB                    | Relie la carte à l'ordinateur : il l'alimente et transporte les programmes.                                    |
-| 9   | Antenne radio               | La piste en zigzag gravée sur le circuit. Elle envoie et capte les messages radio des autres cartes.           |
+| 9   | Antenne radio               | La zone de l'antenne (pistes gravées sur la carte). Elle envoie et capte les messages radio des autres cartes. |
 | 10  | Buzzer                      | Joue des bips et des notes.                                                                                    |
 | 11  | Bouton Reset (redémarrage)  | Redémarre la carte et relance le programme qu'elle contient.                                                   |
 

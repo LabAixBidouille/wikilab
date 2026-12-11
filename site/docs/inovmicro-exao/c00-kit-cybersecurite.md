@@ -31,9 +31,9 @@ sidebar_position: 20
 ## Matériel
 
 - 3 cartes STeaMi par équipe (V1b ou V1c), reliées chacune à un ordinateur ou à une alimentation USB
-- 1 câble USB de données par carte (micro-USB pour la STeaMi V1, USB-C pour la STeaMi V2)
+- 1 câble USB de données par carte (micro-USB pour une STeaMi V1a ou V1b, USB-C pour une V1c)
 - 1 ordinateur avec un navigateur récent pour l'éditeur Vittascience
-- 1 servomoteur à 3 fils par équipe, pour la partie III (rouge sur 3V, noir sur GND, jaune sur P10)
+- 1 servomoteur à 3 fils par équipe, pour la partie III (rouge sur 3V, noir sur GND, jaune sur P10). P10 est un petit contact du connecteur de bord, trop étroit pour une pince crocodile : le relier par une carte d'extension du connecteur de bord compatible micro:bit, qui ressort les broches
 
 </div>
 

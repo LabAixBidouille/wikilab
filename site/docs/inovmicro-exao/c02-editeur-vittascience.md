@@ -30,7 +30,7 @@ sidebar_position: 22
 ## Matériel
 
 - 1 carte STeaMi
-- 1 câble USB de données (micro-USB pour la STeaMi V1, USB-C pour la STeaMi V2). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
+- 1 câble USB de données (micro-USB pour une STeaMi V1a ou V1b, USB-C pour une V1c). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
 - 1 ordinateur avec le navigateur Chrome, Edge ou un autre navigateur basé sur Chromium
 
 </div>
@@ -102,7 +102,7 @@ Le kit se sert surtout de ces parties :
 | 13   | **Corbeille**                 | Supprimer un bloc en l'y glissant.                                                     |
 | 14   | **Console**                   | Lire ce que la carte écrit (étape 7).                                                  |
 
-L'espace de travail contient déjà deux blocs verts. **Au démarrage** exécute ses blocs une seule fois, quand la carte s'allume. **Répéter indéfiniment** les exécute en boucle, sans fin. Un bloc posé à côté, sans être emboîté dans l'un des deux, ne fait rien.
+À l'ouverture, l'espace de travail contient déjà deux blocs verts (la capture les montre ici avec le premier programme du wiki STeaMi). **Au démarrage** exécute ses blocs une seule fois, quand la carte s'allume. **Répéter indéfiniment** les exécute en boucle, sans fin. Un bloc posé à côté, sans être emboîté dans l'un des deux, ne fait rien.
 
 ---
 
@@ -110,15 +110,15 @@ L'espace de travail contient déjà deux blocs verts. **Au démarrage** exécute
 
 Un clic sur une catégorie de la boîte à outils déplie ses blocs. La petite flèche à droite d'une catégorie ouvre ses sous-catégories. Les blocs propres à la carte sont dans les sous-catégories **STeaMi**. Le kit pioche dans ces rangements :
 
-| Catégorie › sous-catégorie   | Blocs du kit                                                                       | Partie du kit |
-| ---------------------------- | ---------------------------------------------------------------------------------- | ------------- |
-| Affichage › STeaMi           | effacer l'écran, dessiner le titre, dessiner le sous-titre, faire défiler le texte | toutes        |
-| Entrées/Sorties › STeaMi     | bouton A a été appuyé ?, jouer un son                                              | toutes        |
-| Communication › Radio intégrée | [Radio] configurer Groupe, envoyer, si une chaîne est reçue...                   | toutes        |
-| Communication › Bluetooth    | nom Bluetooth de la carte                                                          | toutes        |
-| Texte › Chiffrement          | chiffrement César                                                                  | II            |
-| Actionneurs › Moteurs        | [Servomoteur] contrôler l'angle                                                    | III           |
-| Math › Chiffrement           | blocs RSA (clés, chiffrer, déchiffrer)                                             | V             |
+| Catégorie › sous-catégorie     | Blocs du kit                                                                       | Partie du kit |
+| ------------------------------ | ---------------------------------------------------------------------------------- | ------------- |
+| Affichage › STeaMi             | effacer l'écran, dessiner le titre, dessiner le sous-titre, faire défiler le texte | toutes        |
+| Entrées/Sorties › STeaMi       | bouton A a été appuyé ?, jouer un son                                              | toutes        |
+| Communication › Radio intégrée | [Radio] configurer Groupe, envoyer, si une chaîne est reçue...                     | toutes        |
+| Communication › Bluetooth      | nom Bluetooth de la carte                                                          | toutes        |
+| Texte › Chiffrement            | chiffrement César                                                                  | II            |
+| Actionneurs › Moteurs          | [Servomoteur] contrôler l'angle                                                    | III           |
+| Math › Chiffrement             | blocs RSA (clés, chiffrer, déchiffrer)                                             | V             |
 
 Pour trouver un bloc sans connaître sa catégorie, taper un mot de son nom dans **Rechercher** (8) : la boîte à outils ne garde que les catégories où il apparaît.
 
@@ -153,7 +153,7 @@ _Capture : [wiki STeaMi](https://wiki.steami.cc/docs/software/blocs/outils/simul
 Le simulateur sert à vérifier vite ce qu'affiche l'écran, avant de téléverser. Le bouton **Débogage** (6) ralentit le programme et met en évidence le bloc en cours : pratique pour comprendre l'ordre dans lequel les blocs s'exécutent.
 
 :::info[Ce que le simulateur ne fait pas]
-Le simulateur reproduit une seule carte, seule sur les ondes. Les messages des blocs **[Radio]** partent dans le vide et aucun message n'arrive : pour la radio, il faut de vraies cartes, au moins deux. Le nom radio de la carte simulée est toujours `STeaMi-0000`.
+Le simulateur reproduit une seule carte, seule sur les ondes. Les messages des blocs **[Radio]** partent dans le vide et aucun message n'arrive : pour la radio, il faut de vraies cartes, au moins deux.
 :::
 
 ---
@@ -206,7 +206,7 @@ Dans le kit, chaque carte affiche son rôle en titre et son nom radio en dessous
 1. Dans **Au démarrage**, empiler ces blocs de la catégorie **Affichage › STeaMi** : **effacer l'écran**, **dessiner le titre**, **dessiner le sous-titre**, **actualiser l'écran**.
 2. Dans le bloc **dessiner le titre**, remplacer le texte par le nom de l'équipe ou le rôle de la carte, par exemple « Serveur ». L'écran est petit : préférer un mot court.
 3. Dans le trou du bloc **dessiner le sous-titre**, glisser le bloc **nom Bluetooth de la carte**, de la catégorie **Communication › Bluetooth**.
-4. Démarrer le simulateur : l'écran dessiné affiche le titre et `STeaMi-0000`.
+4. Démarrer le simulateur : l'écran dessiné affiche le titre et un nom radio fictif, le même pour toutes les cartes simulées.
 5. Téléverser sur la carte : l'écran affiche le titre et le vrai nom radio de la carte, celui noté sur l'étiquette dans la fiche [Repérer la STeaMi dans le kit cybersécurité](/ressources/inovmicro-exao/c01-carte-steami).
 6. Passer en mode hybride et retrouver la ligne de code produite par chaque bloc.
 
@@ -236,7 +236,7 @@ Le bouton « Ouvrir dans Vittascience » ouvre ces blocs dans l'éditeur, pour l
 - Le livret conseille un compte Vittascience pour sauvegarder et partager les projets. L'éditeur de la STeaMi n'en demande pas : le programme se garde avec **Télécharger .py**, ou reste dans la carte. Prévoir un dossier partagé si les élèves doivent reprendre leur travail d'une séance à l'autre.
 - Le premier téléversement sur une carte sans MicroPython l'installe. L'installation efface les fichiers enregistrés sur la carte.
 - Si le bouton Téléverser reste sans effet ou si la carte n'apparaît pas, la page [Dépanner la STeaMi](/ressources/inovmicro-exao/depannage) regroupe les causes les plus fréquentes. Sous Linux, une règle d'accès au port USB est nécessaire : voir [Linux : accès à la carte](https://wiki.steami.cc/docs/software/preparer/linux-udev) sur le wiki STeaMi.
-- Le nom radio affiché par le bloc **nom Bluetooth de la carte** est le même que celui de la fiche précédente : il identifie la carte d'une séance à l'autre.
+- Le nom radio affiché par le bloc **nom Bluetooth de la carte** est le même que celui de la fiche précédente : il identifie la carte d'une séance à l'autre. Dans la version actuelle du simulateur, la carte simulée affiche toujours `STeaMi-0000`.
 
 :::
 
