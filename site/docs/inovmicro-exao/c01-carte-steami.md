@@ -34,7 +34,7 @@ sidebar_position: 21
 
 </div>
 
-<img src="/img/ressources/inovmicro-exao/c01-carte-steami/icone.png" alt="Puce électronique bleue avec ses broches et un engrenage au centre" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/inovmicro-exao/c01-carte-steami/icone.png" alt="Puce électronique bleue entourée de ses broches, avec un cœur jaune et rouge" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 

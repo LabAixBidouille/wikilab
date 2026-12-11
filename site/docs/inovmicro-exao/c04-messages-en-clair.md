@@ -40,7 +40,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 </div>
 
-<img src="/img/ressources/inovmicro-exao/c04-messages-en-clair/icone.png" alt="Champ de texte avec un curseur de saisie" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/inovmicro-exao/c04-messages-en-clair/icone.png" alt="Enveloppe jaune et orange ouverte, avec une lettre qui en sort" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 

@@ -40,7 +40,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 </div>
 
-<img src="/img/ressources/inovmicro-exao/c11-injection-de-code/icone.png" alt="Fenêtre de commandes violette avec une flèche d'invite et le logo Python" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/inovmicro-exao/c11-injection-de-code/icone.png" alt="Écran d'ordinateur bleu sur lequel apparaît un insecte rouge, symbole d'un bogue" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 

@@ -41,7 +41,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 </div>
 
-<img src="/img/ressources/inovmicro-exao/c15-autorite-de-certification/icone.png" alt="Six flèches de couleurs et de directions différentes partent d'un même point, au centre d'un cercle gris" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/inovmicro-exao/c15-autorite-de-certification/icone.png" alt="Certificat vert d'eau avec un sceau rouge et un ruban jaune" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 

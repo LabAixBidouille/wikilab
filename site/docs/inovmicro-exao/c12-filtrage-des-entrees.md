@@ -40,7 +40,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 </div>
 
-<img src="/img/ressources/inovmicro-exao/c12-filtrage-des-entrees/icone.png" alt="Un trait bleu foncé qui traverse un bloc jaune et orange au milieu, avec une flèche qui l'y fait entrer" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/inovmicro-exao/c12-filtrage-des-entrees/icone.png" alt="Entonnoir bleu qui trie des billes rouges, jaunes et vertes" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 

@@ -41,7 +41,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 </div>
 
-<img src="/img/ressources/inovmicro-exao/c14-faux-certificat/icone.png" alt="Un disque dont la moitié gauche est blanche et la moitié droite bleu foncé, séparées par une ligne verticale" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/inovmicro-exao/c14-faux-certificat/icone.png" alt="Deux masques de théâtre, l'un bleu et l'autre jaune" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 
