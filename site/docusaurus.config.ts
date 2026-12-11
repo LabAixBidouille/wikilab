@@ -71,6 +71,8 @@ const config: Config = {
   plugins: [
     // Liste des croquis Bluetooth du sample (bouton « Vérifier la pile radio »).
     './plugins/croquis-ble.cjs',
+    // Blocs Vittascience des programmes (composant <Blocs>), lus dans static/blocs/.
+    './plugins/blocs.cjs',
     [
       '@docusaurus/plugin-content-docs',
       {

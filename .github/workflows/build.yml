@@ -73,3 +73,7 @@ jobs:
       - run: npm run typecheck
 
       - run: npm run build
+
+      # Après le build : le prebuild a récupéré l'archive du sample (.external/).
+      - name: Blocs Vittascience à jour
+        run: npm run lint:blocs

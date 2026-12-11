@@ -1,0 +1,40 @@
+// Logique pure du composant <Blocs> (testée dans logique.test.mjs).
+
+export const ONGLETS = ['blocs', 'micropython'];
+
+// Onglet ouvert au chargement : « Blocs », sauf lien #micropython.
+export function ongletInitial(hash) {
+  return hash === '#micropython' ? 'micropython' : 'blocs';
+}
+
+// Entrée du manifeste (données de plugins/blocs.cjs) et code d'un sample
+// (`<page>/<exemple>`) ; un sample absent fait échouer le build avec un message
+// qui dit comment le générer.
+export function entreeDuManifeste(donnees, sample) {
+  const entree = donnees?.manifeste?.[sample];
+  if (!entree || typeof donnees.codes?.[sample] !== 'string') {
+    throw new Error(
+      `<Blocs sample="${sample}"> : « ${sample} » est absent de static/blocs/blocs.json ` +
+        '(ou son .py manque) : lancer le workflow Blocs.',
+    );
+  }
+  return { ...entree, code: donnees.codes[sample] };
+}
+
+// Nom des produits d'un sample dans static/blocs/ (même règle que
+// fichierBlocs de plugins/blocs.cjs) : `carte/version` → `carte__version`.
+export function fichierBlocs(sample) {
+  return sample.replace('/', '__');
+}
+
+// Propriétés d'EssayerMicroPython pour un sample : le code régénéré, le lien
+// vers l'éditeur de blocs et, si le programme modifie durablement la carte, la
+// question « Lancer quand même » (texte vide = aucune question).
+export function proprietesEssai(sample, code, confirmation) {
+  return {
+    id: `blocs/${sample}`,
+    code,
+    vittascience: 'blocs',
+    confirmation: confirmation || undefined,
+  };
+}
