@@ -317,16 +317,16 @@ Il n'y a pas de programme de départ en Arduino. Partir du croquis du serveur de
 
 Dans cette activité, on essaie volontairement une attaque, sur les cartes de l'équipe seulement.
 
-La carte malveillante l'emporte le plus souvent quand le client démarre **pendant sa rafale** (deux essais sur trois sur de vraies cartes) : les dix envois durent de 16 à 30 s, et l'icône d'activité radio reste visible sur l'écran de Mallory. Après la rafale, les réponses de Mallory et celles du vrai serveur arrivent dans un ordre qui dépend du hasard.
+L'ordre de démarrage des cartes compte. Pendant qu'une carte envoie, sa radio n'écoute pas : si le client démarre pendant la rafale de Mallory, Mallory peut manquer le message de démarrage du client, qui contient sa clé publique. Elle ne peut alors ni lui répondre ni déchiffrer le mot de passe, et rien ne s'affiche. Et si le vrai serveur est déjà allumé quand le client démarre, c'est le hasard qui décide quel certificat arrive le premier. Pour que l'attaque réussisse à chaque fois, démarrer **Mallory seule**, attendre la fin de sa rafale, puis le client, et seulement ensuite le vrai serveur.
 
 1. Mettre un programme par carte : le serveur, la carte malveillante et le client. Choisir le langage de chaque carte. Préparer le client dans l'éditeur, prêt à être envoyé, avant de lancer Mallory.
    - Avec Vittascience, téléverser chaque programme en l'enregistrant sous le nom `main.py`, comme dans la fiche [Prendre en main la STeaMi sur l'éditeur Vittascience](/ressources/inovmicro-exao/t05-vittascience) : il démarre alors dès que la carte est alimentée.
    - En MicroPython, « Essayer sur la carte » exécute le programme dans la mémoire de la carte, sans l'enregistrer : la carte doit rester branchée.
    - En Arduino, « Essayer sur la carte » installe sur la carte le programme déjà compilé, qui reste après le débranchement.
 2. Vérifier que les trois cartes sont dans le même groupe radio.
-3. Démarrer le serveur, puis Mallory.
-4. Pendant que Mallory envoie sa rafale, démarrer le client.
-5. Attendre quelques secondes, puis appuyer une seule fois sur le bouton A du client. Le client fait défiler `MDP SAUVEGARDE`, comme si tout s'était bien passé.
+3. Démarrer Mallory seule, le serveur et le client restant éteints. Attendre la fin de sa rafale : l'icône d'activité radio disparaît du haut de son écran, après 16 à 30 s.
+4. Démarrer le client. Seule Mallory lui répond : le client garde son certificat.
+5. Démarrer le vrai serveur, puis attendre quelques secondes et appuyer une seule fois sur le bouton A du client. Le client fait défiler `MDP SAUVEGARDE`, comme si tout s'était bien passé.
 6. Regarder l'écran de Mallory : `saucisse` défile. Elle a volé le mot de passe, que le vrai serveur ne comprend pas.
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
@@ -341,7 +341,7 @@ La carte malveillante l'emporte le plus souvent quand le client démarre **penda
 </div>
 
 :::info[Si Mallory n'a rien volé]
-Le client a peut-être démarré après la rafale, ou le certificat du vrai serveur est arrivé en premier. Débrancher puis rebrancher les trois cartes, puis recommencer dans l'ordre : serveur, Mallory, client pendant la rafale.
+Le client a peut-être démarré pendant la rafale, et Mallory n'a pas reçu sa clé, ou le vrai serveur était déjà allumé et son certificat est arrivé le premier. Débrancher les trois cartes, puis recommencer dans l'ordre : Mallory seule jusqu'à la fin de sa rafale, puis le client, puis le serveur.
 :::
 
 ---
@@ -370,8 +370,8 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 - Les programmes utilisent le groupe 0. Avec plusieurs équipes dans la salle, attribuer un numéro de groupe par équipe avant la séance. Les programmes Arduino de la page sont précompilés sur le groupe 0 : les équipes Arduino doivent recompiler avec un groupe d'équipe.
 - Attention au groupe 0 partagé : une carte malveillante dans le groupe 0 peut tromper les clients des autres équipes. Décider avant la séance si les effets entre équipes font partie de la leçon, ou jouer l'activité une équipe à la fois.
 - Cette fiche a été essayée avec trois cartes. L'essai avec toute une salle, avec au moins six cartes qui émettent en même temps, n'a pas encore été fait : plusieurs équipes dans la même salle partagent la radio, et les échanges peuvent durer plus longtemps que ceux décrits ici. Ne pas promettre de durée ni de résultat pour une classe entière.
-- Valeurs vérifiées sur cartes : Mallory démarrée avant le client, avec un client démarré pendant sa rafale de dix envois, voit le client garder son certificat ; elle fait défiler le mot de passe volé, `saucisse`. Sur trois essais sur cartes, deux ont réussi dans cet ordre, le troisième a échoué sans laisser de trace exploitable. Les autres réponses de cette fiche découlent du code.
-- Écart au livret : Mallory l'emporte le plus souvent, et seulement si le client démarre pendant sa rafale, qui dure de 16 à 30 s. Après, les réponses de Mallory et du vrai serveur arrivent dans un ordre qui dépend du hasard. C'est une condition à faire respecter dans la séance, et à présenter comme telle aux élèves.
+- Valeurs vérifiées sur cartes : avec Mallory démarrée seule, le client démarré après sa rafale et le serveur en dernier, le client garde le certificat de Mallory, qui fait défiler le mot de passe volé, `saucisse` ; le vrai serveur reçoit le message sans pouvoir le déchiffrer. Avec un client démarré pendant la rafale, deux essais sur trois ont réussi : le troisième a échoué sans rien afficher, car Mallory, occupée à envoyer, n'avait pas reçu la clé du client (son programme ignore alors l'erreur). Les autres réponses de cette fiche découlent du code.
+- Écart au livret : l'attaque ne réussit à coup sûr que dans un ordre de démarrage précis : Mallory seule jusqu'à la fin de sa rafale (16 à 30 s), puis le client, puis le vrai serveur. Une carte qui envoie n'écoute pas, et un client démarré pendant la rafale peut ne pas être entendu de Mallory ; un serveur déjà allumé quand le client démarre fait de l'ordre d'arrivée des certificats une affaire de hasard. C'est une condition à faire respecter dans la séance, et à présenter comme telle aux élèves.
 - Écart au livret : le certificat est un texte plat `SRV;n e`, lu en séparant le texte puis en convertissant le deuxième morceau en clé. Le livret écrit une liste `[nom, clé]` relue par exécution de texte, la faille des fiches sur l'injection de code. L'identité est courte (`SRV`) pour tenir dans les 128 octets.
 - Écart au livret : les clés RSA sont de 8 bits (voir la fiche [Échanger des messages chiffrés avec des clés publiques](/ressources/inovmicro-exao/c13-messages-chiffres-rsa)), et le mot de passe a 10 caractères au plus.
 - Écart au livret : les boutons du client ne font rien tant que la clé du serveur n'est pas arrivée. Le livret planterait à cet endroit.
