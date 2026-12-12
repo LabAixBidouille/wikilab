@@ -1,6 +1,6 @@
 {
   "inovmicro/i01-led": {
-    "page": "inovmicro-exao/i01-led.md",
+    "page": "inovmicro-exao/decouverte-steami.md",
     "source": "main-vittascience.py",
     "empreinte": "5cbff6863fd7410e168323601336218d207cd9d5caa617bfa5c2afac0285f853",
     "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
@@ -87,6 +87,18 @@
     "page": "inovmicro-exao/i15-collecter-donnees.md",
     "source": "main-vittascience.py",
     "empreinte": "d4205fb5980b64102bcfaca6d3619b6d48c77d8e76e5255476a4faba2df43d70",
+    "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
+  },
+  "inovmicro/premier-programme": {
+    "page": "inovmicro-exao/t03-decouverte-thonny.md",
+    "source": "main-vittascience.py",
+    "empreinte": "35ef65d6490aa0db70539d8184c2fc0a20a6c5d0f4733c30b5c08f3ae6f1195b",
+    "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
+  },
+  "inovmicro/t06-bases-micropython": {
+    "page": "inovmicro-exao/t06-bases-micropython.md",
+    "source": "main-vittascience.py",
+    "empreinte": "8511d9f63e5e4081d5f93cd15a6dfdf232636ac42f6bb879848eada115dd4063",
     "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
   },
   "kit-cyber/ch03-premier-programme": {
