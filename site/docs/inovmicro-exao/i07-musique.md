@@ -5,6 +5,9 @@ sidebar_label: 'Composer une mélodie'
 sidebar_position: 7
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import EssayerExemple from '@site/src/components/EssayerExemple';
 import ABCNotation from '@site/src/components/ABCNotation';
 
 <div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
@@ -14,20 +17,23 @@ import ABCNotation from '@site/src/components/ABCNotation';
 <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem'}}>
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
-  <span className="badge badge--info">SteaMi</span>
+  <span className="badge badge--info">STeaMi</span>
+  <span className="badge badge--info">Buzzer</span>
   <span className="badge badge--warning">MicroPython</span>
+  <span className="badge badge--secondary">Vittascience</span>
+  <span className="badge badge--secondary">Arduino</span>
 </div>
 
 | Projet        | Durée  | Difficulté | Âge       | Logiciel STeaMi testé |
 | ------------- | ------ | ---------- | --------- | --------------------- |
-| I-Novmicro #2 | 30 min | Avancé     | 11-99 ans | 0.23.1                |
+| I-Novmicro #2 | 30 min | Avancé     | 11-99 ans | 0.70.0                |
 
-## Matériel et Montage
+## Matériel
 
 - 1 carte STeaMi
-- 1 câble USB de données (micro-USB pour la STeaMi V1, USB-C pour la STeaMi V2).
-- 1 ordinateur sous Windows, macOS ou Linux
-- Un IDE compatible MicroPython : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou tout autre éditeur compatible (Mu, VS Code, Vittascience, `mpremote`...).
+- 1 câble USB de données (micro-USB pour une STeaMi V1a ou V1b, USB-C pour une V1c). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
+- 1 ordinateur avec le navigateur Chrome, Edge ou un autre navigateur basé sur Chromium, pour le bouton « Essayer sur la carte »
+- Un éditeur : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou tout autre éditeur MicroPython, Vittascience pour les blocs (voir la fiche [Prendre en main la STeaMi sur l'éditeur Vittascience](/ressources/inovmicro-exao/t05-vittascience)), ou l'Arduino IDE avec la [bibliothèque STeaMi](https://wiki.steami.cc/docs/software/arduino/installation)
 
 </div>
 <img src="/img/ressources/inovmicro-exao/i07-musique/icone.png" alt="Composer une mélodie sur la STeaMi" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
@@ -37,31 +43,33 @@ import ABCNotation from '@site/src/components/ABCNotation';
 
 ## De quoi parle-t-on ?
 
-Le **son** est une vibration de l'air qui se propage jusqu'à nos oreilles. La hauteur de la note dépend de la **fréquence** de cette vibration : 440 vibrations par seconde (440 Hz) donnent un La, le double (880 Hz) donne le La de l'octave au-dessus. Plus la fréquence est élevée, plus la note est aiguë.
+Le bip d'un four à micro-ondes en fin de cuisson, la sonnerie d'un réveil, la musique d'une console de jeu portable ou les notes d'un clavier électronique reposent sur le même principe : un petit composant vibre rapidement et met l'air en mouvement jusqu'à nos oreilles.
 
-La STeaMi intègre un petit composant capable de produire ces vibrations : un **buzzer piézoélectrique** soudé au dos de la carte. En faisant osciller très rapidement la tension qu'il reçoit, le programme peut le faire vibrer à n'importe quelle fréquence audible et donc jouer n'importe quelle note. En enchaînant ces notes selon un rythme, on obtient une **mélodie**.
+Cette vibration de l'air est ce qu'on appelle un **son**. La hauteur de la note entendue dépend de sa **fréquence**, c'est-à-dire du nombre de vibrations par seconde, mesuré en **hertz (Hz)**. Plus la fréquence est élevée, plus la note est aiguë : 440 vibrations par seconde (440 Hz) donnent un La, et le double (880 Hz) donne le La de l'octave au-dessus. En enchaînant des notes de hauteurs et de durées choisies, on obtient une **mélodie**.
 
-Dans cette fiche, on apprend à piloter le buzzer en MicroPython, à choisir une fréquence pour jouer une note précise, et à enchaîner ces notes pour composer une petite mélodie qui tournera en boucle.
+La carte STeaMi possède un **buzzer**, un petit composant soudé au dos de la carte capable de vibrer à la fréquence demandée par le programme. Dans cette activité, vous allez piloter ce buzzer pour jouer une note précise, puis représenter et jouer en boucle une mélodie de jeu vidéo.
 
 ---
 
 ## Objectifs d'apprentissage
 
-- Comprendre la relation entre **fréquence** d'un signal électrique et **hauteur** d'une note
-- Découvrir comment un microcontrôleur génère un son en faisant osciller un buzzer (technique du _bit-banging_)
-- Représenter une mélodie en MicroPython sous forme de **liste de couples (fréquence, durée)**
-- Utiliser une **fonction** pour abstraire la génération du son et écrire une partition lisible
-- Utiliser une boucle `for` pour parcourir une séquence de notes et les jouer dans l'ordre
+À la fin de cette activité, l'élève sera capable de :
+
+- **Relier** la fréquence d'un signal (en hertz) à la hauteur d'une note, et sa durée (en millisecondes) au rythme.
+- **Expliquer** comment le buzzer électromagnétique de la carte STeaMi produit un son lorsqu'il est piloté par `tone()`.
+- **Représenter** une mélodie en MicroPython sous forme de liste de couples `(fréquence, durée)` et la parcourir avec une boucle `for`.
+- **Utiliser** une fonction (`jouer_note`) pour séparer l'écriture de la partition du pilotage du buzzer.
+- **Adapter** ce principe de séquence sonore à un autre usage, comme un avertisseur, une boîte à mélodies commandée par des boutons ou un émetteur en code Morse.
 
 ---
 
 ## Étape 1 : Construire
 
-Ici, « construire » est rapide : le buzzer est déjà soudé à la carte, aucun câblage à faire.
+Aucun montage n'est nécessaire : le buzzer est déjà soudé sur la carte.
 
 ### 1. Localiser le buzzer
 
-Le buzzer (officiellement un **transducteur piézoélectrique**) est soudé sur la face arrière de la STeaMi. Il est accessible dans le code sous le nom de broche `SPEAKER`.
+Le buzzer est un **transducteur électromagnétique passif**, soudé sur la face arrière de la STeaMi, au centre.
 
 <figure style={{textAlign: 'center', margin: '1rem auto'}}>
   <img
@@ -70,39 +78,39 @@ Le buzzer (officiellement un **transducteur piézoélectrique**) est soudé sur 
     style={{maxWidth: '450px', width: '100%', height: 'auto', borderRadius: '8px', border: '1px solid #eee', boxShadow: '0 2px 8px rgba(0,0,0,0.05)'}}
   />
   <figcaption style={{fontStyle: 'italic', marginTop: '0.5rem'}}>
-    Le buzzer piézo intégré au dos de la STeaMi.
+    Le buzzer, sur la face arrière de la STeaMi.
   </figcaption>
 </figure>
 
 :::info[D'où vient le son ?]
 
-Un buzzer piézoélectrique contient une fine **plaque de céramique** qui se déforme quand on lui applique une tension. Si la tension varie très vite (par exemple 440 fois par seconde), la plaque vibre à la même vitesse et pousse l'air autour d'elle : on entend une note.
+À l'intérieur du buzzer, une petite bobine parcourue par un courant électrique attire puis relâche une fine membrane, à la manière d'un haut-parleur miniature. Lorsque le courant alterne très vite (par exemple 440 fois par seconde), la membrane vibre à la même cadence et pousse l'air autour d'elle : on entend une note.
 
-Sur la STeaMi, ce n'est pas un circuit dédié qui génère le signal : c'est le programme lui-même qui allume et éteint la broche `SPEAKER` à la bonne cadence. On parle de **_bit-banging_** : on génère le signal « à la main » bit par bit. Beaucoup moins efficace qu'un module dédié, mais beaucoup plus pédagogique et flexible.
+On qualifie ce buzzer de **passif** car il ne produit pas de son tout seul sous une tension continue : le microcontrôleur doit lui envoyer un signal qui oscille à la fréquence voulue, ce qui permet de jouer différentes notes. Sa fréquence de résonance se situe vers 2 500 Hz : le son est donc plus fort autour de cette zone et plus faible dans les graves.
 
 :::
 
 ### 2. Notes et fréquences
 
-Chaque note de musique correspond à une fréquence précise, en hertz (Hz) :
+Chaque note de musique correspond à une fréquence précise, en hertz (Hz), arrondie ici à l'entier le plus proche :
 
-| Note    | Octave grave (Hz) | Octave aiguë (Hz) |
-| ------- | ----------------- | ----------------- |
-| Do (C)  | 262               | 523               |
-| Ré (D)  | 294               | 587               |
-| Mi (E)  | 330               | 659               |
-| Fa (F)  | 349               | 698               |
-| Sol (G) | 392               | 784               |
-| La (A)  | 440               | 880               |
-| Si (B)  | 494               | 988               |
+| Note    | Octave 4 (Hz) | Octave 5 (Hz) |
+| ------- | ------------- | ------------- |
+| Do (C)  | 262           | 523           |
+| Ré (D)  | 294           | 587           |
+| Mi (E)  | 330           | 659           |
+| Fa (F)  | 349           | 698           |
+| Sol (G) | 392           | 784           |
+| La (A)  | 440           | 880           |
+| Si (B)  | 494           | 988           |
 
-Doubler la fréquence d'une note donne la même note à l'octave au-dessus. C'est la base de la musique tonale.
+Doubler la fréquence d'une note donne la même note à l'octave au-dessus.
 
 ### 3. Lire une portée
 
-Sur une partition, la **hauteur** d'une note (son nom) se lit à sa position verticale sur les cinq lignes de la **portée** : plus la note est haute sur la portée, plus sa fréquence est élevée et plus le son est aigu. Le symbole en tête de portée, la **clef de sol**, fixe le repère : sur la deuxième ligne en partant du bas, on lit toujours un Sol.
+Sur une partition, la **hauteur** d'une note se lit à sa position verticale sur les cinq lignes de la **portée** : plus la note est haute sur la portée, plus sa fréquence est élevée et plus le son est aigu. Le symbole au début de la portée, la **clef de sol**, fixe le repère : la deuxième ligne en partant du bas correspond toujours à un Sol.
 
-| Note    | Octave grave                                                       | Octave aiguë                                                       |
+| Note    | Octave 4                                                           | Octave 5                                                           |
 | ------- | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
 | Do (C)  | <ABCNotation inline>{"X:1\nM:none\nL:1/4\nK:C\nC"}</ABCNotation>   | <ABCNotation inline>{"X:1\nM:none\nL:1/4\nK:C\nc"}</ABCNotation>   |
 | Ré (D)  | <ABCNotation inline>{"X:1\nM:none\nL:1/4\nK:C\nD"}</ABCNotation>   | <ABCNotation inline>{"X:1\nM:none\nL:1/4\nK:C\nd"}</ABCNotation>   |
@@ -112,116 +120,53 @@ Sur une partition, la **hauteur** d'une note (son nom) se lit à sa position ver
 | La (A)  | <ABCNotation inline>{"X:1\nM:none\nL:1/4\nK:C\nA"}</ABCNotation>   | <ABCNotation inline>{"X:1\nM:none\nL:1/4\nK:C\na"}</ABCNotation>   |
 | Si (B)  | <ABCNotation inline>{"X:1\nM:none\nL:1/4\nK:C\nB"}</ABCNotation>   | <ABCNotation inline>{"X:1\nM:none\nL:1/4\nK:C\nb"}</ABCNotation>   |
 
-Les deux Do (ou les deux Ré, etc.) sont la même note à une octave d'écart : visuellement, ils se ressemblent mais sont écrits plus haut sur la portée à droite, exactement comme leur fréquence qui double d'une colonne à l'autre.
+D'une colonne à l'autre, chaque note est placée plus haut sur la portée, à l'image de sa fréquence qui double.
 
-### 4. Connecter la carte à l'ordinateur
+### 4. Tester le buzzer
 
-Brancher la STeaMi à l'ordinateur via le câble USB. Si l'IDE est déjà configuré (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny) si vous démarrez), la console MicroPython doit afficher `>>>`. C'est **l'invite** (parfois appelée « prompt » en anglais) : un signe qui apparaît en début de ligne pour vous dire que la console est prête à recevoir une commande.
+Branchez la carte STeaMi à l'ordinateur avec un câble USB de données. Vous pouvez vérifier le fonctionnement du buzzer en jouant un La (440 Hz) pendant une demi-seconde :
 
-### 5. Lancer le programme
+```python run
+from time import sleep_ms
+from steami import tone
 
-Le premier programme joue une mélodie en boucle. Le code complet est donné à l'[Étape 2 : Programmer](#étape-2--programmer) ci-dessous. Copiez-le dans votre IDE.
-
-Une fois le code en place, deux manières de le lancer :
-
-- **Test rapide** : lancer le programme depuis l'IDE (typiquement bouton **Run** ▶ ou `F5`). La mélodie démarre tout de suite.
-- **Programme persistant** : enregistrer le fichier sous le nom **`main.py`** sur la carte. La STeaMi jouera la mélodie à chaque démarrage, même débranchée d'un ordinateur (tant qu'elle est alimentée par sa batterie).
+tone(440, 500)
+sleep_ms(500)
+```
 
 ---
 
 ## Étape 2 : Programmer
 
-### Le code
+Ce programme joue en boucle sur le buzzer le thème principal de *Tetris* (« Korobeïniki », air traditionnel russe de 1861, popularisé par le jeu Nintendo en 1989). La mélodie se répète jusqu'à l'arrêt du programme, moment auquel le buzzer est coupé proprement.
 
-```python
-# Testée avec firmware STeaMi 0.23.1
-from machine import Pin
-import time
+Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, enregistrez-le sur la carte sous le nom `main.py` depuis l'éditeur.
 
-speaker = Pin('SPEAKER', Pin.OUT_PP)
+<Tabs groupId="langage" defaultValue="micropython">
+<TabItem value="blocs" label="Blocs">
 
-# Fréquences des notes en hertz (Hz). On garde le nom français des notes ;
-# le chiffre indique l'octave (3 = très grave, 4 = grave, 5 = aigu).
-LA_3 = 220
-SI_3 = 247
-DO_4 = 262
-RE_4 = 294
-MI_4 = 330
-FA_4 = 349
-SOL_4 = 392
-LA_4 = 440
+<Blocs sample="inovmicro/i07-musique" alt="Programme en blocs Vittascience qui définit les fréquences des notes, les durées et la liste partition du thème de Tetris. Dans une boucle infinie, il parcourt chaque note pour la jouer avec tone, attend sa durée puis 30 ms, et coupe le son avec no_tone à l'arrêt." />
 
-# Durées en millisecondes (ms). Notre partition n'utilise que CROCHE et NOIRE,
-# mais on pourrait ajouter DOUBLE_CROCHE = 125, BLANCHE = 1000, RONDE = 2000
-# pour enrichir le vocabulaire rythmique (voir tableau ci-dessous).
-CROCHE = 250
-NOIRE = 500
+</TabItem>
+<TabItem value="micropython" label="MicroPython">
 
-# Le thème principal de Tetris ("Korobeïniki", chanson traditionnelle
-# russe de 1861, popularisée par le jeu Nintendo en 1989), transposé
-# une octave en dessous pour mieux sonner sur le buzzer.
-# Chaque tuple est une note (fréquence, durée).
-partition = [
-    (MI_4, NOIRE),
-    (SI_3, CROCHE),
-    (DO_4, CROCHE),
-    (RE_4, NOIRE),
-    (DO_4, CROCHE),
-    (SI_3, CROCHE),
-    (LA_3, NOIRE),
-    (LA_3, CROCHE),
-    (DO_4, CROCHE),
-    (MI_4, NOIRE),
-    (RE_4, CROCHE),
-    (DO_4, CROCHE),
-    (SI_3, NOIRE),
-    (SI_3, CROCHE),
-    (DO_4, CROCHE),
-    (RE_4, NOIRE),
-    (MI_4, NOIRE),
-    (DO_4, NOIRE),
-    (LA_3, NOIRE),
-    (LA_3, NOIRE),
-    (RE_4, NOIRE),
-    (FA_4, CROCHE),
-    (LA_4, CROCHE),
-    (LA_4, CROCHE),
-    (SOL_4, CROCHE),
-    (FA_4, CROCHE),
-    (MI_4, NOIRE),
-    (DO_4, NOIRE),
-    (MI_4, NOIRE),
-    (RE_4, CROCHE),
-    (DO_4, CROCHE),
-    (SI_3, NOIRE),
-    (SI_3, CROCHE),
-]
-
-
-def jouer_note(pin, frequence, duree_ms):
-    """Fait vibrer le buzzer à la fréquence demandée pendant duree_ms."""
-    if frequence == 0:
-        time.sleep_ms(duree_ms)
-        return
-    periode_us = int(1_000_000 / frequence)
-    demi_periode = periode_us // 2
-    fin = time.ticks_add(time.ticks_us(), duree_ms * 1000)
-    while time.ticks_diff(fin, time.ticks_us()) > 0:
-        pin.on()
-        time.sleep_us(demi_periode)
-        pin.off()
-        time.sleep_us(demi_periode)
-
-
-while True:
-    for frequence, duree in partition:
-        jouer_note(speaker, frequence, duree)
-        time.sleep_ms(30)   # petit silence entre deux notes
+```python file=.external/micropython-steami-sample/examples/inovmicro/i07-musique/main.py
 ```
+
+</TabItem>
+<TabItem value="arduino" label="Arduino">
+
+```cpp file=.external/arduino-steami-sample/examples/inovmicro/i07-musique/i07-musique.ino
+```
+
+<EssayerExemple id="inovmicro/i07-musique" source="sample" />
+
+</TabItem>
+</Tabs>
 
 ### Lire la partition dans le code
 
-La liste `partition` est exactement la transposition Python de la première moitié de Korobeïniki, mesure par mesure :
+La liste `partition` traduit la première moitié de « Korobeïniki », mesure par mesure :
 
 <ABCNotation caption="Korobeïniki (thème principal de Tetris), transposé d'une octave vers le grave pour mieux sonner sur le buzzer.">
 {`X:1
@@ -236,11 +181,11 @@ B,2 B, C | D2 E2 | C2 A,2 | A,2 D2 |
 F A A G | F E2 C- | C E2 D | C B,2 B, |]`}
 </ABCNotation>
 
-Chaque mesure de la portée correspond à une ligne (ou un fragment) de la liste Python. Le suffixe `_3` ou `_4` dans les noms de notes indique l'**octave** : `MI_4` est le mi grave qu'on entend ici, `MI_5` serait l'octave au-dessus.
+Le chiffre à la fin du nom de chaque constante indique l'**octave** : `MI_4` correspond au Mi de la 4e octave, et `MI_5` au Mi de l'octave au-dessus.
 
 #### Du symbole musical aux millisecondes
 
-Sur une partition, la durée d'une note se lit à la forme du symbole. Chaque symbole vaut deux fois la durée du précédent : une **ronde** dure deux **blanches**, une blanche dure deux **noires**, une noire dure deux **croches**, et une croche dure deux **doubles croches**.
+Sur une partition, la durée d'une note dépend de sa forme. De la ronde à la double croche, chaque figure dure deux fois moins longtemps que la précédente : une **ronde** vaut deux **blanches**, une blanche deux **noires**, une noire deux **croches** et une croche deux **doubles croches**.
 
 <ABCNotation caption="Les cinq durées de note, du plus long au plus court. Chaque symbole dure deux fois moins que le précédent.">
 {`X:1
@@ -251,7 +196,7 @@ C4 C2 C C/2 C/4 |]
 w: Ronde Blanche Noire Croche Double-croche`}
 </ABCNotation>
 
-Le code reproduit exactement ce rapport, en millisecondes :
+Le programme reproduit ces rapports en millisecondes :
 
 | Notation musicale | Durée dans le code | Valeur (ms) |
 | ----------------- | ------------------ | ----------- |
@@ -261,32 +206,55 @@ Le code reproduit exactement ce rapport, en millisecondes :
 | Croche            | `CROCHE`           | 250         |
 | Double croche     | `DOUBLE_CROCHE`    | 125         |
 
-À 120 battements par minute (`Q:1/4=120` sur la partition ci-dessus), une noire fait précisément 500 ms, d'où la valeur choisie. La mélodie de Tetris jouée ici n'utilise que `NOIRE` et `CROCHE`, mais le même principe permet d'ajouter les trois autres durées dès qu'on veut tenir une note plus longtemps (`BLANCHE`, `RONDE`) ou jouer des passages plus rapides (`DOUBLE_CROCHE`). Pour accélérer ou ralentir l'ensemble de la mélodie, il suffit de multiplier ou diviser toutes les durées par un même facteur.
+À 120 battements par minute (`Q:1/4=120` sur la portée ci-dessus), une noire dure exactement 500 ms. Cette mélodie n'utilise que `NOIRE` et `CROCHE`, mais le même principe permet d'ajouter les trois autres durées si nécessaire. Pour accélérer ou ralentir l'ensemble, il suffit de réduire ou d'augmenter proportionnellement les valeurs de `NOIRE` et `CROCHE`.
 
 ### Fonctionnement du programme
 
-Le programme s'organise en quatre parties :
+Le programme MicroPython s'organise en cinq blocs :
 
-- **Initialisation** : `Pin('SPEAKER', Pin.OUT_PP)` configure la broche du buzzer en sortie _push-pull_ (la broche peut activement imposer 0 V ou 3,3 V, c'est ce qu'il faut pour piloter le buzzer).
-- **Constantes nommées** : avant tout calcul, on donne un nom parlant aux fréquences (`DO_4`, `RE_4`, `MI_4`...) et aux durées (`NOIRE`, `CROCHE`). Le code ne manipule plus des nombres mystérieux comme `330` ou `500`, mais des notes et des durées qu'un musicien reconnaît au premier coup d'œil.
-- **Fonction `jouer_note(pin, frequence, duree_ms)`** : c'est elle qui fait vibrer le buzzer. Elle calcule la **demi-période** correspondant à la fréquence demandée (à 440 Hz, une période complète dure 1/440 seconde ≈ 2272 µs, donc la demi-période est 1136 µs), puis elle alterne `pin.on()` / `pin.off()` pendant la durée totale. C'est le _bit-banging_ évoqué plus haut.
-- **Boucle principale** : on parcourt la liste `partition` avec une boucle `for`, on joue chaque note via `jouer_note()`, et on ajoute un petit silence de 30 ms entre les notes pour qu'elles soient bien distinctes. Le `while True` extérieur fait répéter la mélodie indéfiniment.
+- **Imports** : `sleep_ms` (module `time`) gère les attentes en millisecondes ; `tone` et `no_tone` (module `steami`) pilotent le buzzer.
+- **Constantes nommées** : les fréquences (`LA_3` à `LA_4`) et les durées (`CROCHE`, `NOIRE`) reçoivent des noms explicites pour rendre la partition lisible sans manipuler des nombres bruts.
+- **Liste `partition`** : chaque élément est un tuple `(fréquence, durée)` décrivant une note de la mélodie.
+- **Fonction `jouer_note(frequence, duree_ms)`** : elle appelle `tone(frequence, duree_ms)`, qui lance la note et rend aussitôt la main, puis `sleep_ms(duree_ms)` pour attendre la fin de la note avant de continuer.
+- **Boucle `try ... finally`** : tant que le programme tourne (`while True`), la boucle `for frequence, duree in partition:` joue chaque note puis ajoute un silence de 30 ms (`sleep_ms(30)`) afin de détacher les notes. À l'arrêt du programme (Ctrl-C dans l'éditeur), le bloc `finally` appelle `no_tone()` pour couper le buzzer.
+
+En Arduino, la logique reste identique : la partition est stockée dans un tableau `PARTITION` de structures `Note`, la fonction `tone(SPEAKER, frequence, dureeMs)` prend en plus le nom de la broche `SPEAKER`, l'attente passe par `delay()` et la boucle `loop()` assure la répétition.
+
+:::info[Ce que fait `tone()`]
+
+Pour produire un La à 440 Hz, il faut allumer et éteindre la broche `SPEAKER` 440 fois par seconde, soit un changement d'état toutes les 1 136 microsecondes (la demi-période). Produire ce signal directement dans le programme s'appelle le *bit-banging* (pilotage direct bit par bit). Ce court exemple le réalise à la main pendant une demi-seconde (220 allers-retours) :
+
+```python run
+from machine import Pin
+from time import sleep_us
+
+speaker = Pin('SPEAKER', Pin.OUT_PP)
+for _ in range(220):
+    speaker.on()
+    sleep_us(1136)
+    speaker.off()
+    sleep_us(1136)
+speaker.off()
+```
+
+Pendant cette boucle, le microcontrôleur ne peut rien faire d'autre. La fonction `tone()` confie ce va-et-vient à un **compteur matériel** (*timer*) intégré à la carte : le son continue de jouer en arrière-plan et laisse le programme libre pendant la note.
+
+:::
 
 :::info[Pourquoi écrire une fonction ?]
 
-Sans la fonction `jouer_note`, il faudrait recopier les six lignes de _bit-banging_ pour chaque note de la partition, soit environ 200 lignes pour la mélodie de 33 notes. Avec la fonction :
+La fonction `jouer_note(frequence, duree_ms)` rassemble les deux instructions nécessaires pour jouer une note complète : `tone(frequence, duree_ms)` puis `sleep_ms(duree_ms)`.
 
-- on écrit l'algorithme du buzzer une seule fois, on le teste, et on n'y touche plus ;
-- la partition devient une liste de couples `(note, durée)` qui se lit comme une vraie partition musicale ;
-- pour changer de mélodie, on modifie la liste sans toucher au code technique du son.
+- Si l'on souhaite changer la manière de jouer une note (par exemple allumer une LED pendant la note), il suffit de modifier ces quelques lignes au lieu de reprendre toute la partition.
+- La partition reste une simple liste de couples `(fréquence, durée)` que l'on peut modifier indépendamment du code qui pilote le buzzer.
 
-C'est le principe d'**abstraction** : cacher un détail technique derrière un nom expressif (`jouer_note`) pour que le reste du programme parle le langage du problème (« joue un MI long ») plutôt que celui de la machine (« allume la broche, attends 1515 µs, éteins-la... »).
+C'est le principe d'**abstraction** : regrouper une suite d'opérations derrière un nom clair (`jouer_note`) pour que le reste du programme décrive la musique plutôt que le détail de son exécution.
 
 :::
 
 :::info[Le format `(fréquence, durée)`]
 
-Représenter une mélodie comme une **liste de tuples** est un choix courant en programmation musicale. Chaque tuple est une note (fréquence en Hz + durée en ms), et la liste donne l'ordre. Cette représentation est facile à modifier (changer une note, en ajouter, faire varier le tempo en multipliant toutes les durées) et c'est aussi le format utilisé par beaucoup de bibliothèques plus avancées (MIDI, MusicXML, Sonic Pi).
+Représenter une mélodie par une liste de couples `(fréquence, durée)` rend le code facile à lire et à modifier : changer une note, en ajouter une ou ajuster le tempo revient à éditer une liste. Séparer ainsi la hauteur et la durée d'une note est une idée que l'on retrouve dans les formats musicaux numériques comme MIDI ou MusicXML.
 
 :::
 
@@ -296,11 +264,11 @@ Représenter une mélodie comme une **liste de tuples** est un choix courant en 
 
 ### 1. Changer de mélodie
 
-Le plus simple : remplacer le contenu de la liste `partition` par d'autres notes. Voici quatre thèmes de jeux vidéo 8 bits, à copier-coller à la place de Korobeïniki. Pensez à ajouter en haut du fichier les constantes de notes qui manquent (le code de l'Étape 2 n'en définit que jusqu'à `LA_4`).
+Voici quatre thèmes de jeux vidéo 8 bits, prêts à être essayés sur la carte. Chacun est un programme complet contenant ses propres constantes de notes et sa partition.
 
 #### Super Mario Bros, Ground Theme (Koji Kondo, 1985)
 
-L'ouverture du thème, « doo-doo doodoodoo-doo », n'utilise que des notes naturelles.
+L'ouverture du thème n'utilise que des notes naturelles et des silences (`SILENCE = 0`, qu'un appel à `tone(0, ...)` traite comme une pause).
 
 <ABCNotation>
 {`X:1
@@ -312,24 +280,12 @@ K:C
 e e z e z c e z | g4 z4 | G4 z4 |]`}
 </ABCNotation>
 
-```python
-# Nouvelles constantes à ajouter en haut du fichier :
-SILENCE = 0   # 0 Hz est traité comme un silence par jouer_note
-DO_5 = 523
-MI_5 = 659
-SOL_5 = 784
-
-partition = [
-    (MI_5, CROCHE),    (MI_5, CROCHE),    (SILENCE, CROCHE), (MI_5, CROCHE),
-    (SILENCE, CROCHE), (DO_5, CROCHE),    (MI_5, CROCHE),    (SILENCE, CROCHE),
-    (SOL_5, NOIRE),    (SILENCE, NOIRE),
-    (SOL_4, NOIRE),    (SILENCE, NOIRE),
-]
+```python file=.external/micropython-steami-sample/examples/inovmicro/i07-musique-mario/main.py
 ```
 
-#### Pac-Man, jingle de démarrage (Toshio Kai, 1980)
+#### Pac-Man, air de démarrage (Toshio Kai, 1980)
 
-Le petit motif joué au lancement de chaque partie sur la borne arcade. Il introduit les **dièses** (`♯`) : un dièse hausse la note d'un demi-ton. En français on les nomme `FA_DIESE`, `RE_DIESE`, etc.
+Le court motif joué au lancement d'une partie sur borne d'arcade. Il introduit les **dièses** (`♯`), qui haussent une note d'un demi-ton (`FA_DIESE_5`, `RE_DIESE_5`).
 
 <ABCNotation>
 {`X:1
@@ -341,28 +297,12 @@ K:C
 B b ^f ^d | b ^f ^d2 | c c' g e | c' g e2 |]`}
 </ABCNotation>
 
-```python
-# Nouvelles constantes :
-SI_4 = 494
-DO_5 = 523
-RE_DIESE_5 = 622
-MI_5 = 659
-FA_DIESE_5 = 740
-SOL_5 = 784
-SI_5 = 988
-DO_6 = 1047
-
-partition = [
-    (SI_4, CROCHE),       (SI_5, CROCHE),       (FA_DIESE_5, CROCHE), (RE_DIESE_5, CROCHE),
-    (SI_5, CROCHE),       (FA_DIESE_5, CROCHE), (RE_DIESE_5, NOIRE),
-    (DO_5, CROCHE),       (DO_6, CROCHE),       (SOL_5, CROCHE),      (MI_5, CROCHE),
-    (DO_6, CROCHE),       (SOL_5, CROCHE),      (MI_5, NOIRE),
-]
+```python file=.external/micropython-steami-sample/examples/inovmicro/i07-musique-pacman/main.py
 ```
 
 #### Kirby's Dream Land, Green Greens (Jun Ishikawa, 1992)
 
-Le thème principal du premier Kirby sur Game Boy, joué en croches rapides.
+Le thème principal du premier *Kirby* sur Game Boy, joué en croches rapides.
 
 <ABCNotation>
 {`X:1
@@ -374,31 +314,14 @@ K:C
 c e g e c e g2 | c f a f c f a2 | d g b g d g b2 |]`}
 </ABCNotation>
 
-```python
-# Nouvelles constantes :
-DO_5 = 523
-RE_5 = 587
-MI_5 = 659
-FA_5 = 698
-SOL_5 = 784
-LA_5 = 880
-SI_5 = 988
-
-partition = [
-    (DO_5, CROCHE), (MI_5, CROCHE), (SOL_5, CROCHE), (MI_5, CROCHE),
-    (DO_5, CROCHE), (MI_5, CROCHE), (SOL_5, NOIRE),
-    (DO_5, CROCHE), (FA_5, CROCHE), (LA_5, CROCHE),  (FA_5, CROCHE),
-    (DO_5, CROCHE), (FA_5, CROCHE), (LA_5, NOIRE),
-    (RE_5, CROCHE), (SOL_5, CROCHE), (SI_5, CROCHE), (SOL_5, CROCHE),
-    (RE_5, CROCHE), (SOL_5, CROCHE), (SI_5, NOIRE),
-]
+```python file=.external/micropython-steami-sample/examples/inovmicro/i07-musique-kirby/main.py
 ```
 
 #### The Legend of Zelda, thème principal (Koji Kondo, 1986)
 
-L'écran-titre du tout premier Zelda sur NES, transcrit dans sa quasi-intégralité (30 mesures) en Sib majeur. La structure se découpe en quatre temps. Une intro tenue ouvre le morceau (Sib-Fa-Sib avec ornements descendants en Lab-Solb). Le motif vient ensuite, répété deux fois avec des silences qui aèrent la phrase (Sib-Fa-Sib + montée chromatique culminant sur Fa5, contrebalancé par une descente grave Do-Ré-Mib-Fa en réponse). La mélodie culmine alors sur Sib5, avec un développement descendant Fa-Mib-Réb-Do. Une reprise et une coda poussent encore plus haut (Do6 + Réb6) avant la résolution finale sur Fa4 grave.
+Le thème de l'écran-titre du premier *Zelda* sur NES, transcrit sur 30 mesures en si bémol majeur : une introduction lente, le motif principal répété deux fois, une montée vers l'aigu puis la résolution finale.
 
-C'est aussi l'occasion d'introduire les **bémols** (`♭`) : un bémol baisse la note d'un demi-ton. La signature en Sib majeur n'a que deux bémols à la clé (Sib, Mib), mais le morceau utilise plusieurs accidents (`_A` = Lab, `_G` = Solb, `_d` = Réb...) qui apparaissent en `LA_BEMOL_4`, `SOL_BEMOL_5`, `RE_BEMOL_5`, etc. côté Python (chaque constante est suffixée par son octave).
+Ce morceau introduit les **bémols** (`♭`), qui abaissent une note d'un demi-ton (`SI_BEMOL_4`, `MI_BEMOL_5`, `LA_BEMOL_4`...), ainsi que des rythmes plus variés comme les notes pointées et les triolets.
 
 <ABCNotation>
 {`X:1
@@ -423,114 +346,48 @@ e36 _g12 | f12 _d24 B12 |
 c9 d3 =e24 g12 | f6 F42 |]`}
 </ABCNotation>
 
-```python
-# Nouvelles constantes — bémols et 5e/6e octaves
-# (les notes naturelles octave 4 + LA_3/SI_3 sont déjà en Étape 2).
-SILENCE = 0  # déjà défini avec Mario, rappel ici pour autonomie
-MI_BEMOL_4 = 311
-SOL_BEMOL_4 = 370
-LA_BEMOL_4 = 415
-SI_BEMOL_4 = 466
-DO_5 = 523
-RE_BEMOL_5 = 554
-RE_5 = 587
-MI_BEMOL_5 = 622
-MI_5 = 659
-FA_5 = 698
-SOL_BEMOL_5 = 740
-SOL_5 = 784
-LA_BEMOL_5 = 831
-LA_5 = 880
-SI_BEMOL_5 = 932
-DO_6 = 1047
-RE_BEMOL_6 = 1109
-
-# Durées dérivées de CROCHE et NOIRE déjà définis en Étape 2 :
-# on les exprime relativement, pour rester cohérents si on change le tempo.
-DOUBLE_CROCHE = CROCHE // 2  # 125 ms
-TRIOLET_CROCHE = NOIRE // 3  # 166 ms — une croche dans un triolet
-CROCHE_POINTEE = CROCHE + DOUBLE_CROCHE  # 375 ms
-NOIRE_POINTEE = NOIRE + CROCHE  # 750 ms
-BLANCHE = 2 * NOIRE  # 1000 ms
-BLANCHE_POINTEE = BLANCHE + NOIRE  # 1500 ms
-
-# Partition de 30 mesures, suit fidèlement le MIDI source. Les durées
-# 2,5 et 3,5 temps sont représentées par BLANCHE + CROCHE et
-# BLANCHE + NOIRE_POINTEE ; les triolets de croches sont approximés
-# par des doubles-croches sur le buzzer mono-voix.
-partition = [
-    # Mesures 1-4 — intro tenue, dialogue Sib-Fa et Lab-Solb-La
-    (SI_BEMOL_4, BLANCHE + CROCHE), (FA_4, NOIRE), (SI_BEMOL_4, CROCHE),
-    (LA_BEMOL_4, DOUBLE_CROCHE), (SOL_BEMOL_4, DOUBLE_CROCHE), (LA_4, BLANCHE + NOIRE_POINTEE),
-    (SI_BEMOL_4, BLANCHE + CROCHE), (SOL_BEMOL_4, NOIRE), (SI_BEMOL_4, CROCHE),
-    (LA_4, DOUBLE_CROCHE), (SOL_4, DOUBLE_CROCHE), (LA_4, BLANCHE + NOIRE_POINTEE),
-    # Mesures 5-6 — silences (basse seule sur le morceau original)
-    (SILENCE, 2 * BLANCHE),
-    (SILENCE, 2 * BLANCHE),
-    # Mesures 7-8 — motif iconique aéré + descente grave en réponse
-    (SI_BEMOL_4, CROCHE_POINTEE), (SILENCE, DOUBLE_CROCHE),
-    (FA_4, NOIRE), (SILENCE, CROCHE),
-    (SI_BEMOL_4, CROCHE_POINTEE),
-    (DO_5, DOUBLE_CROCHE), (RE_5, DOUBLE_CROCHE), (MI_BEMOL_5, DOUBLE_CROCHE),
-    (FA_5, CROCHE_POINTEE), (SILENCE, CROCHE),
-    (DO_4, DOUBLE_CROCHE), (RE_4, DOUBLE_CROCHE), (MI_BEMOL_4, DOUBLE_CROCHE), (FA_4, CROCHE),
-    (SILENCE, NOIRE_POINTEE),
-    # Mesures 9-10 — répétition du motif (avec sa réponse grave)
-    (SI_BEMOL_4, CROCHE_POINTEE), (SILENCE, DOUBLE_CROCHE),
-    (FA_4, NOIRE), (SILENCE, CROCHE),
-    (SI_BEMOL_4, CROCHE_POINTEE),
-    (DO_5, DOUBLE_CROCHE), (RE_5, DOUBLE_CROCHE), (MI_BEMOL_5, DOUBLE_CROCHE),
-    (FA_5, CROCHE_POINTEE), (SILENCE, CROCHE),
-    (DO_4, DOUBLE_CROCHE), (RE_4, DOUBLE_CROCHE), (MI_BEMOL_4, DOUBLE_CROCHE), (FA_4, CROCHE),
-    (SILENCE, NOIRE_POINTEE),
-    # Mesures 11-12 — relance vers la culmination
-    (SI_BEMOL_4, NOIRE), (FA_4, NOIRE_POINTEE), (SI_BEMOL_4, CROCHE_POINTEE),
-    (DO_5, DOUBLE_CROCHE), (RE_5, DOUBLE_CROCHE), (MI_BEMOL_5, DOUBLE_CROCHE),
-    (FA_5, BLANCHE_POINTEE + TRIOLET_CROCHE), (SOL_BEMOL_5, TRIOLET_CROCHE), (LA_BEMOL_5, TRIOLET_CROCHE),
-    # Mesures 13-14 — culmination Sib5 + redescente
-    (SI_BEMOL_5, BLANCHE_POINTEE + TRIOLET_CROCHE), (LA_BEMOL_5, TRIOLET_CROCHE), (SOL_BEMOL_5, TRIOLET_CROCHE),
-    (LA_BEMOL_5, 2 * TRIOLET_CROCHE), (SOL_BEMOL_5, TRIOLET_CROCHE), (FA_5, BLANCHE_POINTEE),
-    # Mesures 15-17 — développement descendant Mib-Réb-Do
-    (MI_BEMOL_5, CROCHE_POINTEE), (FA_5, DOUBLE_CROCHE), (SOL_BEMOL_5, BLANCHE),
-    (FA_5, CROCHE), (MI_BEMOL_5, CROCHE),
-    (RE_BEMOL_5, CROCHE_POINTEE), (MI_BEMOL_5, DOUBLE_CROCHE), (FA_5, BLANCHE),
-    (MI_BEMOL_5, CROCHE), (RE_5, CROCHE),
-    (DO_5, CROCHE_POINTEE), (RE_5, DOUBLE_CROCHE), (MI_5, BLANCHE), (SOL_5, NOIRE),
-    # Mesure 18 — résolution sur Fa grave
-    (FA_5, CROCHE), (FA_4, BLANCHE + NOIRE_POINTEE),
-    # Mesures 19-22 — reprise + ascension vers le sommet absolu (Do6, Réb6)
-    (SI_BEMOL_4, NOIRE), (FA_4, NOIRE_POINTEE), (SI_BEMOL_4, CROCHE_POINTEE),
-    (DO_5, DOUBLE_CROCHE), (RE_5, DOUBLE_CROCHE), (MI_BEMOL_5, DOUBLE_CROCHE),
-    (FA_5, BLANCHE_POINTEE + TRIOLET_CROCHE), (SOL_BEMOL_5, TRIOLET_CROCHE), (LA_BEMOL_5, TRIOLET_CROCHE),
-    (SI_BEMOL_5, BLANCHE_POINTEE), (RE_BEMOL_6, NOIRE),
-    (DO_6, NOIRE), (LA_5, BLANCHE), (FA_5, NOIRE),
-    # Mesures 23-26 — oscillations descendantes Solb-Sib-La-Fa
-    (SOL_BEMOL_5, BLANCHE_POINTEE), (SI_BEMOL_5, NOIRE),
-    (LA_5, NOIRE), (FA_5, BLANCHE_POINTEE),
-    (SOL_BEMOL_5, BLANCHE_POINTEE), (SI_BEMOL_5, NOIRE),
-    (LA_5, NOIRE), (FA_5, BLANCHE), (RE_5, NOIRE),
-    # Mesures 27-28 — descente diatonique Mib-Solb / Fa-Réb
-    (MI_BEMOL_5, BLANCHE_POINTEE), (SOL_BEMOL_5, NOIRE),
-    (FA_5, NOIRE), (RE_BEMOL_5, BLANCHE), (SI_BEMOL_4, NOIRE),
-    # Mesures 29-30 — coda identique aux mesures 17-18, conclusion sur Fa4 grave
-    (DO_5, CROCHE_POINTEE), (RE_5, DOUBLE_CROCHE), (MI_5, BLANCHE), (SOL_5, NOIRE),
-    (FA_5, CROCHE), (FA_4, BLANCHE + NOIRE_POINTEE),
-]
+```python file=.external/micropython-steami-sample/examples/inovmicro/i07-musique-zelda/main.py
 ```
 
-Astuce : pour transcrire une mélodie qu'on a en tête, commencer petit (4-8 notes), tester sur la STeaMi, ajuster les notes qui sonnent faux, puis allonger. Les chiptunes annotées sont nombreuses sur YouTube ou sur des archives spécialisées comme [VGMusic](https://www.vgmusic.com/) et [The Mod Archive](https://modarchive.org/).
+Astuce : pour transcrire une mélodie que vous avez en tête, commencez par 4 à 8 notes, testez sur la STeaMi, corrigez les hauteurs ou durées qui sonnent faux, puis prolongez peu à peu. Des partitions de musiques 8 bits (*chiptunes*) sont disponibles sur des archives comme [VGMusic](https://www.vgmusic.com/) et [The Mod Archive](https://modarchive.org/).
 
 ### 2. Choisir sa mélodie au bouton
 
-Au lieu d'une seule mélodie en boucle, en stocker plusieurs dans des listes différentes (`partition_a`, `partition_b`...) et déclencher l'une ou l'autre selon le bouton appuyé. La technique de lecture des boutons est dans la fiche [Utiliser des boutons-poussoirs](/ressources/inovmicro-exao/i03-boutons).
+Au lieu de jouer une seule mélodie en boucle, définissez deux listes (`partition_a` et `partition_b`) dans le programme de l'étape 2, puis remplacez le bloc `try ... finally` par ce fragment afin de déclencher l'une ou l'autre à l'aide des boutons A et B :
+
+```python norun
+from steami import Buttons
+
+boutons = Buttons()
+boutons.begin()
+
+
+def jouer_partition(notes):
+    for frequence, duree in notes:
+        jouer_note(frequence, duree)
+        sleep_ms(30)
+
+
+try:
+    while True:
+        if boutons.was_pressed('A'):
+            jouer_partition(partition_a)
+        elif boutons.was_pressed('B'):
+            jouer_partition(partition_b)
+        sleep_ms(20)
+finally:
+    no_tone()
+```
+
+La lecture des boutons est détaillée dans la fiche [Utiliser des boutons-poussoirs](/ressources/inovmicro-exao/i03-boutons).
 
 ### 3. Coder un message en Morse
 
-Avec le même buzzer, on peut produire des points et des tirets pour transmettre un message en code Morse. La fiche [Envoyer des messages en code Morse](/ressources/inovmicro-exao/i06-code-morse) explore cette piste en détail.
+Le même buzzer peut produire des sons courts (points) et longs (traits) pour transmettre un message en code Morse. La fiche [Envoyer des messages en code Morse](/ressources/inovmicro-exao/i06-code-morse) explore cette piste.
 
 ### 4. Mélodie au rythme d'un capteur (bonus)
 
-En lisant un capteur intégré (lumière, accélération, température) à chaque tour de boucle, on peut faire varier la fréquence ou la durée des notes en temps réel. Résultat : la mélodie suit le geste, l'éclairage ou la température. C'est le principe d'un **instrument de musique numérique**, l'ancêtre des thérémines et synthétiseurs.
+En lisant un capteur intégré à la carte (accélération, distance ou température) à chaque tour de boucle, il est possible de faire varier la fréquence ou la durée des notes en temps réel. La mélodie réagit alors au mouvement, à l'approche d'une main ou à la température, sur le principe d'un instrument électronique comme le thérémine ou le synthétiseur.
 
 ---
 
@@ -538,16 +395,16 @@ En lisant un capteur intégré (lumière, accélération, température) à chaqu
 
 ### Pour comprendre
 
-- **[Onde sonore (Wikipedia)](https://fr.wikipedia.org/wiki/Onde_sonore)** : ce qu'est physiquement un son, comment il se propage et pourquoi notre oreille le perçoit comme une note.
-- **[Effet piézoélectrique (Wikipedia)](https://fr.wikipedia.org/wiki/Effet_pi%C3%A9zo%C3%A9lectrique)** : pourquoi un cristal de céramique vibre quand on lui applique une tension. Le même principe pilote les buzzers, les briquets électriques, les microphones de guitare et les capteurs de pression.
-- **[Gamme tempérée (Wikipedia)](https://fr.wikipedia.org/wiki/Gamme_temp%C3%A9r%C3%A9e)** : pourquoi les notes ne sont pas espacées au hasard. Le système qu'on utilise depuis Bach répartit les 12 demi-tons de manière géométrique sur l'octave, ce qui permet de jouer dans n'importe quelle tonalité avec le même instrument.
+- **[Onde sonore (Wikipédia)](https://fr.wikipedia.org/wiki/Onde_sonore)** : la nature physique d'un son, sa propagation dans l'air et le lien entre fréquence et hauteur perçue.
+- **[Électroaimant (Wikipédia)](https://fr.wikipedia.org/wiki/%C3%89lectroaimant)** : comment une bobine parcourue par un courant crée un champ magnétique capable d'attirer une membrane métallique, principe utilisé dans les haut-parleurs et dans le buzzer de la STeaMi.
+- **[Gamme tempérée (Wikipédia)](https://fr.wikipedia.org/wiki/Gamme_temp%C3%A9r%C3%A9e)** : comment le tempérament égal répartit les 12 demi-tons selon un rapport géométrique constant sur l'octave, ce qui permet de jouer dans toutes les tonalités sur le même instrument.
 
 ### Pour s'inspirer
 
-- **[Chiptune (Wikipedia)](https://fr.wikipedia.org/wiki/Chiptune)** : style musical né dans les années 80 qui exploite les puces audio limitées des consoles 8 bits. La STeaMi fait ici ce que faisait une Game Boy ou une NES pour produire ses musiques.
-- **[Daft Punk et leur table de synthés modulaires](https://fr.wikipedia.org/wiki/Daft_Punk)** : derrière le casque, le duo a passé des heures à bidouiller des oscillateurs et des fréquences, et il a popularisé l'idée que la musique électronique se programme autant qu'elle s'interprète.
-- **[Le Theremin, premier instrument électronique (Wikipedia)](https://fr.wikipedia.org/wiki/Th%C3%A9r%C3%A9mine)** : inventé en 1920 par Léon Theremin, c'est le premier instrument qu'on joue sans le toucher : les mouvements des mains modulent fréquence et volume. Une fiche du wiki en construira un avec la STeaMi.
-- **[Sonic Pi](https://sonic-pi.net/)** : environnement de live coding musical conçu pour l'éducation par Sam Aaron à Cambridge. On écrit du code Ruby qui produit de la musique en temps réel, on l'édite, on entend le résultat. Il sert dans des milliers d'écoles, et aussi en concert.
+- **[Chiptune (Wikipédia)](https://fr.wikipedia.org/wiki/Chiptune)** : genre musical né dans les années 1980 autour des puces audio des ordinateurs personnels et des consoles 8 bits, comme la Game Boy ou la NES.
+- **[Daft Punk (Wikipédia)](https://fr.wikipedia.org/wiki/Daft_Punk)** : le duo français de musique électronique a largement utilisé des synthétiseurs, des boîtes à rythmes et des séquenceurs, mêlant programmation et jeu musical.
+- **[Le thérémine, un des premiers instruments électroniques (Wikipédia)](https://fr.wikipedia.org/wiki/Th%C3%A9r%C3%A9mine)** : présenté en 1920 par Léon Thérémine, cet instrument se joue sans contact, la position des mains faisant varier la hauteur et le volume du son. Vous pouvez en construire une version avec la carte dans la fiche [Fabriquer un thérémine](/ressources/inovmicro-exao/i08-theremine).
+- **[Sonic Pi](https://sonic-pi.net/)** : environnement de programmation musicale en direct créé pour l'éducation par Sam Aaron à Cambridge, où du code Ruby produit de la musique en temps réel, en classe comme en concert.
 
 ---
 
