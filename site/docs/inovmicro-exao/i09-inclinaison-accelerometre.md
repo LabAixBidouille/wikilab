@@ -162,6 +162,11 @@ La STeaMi dispose d'un écran intégré (rond et en couleur sur la V1c, en nivea
 </TabItem>
 </Tabs>
 
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '320px'}}>
+  <video src="/img/ressources/inovmicro-exao/i09-inclinaison-accelerometre/i09-inclinaison.webm" autoPlay loop muted playsInline aria-label="Écran de la STeaMi V1c : le titre Inclinaison, l'orientation au centre, qui passe de SCREEN_UP à MOVING puis RIGHT_EDGE_DOWN, et les trois accélérations X, Y et Z en dessous" style={{width: '100%', height: 'auto'}} />
+  <figcaption>Ce qu'affiche une STeaMi V1c : à plat, penchée, posée sur le côté droit, puis secouée.</figcaption>
+</figure>
+
 ### Fonctionnement du programme
 
 Le programme MicroPython s'organise en trois parties :

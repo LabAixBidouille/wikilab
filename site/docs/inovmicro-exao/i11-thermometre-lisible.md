@@ -147,7 +147,10 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 </TabItem>
 </Tabs>
 
-{/* RENDU_ECRAN */}
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '320px'}}>
+  <video src="/img/ressources/inovmicro-exao/i11-thermometre-lisible/i11-thermometre.webm" autoPlay loop muted playsInline aria-label="Écran de la STeaMi V1c : la jauge et la température passent de 14 à 28 degrés, et le message de Trop froid à Un peu chaud" style={{width: '100%', height: 'auto'}} />
+  <figcaption>Ce qu'affiche une STeaMi V1c quand la température monte.</figcaption>
+</figure>
 
 ### Fonctionnement du programme
 

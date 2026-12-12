@@ -141,7 +141,10 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 </TabItem>
 </Tabs>
 
-{/* RENDU_ECRAN */}
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '280px'}}>
+  <img src="/img/ressources/inovmicro-exao/i10-texte-oled/i10-texte.png" alt="Écran rond de la STeaMi V1c : Hello World en haut, un cœur écrit avec les caractères inférieur et 3 au centre, une ligne de tirets en bas" style={{width: '100%', height: 'auto'}} />
+  <figcaption>Ce qu'affiche une STeaMi V1c.</figcaption>
+</figure>
 
 ### Fonctionnement du programme
 
