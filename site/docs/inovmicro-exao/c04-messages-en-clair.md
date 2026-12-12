@@ -219,6 +219,8 @@ Un envoi bloque la carte de 1,6 à 3 s, car le message compte plusieurs trames d
 Pour interroger un autre compte, changer l'identifiant du client : `ghijkl` donne « quarante six ». Avec un identifiant que le serveur ne connaît pas, le client reçoit `-999`.
 :::
 
+Pour voir ce qui circule entre les cartes : [Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio).
+
 ---
 
 ## Étape 5 : Améliorer

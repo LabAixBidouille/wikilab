@@ -365,6 +365,8 @@ Il n'y a pas de programme de départ en Arduino. Partir du croquis du serveur de
 Dans la fiche [Faire calculer un serveur à distance](/ressources/inovmicro-exao/c10-calculatrice-a-distance), le serveur exécutait le texte reçu, et la fiche [Comprendre l'injection de code](/ressources/inovmicro-exao/c11-injection-de-code) a montré ce qu'une carte malveillante en tire. Ici, relire une clé en exécutant du texte aurait la même faille : un message `CLE` pourrait contenir autre chose qu'une clé. Le bloc « convertir le texte en clé » lit le texte lui-même et refuse ce qui n'est pas une clé.
 :::
 
+Pour voir ce qui circule entre les cartes : [Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio).
+
 ---
 
 ## Étape 6 : Améliorer

@@ -261,6 +261,8 @@ Le message que la carte qui écoute voit passer, `fhqw ylqjw flqt`, est le solde
 Dans le programme du client, remplacer l'identifiant par un autre qui n'existe pas dans le serveur : le client affiche « erreur ».
 :::
 
+Pour voir ce qui circule entre les cartes : [Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio).
+
 ---
 
 ## Étape 5 : Améliorer

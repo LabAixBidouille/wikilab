@@ -169,6 +169,8 @@ Dans le programme du coffre-fort, remplacer `password` par un mot de passe qui n
 Un envoi bloque la carte environ 0,6 s. Pour un essai plus court, retirer des mots de la liste de l'attaquante, ou mettre `password` en tête : le coffre-fort s'ouvre alors dès le premier envoi.
 :::
 
+Pour voir ce qui circule entre les cartes : [Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio).
+
 ---
 
 ## Étape 4 : Améliorer

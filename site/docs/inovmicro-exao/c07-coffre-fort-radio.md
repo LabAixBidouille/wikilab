@@ -213,6 +213,8 @@ Un envoi bloque la carte émettrice un moment : elle n'entend plus ses boutons p
 Dans le programme de l'émettrice, remplacer le texte envoyé par le bouton B par `Password`, puis par `password` suivi d'une espace : le coffre-fort reste fermé dans les deux cas.
 :::
 
+Pour voir ce qui circule entre les cartes : [Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio).
+
 ---
 
 ## Étape 5 : Améliorer

@@ -272,6 +272,8 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 Avec les programmes de départ, le coffre-fort reste fermé tant que son empreinte est vide. Écrire `simple_hash`, faire afficher l'empreinte de `password` par l'émettrice, la copier dans le coffre-fort à la place du texte vide, puis relancer l'essai.
 :::
 
+Pour voir ce qui circule entre les cartes : [Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio).
+
 ---
 
 ## Étape 5 : Améliorer

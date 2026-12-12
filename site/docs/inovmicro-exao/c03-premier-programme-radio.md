@@ -195,6 +195,8 @@ Ce programme, écrit à la main, fait la même chose que les blocs. Le bouton «
 Avec une troisième carte, un appui sur A d'une carte fait défiler « Bonjour ! » sur les deux autres. Le groupe radio ne change rien tant que toutes les cartes ont le même numéro.
 :::
 
+Pour voir ce qui circule entre les cartes : [Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio).
+
 ---
 
 ## Étape 4 : Améliorer

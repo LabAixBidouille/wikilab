@@ -328,6 +328,8 @@ L'autorité est reprogrammée en carte malveillante, parce que sa clé publique 
 Le client ne redemande pas le certificat : s'il a été lancé avant que la signature soit faite, il a reçu un certificat sans signature. Débrancher puis rebrancher le client, une fois l'autorité et le serveur démarrés et la signature faite.
 :::
 
+Pour voir ce qui circule entre les cartes : [Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio).
+
 ---
 
 ## Étape 6 : Améliorer

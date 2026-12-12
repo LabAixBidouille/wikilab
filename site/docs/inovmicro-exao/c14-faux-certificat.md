@@ -338,6 +338,8 @@ L'ordre de démarrage des cartes compte. Pendant qu'une carte envoie, sa radio n
 Le client a peut-être démarré pendant la rafale, et Mallory n'a pas reçu sa clé, ou le vrai serveur était déjà allumé et son certificat est arrivé le premier. Débrancher les trois cartes, puis recommencer dans l'ordre : Mallory seule jusqu'à la fin de sa rafale, puis le client, puis le serveur.
 :::
 
+Pour voir ce qui circule entre les cartes : [Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio).
+
 ---
 
 ## Étape 5 : Améliorer
