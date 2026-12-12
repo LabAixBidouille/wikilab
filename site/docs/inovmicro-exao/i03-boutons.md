@@ -1,7 +1,7 @@
 ---
 id: i03-boutons
 title: Utiliser des boutons-poussoirs
-sidebar_label: 'Utiliser des boutons-poussoirs'
+sidebar_label: "3. Utiliser des boutons"
 sidebar_position: 10
 ---
 

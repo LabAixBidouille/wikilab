@@ -1,7 +1,7 @@
 ---
 id: i10-texte-oled
 title: Afficher du texte sur l'écran
-sidebar_label: "Afficher du texte sur l'écran"
+sidebar_label: "10. Afficher du texte"
 sidebar_position: 17
 ---
 

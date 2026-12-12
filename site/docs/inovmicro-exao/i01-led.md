@@ -1,7 +1,7 @@
 ---
 id: i01-led
 title: Faire clignoter une LED
-sidebar_label: 'Faire clignoter une LED'
+sidebar_label: "1. Faire clignoter une LED"
 sidebar_position: 8
 ---
 

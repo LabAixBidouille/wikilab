@@ -1,7 +1,7 @@
 ---
 id: i04-capteur-lumiere
 title: Mesurer la lumière ambiante
-sidebar_label: "Mesurer la lumière ambiante"
+sidebar_label: "4. Mesurer la lumière"
 sidebar_position: 11
 ---
 

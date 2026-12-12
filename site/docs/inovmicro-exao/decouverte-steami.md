@@ -1,7 +1,7 @@
 ---
 id: decouverte-steami
 title: Découvrir la carte STeaMi
-sidebar_label: 'Découvrir la carte STeaMi'
+sidebar_label: "Découvrir la carte"
 ---
 
 import Tabs from '@theme/Tabs';

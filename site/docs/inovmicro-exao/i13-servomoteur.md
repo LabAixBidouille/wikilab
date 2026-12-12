@@ -1,7 +1,7 @@
 ---
 id: i13-servomoteur
 title: Animer avec un servomoteur
-sidebar_label: "Animer avec un servomoteur"
+sidebar_label: "13. Animer un servomoteur"
 sidebar_position: 13
 ---
 
