@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { controlerSite, verifier } from './verifier.mjs';
+import { controlerSite, verifier, verifierBlocsIsoles } from './verifier.mjs';
 
 const COMMIT = 'a'.repeat(40);
 const programmes = [
@@ -112,8 +112,49 @@ test('page qui cite un programme sans SVG publié → erreur claire', async () =
 test('aucune page ne cite <Blocs> → aucune erreur, même sans archive du sample', async () => {
   const site = creerSite({ 'docs/inovmicro-exao/a.md': '# A\n' });
   try {
-    const { programmes, erreurs } = await controlerSite(site);
-    assert.deepEqual([programmes, erreurs], [[], []]);
+    const { programmes, blocs, erreurs } = await controlerSite(site);
+    assert.deepEqual([programmes, blocs, erreurs], [[], [], []]);
+  } finally {
+    fs.rmSync(site, { recursive: true, force: true });
+  }
+});
+
+const blocs = [{ type: 'display_steami_show', fichier: 'bloc__display_steami_show', page: 'p.md' }];
+const isole = { interfaces: COMMIT, texte: 'actualiser l’écran', page: 'p.md' };
+
+test('bloc isolé à jour → aucune erreur ; entrée orpheline ignorée', () => {
+  assert.deepEqual(
+    verifierBlocsIsoles(blocs, { display_steami_show: isole }, COMMIT, tousPresents),
+    [],
+  );
+  assert.deepEqual(
+    verifierBlocsIsoles([], { x_y: isole }, COMMIT, () => false),
+    [],
+  );
+});
+
+test('bloc isolé absent, d’un autre commit ou sans image → lancer le workflow Blocs', () => {
+  const absent = verifierBlocsIsoles(blocs, {}, COMMIT, tousPresents);
+  assert.equal(absent.length, 1);
+  assert.match(absent[0], /<Bloc type="display_steami_show"> \(p\.md\).*blocs-isoles\.json/);
+  const autre = { display_steami_show: { ...isole, interfaces: 'b'.repeat(40) } };
+  const [erreur] = verifierBlocsIsoles(blocs, autre, COMMIT, tousPresents);
+  assert.match(erreur, /interfaces b+ ≠ commit épinglé/);
+  const [image] = verifierBlocsIsoles(blocs, { display_steami_show: isole }, COMMIT, () => false);
+  assert.match(image, /static\/blocs\/bloc__display_steami_show\.svg manquant/);
+  for (const e of [...absent, erreur, image]) assert.match(e, /lancer le workflow Blocs/);
+});
+
+test('page qui cite un bloc isolé absent du manifeste → erreur claire', async () => {
+  const site = creerSite({
+    [`${SAMPLE}/interfaces.json`]: JSON.stringify({ commit: COMMIT }),
+    'docs/inovmicro-exao/c02.md': '# C02\n\nLe bloc <Bloc type="display_steami_show" />.\n',
+  });
+  try {
+    const { blocs, erreurs } = await controlerSite(site);
+    assert.equal(blocs.length, 1);
+    assert.equal(erreurs.length, 1);
+    assert.match(erreurs[0], /<Bloc type="display_steami_show"> \(inovmicro-exao\/c02\.md\)/);
   } finally {
     fs.rmSync(site, { recursive: true, force: true });
   }
