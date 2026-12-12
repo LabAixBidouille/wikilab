@@ -28,6 +28,12 @@ export function etatWebBluetooth(nav = typeof navigator !== 'undefined' ? naviga
   return 'sans_scan';
 }
 
+// Mode « Écouter avec le navigateur » (Web Bluetooth, requestLEScan) : désactivé.
+// Essais au banc du 2026-12-12 (wikilab#390) : Chrome sous Linux rejette le scan aussitôt
+// (InvalidStateError), même avec le réglage expérimental. Le code reste prêt : passer à true
+// quand le scan sera stable dans Chrome, après un nouvel essai au banc.
+export const MODE_NAVIGATEUR_ACTIF = false;
+
 // Le mode carte USB passe par la liaison WebUSB des boutons « Essayer sur la carte » :
 // disponible seulement si le navigateur a WebUSB et que la page n'est pas dans une iframe
 // (etatWebUSB d'EssayerExemple renvoie alors 'ok').

@@ -34,6 +34,7 @@ import {
   construireCsv,
   construireJson,
   enregistrerFiltreStocke,
+  MODE_NAVIGATEUR_ACTIF,
   etatWebBluetooth,
   sondeUsbDisponible,
   filtrerMessages,
@@ -522,15 +523,17 @@ function EcouteurInterne() {
       <div className={styles.barreOutils}>
         <div className={styles.groupeCommandes}>
           <strong className={styles.titre}>Écouteur radio</strong>
-          <button
-            type="button"
-            className={sourceActive === 'navigateur' ? communs.bouton : communs.boutonSecondaire}
-            disabled={preparation}
-            onClick={lancerNavigateur}
-          >
-            Écouter avec le navigateur{' '}
-            <span className={styles.badgeExperimental}>expérimental</span>
-          </button>
+          {MODE_NAVIGATEUR_ACTIF && (
+            <button
+              type="button"
+              className={sourceActive === 'navigateur' ? communs.bouton : communs.boutonSecondaire}
+              disabled={preparation}
+              onClick={lancerNavigateur}
+            >
+              Écouter avec le navigateur{' '}
+              <span className={styles.badgeExperimental}>expérimental</span>
+            </button>
+          )}
           <button
             type="button"
             className={
@@ -799,7 +802,9 @@ function EcouteurInterne() {
           <p className={styles.vide}>
             {sourceActive
               ? 'En attente de messages radio du kit. Les autres appareils Bluetooth sont ignorés.'
-              : 'Aucun message affiché. Choisir le navigateur ou une carte USB pour commencer à écouter.'}
+              : MODE_NAVIGATEUR_ACTIF
+                ? 'Aucun message affiché. Choisir le navigateur ou une carte USB pour commencer à écouter.'
+                : 'Aucun message affiché. Cliquer sur « Écouter avec une carte USB » pour commencer à écouter.'}
           </p>
         ) : (
           <ul className={styles.listeMessages}>

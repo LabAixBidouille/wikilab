@@ -93,7 +93,7 @@ La série suit les six parties du livret. Chaque ligne indique les chapitres, le
 
 ### Outil d'observation transversal
 
-- **[Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio)** : observer en direct tous les messages radio qui circulent entre les cartes de la salle (avec le navigateur ou une carte sonde USB), filtrer par groupe et déplier les trames brutes, pendant n'importe quelle séance du kit.
+- **[Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio)** : observer en direct tous les messages radio qui circulent entre les cartes de la salle (avec une carte sonde branchée en USB), filtrer par groupe et déplier les trames brutes, pendant n'importe quelle séance du kit.
 
 ### Partie I : découverte du matériel et de Vittascience
 
