@@ -354,11 +354,12 @@ Il n'y a pas de programme de départ en Arduino. Partir du croquis du serveur de
     <img src="/img/ressources/inovmicro-exao/c13-messages-chiffres-rsa/client-cles-demarrage.png" alt="Écran rond du client après le démarrage : le titre Client en haut, le nom radio de la carte en bas, le centre vide" style={{width: '100%', height: 'auto'}} />
     <figcaption style={{margin: 0}}>Le client au démarrage, avant l'arrivée de la clé du serveur.</figcaption>
   </figure>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
-    <video src="/img/ressources/inovmicro-exao/c13-messages-chiffres-rsa/client.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran du client sur la V1c : le titre Client, l'appui sur A fait défiler MDP SAUVEGARDE, puis l'appui sur B fait défiler le mot de passe relu, saucisse." style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Le client enregistre le mot de passe (A), puis le relit (B) : « saucisse ».</figcaption>
-  </figure>
 </div>
+
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '640px'}}>
+  <video src="/img/ressources/inovmicro-exao/c13-messages-chiffres-rsa/deux-cartes.webm" autoPlay loop muted playsInline aria-label="Vidéo de deux V1c côte à côte, le client et le serveur. Les clés publiques s'échangent au démarrage ; après l'appui sur A, le client fait défiler MDP SAUVEGARDE ; après l'appui sur B, il fait défiler le mot de passe relu, saucisse." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Échange des clés, puis enregistrement et relecture du mot de passe chiffré.</figcaption>
+</figure>
 
 :::info[Pourquoi pas exec ?]
 Dans la fiche [Faire calculer un serveur à distance](/ressources/inovmicro-exao/c10-calculatrice-a-distance), le serveur exécutait le texte reçu, et la fiche [Comprendre l'injection de code](/ressources/inovmicro-exao/c11-injection-de-code) a montré ce qu'une carte malveillante en tire. Ici, relire une clé en exécutant du texte aurait la même faille : un message `CLE` pourrait contenir autre chose qu'une clé. Le bloc « convertir le texte en clé » lit le texte lui-même et refuse ce qui n'est pas une clé.
