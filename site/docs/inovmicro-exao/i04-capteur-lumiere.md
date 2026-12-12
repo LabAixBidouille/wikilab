@@ -226,15 +226,15 @@ else:
 
 ### Pour comprendre
 
-- **[Photorésistance (Wikipedia)](https://fr.wikipedia.org/wiki/Photor%C3%A9sistance)** : le composant utilisé dans cette fiche et la manière dont sa résistance électrique varie avec l'éclairement.
-- **[Effet photoélectrique (Wikipedia)](https://fr.wikipedia.org/wiki/Effet_photo%C3%A9lectrique)** : comment la lumière agit sur les électrons d'un matériau (une photorésistance fonctionne grâce à l'effet photoélectrique interne, appelé photoconductivité). C'est l'explication publiée par Albert Einstein en 1905 qui lui a valu le prix Nobel de physique en 1921, et non la relativité comme on le croit souvent.
-- **[L'œil humain (Wikipedia)](https://fr.wikipedia.org/wiki/%C5%92il_humain)** : notre œil est un capteur de lumière biologique doté de deux types de cellules sensibles à la lumière : les cônes pour les couleurs et les bâtonnets pour la vision en faible luminosité.
+- **[Photorésistance (Wikipédia)](https://fr.wikipedia.org/wiki/Photor%C3%A9sistance)** : le composant utilisé dans cette fiche et la manière dont sa résistance électrique varie avec l'éclairement.
+- **[Effet photoélectrique (Wikipédia)](https://fr.wikipedia.org/wiki/Effet_photo%C3%A9lectrique)** : comment la lumière agit sur les électrons d'un matériau (une photorésistance fonctionne grâce à l'effet photoélectrique interne, appelé photoconductivité). C'est l'explication publiée par Albert Einstein en 1905 qui lui a valu le prix Nobel de physique en 1921, et non la relativité comme on le croit souvent.
+- **[L'œil humain (Wikipédia)](https://fr.wikipedia.org/wiki/%C5%92il_humain)** : notre œil est un capteur de lumière biologique doté de deux types de cellules sensibles à la lumière : les cônes pour les couleurs et les bâtonnets pour la vision en faible luminosité.
 
 ### Pour s'inspirer
 
 - **[Spectromètre (Wikipédia)](https://fr.wikipedia.org/wiki/Spectrom%C3%A8tre)** : un instrument qui sépare la lumière en couleurs et mesure l'intensité de chacune, pour analyser la pollution de l'eau, identifier des matériaux ou étudier la chlorophylle des plantes.
 - **[Éclairage public (Wikipédia)](https://fr.wikipedia.org/wiki/%C3%89clairage_public)** : réduire ou éteindre les lampadaires quand la rue est vide, pour économiser l'énergie et limiter la pollution lumineuse.
 - **[Photographier la Voie Lactée](https://www.lemonde.fr/blog/autourduciel/2020/05/22/photographier-la-voie-lactee-en-pause-longue/)** : avec des poses de plusieurs secondes ou minutes, un capteur photo accumule une lumière très faible et révèle des galaxies invisibles à l'œil nu.
-- **[Sextant (Wikipedia)](https://fr.wikipedia.org/wiki/Sextant)** : avant le GPS, les marins se repéraient en mesurant l'angle entre un astre et l'horizon.
+- **[Sextant (Wikipédia)](https://fr.wikipedia.org/wiki/Sextant)** : avant le GPS, les marins se repéraient en mesurant l'angle entre un astre et l'horizon.
 
 _Cette fiche fait partie du projet [I-Novmicro #2 : Action EXAO](/projets/inovmicro-exao). Adaptée du projet [Let's STEAM](/projets/lets-steam) (fiche [`r1as04-capteur-lumiere`](/ressources/lets-steam/r1as04-capteur-lumiere)) sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

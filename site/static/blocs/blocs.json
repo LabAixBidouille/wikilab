@@ -17,6 +17,12 @@
     "empreinte": "a5aac9b137dc01a89b76e371feefb0837b31d12fe4fe6ae2526fffd9617c7144",
     "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
   },
+  "inovmicro/i04-capteur-lumiere": {
+    "page": "inovmicro-exao/i04-capteur-lumiere.md",
+    "source": "main-vittascience.py",
+    "empreinte": "1872b017568c578c3909cf7e294322bc883115e7266bc5844e95898b3018cdcb",
+    "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
+  },
   "inovmicro/i05-potentiometre": {
     "page": "inovmicro-exao/i05-potentiometre.md",
     "source": "main-vittascience.py",
@@ -39,6 +45,30 @@
     "page": "inovmicro-exao/i08-theremine.md",
     "source": "main-vittascience.py",
     "empreinte": "f6f7664690fe33c62e5f9a10ddac2abf0fe6b59fd41dbf692f32cf00e1094c9f",
+    "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
+  },
+  "inovmicro/i09-inclinaison": {
+    "page": "inovmicro-exao/i09-inclinaison-accelerometre.md",
+    "source": "main-vittascience.py",
+    "empreinte": "c8c76b14029bb10db24dbdb0b3fdd8a90f30ba4b3728858fd66f21ed46334a14",
+    "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
+  },
+  "inovmicro/i10-texte-ecran": {
+    "page": "inovmicro-exao/i10-texte-oled.md",
+    "source": "main-vittascience.py",
+    "empreinte": "1c6337398cd645bab269e710abf42b044e49ce4d1afee78cd9d396d6238cf9cc",
+    "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
+  },
+  "inovmicro/i11-thermometre": {
+    "page": "inovmicro-exao/i11-thermometre-lisible.md",
+    "source": "main-vittascience.py",
+    "empreinte": "823cd0808d4b75822a7266ef5cc8846868d7910fb6ec6e1d2b406cc49f4947b5",
+    "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
+  },
+  "inovmicro/i12-alarme-mouvement": {
+    "page": "inovmicro-exao/i12-alarme-mouvement.md",
+    "source": "main-vittascience.py",
+    "empreinte": "aa81b7bc469061d33bb23731fedb39659cffe66a73d4512b70c463fd2a98e1c0",
     "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
   },
   "inovmicro/i13-servomoteur": {
