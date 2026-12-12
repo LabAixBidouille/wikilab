@@ -248,17 +248,17 @@ Si un programme tourne déjà sur la carte (par exemple un `main.py` précédemm
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
   <figure style={{textAlign: 'center', margin: 0, flex: '1 1 200px', maxWidth: '300px'}}>
     <img
-      src="/img/ressources/inovmicro-exao/t03-decouverte-thonny/06-steami-led-rouge.jpeg"
+      src="/img/ressources/inovmicro-exao/t03-decouverte-thonny/06-steami-led-rouge.jpg"
       alt="STeaMi avec LED RGB allumée en rouge (bouton A)"
       style={{maxWidth: '100%', height: 'auto'}}
     />
     <figcaption style={{fontStyle: 'italic', marginTop: '0.5rem'}}>
-      Bouton A : LED rouge (photos d'une STeaMi V1b ; la LED s'allume de la même façon sur la V1c).
+      Bouton A : LED rouge (STeaMi V1c).
     </figcaption>
   </figure>
   <figure style={{textAlign: 'center', margin: 0, flex: '1 1 200px', maxWidth: '300px'}}>
     <img
-      src="/img/ressources/inovmicro-exao/t03-decouverte-thonny/07-steami-led-verte.jpeg"
+      src="/img/ressources/inovmicro-exao/t03-decouverte-thonny/07-steami-led-verte.jpg"
       alt="STeaMi avec LED RGB allumée en vert (bouton B)"
       style={{maxWidth: '100%', height: 'auto'}}
     />
@@ -268,7 +268,7 @@ Si un programme tourne déjà sur la carte (par exemple un `main.py` précédemm
   </figure>
   <figure style={{textAlign: 'center', margin: 0, flex: '1 1 200px', maxWidth: '300px'}}>
     <img
-      src="/img/ressources/inovmicro-exao/t03-decouverte-thonny/08-steami-led-bleue.jpeg"
+      src="/img/ressources/inovmicro-exao/t03-decouverte-thonny/08-steami-led-bleue.jpg"
       alt="STeaMi avec LED RGB allumée en bleu (boutons A + B)"
       style={{maxWidth: '100%', height: 'auto'}}
     />
