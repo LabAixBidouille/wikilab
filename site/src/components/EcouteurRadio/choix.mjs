@@ -3,7 +3,7 @@
 // Logique pure, testée sans navigateur (choix.test.mjs).
 
 import { VERSION_MIN_FIRMWARE } from './logique.mjs';
-import { ErreurSansMicroPython } from './sonde.mjs';
+import { ErreurSansMicroPython, ID_ECOUTEUR } from './sonde.mjs';
 
 export const RAISONS = Object.freeze({
   SANS_MICROPYTHON: 'sans-micropython',
@@ -20,11 +20,14 @@ export function issueEchecMicroPython(erreur) {
   return { issue: 'erreur', message: erreur?.message || 'Impossible de démarrer l’écoute.' };
 }
 
+const AVERTISSEMENT_EFFACEMENT =
+  "L'installation efface MicroPython de la carte : il faudra le réinstaller ensuite pour les activités en MicroPython et en blocs.";
+
 export function texteConfirmationArduino(raison) {
   if (raison === RAISONS.FIRMWARE_ANCIEN) {
-    return `Le firmware MicroPython de cette carte est plus ancien que la version ${VERSION_MIN_FIRMWARE}. Il est possible de le mettre à jour, ou d'installer la sonde d'écoute Arduino, qui remplace le programme actuel.`;
+    return `Le firmware MicroPython de cette carte est plus ancien que la version ${VERSION_MIN_FIRMWARE}. Il est possible de le mettre à jour, ou d'installer la sonde d'écoute Arduino, qui remplace le programme actuel. ${AVERTISSEMENT_EFFACEMENT}`;
   }
-  return "Cette carte n'a pas MicroPython : installer la sonde d'écoute Arduino sur la carte ? Elle remplace le programme actuel.";
+  return `MicroPython ne répond pas sur cette carte. Installer la sonde d'écoute Arduino remplace le programme actuel. ${AVERTISSEMENT_EFFACEMENT}`;
 }
 
 // [réponse, libellé] : forme attendue par Encart (EssayerExemple), l'action
@@ -53,4 +56,14 @@ export function optionsFiltre(messages, filtreActuel) {
   const groupes = new Set(messages.map((m) => m.groupe));
   if (typeof filtreActuel === 'number') groupes.add(filtreActuel);
   return [...groupes].sort((a, b) => a - b);
+}
+
+// « Écouter » après l'arrêt de la sonde Arduino : elle tourne encore sur la
+// carte, inutile de repasser par MicroPython, l'encart et un nouveau flash.
+export function peutReprendreArduino(etatCarte, derniereSonde) {
+  return (
+    derniereSonde === 'usb-arduino' &&
+    Boolean(etatCarte.connectee) &&
+    etatCarte.programmeActif === ID_ECOUTEUR
+  );
 }

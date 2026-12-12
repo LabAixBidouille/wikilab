@@ -15,7 +15,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import { usePluginData } from '@docusaurus/useGlobalData';
 import { ETAT_INITIAL, carte } from '../EssayerExemple/carte.mjs';
 import Encart from '../EssayerExemple/Encart';
-import { EtatCarte } from '../EssayerExemple/index.jsx';
+import { EtatCarte } from '../EssayerExemple';
 import { statutCarte, telechargerExemple, urlBin } from '../EssayerExemple/logique.mjs';
 import { creerRepl } from '../EssayerMicroPython/repl.mjs';
 import {
@@ -31,6 +31,7 @@ import {
   URL_DRAPEAU_CHROME,
   URL_MISE_A_JOUR_FIRMWARE,
   URL_PILE_RADIO,
+  VERSION_MIN_FIRMWARE,
   ajouterMessages,
   construireCsv,
   construireJson,
@@ -50,6 +51,7 @@ import {
   issueEchecMicroPython,
   libellePastille,
   optionsFiltre,
+  peutReprendreArduino,
   suiteConfirmation,
   texteConfirmationArduino,
 } from './choix.mjs';
@@ -58,6 +60,7 @@ import {
   ID_ECOUTEUR,
   demarrerSondeArduino,
   demarrerSondeMicroPython,
+  reprendreSondeArduino,
   verifierCarteDisponible,
 } from './sonde.mjs';
 import communs from '../EssayerExemple/styles.module.css';
@@ -206,6 +209,10 @@ function EcouteurInterne() {
   const menuRef = useRef(null);
   const menuOuvertRef = useRef(false);
   menuOuvertRef.current = menuOuvert;
+  const arretRef = useRef(null);
+  const derniereSondeRef = useRef(null);
+  const monteRef = useRef(true);
+  const refocaliserRef = useRef(false);
 
   const etatBt = etatWebBluetooth();
   const usbDisponible = sondeUsbDisponible(
@@ -291,14 +298,37 @@ function EcouteurInterne() {
     };
   }, [menuOuvert]);
 
+  useEffect(() => {
+    monteRef.current = true;
+  }, []);
+
+  // Après une préparation (les boutons étaient grisés, le focus est tombé sur
+  // la page), le focus revient sur « Écouter » s'il n'est nulle part ailleurs.
+  useEffect(() => {
+    if (preparation) {
+      refocaliserRef.current = true;
+    } else if (refocaliserRef.current) {
+      refocaliserRef.current = false;
+      if (document.activeElement === document.body) {
+        boutonEcouterRef.current?.focus({ preventScroll: true });
+      }
+    }
+  }, [preparation]);
+
   // Arrêt propre à la sortie de la page.
   useEffect(
     () => () => {
+      monteRef.current = false;
       void controleRef.current?.arreter?.();
       controleRef.current = null;
     },
     [],
   );
+
+  // Carte débranchée : la sonde Arduino installée n'est plus reprenable.
+  useEffect(() => {
+    if (!etatCarte.connectee) derniereSondeRef.current = null;
+  }, [etatCarte.connectee]);
 
   // Carte débranchée pendant l'écoute USB.
   useEffect(() => {
@@ -315,14 +345,42 @@ function EcouteurInterne() {
     }
   }, [etatCarte.connectee, sourceActive, preparation]);
 
+  // L'arrêt côté MicroPython dure plusieurs secondes (Ctrl-C, redémarrage du
+  // REPL) : les boutons restent grisés pendant ce temps, et un nouveau
+  // lancement attend la fin de l'arrêt (arretRef).
   async function arreterEcoute() {
     const ctrl = controleRef.current;
     controleRef.current = null;
     setSourceActive(null);
     setNomSonde(null);
     setStatutTexte(null);
-    if (ctrl?.arreter) {
-      await ctrl.arreter();
+    if (!ctrl?.arreter) return;
+    setPreparation(true);
+    setStatutTexte('Arrêt de la sonde...');
+    const arret = Promise.resolve(ctrl.arreter())
+      .catch(() => {})
+      .finally(() => {
+        if (arretRef.current === arret) arretRef.current = null;
+      });
+    arretRef.current = arret;
+    await arret;
+    setStatutTexte(null);
+    setPreparation(false);
+  }
+
+  // Sonde impossible à proposer : l'encart n'a de sens que si le programme
+  // Arduino précompilé existe.
+  function proposerArduino(raison) {
+    if (donneesSonde.arduinoDisponible) {
+      setConfirmationArduino(raison);
+    } else if (raison === RAISONS.FIRMWARE_ANCIEN) {
+      setErreur(
+        `Le firmware MicroPython de cette carte est plus ancien que la version ${VERSION_MIN_FIRMWARE} : le mettre à jour.`,
+      );
+    } else {
+      setErreur(
+        'MicroPython ne répond pas sur cette carte, et le programme précompilé de la sonde Arduino ne fait pas encore partie des exemples épinglés du wiki.',
+      );
     }
   }
 
@@ -337,6 +395,7 @@ function EcouteurInterne() {
     }
 
     setAideNavigateur(false);
+    await arretRef.current;
     await arreterEcoute();
     setPreparation(true);
     setStatutTexte('Ouverture du scan Bluetooth du navigateur...');
@@ -345,6 +404,10 @@ function EcouteurInterne() {
       const ctrl = await demarrerEcouteNavigateur({
         surTrame: recevoirTrame,
       });
+      if (!monteRef.current) {
+        await ctrl.arreter?.();
+        return;
+      }
       controleRef.current = ctrl;
       setSourceActive('navigateur');
       setStatutTexte('Écoute active par le navigateur (Web Bluetooth expérimental).');
@@ -380,7 +443,13 @@ function EcouteurInterne() {
       return;
     }
 
+    await arretRef.current;
     await arreterEcoute();
+    if (peutReprendreArduino(carte.etat, derniereSondeRef.current)) {
+      await lancerSondeArduino({ reprise: true });
+      return;
+    }
+    derniereSondeRef.current = 'usb-mpy';
     setPreparation(true);
     setStatutTexte('Connexion à la carte sonde MicroPython...');
     try {
@@ -397,7 +466,7 @@ function EcouteurInterne() {
         },
         surFirmwareAncien: () => {
           // sonde.mjs arrête déjà la sonde MicroPython ; l'encart propose la suite.
-          setConfirmationArduino(RAISONS.FIRMWARE_ANCIEN);
+          proposerArduino(RAISONS.FIRMWARE_ANCIEN);
           setSourceActive(null);
           setNomSonde(null);
           setStatutTexte(null);
@@ -420,12 +489,16 @@ function EcouteurInterne() {
           setSourceActive((actuel) => (actuel === 'usb-mpy' ? null : actuel));
         },
       });
+      if (!monteRef.current) {
+        await ctrl.arreter();
+        return;
+      }
       controleRef.current = ctrl;
       setSourceActive('usb-mpy');
       setStatutTexte('Sonde MicroPython lancée en mémoire, en attente des trames...');
     } catch (err) {
       const suite = issueEchecMicroPython(err);
-      if (suite.issue === 'proposer-arduino') setConfirmationArduino(suite.raison);
+      if (suite.issue === 'proposer-arduino') proposerArduino(suite.raison);
       else setErreur(suite.message);
       setStatutTexte(null);
     } finally {
@@ -433,13 +506,13 @@ function EcouteurInterne() {
     }
   }
 
-  async function lancerSondeArduino() {
+  async function lancerSondeArduino({ reprise = false } = {}) {
     setErreur(null);
     setConfirmationArduino(null);
     setAlerteSansRadio(false);
     setAideNavigateur(false);
 
-    if (!donneesSonde.arduinoDisponible) {
+    if (!reprise && !donneesSonde.arduinoDisponible) {
       setErreur(
         'Le programme précompilé de la sonde Arduino ne fait pas encore partie des exemples épinglés du wiki.',
       );
@@ -456,16 +529,28 @@ function EcouteurInterne() {
       return;
     }
 
+    await arretRef.current;
     await arreterEcoute();
+    derniereSondeRef.current = 'usb-arduino';
     setPreparation(true);
-    setStatutTexte('Installation de la sonde Arduino sur la carte USB...');
+    setStatutTexte(
+      reprise
+        ? 'Reprise de la sonde Arduino déjà installée...'
+        : 'Installation de la sonde Arduino sur la carte USB...',
+    );
     try {
       if (debutEcouteRef.current === null) debutEcouteRef.current = Date.now();
-      const ctrl = await demarrerSondeArduino({
+      const lancer = reprise
+        ? (options) => reprendreSondeArduino(options)
+        : (options) =>
+            demarrerSondeArduino({
+              ...options,
+              urlDapjs,
+              urlBin: urlBinSonde,
+              telecharger: telechargerExemple,
+            });
+      const ctrl = await lancer({
         carte,
-        urlDapjs,
-        urlBin: urlBinSonde,
-        telecharger: telechargerExemple,
         surTrame: recevoirTrame,
         surPrete: (nom) => {
           setNomSonde(nom);
@@ -482,9 +567,13 @@ function EcouteurInterne() {
           setSourceActive((actuel) => (actuel === 'usb-arduino' ? null : actuel));
         },
       });
+      if (!monteRef.current) {
+        await ctrl.arreter();
+        return;
+      }
       controleRef.current = ctrl;
       setSourceActive('usb-arduino');
-      setStatutTexte('Sonde Arduino installée, en attente des trames...');
+      setStatutTexte('Sonde Arduino prête, en attente des trames...');
     } catch (err) {
       setErreur(err?.message || "Impossible d'installer la sonde Arduino.");
       setStatutTexte(null);
@@ -502,11 +591,16 @@ function EcouteurInterne() {
   // installé et l'écouteur revient à l'état prêt.
   function repondreConfirmation(reponse) {
     setConfirmationArduino(null);
-    if (suiteConfirmation(reponse) === 'installer-arduino') void lancerSondeArduino();
+    if (suiteConfirmation(reponse) === 'installer-arduino') {
+      void lancerSondeArduino();
+    } else {
+      boutonEcouterRef.current?.focus({ preventScroll: true });
+    }
   }
 
   function dansMenu(action) {
     setMenuOuvert(false);
+    boutonPlusRef.current?.focus();
     action();
   }
 
@@ -640,7 +734,15 @@ function EcouteurInterne() {
               Quitter le grand écran
             </button>
           )}
-          <div className={styles.menuPlus}>
+          <div
+            className={styles.menuPlus}
+            onBlur={(e) => {
+              // Sortie du menu par Tab : relatedTarget est le nouvel élément focalisé.
+              if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) {
+                setMenuOuvert(false);
+              }
+            }}
+          >
             <button
               ref={boutonPlusRef}
               type="button"

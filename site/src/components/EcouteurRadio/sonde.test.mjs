@@ -11,6 +11,7 @@ import {
   creerLecteurLignesSonde,
   demarrerSondeArduino,
   demarrerSondeMicroPython,
+  reprendreSondeArduino,
   verifierCarteDisponible,
 } from './sonde.mjs';
 
@@ -160,5 +161,112 @@ describe('sonde MicroPython et Arduino simulées', () => {
       demarrerSondeMicroPython({ carte, creerRepl, code: 'print(1)', urlDapjs: '/dap.js' }),
       (err) => err instanceof ErreurSansMicroPython && err instanceof Error,
     );
+  });
+
+  it('relance interrompre() pendant la fenêtre avant de conclure', async () => {
+    let appels = 0;
+    const carte = { etat: { connectee: true, occupee: false, erreur: null } };
+    const creerRepl = () => ({
+      async interrompre() {
+        appels += 1;
+        return appels >= 3;
+      },
+      executer: () => new Promise(() => {}),
+      async arreter() {},
+    });
+    await demarrerSondeMicroPython({
+      carte,
+      creerRepl,
+      code: 'print(1)',
+      urlDapjs: '/dap.js',
+      fenetreInvite: 5000,
+      delaiRelance: 1,
+    });
+    assert.equal(appels, 3);
+  });
+
+  it('conclut « sans MicroPython » seulement la fenêtre écoulée', async () => {
+    let appels = 0;
+    const carte = { etat: { connectee: true, occupee: false, erreur: null } };
+    const creerRepl = () => ({
+      async interrompre() {
+        appels += 1;
+        return false;
+      },
+    });
+    await assert.rejects(
+      demarrerSondeMicroPython({
+        carte,
+        creerRepl,
+        code: 'print(1)',
+        urlDapjs: '/dap.js',
+        fenetreInvite: 30,
+        delaiRelance: 5,
+      }),
+      ErreurSansMicroPython,
+    );
+    assert.ok(appels >= 2);
+  });
+
+  it('lève une erreur ordinaire si la carte est débranchée pendant l’attente', async () => {
+    const carte = { etat: { connectee: true, occupee: false, erreur: null } };
+    const creerRepl = () => ({
+      async interrompre() {
+        carte.etat.connectee = false;
+        return false;
+      },
+    });
+    await assert.rejects(
+      demarrerSondeMicroPython({
+        carte,
+        creerRepl,
+        code: 'print(1)',
+        urlDapjs: '/dap.js',
+        fenetreInvite: 5000,
+        delaiRelance: 1,
+      }),
+      (err) => err instanceof Error && !(err instanceof ErreurSansMicroPython),
+    );
+  });
+});
+
+describe('reprise de la sonde Arduino déjà installée', () => {
+  it('redémarre la carte et lit ECOUTEUR READY sans téléverser', async () => {
+    let ecouteur = null;
+    let redemarree = false;
+    let televerse = false;
+    const carte = {
+      etat: { connectee: true, occupee: false, erreur: null, programmeActif: ID_ECOUTEUR },
+      ecouterSerie(fn) {
+        ecouteur = fn;
+        return () => {
+          ecouteur = null;
+        };
+      },
+      async redemarrer() {
+        redemarree = true;
+      },
+      async televerser() {
+        televerse = true;
+      },
+    };
+    let nom = null;
+    const trames = [];
+    const controle = await reprendreSondeArduino({
+      carte,
+      surPrete: (n) => {
+        nom = n;
+      },
+      surTrame: (octets, rssi) => trames.push({ hex: octetsVersHex(octets), rssi }),
+    });
+    assert.equal(redemarree, true);
+    assert.equal(televerse, false);
+    ecouteur(
+      new TextEncoder().encode('ECOUTEUR READY STeaMi-1234\r\nF 0300AE4C0701006869 -51\r\n'),
+    );
+    assert.equal(nom, 'STeaMi-1234');
+    assert.equal(trames.length, 1);
+    controle.arreter();
+    assert.equal(ecouteur, null);
   });
 });

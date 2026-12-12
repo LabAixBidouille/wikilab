@@ -77,11 +77,20 @@ export function verifierCarteDisponible({
   return null;
 }
 
+// Une carte qui démarre ou dont le programme avale Ctrl-C ne répond pas au
+// premier essai : Ctrl-C est renvoyé pendant cette fenêtre avant de conclure
+// que MicroPython est absent.
+const FENETRE_INVITE_MS = 6000;
+const DELAI_RELANCE_MS = 500;
+const dormir = (ms) => new Promise((resoudre) => setTimeout(resoudre, ms));
+
 /**
  * Démarre la sonde MicroPython en RAM par le REPL brut de `carte.mjs` (rien
  * n'est écrit en flash). Retourne `{ arreter }`.
  */
 export async function demarrerSondeMicroPython({
+  fenetreInvite = FENETRE_INVITE_MS,
+  delaiRelance = DELAI_RELANCE_MS,
   carte,
   creerRepl,
   code,
@@ -126,9 +135,16 @@ export async function demarrerSondeMicroPython({
     },
   });
 
-  const ok = await repl.interrompre();
-  if (!ok) {
-    throw new ErreurSansMicroPython('MicroPython ne répond pas sur cette carte.');
+  const fin = Date.now() + fenetreInvite;
+  for (;;) {
+    if (await repl.interrompre()) break;
+    if (!carte.etat.connectee) {
+      throw new Error('Carte sonde déconnectée pendant la connexion.');
+    }
+    if (Date.now() >= fin) {
+      throw new ErreurSansMicroPython('MicroPython ne répond pas sur cette carte.');
+    }
+    await dormir(delaiRelance);
   }
 
   const arreter = async () => {
@@ -229,5 +245,44 @@ export async function demarrerSondeArduino({
     throw err;
   }
 
+  return { arreter };
+}
+
+/**
+ * Reprend l'écoute avec la sonde Arduino déjà installée (sans flash) : la
+ * carte est redémarrée pour que ECOUTEUR READY et le nom de la sonde
+ * reviennent sur la liaison série.
+ */
+export async function reprendreSondeArduino({ carte, surTrame, surPrete, surSansRadio, surFin }) {
+  let actif = true;
+  const lecteur = creerLecteurLignesSonde({
+    surTrame: (octets, rssi) => {
+      if (actif) surTrame?.(octets, rssi);
+    },
+    surPrete: (nom) => {
+      if (actif) surPrete?.(nom);
+    },
+    surSansRadio: () => {
+      if (!actif) return;
+      surSansRadio?.();
+      arreter();
+    },
+  });
+  const retirerEcoute = carte.ecouterSerie((octets) => {
+    if (actif) lecteur.ajouterOctets(octets);
+  });
+  const arreter = () => {
+    if (!actif) return;
+    actif = false;
+    retirerEcoute?.();
+    lecteur.vider();
+    surFin?.();
+  };
+  try {
+    await carte.redemarrer();
+  } catch (err) {
+    arreter();
+    throw err;
+  }
   return { arreter };
 }

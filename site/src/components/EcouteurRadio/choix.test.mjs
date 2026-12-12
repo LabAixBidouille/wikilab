@@ -9,11 +9,12 @@ import {
   issueEchecMicroPython,
   libellePastille,
   optionsFiltre,
+  peutReprendreArduino,
   suiteConfirmation,
   texteConfirmationArduino,
 } from './choix.mjs';
 import { VERSION_MIN_FIRMWARE } from './logique.mjs';
-import { ErreurSansMicroPython } from './sonde.mjs';
+import { ErreurSansMicroPython, ID_ECOUTEUR } from './sonde.mjs';
 
 describe('issue d’un échec de la sonde MicroPython', () => {
   it('propose la sonde Arduino quand MicroPython ne répond pas', () => {
@@ -50,6 +51,19 @@ describe('texte et boutons de l’encart de confirmation', () => {
 
   it('prévient que la sonde remplace le programme quand MicroPython manque', () => {
     assert.ok(texteConfirmationArduino(RAISONS.SANS_MICROPYTHON).includes('remplace le programme'));
+  });
+
+  it('dit dans les deux cas que MicroPython est effacé et à réinstaller', () => {
+    for (const raison of Object.values(RAISONS)) {
+      const texte = texteConfirmationArduino(raison);
+      assert.ok(texte.includes('efface MicroPython'), raison);
+      assert.ok(texte.includes('réinstaller'), raison);
+    }
+    assert.ok(
+      texteConfirmationArduino(RAISONS.SANS_MICROPYTHON).startsWith(
+        'MicroPython ne répond pas sur cette carte',
+      ),
+    );
   });
 
   it('a la forme [valeur, libellé] attendue par Encart, action en premier', () => {
@@ -94,5 +108,19 @@ describe('options du filtre par groupe', () => {
 
   it('ne duplique pas le groupe sélectionné déjà présent', () => {
     assert.deepEqual(optionsFiltre([{ groupe: 5 }, { groupe: 1 }], 5), [1, 5]);
+  });
+});
+
+describe('reprise de la sonde Arduino sans nouveau flash', () => {
+  const carteSonde = { connectee: true, programmeActif: ID_ECOUTEUR };
+  it('reprend seulement si la dernière sonde est Arduino et tourne encore sur la carte', () => {
+    assert.equal(peutReprendreArduino(carteSonde, 'usb-arduino'), true);
+    assert.equal(peutReprendreArduino(carteSonde, 'usb-mpy'), false);
+    assert.equal(peutReprendreArduino(carteSonde, null), false);
+    assert.equal(peutReprendreArduino({ ...carteSonde, connectee: false }, 'usb-arduino'), false);
+    assert.equal(
+      peutReprendreArduino({ ...carteSonde, programmeActif: 'c04-client' }, 'usb-arduino'),
+      false,
+    );
   });
 });
