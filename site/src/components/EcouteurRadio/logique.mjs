@@ -1,6 +1,7 @@
 // Logique pure du composant <EcouteurRadio> (sans DOM ni WebUSB/Web Bluetooth),
 // testable directement par `node --test`.
 
+import { etatWebUSB } from '../EssayerExemple/logique.mjs';
 import { LIBELLES_GENRE, formaterContenu, octetsVersHex } from './decodeur.mjs';
 
 export const LIMITE_MESSAGES = 5000;
@@ -25,6 +26,13 @@ export function etatWebBluetooth(nav = typeof navigator !== 'undefined' ? naviga
   if (!nav || !nav.bluetooth) return 'absent';
   if (typeof nav.bluetooth.requestLEScan === 'function') return 'disponible';
   return 'sans_scan';
+}
+
+// Le mode carte USB passe par la liaison WebUSB des boutons « Essayer sur la carte » :
+// disponible seulement si le navigateur a WebUSB et que la page n'est pas dans une iframe
+// (etatWebUSB d'EssayerExemple renvoie alors 'ok').
+export function sondeUsbDisponible(nav, estFenetrePrincipale) {
+  return etatWebUSB(nav, estFenetrePrincipale) === 'ok';
 }
 
 export function indiceCouleurGroupe(groupe) {
