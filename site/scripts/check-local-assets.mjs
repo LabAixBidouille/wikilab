@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Valide les références d'images locales vers site/static.
+// Valide les références d'images et de médias locaux vers site/static.
 //
 // Le build Docusaurus ne vérifie QUE les images markdown `![](...)` (via
 // onBrokenMarkdownImages) et les liens de routes internes (onBrokenLinks).
@@ -8,6 +8,12 @@
 // (cf. #205, #216). Ce script comble ce trou : il scanne site/src ET site/docs
 // (le script de #204 ne couvrait que site/docs, d'où la régression #216).
 //
+// Les vidéos et sons (`<video src>`, `poster=`, `<source src>`, `<audio src>`,
+// en HTML comme en JSX) sont vérifiés de la même façon (#378). Un fichier
+// présent en local mais ignoré par .gitignore fait aussi échouer le contrôle :
+// sans cela, il passe sur le poste de l'auteur et manque en production (#376,
+// où `*.webm` était ignoré).
+//
 // Il vérifie aussi que chaque image du dépôt porte l'extension de son contenu
 // (#279). Un PNG nommé `.svg` est traité comme du texte par
 // .gitattributes : git convertit le CRLF de sa signature et l'image se corrompt
@@ -15,8 +21,8 @@
 // quiconque le reprend.
 //
 // Usage : node site/scripts/check-local-assets.mjs  (ou `npm run lint:assets`)
-// Exit 1 si au moins une référence non-exceptée pointe vers un fichier absent,
-// ou si une image ne porte pas l'extension de son contenu.
+// Exit 1 si au moins une référence non-exceptée pointe vers un fichier absent
+// ou ignoré par git, ou si une image ne porte pas l'extension de son contenu.
 
 import {
   readFileSync,
@@ -30,7 +36,7 @@ import {
 } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname } from 'node:path';
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -42,15 +48,60 @@ const SCAN_DIRS = [join(REPO_ROOT, 'site', 'src'), join(REPO_ROOT, 'site', 'docs
 const KNOWN_MISSING = new Set([]);
 
 const IMG_EXT = String.raw`\.(?:png|jpe?g|svg|webp|gif|avif)`;
+const MEDIA_EXT = /\.(?:webm|mp4|m4v|ogv|mov|mp3|m4a|ogg|oga|wav|vtt)$/i;
+const IMG_EXT_FIN = new RegExp(`${IMG_EXT}$`, 'i');
 // Capture le contenu COMPLET entre délimiteurs (tolère parenthèses, espaces,
 // accents — le piège récurrent est un regex `[^)]` qui rate `… (2).png`).
 const PATTERNS = [
-  new RegExp(`src="(/img/[^"]+?${IMG_EXT})"`, 'gi'), // <img src="…"> JSX/HTML
+  // Attributs `src=` et `poster=` (img, video, source, audio), en HTML
+  // (`src="…"`, `src='…'`) comme en JSX (`src={'…'}`, `src={"…"}`).
+  /\b(?:src|poster)\s*=\s*(?:"([^"]+)"|'([^']+)'|\{\s*(?:"([^"]+)"|'([^']+)')\s*\})/gi,
   // markdown ![](…) : l'URL peut contenir des parenthèses équilibrées
   // (ex. `…image_(2).png`) — un simple `[^)]` les raterait (cf. #216).
   new RegExp(`!\\[[^\\]]*\\]\\((/img/(?:[^()\\s]|\\([^()]*\\))*?${IMG_EXT})\\)`, 'gi'),
   new RegExp(`(?:image|thumbnail|icon):\\s*'(/img/[^']+?${IMG_EXT})'`, 'gi'), // data files
 ];
+
+// Une référence d'attribut est retenue si elle vise une image sous /img/ ou
+// un média n'importe où sous site/static. Les adresses externes (https:,
+// //cdn…) et relatives ne concernent pas ce contrôle.
+function estReferenceLocale(ref) {
+  if (!ref.startsWith('/') || ref.startsWith('//')) return false;
+  const chemin = ref.split(/[?#]/)[0];
+  if (MEDIA_EXT.test(chemin)) return true;
+  return chemin.startsWith('/img/') && IMG_EXT_FIN.test(chemin);
+}
+
+// Références locales d'images et de médias d'un fichier source, dans l'ordre.
+export function referencesLocales(texte) {
+  const trouvees = [];
+  for (const re of PATTERNS) {
+    for (const m of texte.matchAll(re)) {
+      const ref = m.slice(1).find((g) => g !== undefined);
+      if (estReferenceLocale(ref)) trouvees.push({ index: m.index, ref });
+    }
+  }
+  return trouvees.sort((a, b) => a.index - b.index).map((t) => t.ref);
+}
+
+// Parmi `chemins` (absolus), ceux que git ignore. Un fichier suivi reste
+// accepté même s'il correspond à un motif (ajout forcé). Sans git, aucun.
+export function fichiersIgnores(chemins, racine = REPO_ROOT) {
+  if (chemins.length === 0) return new Set();
+  try {
+    const out = execFileSync('git', ['check-ignore', '--stdin', '-z'], {
+      cwd: racine,
+      input: chemins.join('\0') + '\0',
+      encoding: 'utf8',
+    });
+    return new Set(out.split('\0').filter(Boolean));
+  } catch (err) {
+    // Code 1 : aucun chemin ignoré. Autre erreur : git indisponible.
+    if (err.status === 1) return new Set();
+    console.log('git indisponible : fichiers ignorés non vérifiés.');
+    return new Set();
+  }
+}
 
 function walk(dir, acc = []) {
   if (!existsSync(dir)) return acc;
@@ -62,57 +113,72 @@ function walk(dir, acc = []) {
   return acc;
 }
 
-let checked = 0;
-const broken = [];
-const knownHit = new Set();
+function verifierReferences() {
+  let checked = 0;
+  const broken = [];
+  const presents = [];
+  const knownHit = new Set();
 
-for (const root of SCAN_DIRS) {
-  for (const file of walk(root)) {
-    const txt = readFileSync(file, 'utf8');
-    for (const re of PATTERNS) {
-      for (const m of txt.matchAll(re)) {
-        const ref = m[1];
+  for (const root of SCAN_DIRS) {
+    for (const file of walk(root)) {
+      const txt = readFileSync(file, 'utf8');
+      for (const ref of referencesLocales(txt)) {
         checked++;
         let decoded;
         try {
-          decoded = decodeURIComponent(ref);
+          decoded = decodeURIComponent(ref.split(/[?#]/)[0]);
         } catch {
           decoded = ref;
         }
         // Placeholders du template (<id-fiche>, <svg>…) : on ignore.
         if (decoded.includes('<')) continue;
-        // `decoded` commence par "/img/…" ; on retire le slash de tête pour
-        // joindre sous STATIC_ROOT sans ambiguïté (path.join le gère déjà,
-        // mais on est explicite).
+        const source = file.replace(REPO_ROOT + '/', '');
         const fsPath = join(STATIC_ROOT, decoded.replace(/^\//, ''));
-        if (existsSync(fsPath) && statSync(fsPath).isFile()) continue;
+        if (existsSync(fsPath) && statSync(fsPath).isFile()) {
+          presents.push({ file: source, ref, fsPath });
+          continue;
+        }
         if (KNOWN_MISSING.has(decoded)) {
           knownHit.add(decoded);
           continue;
         }
-        broken.push({ file: file.replace(REPO_ROOT + '/', ''), ref });
+        broken.push({ file: source, ref });
       }
     }
   }
-}
 
-console.log(`Références d'images vérifiées : ${checked}`);
-if (knownHit.size) {
-  console.log(`Exceptions connues tolérées : ${knownHit.size} (cf. KNOWN_MISSING)`);
-}
+  const ignores = fichiersIgnores([...new Set(presents.map((p) => p.fsPath))]);
+  const ignored = presents.filter((p) => ignores.has(p.fsPath));
 
-let failed = false;
+  console.log(`Références d'images et de médias vérifiées : ${checked}`);
+  if (knownHit.size) {
+    console.log(`Exceptions connues tolérées : ${knownHit.size} (cf. KNOWN_MISSING)`);
+  }
 
-if (broken.length === 0) {
-  console.log("✓ Aucune référence d'image cassée.");
-} else {
-  failed = true;
-  console.error(`\n✖ ${broken.length} référence(s) d'image cassée(s) :`);
-  for (const b of broken) console.error(`  ${b.file}  →  ${b.ref}`);
-  console.error(
-    '\nVérifiez le nom/chemin du fichier sous site/static, ou ajoutez une ' +
-      'exception tracée dans KNOWN_MISSING si une issue couvre déjà le cas.',
-  );
+  let failed = false;
+  if (broken.length === 0) {
+    console.log('✓ Aucune référence cassée.');
+  } else {
+    failed = true;
+    console.error(`\n✖ ${broken.length} référence(s) cassée(s) :`);
+    for (const b of broken) console.error(`  ${b.file}  →  ${b.ref}`);
+    console.error(
+      '\nVérifiez le nom/chemin du fichier sous site/static, ou ajoutez une ' +
+        'exception tracée dans KNOWN_MISSING si une issue couvre déjà le cas.',
+    );
+  }
+  if (ignored.length === 0) {
+    console.log('✓ Aucun fichier référencé ignoré par git.');
+  } else {
+    failed = true;
+    console.error(`\n✖ ${ignored.length} référence(s) vers un fichier ignoré par git :`);
+    for (const i of ignored) console.error(`  ${i.file}  →  ${i.ref}`);
+    console.error(
+      "\nLe fichier existe sur ce poste mais n'entrera pas dans le dépôt : il manquera " +
+        'en production. Ajoutez une exception dans .gitignore (`!chemin`) ou `git add -f`.',
+    );
+  }
+  return failed;
 }
 
 // --- Le contenu de chaque image correspond à son extension (#279) ---
@@ -223,43 +289,52 @@ function listFiles() {
   }
 }
 
-const mismatched = [];
-const images = listFiles().filter((f) => extOf(f) in EXPECTED);
-let verified = 0;
-for (const path of images) {
-  const ext = extOf(path);
-  // Un fichier suivi mais supprimé de la copie de travail n'a rien à vérifier.
-  try {
-    lstatSync(path);
-  } catch {
-    continue;
+function verifierSignatures() {
+  let failed = false;
+  const mismatched = [];
+  const images = listFiles().filter((f) => extOf(f) in EXPECTED);
+  let verified = 0;
+  for (const path of images) {
+    const ext = extOf(path);
+    // Un fichier suivi mais supprimé de la copie de travail n'a rien à vérifier.
+    try {
+      lstatSync(path);
+    } catch {
+      continue;
+    }
+    let found;
+    try {
+      found = sniff(path, ext) ?? 'format inconnu';
+    } catch (err) {
+      found = `illisible (${err.code ?? err.message})`;
+    }
+    verified++;
+    if (found !== EXPECTED[ext]) {
+      mismatched.push({ file: path.replace(REPO_ROOT + '/', ''), ext, found });
+    }
   }
-  let found;
-  try {
-    found = sniff(path, ext) ?? 'format inconnu';
-  } catch (err) {
-    found = `illisible (${err.code ?? err.message})`;
+
+  console.log(`Images dont la signature est vérifiée : ${verified}`);
+  if (mismatched.length === 0) {
+    console.log("✓ Chaque image porte l'extension de son contenu.");
+  } else {
+    failed = true;
+    console.error(
+      `\n✖ ${mismatched.length} image(s) dont le contenu ne correspond pas à l'extension :`,
+    );
+    for (const m of mismatched)
+      console.error(`  ${m.file}  →  contenu ${m.found}, extension .${m.ext}`);
+    console.error(
+      '\nRenommez le fichier selon son contenu et mettez à jour ses références. Un faux .svg ' +
+        'est corrompu par la conversion de fin de ligne que .gitattributes impose au texte.',
+    );
   }
-  verified++;
-  if (found !== EXPECTED[ext]) {
-    mismatched.push({ file: path.replace(REPO_ROOT + '/', ''), ext, found });
-  }
+
+  return failed;
 }
 
-console.log(`Images dont la signature est vérifiée : ${verified}`);
-if (mismatched.length === 0) {
-  console.log("✓ Chaque image porte l'extension de son contenu.");
-} else {
-  failed = true;
-  console.error(
-    `\n✖ ${mismatched.length} image(s) dont le contenu ne correspond pas à l'extension :`,
-  );
-  for (const m of mismatched)
-    console.error(`  ${m.file}  →  contenu ${m.found}, extension .${m.ext}`);
-  console.error(
-    '\nRenommez le fichier selon son contenu et mettez à jour ses références. Un faux .svg ' +
-      'est corrompu par la conversion de fin de ligne que .gitattributes impose au texte.',
-  );
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const refsKo = verifierReferences();
+  const sigKo = verifierSignatures();
+  process.exit(refsKo || sigKo ? 1 : 0);
 }
-
-process.exit(failed ? 1 : 0);

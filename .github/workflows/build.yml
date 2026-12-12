@@ -47,7 +47,7 @@ jobs:
       - name: Lint crosslinks Let's STEAM <-> I-NOVMICRO
         run: npm run lint:crosslinks
 
-      - name: Check local image assets (<img src> non couvert par le build)
+      - name: Check local image and media assets (<img>, <video>, <audio> non couverts par le build)
         run: npm run lint:assets
 
   build:
