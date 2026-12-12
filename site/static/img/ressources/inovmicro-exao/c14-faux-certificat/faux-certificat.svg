@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>Mallory envoie son certificat SRV avant le vrai serveur, et le client garde le premier certificat reçu</title>
+  <defs>
+    <g id="carte">
+      <rect width="48" height="58" rx="8" fill="#1f4e79"/>
+      <circle cx="24" cy="24" r="15" fill="#e8f1fb"/>
+      <circle cx="13" cy="48" r="3.5" fill="#f2c94c"/>
+      <circle cx="35" cy="48" r="3.5" fill="#f2c94c"/>
+    </g>
+    <marker id="fleche-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="fleche-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c92a2a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="328" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- Trois cartes -->
+  <use href="#carte" x="86" y="18"/>
+  <text x="110" y="96" text-anchor="middle" font-weight="bold">Alice, le client</text>
+  <rect x="368" y="12" width="64" height="70" rx="11" fill="#fff5f5" stroke="#c92a2a" stroke-width="2.5"/>
+  <use href="#carte" x="376" y="18"/>
+  <text x="400" y="102" text-anchor="middle" font-weight="bold" fill="#c92a2a">Mallory</text>
+  <use href="#carte" x="666" y="18"/>
+  <text x="690" y="96" text-anchor="middle" font-weight="bold">Bob, le vrai serveur</text>
+
+  <!-- Mallory envoie son certificat dix fois -->
+  <text x="258" y="130" text-anchor="middle" font-size="12" fill="#c92a2a">dix fois de suite, au démarrage</text>
+  <line x1="396" y1="152" x2="116" y2="152" stroke="#c92a2a" stroke-width="2.5" marker-end="url(#fleche-r)"/>
+  <rect x="128" y="138" width="260" height="28" rx="14" fill="#fff5f5" stroke="#c92a2a"/>
+  <text x="258" y="157" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="13">SCERTIFICAT = SRV;28199 65537</text>
+
+  <!-- Bob envoie le sien, trop tard -->
+  <text x="545" y="190" text-anchor="middle" font-size="12" fill="#57606a">le certificat du vrai serveur arrive après</text>
+  <line x1="684" y1="212" x2="116" y2="212" stroke="#1a7f37" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#fleche-v)"/>
+  <rect x="415" y="198" width="260" height="28" rx="14" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="545" y="217" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="13">SCERTIFICAT = SRV;20413 65537</text>
+
+  <!-- Ce que garde chaque carte -->
+  <rect x="16" y="250" width="200" height="66" rx="10" fill="#fff5f5" stroke="#c92a2a"/>
+  <text x="116" y="270" text-anchor="middle" font-size="13">garde le premier certificat</text>
+  <text x="116" y="288" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="12">SRV;28199 65537</text>
+  <text x="116" y="306" text-anchor="middle" font-size="13" font-weight="bold" fill="#c92a2a">la clé de Mallory</text>
+  <rect x="300" y="250" width="200" height="66" rx="10" fill="#fff5f5" stroke="#c92a2a"/>
+  <text x="400" y="270" text-anchor="middle" font-size="13" font-weight="bold" fill="#c92a2a">sa propre paire de clés</text>
+  <text x="400" y="288" text-anchor="middle" font-size="13">publique (28199, 65537)</text>
+  <text x="400" y="306" text-anchor="middle" font-size="13">privée (28199, 11249)</text>
+  <rect x="584" y="250" width="200" height="66" rx="10" fill="#f6f8fa" stroke="#57606a"/>
+  <text x="684" y="270" text-anchor="middle" font-size="13">son certificat est ignoré</text>
+  <text x="684" y="288" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="12">SRV;20413 65537</text>
+  <text x="684" y="306" text-anchor="middle" font-size="13" fill="#57606a">le client en a déjà un</text>
+</svg>
