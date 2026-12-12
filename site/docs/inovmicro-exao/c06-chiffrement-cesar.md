@@ -53,6 +53,11 @@ Jules César, dit-on, protégeait ses ordres militaires en remplaçant chaque le
 
 Cette fiche protège l'échange entre le client et le serveur avec le **chiffre de César**. Avant d'être envoyé, chaque message est chiffré par un décalage de lettres ; à l'arrivée, le destinataire le déchiffre. Le client affiche toujours le bon solde, alors que la carte qui écoute ne voit plus que du texte incompréhensible.
 
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c06-chiffrement-cesar/echange-chiffre.svg" alt="Le client et le serveur connaissent la même clé, un décalage de 3. Le client envoie ghpdqgh_vrogh = defghi, le serveur répond uhsrqvh_vrogh = fhqw ylqjw flqt. Le client déchiffre la réponse et affiche cent vingt cinq. La carte qui écoute, dans le même groupe, capte les deux messages chiffrés : sans la clé, elle n'y comprend rien et n'affiche rien." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le même échange qu'à la fiche précédente, chiffré : seule la carte qui connaît la clé lit le solde.</figcaption>
+</figure>
+
 :::info[Composants intégrés, rien à câbler]
 L'écran, les boutons et la radio sont déjà sur la STeaMi. Aucun montage à faire : on programme directement.
 :::
@@ -89,6 +94,11 @@ Avec un décalage de 3, chaque lettre avance de trois places :
 | ------- | -------- | ------------- |
 | `bonjour` | 3 | `erqmrxu` |
 | `attaque` | 3 | `dwwdtxh` |
+
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c06-chiffrement-cesar/bande-cesar.svg" alt="Deux alphabets l'un au-dessus de l'autre. En haut l'alphabet clair, de a à z ; en bas le même décalé de 3, de d à c. Une flèche relie chaque lettre à celle qui la remplace. Les lettres de bonjour sont mises en avant : b devient e, o devient r, n devient q, j devient m, u devient x, r devient u. Les lettres x, y et z reviennent au début et deviennent a, b et c." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le décalage de 3 : chaque lettre descend vers celle qui la remplace ; pour déchiffrer, on remonte.</figcaption>
+</figure>
 
 Pour déchiffrer, on recule du même nombre de places. Le décalage est la **clé** : sans le connaître, un texte comme `erqmrxu` ne dit rien. C'est un chiffrement **symétrique** : la même clé sert des deux côtés, donc le client et le serveur doivent connaître le même décalage.
 
