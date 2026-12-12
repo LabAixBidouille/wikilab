@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>Attaque par dictionnaire : la carte attaquante envoie les mots de la liste un par un, le coffre-fort s'ouvre au huitième</title>
+  <defs>
+    <g id="carte">
+      <rect width="48" height="58" rx="8" fill="#1f4e79"/>
+      <circle cx="24" cy="24" r="15" fill="#e8f1fb"/>
+      <circle cx="13" cy="48" r="3.5" fill="#f2c94c"/>
+      <circle cx="35" cy="48" r="3.5" fill="#f2c94c"/>
+    </g>
+    <marker id="fleche-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e8590c"/>
+    </marker>
+    <marker id="fleche-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="418" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- Attaquante et coffre-fort -->
+  <rect x="16" y="14" width="64" height="72" rx="11" fill="#fff5f5" stroke="#c92a2a" stroke-width="2.5"/>
+  <use href="#carte" x="24" y="20"/>
+  <text x="92" y="44" font-weight="bold" fill="#c92a2a">Attaquante</text>
+  <text x="92" y="62" font-size="13" fill="#57606a">envoie la liste</text>
+  <use href="#carte" x="666" y="18"/>
+  <text x="690" y="96" text-anchor="middle" font-weight="bold">Coffre-fort</text>
+  <text x="690" y="113" text-anchor="middle" font-size="13" fill="#57606a">mot de passe : password</text>
+
+  <!-- La boucle -->
+  <rect x="16" y="134" width="218" height="116" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="28" y="158" font-weight="bold" font-size="14">Pour chaque mot de la liste</text>
+  <text x="28" y="182" font-size="14">1. envoyer le mot par radio</text>
+  <text x="28" y="204" font-size="14">2. attendre 50 ms</text>
+  <text x="28" y="226" font-size="14">3. passer au mot suivant</text>
+  <text x="262" y="150" text-anchor="end" font-size="13" fill="#57606a">1</text>
+  <text x="276" y="150" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">123456</text>
+  <line x1="420" y1="145" x2="640" y2="145" stroke="#e8590c" stroke-width="2" marker-end="url(#fleche-o)"/>
+  <text x="660" y="150" font-size="14" fill="#c92a2a">fermé</text>
+  <text x="262" y="180" text-anchor="end" font-size="13" fill="#57606a">2</text>
+  <text x="276" y="180" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">123456789</text>
+  <line x1="420" y1="175" x2="640" y2="175" stroke="#e8590c" stroke-width="2" marker-end="url(#fleche-o)"/>
+  <text x="660" y="180" font-size="14" fill="#c92a2a">fermé</text>
+  <text x="262" y="210" text-anchor="end" font-size="13" fill="#57606a">3</text>
+  <text x="276" y="210" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">12345</text>
+  <line x1="420" y1="205" x2="640" y2="205" stroke="#e8590c" stroke-width="2" marker-end="url(#fleche-o)"/>
+  <text x="660" y="210" font-size="14" fill="#c92a2a">fermé</text>
+  <text x="262" y="240" text-anchor="end" font-size="13" fill="#57606a">4</text>
+  <text x="276" y="240" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">000000</text>
+  <line x1="420" y1="235" x2="640" y2="235" stroke="#e8590c" stroke-width="2" marker-end="url(#fleche-o)"/>
+  <text x="660" y="240" font-size="14" fill="#c92a2a">fermé</text>
+  <text x="262" y="270" text-anchor="end" font-size="13" fill="#57606a">5</text>
+  <text x="276" y="270" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">azerty</text>
+  <line x1="420" y1="265" x2="640" y2="265" stroke="#e8590c" stroke-width="2" marker-end="url(#fleche-o)"/>
+  <text x="660" y="270" font-size="14" fill="#c92a2a">fermé</text>
+  <text x="262" y="300" text-anchor="end" font-size="13" fill="#57606a">6</text>
+  <text x="276" y="300" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">qwerty</text>
+  <line x1="420" y1="295" x2="640" y2="295" stroke="#e8590c" stroke-width="2" marker-end="url(#fleche-o)"/>
+  <text x="660" y="300" font-size="14" fill="#c92a2a">fermé</text>
+  <text x="262" y="330" text-anchor="end" font-size="13" fill="#57606a">7</text>
+  <text x="276" y="330" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">motdepasse</text>
+  <line x1="420" y1="325" x2="640" y2="325" stroke="#e8590c" stroke-width="2" marker-end="url(#fleche-o)"/>
+  <text x="660" y="330" font-size="14" fill="#c92a2a">fermé</text>
+  <rect x="244" y="341" width="540" height="28" rx="8" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="262" y="360" text-anchor="end" font-size="13" fill="#57606a">8</text>
+  <text x="276" y="360" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="bold">password</text>
+  <line x1="420" y1="355" x2="640" y2="355" stroke="#1a7f37" stroke-width="2" marker-end="url(#fleche-v)"/>
+  <text x="660" y="360" font-size="14" font-weight="bold" fill="#1a7f37">ouvert</text>
+
+  <!-- Suite -->
+  <text x="244" y="404" font-size="14" fill="#57606a">Les 42 mots suivants sont envoyés aussi : le verrou ne se referme pas seul.</text>
+</svg>
