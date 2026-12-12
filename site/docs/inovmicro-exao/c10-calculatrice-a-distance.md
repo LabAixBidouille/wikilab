@@ -206,16 +206,10 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 3. Démarrer le serveur en premier. Le client envoie son calcul dès son démarrage ; s'il part avant que le serveur écoute, appuyer sur le bouton A du client.
 4. Patienter : l'envoi et la réponse prennent quelques secondes. Le résultat `27` défile sur l'écran du client.
 
-<div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
-    <video src="/img/ressources/inovmicro-exao/c10-calculatrice-a-distance/client-reponse.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran du client sur la V1c : le titre Client, l'icône d'envoi du calcul, puis le résultat 27 qui traverse l'écran." style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Le client envoie son calcul, puis le résultat, 27, défile.</figcaption>
-  </figure>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
-    <img src="/img/ressources/inovmicro-exao/c10-calculatrice-a-distance/serveur-demarrage.png" alt="Écran rond du serveur au démarrage : le titre Serveur en haut, le nom radio de la carte en bas, le centre vide" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Le serveur au démarrage.</figcaption>
-  </figure>
-</div>
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '640px'}}>
+  <video src="/img/ressources/inovmicro-exao/c10-calculatrice-a-distance/deux-cartes.webm" autoPlay loop muted playsInline aria-label="Vidéo de deux V1c côte à côte, le client et le serveur. Le serveur reçoit le calcul, montre son icône radio en renvoyant le résultat, et le client fait défiler 27." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le serveur exécute le calcul reçu, le client affiche le résultat, 27.</figcaption>
+</figure>
 
 :::info[Changer le calcul]
 Dans le programme du client, remplacer `3*(2+7)` par `5+4` (le client affiche 9) ou par un calcul de votre choix, puis renvoyer le programme sur la carte. Le serveur calcule ce qu'on lui envoie, quel qu'il soit.
