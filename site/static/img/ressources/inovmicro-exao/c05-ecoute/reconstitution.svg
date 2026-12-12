@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>La carte qui écoute assemble l'identifiant de la demande et le solde de la réponse</title>
+  <defs>
+    <marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+    <clipPath id="ecran"><circle cx="710" cy="242" r="44"/></clipPath>
+  </defs>
+  <rect x="1" y="1" width="798" height="338" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <text x="165" y="30" text-anchor="middle" font-weight="bold" fill="#57606a">message capté</text>
+  <text x="485" y="30" text-anchor="middle" font-weight="bold" fill="#57606a">variable</text>
+
+  <!-- Demande -->
+  <rect x="16" y="46" width="300" height="34" rx="17" fill="#fff3e0" stroke="#e8590c"/>
+  <text x="165" y="68" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">demande_solde = abcdef</text>
+  <text x="165" y="99" text-anchor="middle" font-size="12" fill="#57606a">console : demande_solde : abcdef</text>
+  <rect x="370" y="46" width="230" height="34" rx="8" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="485" y="68" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">identifiant = abcdef</text>
+
+  <!-- Réponse -->
+  <rect x="16" y="122" width="300" height="34" rx="17" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="165" y="144" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">reponse_solde = cent vingt cinq</text>
+  <text x="165" y="175" text-anchor="middle" font-size="12" fill="#57606a">console : reponse_solde : cent vingt cinq</text>
+  <rect x="370" y="122" width="230" height="34" rx="8" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="485" y="144" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">solde = cent vingt cinq</text>
+
+  <g stroke="#57606a" stroke-width="2" fill="none">
+    <line x1="316" y1="63" x2="366" y2="63" marker-end="url(#fleche)"/>
+    <line x1="316" y1="139" x2="366" y2="139" marker-end="url(#fleche)"/>
+    <polyline points="600,63 628,63 628,196 485,196 485,218" marker-end="url(#fleche)"/>
+    <line x1="600" y1="139" x2="628" y2="139"/>
+    <line x1="600" y1="242" x2="660" y2="242" marker-end="url(#fleche)"/>
+  </g>
+
+  <!-- Texte composé -->
+  <text x="355" y="238" text-anchor="end" font-size="14" fill="#57606a">à la réponse,</text>
+  <text x="355" y="256" text-anchor="end" font-size="14" fill="#57606a">elle compose</text>
+  <rect x="370" y="222" width="230" height="40" rx="8" fill="#fff5f5" stroke="#c92a2a" stroke-width="2"/>
+  <text x="485" y="247" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="bold" fill="#c92a2a">abcdef : cent vingt cinq</text>
+
+  <!-- Écran de la carte -->
+  <circle cx="710" cy="242" r="48" fill="#1f4e79"/>
+  <circle cx="710" cy="242" r="44" fill="#000000"/>
+  <g clip-path="url(#ecran)">
+    <text x="670" y="247" font-size="14" fill="#ffffff">def : cent vin</text>
+  </g>
+  <text x="710" y="314" text-anchor="middle" font-size="13" fill="#57606a">défile sur l'écran,</text>
+  <text x="710" y="330" text-anchor="middle" font-size="13" fill="#57606a">et dans la console</text>
+</svg>

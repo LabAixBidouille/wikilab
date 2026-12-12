@@ -53,6 +53,11 @@ La radio fonctionne ainsi : un message part dans l'air et toute carte du même g
 
 On parle d'**écoute passive** : celui qui écoute ne modifie rien et ne laisse aucune trace dans l'échange. Les cartes qui discutent n'ont aucun moyen de savoir qu'une autre écoute.
 
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c05-ecoute/ecoute-passive.svg" alt="Le client envoie au serveur demande_solde = abcdef, le serveur répond reponse_solde = cent vingt cinq. Une troisième carte, la carte malveillante, est dans le même groupe : des flèches en pointillés montrent qu'elle capte les deux messages. Elle n'envoie rien et ne laisse aucune trace." style={{width: '100%', height: 'auto'}} />
+  <figcaption>L'écoute passive : la carte malveillante reçoit tout l'échange sans y prendre part.</figcaption>
+</figure>
+
 :::info[Composants intégrés, rien à câbler]
 L'écran et la radio sont déjà sur la STeaMi. Aucun montage à faire : on programme directement.
 :::
@@ -83,6 +88,11 @@ La carte qui écoute n'envoie rien. Elle fait deux choses.
 
 1. **Afficher tout ce qu'elle entend.** Pour chaque message reçu, elle écrit dans la console le nom puis la valeur, sous la forme `nom : valeur`. Avec les cartes de la fiche précédente, un échange donne ainsi deux lignes : la demande (`demande_solde : abcdef`) et la réponse (`reponse_solde : cent vingt cinq`).
 2. **Rassembler l'essentiel.** Elle retient l'identifiant de la dernière demande. Quand la réponse arrive, elle compose un texte `identifiant : solde`, l'écrit dans la console et le fait défiler sur son écran. Elle sait donc qui a interrogé la banque et combien il y a sur son compte.
+
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c05-ecoute/reconstitution.svg" alt="La carte qui écoute capte demande_solde = abcdef et écrit demande_solde : abcdef dans la console, puis range abcdef dans la variable identifiant. Elle capte ensuite reponse_solde = cent vingt cinq, l'écrit dans la console et range cent vingt cinq dans la variable solde. À la réponse, elle compose abcdef : cent vingt cinq, qui défile sur son écran et s'écrit dans la console." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Deux messages en clair suffisent : l'identifiant vient de la demande, le solde de la réponse.</figcaption>
+</figure>
 
 ### Les blocs nouveaux
 

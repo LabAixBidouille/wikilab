@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 345" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>Écoute passive : une troisième carte du même groupe capte la requête et la réponse</title>
+  <defs>
+    <g id="carte">
+      <rect width="48" height="58" rx="8" fill="#1f4e79"/>
+      <circle cx="24" cy="24" r="15" fill="#e8f1fb"/>
+      <circle cx="13" cy="48" r="3.5" fill="#f2c94c"/>
+      <circle cx="35" cy="48" r="3.5" fill="#f2c94c"/>
+    </g>
+    <marker id="fleche-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e8590c"/>
+    </marker>
+    <marker id="fleche-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="fleche-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c92a2a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="343" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- Client et serveur -->
+  <use href="#carte" x="86" y="18"/>
+  <text x="110" y="96" text-anchor="middle" font-weight="bold">Client</text>
+  <use href="#carte" x="666" y="18"/>
+  <text x="690" y="96" text-anchor="middle" font-weight="bold">Serveur</text>
+
+  <!-- Requête -->
+  <line x1="116" y1="130" x2="684" y2="130" stroke="#e8590c" stroke-width="2.5" marker-end="url(#fleche-o)"/>
+  <rect x="190" y="116" width="220" height="28" rx="14" fill="#fff3e0" stroke="#e8590c"/>
+  <text x="300" y="135" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">demande_solde = abcdef</text>
+
+  <!-- Réponse -->
+  <line x1="684" y1="180" x2="116" y2="180" stroke="#1a7f37" stroke-width="2.5" marker-end="url(#fleche-v)"/>
+  <rect x="370" y="166" width="300" height="28" rx="14" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="520" y="185" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">reponse_solde = cent vingt cinq</text>
+
+  <!-- Ce que capte la carte malveillante -->
+  <g stroke="#c92a2a" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#fleche-r)">
+    <line x1="160" y1="134" x2="380" y2="258"/>
+    <line x1="330" y1="184" x2="398" y2="256"/>
+  </g>
+
+  <!-- Carte malveillante -->
+  <rect x="370" y="258" width="60" height="70" rx="11" fill="#fff5f5" stroke="#c92a2a" stroke-width="2.5"/>
+  <use href="#carte" x="376" y="264"/>
+  <text x="446" y="280" font-weight="bold" fill="#c92a2a">Carte malveillante, même groupe</text>
+  <text x="446" y="300" font-size="14">capte les deux messages</text>
+  <text x="446" y="318" font-size="14" fill="#57606a">n'envoie rien, ne laisse aucune trace</text>
+</svg>
