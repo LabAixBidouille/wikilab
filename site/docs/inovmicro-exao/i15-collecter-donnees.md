@@ -122,7 +122,7 @@ if fichier.set_name('MESURES', 'CSV'):
 - `fichier.clear()` vide le fichier (moins d'une seconde pour un petit fichier, jusqu'à 20 secondes pour un fichier très volumineux).
 
 :::info[Et la mémoire interne de la carte ?]
-En MicroPython, l'instruction `with open('mesures.csv', 'a') as f: f.write('...\n')` écrit dans la mémoire interne de la carte (240 Ko). Il faut alors un logiciel comme Thonny pour récupérer le fichier, et celui-ci est effacé quand on installe un nouveau logiciel sur la carte. Le disque USB évite d'avoir besoin d'un logiciel dédié ; par précaution, copiez toujours vos mesures sur votre ordinateur avant d'installer un nouveau logiciel sur la carte.
+En MicroPython, l'instruction `with open('mesures.csv', 'a') as f: f.write('...\n')` écrit dans la mémoire interne de la carte (240 Ko). Il faut alors un logiciel comme Thonny pour récupérer le fichier, et celui-ci est effacé quand on installe un nouveau logiciel sur la carte. Le fichier du disque USB, lui, se lit sans logiciel dédié et reste en place quand on installe un nouveau logiciel. Copiez tout de même vos mesures sur l'ordinateur à la fin de chaque expérience : un appui sur **B** au démarrage suffit à les effacer.
 :::
 
 ### Mesurer le temps écoulé
@@ -190,7 +190,10 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 </TabItem>
 </Tabs>
 
-{/* RENDU_ECRAN */}
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '280px'}}>
+  <img src="/img/ressources/inovmicro-exao/i15-collecter-donnees/i15-mesure.png" alt="Écran rond de la STeaMi V1c : le titre Mesure 1, 25.6 °C au centre, puis 1002.8 hPa et 23.4 % en bas" style={{width: '100%', height: 'auto'}} />
+  <figcaption>Ce qu'affiche une STeaMi V1c après la première mesure.</figcaption>
+</figure>
 
 ### Fonctionnement du programme
 

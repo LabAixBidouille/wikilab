@@ -188,7 +188,20 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 </TabItem>
 </Tabs>
 
-{/* RENDU_ECRAN */}
+<div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem 0'}}>
+  <figure style={{textAlign: 'center', margin: 0, flex: '1 1 200px', maxWidth: '260px'}}>
+    <img src="/img/ressources/inovmicro-exao/i14-minuteur-electronique/i14-menu.png" alt="Écran rond de la STeaMi V1c : le titre Minuteur, l'invitation Choisir au centre, puis A : 3 min, B : 6 min et MENU : 9 min" style={{width: '100%', height: 'auto'}} />
+    <figcaption>Le menu, au démarrage.</figcaption>
+  </figure>
+  <figure style={{textAlign: 'center', margin: 0, flex: '1 1 200px', maxWidth: '260px'}}>
+    <img src="/img/ressources/inovmicro-exao/i14-minuteur-electronique/i14-decompte.png" alt="Écran rond de la STeaMi V1c : le titre Minuteur, Temps restant 02:59 au centre et une barre presque pleine en dessous" style={{width: '100%', height: 'auto'}} />
+    <figcaption>Le décompte, une seconde après l'appui sur A.</figcaption>
+  </figure>
+  <figure style={{textAlign: 'center', margin: 0, flex: '1 1 200px', maxWidth: '260px'}}>
+    <img src="/img/ressources/inovmicro-exao/i14-minuteur-electronique/i14-temps-ecoule.png" alt="Écran rond de la STeaMi V1c : le titre Minuteur, 00:00 au centre et Temps écoulé ! en bas" style={{width: '100%', height: 'auto'}} />
+    <figcaption>La fin, pendant l'alarme.</figcaption>
+  </figure>
+</div>
 
 ### Fonctionnement du programme
 
