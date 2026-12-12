@@ -86,7 +86,7 @@ La série suit les six parties du livret. Chaque ligne indique les chapitres, le
 | -------------------------------------------- | -------------- | ----------------------------------- | --------------------------- |
 | I. Découverte du matériel et de Vittascience | 1 à 3          | 1 étoile sur 3                      | c01, c02, c03               |
 | II. Écoute des communications                | 4 à 6          | 1 étoile sur 3                      | c04, c05, c06               |
-| III. Cassage de mots de passe                | 7 à 9          | 1,5 étoile sur 3                    | c07, c08, c09               |
+| III. Cassage de mots de passe                | 7 à 9          | 1,5 étoile sur 3                    | [c07](/ressources/inovmicro-exao/c07-coffre-fort-radio), [c08](/ressources/inovmicro-exao/c08-attaque-dictionnaire), [c09](/ressources/inovmicro-exao/c09-hachage-mots-de-passe) |
 | IV. Injection de code                        | 10 à 12        | environ 2 étoiles sur 3 (estimation) | c10, c11, c12               |
 | V. Certificats et tiers de confiance         | 13 à 15        | environ 3 étoiles sur 3 (estimation) | [c13](/ressources/inovmicro-exao/c13-messages-chiffres-rsa), [c14](/ressources/inovmicro-exao/c14-faux-certificat), [c15](/ressources/inovmicro-exao/c15-autorite-de-certification) |
 | VI. Culture et métiers de la cybersécurité   | sans programme | à lire et à discuter                | [c16](/ressources/inovmicro-exao/c16-culture-cybersecurite) |
@@ -105,9 +105,9 @@ La série suit les six parties du livret. Chaque ligne indique les chapitres, le
 
 ### Partie III : cassage de mots de passe
 
-- c07, mots de passe par radio : un coffre-fort à servomoteur s'ouvre avec le bon mot de passe.
-- c08, attaque par dictionnaire : une carte essaie des mots jusqu'à trouver le bon.
-- c09, hachage des mots de passe : le mot de passe ne circule plus en clair.
+- [Ouvrir un coffre-fort par radio avec un mot de passe](/ressources/inovmicro-exao/c07-coffre-fort-radio) : un coffre-fort à servomoteur s'ouvre avec le bon mot de passe.
+- [Casser un mot de passe par dictionnaire](/ressources/inovmicro-exao/c08-attaque-dictionnaire) : une carte essaie des mots jusqu'à trouver le bon.
+- [Protéger les mots de passe avec une empreinte](/ressources/inovmicro-exao/c09-hachage-mots-de-passe) : le mot de passe ne circule plus en clair.
 
 ### Partie IV : injection de code
 
