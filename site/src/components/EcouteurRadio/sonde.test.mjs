@@ -5,6 +5,7 @@ import { describe, it } from 'node:test';
 
 import { octetsVersHex } from './decodeur.mjs';
 import {
+  ErreurSansMicroPython,
   ID_ECOUTEUR,
   MESSAGE_AUTRE_CARTE,
   creerLecteurLignesSonde,
@@ -144,5 +145,20 @@ describe('sonde MicroPython et Arduino simulées', () => {
     assert.deepEqual(trames, [{ hex: '0300AE4C0701006869', rssi: -51 }]);
     controle.arreter();
     assert.equal(ecouteur, null);
+  });
+
+  it('lève ErreurSansMicroPython quand le REPL ne répond pas', async () => {
+    const carte = {
+      etat: { connectee: true, occupee: false, erreur: null },
+    };
+    const creerRepl = () => ({
+      async interrompre() {
+        return false;
+      },
+    });
+    await assert.rejects(
+      demarrerSondeMicroPython({ carte, creerRepl, code: 'print(1)', urlDapjs: '/dap.js' }),
+      (err) => err instanceof ErreurSansMicroPython && err instanceof Error,
+    );
   });
 });

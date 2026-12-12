@@ -13,6 +13,17 @@ export const MESSAGE_AUTRE_CARTE =
   "Une autre carte ou un autre programme de cette page utilise déjà la liaison USB : arrêter ou déconnecter l'autre bloc avant d'écouter.";
 
 /**
+ * MicroPython ne répond pas sur la carte (programme Arduino, pas de REPL) :
+ * l'interface propose alors d'installer la sonde Arduino.
+ */
+export class ErreurSansMicroPython extends Error {
+  constructor(message = 'MicroPython ne répond pas sur cette carte.') {
+    super(message);
+    this.name = 'ErreurSansMicroPython';
+  }
+}
+
+/**
  * Découpe un flux de texte ou d'octets UTF-8 en lignes complètes et transmet
  * chaque événement reconnu de la sonde (prete, firmware_ancien, sans_radio, trame).
  */
@@ -117,9 +128,7 @@ export async function demarrerSondeMicroPython({
 
   const ok = await repl.interrompre();
   if (!ok) {
-    throw new Error(
-      'MicroPython ne répond pas sur cette carte. Vérifier que MicroPython est installé ou choisir la sonde Arduino.',
-    );
+    throw new ErreurSansMicroPython('MicroPython ne répond pas sur cette carte.');
   }
 
   const arreter = async () => {
