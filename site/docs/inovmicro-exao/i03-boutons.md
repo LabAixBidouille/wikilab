@@ -162,6 +162,17 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 </TabItem>
 </Tabs>
 
+<div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem 0'}}>
+  <figure style={{textAlign: 'center', margin: 0, flex: '1 1 200px', maxWidth: '260px'}}>
+    <img src="/img/ressources/inovmicro-exao/i03-boutons/led-rouge.jpg" alt="STeaMi V1c vue de face, LED de la carte allumée en rouge" style={{width: '100%', height: 'auto'}} />
+    <figcaption>A a été le plus rapide : LED rouge.</figcaption>
+  </figure>
+  <figure style={{textAlign: 'center', margin: 0, flex: '1 1 200px', maxWidth: '260px'}}>
+    <img src="/img/ressources/inovmicro-exao/i03-boutons/led-bleue.jpg" alt="STeaMi V1c vue de face, LED de la carte allumée en bleu" style={{width: '100%', height: 'auto'}} />
+    <figcaption>B a été le plus rapide : LED bleue.</figcaption>
+  </figure>
+</div>
+
 ### Fonctionnement du programme
 
 - **Préparation** : `boutons = Buttons()` puis `boutons.begin()` préparent la lecture des boutons, et `leds = Led()` donne accès à la LED de la carte. La variable `tour_libre = True` indique qu'au départ, personne n'a encore gagné le tour.

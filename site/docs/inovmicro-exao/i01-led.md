@@ -146,6 +146,11 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 </TabItem>
 </Tabs>
 
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '280px'}}>
+  <img src="/img/ressources/inovmicro-exao/i01-led/led-bleue.jpg" alt="STeaMi V1c vue de face, LED de la carte allumée en bleu" style={{width: '100%', height: 'auto'}} />
+  <figcaption>La LED d'une STeaMi V1c, au moment où elle est allumée.</figcaption>
+</figure>
+
 ### Fonctionnement du programme
 
 - **Les imports.** Un import va chercher un outil déjà écrit pour le rendre utilisable dans le programme. `from time import sleep_ms` importe la fonction `sleep_ms`, qui fait attendre le programme pendant un nombre de millisecondes donné. `from steami import Led` importe `Led` depuis la bibliothèque `steami`, qui regroupe les outils de commande des composants de la carte.
