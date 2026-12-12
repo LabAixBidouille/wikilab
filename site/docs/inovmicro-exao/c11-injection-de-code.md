@@ -208,6 +208,8 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 Dans le programme de la carte malveillante, remplacer `skull` par un autre nom de visage (`happy`, `sad`, `love`, par exemple) pour afficher une autre image sur le serveur.
 :::
 
+Pour voir ce qui circule entre les cartes : [Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio).
+
 ---
 
 ## Étape 5 : Améliorer

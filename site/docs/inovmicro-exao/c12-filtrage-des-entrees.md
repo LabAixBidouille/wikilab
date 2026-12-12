@@ -206,6 +206,8 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 Dans le programme du client, remplacer le calcul par `3 + 4`, avec des espaces. Le filtre refuse le texte : un espace n'est pas dans la liste. Ajouter l'espace aux caractères autorisés change ce comportement.
 :::
 
+Pour voir ce qui circule entre les cartes : [Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio).
+
 ---
 
 ## Étape 5 : Améliorer

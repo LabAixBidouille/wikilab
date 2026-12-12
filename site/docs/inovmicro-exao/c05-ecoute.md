@@ -169,6 +169,8 @@ Le client n'a rien fait de différent et le serveur non plus : ils ne savent pas
 Changer l'identifiant du client (par exemple `ghijkl`) et refaire l'essai : le texte qui défile sur la carte qui écoute devient `ghijkl : quarante six`.
 :::
 
+Pour voir ce qui circule entre les cartes : [Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio).
+
 ---
 
 ## Étape 4 : Améliorer

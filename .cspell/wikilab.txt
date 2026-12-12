@@ -866,3 +866,9 @@ echouee
 motdepasse
 passwore
 obifw
+EcouteurRadio
+WebUSB
+nRF
+précompilé
+précompilée
+vidéoprojecteur

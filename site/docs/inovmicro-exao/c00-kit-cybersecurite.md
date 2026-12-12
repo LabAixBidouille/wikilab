@@ -91,6 +91,10 @@ La série suit les six parties du livret. Chaque ligne indique les chapitres, le
 | V. Certificats et tiers de confiance         | 13 à 15        | environ 3 étoiles sur 3 (estimation) | [c13](/ressources/inovmicro-exao/c13-messages-chiffres-rsa), [c14](/ressources/inovmicro-exao/c14-faux-certificat), [c15](/ressources/inovmicro-exao/c15-autorite-de-certification) |
 | VI. Culture et métiers de la cybersécurité   | sans programme | à lire et à discuter                | [c16](/ressources/inovmicro-exao/c16-culture-cybersecurite) |
 
+### Outil d'observation transversal
+
+- **[Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio)** : observer en direct tous les messages radio qui circulent entre les cartes de la salle (avec le navigateur ou une carte sonde USB), filtrer par groupe et déplier les trames brutes, pendant n'importe quelle séance du kit.
+
 ### Partie I : découverte du matériel et de Vittascience
 
 - [Repérer la STeaMi dans le kit cybersécurité](/ressources/inovmicro-exao/c01-carte-steami) : l'écran, les boutons, le connecteur de bord et la radio.
