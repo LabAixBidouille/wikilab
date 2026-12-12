@@ -311,20 +311,18 @@ L'autorité est reprogrammée en carte malveillante, parce que sa clé publique 
 3. Le client affiche le titre `Refuse` : le certificat de Mallory n'est pas signé. Sa console en donne le motif, `certificat refuse : SRV;n e`. Le client reste en attente.
 4. Quand le certificat signé du vrai serveur arrive, le client l'accepte et fait défiler `certificat serveur valide`. Appuyer sur le bouton A : le client fait défiler `MDP SAUVEGARDE`, et, d'après le code, Mallory ne reçoit aucun mot de passe : son écran n'en affiche pas.
 
-<div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
-    <video src="/img/ressources/inovmicro-exao/c15-autorite-de-certification/ca-signature.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran de l'autorité sur la V1c : le titre CA, l'icône de réception de la demande, puis certificat signe : SRV qui traverse l'écran." style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>L'autorité signe le certificat du serveur.</figcaption>
-  </figure>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
-    <video src="/img/ressources/inovmicro-exao/c15-autorite-de-certification/client-valide.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran du client sur la V1c : le titre Client, puis certificat serveur valide qui traverse l'écran." style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Le client vérifie la signature et accepte le vrai certificat.</figcaption>
-  </figure>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
-    <video src="/img/ressources/inovmicro-exao/c15-autorite-de-certification/client-refuse.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran du client sur la V1c : le titre Client, l'icône de réception du certificat de Mallory, puis le titre est remplacé par Refuse." style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Sans signature valide, le client refuse le certificat de Mallory.</figcaption>
-  </figure>
-</div>
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '640px'}}>
+  <video src="/img/ressources/inovmicro-exao/c15-autorite-de-certification/signature.webm" autoPlay loop muted playsInline aria-label="Vidéo de deux V1c côte à côte, le serveur et l'autorité. L'autorité reçoit la demande du serveur, signe son certificat et fait défiler certificat signe : SRV ; le serveur reçoit le certificat signé." style={{width: '100%', height: 'auto'}} />
+  <figcaption>L'autorité signe le certificat du serveur.</figcaption>
+</figure>
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '640px'}}>
+  <video src="/img/ressources/inovmicro-exao/c15-autorite-de-certification/certificat-valide.webm" autoPlay loop muted playsInline aria-label="Vidéo de deux V1c côte à côte, le client et le serveur. Le serveur envoie son certificat signé ; le client vérifie la signature et fait défiler certificat serveur valide." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le client accepte le certificat signé du vrai serveur.</figcaption>
+</figure>
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '640px'}}>
+  <video src="/img/ressources/inovmicro-exao/c15-autorite-de-certification/certificat-refuse.webm" autoPlay loop muted playsInline aria-label="Vidéo de deux V1c côte à côte, le client et Mallory. Mallory envoie son certificat sans signature ; le client le refuse et affiche Refuse." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le client refuse le certificat de Mallory, qui n'est pas signé.</figcaption>
+</figure>
 
 :::info[Si le client reste sur « Refuse »]
 Le client ne redemande pas le certificat : s'il a été lancé avant que la signature soit faite, il a reçu un certificat sans signature. Débrancher puis rebrancher le client, une fois l'autorité et le serveur démarrés et la signature faite.
