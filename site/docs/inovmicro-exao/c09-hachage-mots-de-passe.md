@@ -261,6 +261,11 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 4. Sur l'émettrice, appuyer **une fois** sur le bouton B, puis patienter : l'empreinte `74364386` ne correspond pas, le verrou reste fermé.
 5. Appuyer **une fois** sur le bouton A, puis patienter : l'empreinte `77323989` est la bonne, le servomoteur tourne et l'écran affiche « ouvert ».
 6. Appuyer sur RESET sur le coffre-fort pour le refermer.
+
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '640px'}}>
+  <video src="/img/ressources/inovmicro-exao/c09-hachage-mots-de-passe/deux-cartes.webm" autoPlay loop muted playsInline aria-label="Vidéo de deux V1c côte à côte, l'émettrice et le coffre-fort. Après l'appui sur B, l'empreinte reçue ne correspond pas et le coffre-fort reste fermé ; après l'appui sur A, l'empreinte est la bonne et il affiche ouvert." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Seule la bonne empreinte ouvre le coffre-fort.</figcaption>
+</figure>
 7. Remplacer le programme de l'émettrice par celui de la fiche précédente, qui envoie `password` en clair, et appuyer sur le bouton A : le coffre-fort reste fermé. Le mot de passe en clair n'est plus accepté.
 
 :::info[Partir des programmes de départ]
