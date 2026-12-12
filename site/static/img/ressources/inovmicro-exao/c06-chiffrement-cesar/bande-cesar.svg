@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 270" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>Chiffre de César avec un décalage de 3 : chaque lettre avance de trois places dans l'alphabet</title>
+  <rect x="1" y="1" width="798" height="268" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="36" y="38" font-weight="bold" fill="#57606a">alphabet clair</text>
+  <text x="36" y="196" font-weight="bold" fill="#57606a">alphabet chiffré, décalage 3</text>
+  <text x="764" y="196" text-anchor="end" font-size="13" fill="#c92a2a">x, y, z reviennent au début : a, b, c</text>
+  <rect x="37" y="50" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="50.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">a</text>
+  <line x1="50.0" y1="88" x2="50.0" y2="122" stroke="#afb8c1" stroke-width="1.2"/>
+  <path d="M46.0 117 L50.0 125 L54.0 117" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+  <rect x="37" y="128" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="50.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">d</text>
+  <rect x="65" y="50" width="26" height="34" rx="5" fill="#fff3e0" stroke="#e8590c"/>
+  <text x="78.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="bold">b</text>
+  <line x1="78.0" y1="88" x2="78.0" y2="122" stroke="#e8590c" stroke-width="2"/>
+  <path d="M74.0 117 L78.0 125 L82.0 117" fill="none" stroke="#e8590c" stroke-width="2"/>
+  <rect x="65" y="128" width="26" height="34" rx="5" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="78.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="bold">e</text>
+  <rect x="93" y="50" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="106.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">c</text>
+  <line x1="106.0" y1="88" x2="106.0" y2="122" stroke="#afb8c1" stroke-width="1.2"/>
+  <path d="M102.0 117 L106.0 125 L110.0 117" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+  <rect x="93" y="128" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="106.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">f</text>
+  <rect x="121" y="50" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="134.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">d</text>
+  <line x1="134.0" y1="88" x2="134.0" y2="122" stroke="#afb8c1" stroke-width="1.2"/>
+  <path d="M130.0 117 L134.0 125 L138.0 117" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+  <rect x="121" y="128" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="134.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">g</text>
+  <rect x="149" y="50" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="162.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">e</text>
+  <line x1="162.0" y1="88" x2="162.0" y2="122" stroke="#afb8c1" stroke-width="1.2"/>
+  <path d="M158.0 117 L162.0 125 L166.0 117" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+  <rect x="149" y="128" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="162.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">h</text>
+  <rect x="177" y="50" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="190.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">f</text>
+  <line x1="190.0" y1="88" x2="190.0" y2="122" stroke="#afb8c1" stroke-width="1.2"/>
+  <path d="M186.0 117 L190.0 125 L194.0 117" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+  <rect x="177" y="128" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="190.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">i</text>
+  <rect x="205" y="50" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="218.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">g</text>
+  <line x1="218.0" y1="88" x2="218.0" y2="122" stroke="#afb8c1" stroke-width="1.2"/>
+  <path d="M214.0 117 L218.0 125 L222.0 117" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+  <rect x="205" y="128" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="218.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">j</text>
+  <rect x="233" y="50" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="246.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">h</text>
+  <line x1="246.0" y1="88" x2="246.0" y2="122" stroke="#afb8c1" stroke-width="1.2"/>
+  <path d="M242.0 117 L246.0 125 L250.0 117" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+  <rect x="233" y="128" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="246.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">k</text>
+  <rect x="261" y="50" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="274.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">i</text>
+  <line x1="274.0" y1="88" x2="274.0" y2="122" stroke="#afb8c1" stroke-width="1.2"/>
+  <path d="M270.0 117 L274.0 125 L278.0 117" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+  <rect x="261" y="128" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="274.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">l</text>
+  <rect x="289" y="50" width="26" height="34" rx="5" fill="#fff3e0" stroke="#e8590c"/>
+  <text x="302.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="bold">j</text>
+  <line x1="302.0" y1="88" x2="302.0" y2="122" stroke="#e8590c" stroke-width="2"/>
+  <path d="M298.0 117 L302.0 125 L306.0 117" fill="none" stroke="#e8590c" stroke-width="2"/>
+  <rect x="289" y="128" width="26" height="34" rx="5" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="302.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="bold">m</text>
+  <rect x="317" y="50" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="330.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">k</text>
+  <line x1="330.0" y1="88" x2="330.0" y2="122" stroke="#afb8c1" stroke-width="1.2"/>
+  <path d="M326.0 117 L330.0 125 L334.0 117" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+  <rect x="317" y="128" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="330.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">n</text>
+  <rect x="345" y="50" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="358.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">l</text>
+  <line x1="358.0" y1="88" x2="358.0" y2="122" stroke="#afb8c1" stroke-width="1.2"/>
+  <path d="M354.0 117 L358.0 125 L362.0 117" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+  <rect x="345" y="128" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="358.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">o</text>
+  <rect x="373" y="50" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="386.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">m</text>
+  <line x1="386.0" y1="88" x2="386.0" y2="122" stroke="#afb8c1" stroke-width="1.2"/>
+  <path d="M382.0 117 L386.0 125 L390.0 117" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+  <rect x="373" y="128" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="386.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">p</text>
+  <rect x="401" y="50" width="26" height="34" rx="5" fill="#fff3e0" stroke="#e8590c"/>
+  <text x="414.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="bold">n</text>
+  <line x1="414.0" y1="88" x2="414.0" y2="122" stroke="#e8590c" stroke-width="2"/>
+  <path d="M410.0 117 L414.0 125 L418.0 117" fill="none" stroke="#e8590c" stroke-width="2"/>
+  <rect x="401" y="128" width="26" height="34" rx="5" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="414.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="bold">q</text>
+  <rect x="429" y="50" width="26" height="34" rx="5" fill="#fff3e0" stroke="#e8590c"/>
+  <text x="442.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="bold">o</text>
+  <line x1="442.0" y1="88" x2="442.0" y2="122" stroke="#e8590c" stroke-width="2"/>
+  <path d="M438.0 117 L442.0 125 L446.0 117" fill="none" stroke="#e8590c" stroke-width="2"/>
+  <rect x="429" y="128" width="26" height="34" rx="5" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="442.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="bold">r</text>
+  <rect x="457" y="50" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="470.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">p</text>
+  <line x1="470.0" y1="88" x2="470.0" y2="122" stroke="#afb8c1" stroke-width="1.2"/>
+  <path d="M466.0 117 L470.0 125 L474.0 117" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+  <rect x="457" y="128" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="470.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">s</text>
+  <rect x="485" y="50" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="498.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">q</text>
+  <line x1="498.0" y1="88" x2="498.0" y2="122" stroke="#afb8c1" stroke-width="1.2"/>
+  <path d="M494.0 117 L498.0 125 L502.0 117" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+  <rect x="485" y="128" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="498.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">t</text>
+  <rect x="513" y="50" width="26" height="34" rx="5" fill="#fff3e0" stroke="#e8590c"/>
+  <text x="526.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="bold">r</text>
+  <line x1="526.0" y1="88" x2="526.0" y2="122" stroke="#e8590c" stroke-width="2"/>
+  <path d="M522.0 117 L526.0 125 L530.0 117" fill="none" stroke="#e8590c" stroke-width="2"/>
+  <rect x="513" y="128" width="26" height="34" rx="5" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="526.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="bold">u</text>
+  <rect x="541" y="50" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="554.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">s</text>
+  <line x1="554.0" y1="88" x2="554.0" y2="122" stroke="#afb8c1" stroke-width="1.2"/>
+  <path d="M550.0 117 L554.0 125 L558.0 117" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+  <rect x="541" y="128" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="554.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">v</text>
+  <rect x="569" y="50" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="582.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">t</text>
+  <line x1="582.0" y1="88" x2="582.0" y2="122" stroke="#afb8c1" stroke-width="1.2"/>
+  <path d="M578.0 117 L582.0 125 L586.0 117" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+  <rect x="569" y="128" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="582.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">w</text>
+  <rect x="597" y="50" width="26" height="34" rx="5" fill="#fff3e0" stroke="#e8590c"/>
+  <text x="610.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="bold">u</text>
+  <line x1="610.0" y1="88" x2="610.0" y2="122" stroke="#e8590c" stroke-width="2"/>
+  <path d="M606.0 117 L610.0 125 L614.0 117" fill="none" stroke="#e8590c" stroke-width="2"/>
+  <rect x="597" y="128" width="26" height="34" rx="5" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="610.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="bold">x</text>
+  <rect x="625" y="50" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="638.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">v</text>
+  <line x1="638.0" y1="88" x2="638.0" y2="122" stroke="#afb8c1" stroke-width="1.2"/>
+  <path d="M634.0 117 L638.0 125 L642.0 117" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+  <rect x="625" y="128" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="638.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">y</text>
+  <rect x="653" y="50" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="666.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">w</text>
+  <line x1="666.0" y1="88" x2="666.0" y2="122" stroke="#afb8c1" stroke-width="1.2"/>
+  <path d="M662.0 117 L666.0 125 L670.0 117" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+  <rect x="653" y="128" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="666.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">z</text>
+  <rect x="681" y="50" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="694.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">x</text>
+  <line x1="694.0" y1="88" x2="694.0" y2="122" stroke="#afb8c1" stroke-width="1.2"/>
+  <path d="M690.0 117 L694.0 125 L698.0 117" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+  <rect x="681" y="128" width="26" height="34" rx="5" fill="#fff5f5" stroke="#c92a2a"/>
+  <text x="694.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">a</text>
+  <rect x="709" y="50" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="722.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">y</text>
+  <line x1="722.0" y1="88" x2="722.0" y2="122" stroke="#afb8c1" stroke-width="1.2"/>
+  <path d="M718.0 117 L722.0 125 L726.0 117" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+  <rect x="709" y="128" width="26" height="34" rx="5" fill="#fff5f5" stroke="#c92a2a"/>
+  <text x="722.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">b</text>
+  <rect x="737" y="50" width="26" height="34" rx="5" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="750.0" y="73" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">z</text>
+  <line x1="750.0" y1="88" x2="750.0" y2="122" stroke="#afb8c1" stroke-width="1.2"/>
+  <path d="M746.0 117 L750.0 125 L754.0 117" fill="none" stroke="#afb8c1" stroke-width="1.2"/>
+  <rect x="737" y="128" width="26" height="34" rx="5" fill="#fff5f5" stroke="#c92a2a"/>
+  <text x="750.0" y="151" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="16">c</text>
+  <text x="400" y="240" text-anchor="middle" font-size="16"><tspan font-family="ui-monospace, 'DejaVu Sans Mono', monospace" fill="#e8590c" font-weight="bold">bonjour</tspan>  devient  <tspan font-family="ui-monospace, 'DejaVu Sans Mono', monospace" fill="#1a7f37" font-weight="bold">erqmrxu</tspan> ; pour déchiffrer, on remonte de la ligne du bas à celle du haut.</text>
+</svg>
