@@ -77,6 +77,18 @@
     "empreinte": "4ae787a1b4232b1dd2ee69ad144db16f4463692a6d33c466ca0a58bbd109e73a",
     "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
   },
+  "inovmicro/i14-minuteur": {
+    "page": "inovmicro-exao/i14-minuteur-electronique.md",
+    "source": "main-vittascience.py",
+    "empreinte": "5d05d3441c5d7357deabe89aec52907d6a287221d8fb4a757254ffa932d42af6",
+    "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
+  },
+  "inovmicro/i15-collecte-donnees": {
+    "page": "inovmicro-exao/i15-collecter-donnees.md",
+    "source": "main-vittascience.py",
+    "empreinte": "d4205fb5980b64102bcfaca6d3619b6d48c77d8e76e5255476a4faba2df43d70",
+    "interfaces": "158b8f5ea50387ecfc7232c0e9e4dcf2bfe95332"
+  },
   "kit-cyber/ch03-premier-programme": {
     "page": "inovmicro-exao/c02-editeur-vittascience.md",
     "source": "main-vittascience.py",

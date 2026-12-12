@@ -5,6 +5,10 @@ sidebar_label: "Fabriquer un minuteur électronique"
 sidebar_position: 14
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
 <div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
 <div style={{flex: 1}}>
 # Fabriquer un minuteur électronique
@@ -12,20 +16,24 @@ sidebar_position: 14
 <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem'}}>
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
-  <span className="badge badge--info">SteaMi</span>
+  <span className="badge badge--info">STeaMi</span>
   <span className="badge badge--warning">MicroPython</span>
+  <span className="badge badge--secondary">Vittascience</span>
+  <span className="badge badge--secondary">Arduino</span>
+  <span className="badge badge--info">Écran</span>
+  <span className="badge badge--info">Buzzer</span>
 </div>
 
 | Projet        | Durée  | Difficulté | Âge       | Logiciel STeaMi testé |
 | ------------- | ------ | ---------- | --------- | --------------------- |
-| I-Novmicro #2 | 35 min | Avancé     | 11-99 ans | 0.23.1                |
+| I-Novmicro #2 | 35 min | Avancé     | 11-99 ans | 0.70.0                |
 
-## Matériel et Montage
+## Matériel
 
 - 1 carte STeaMi
-- 1 câble USB de données (micro-USB pour la STeaMi V1, USB-C pour la STeaMi V2)
-- 1 ordinateur sous Windows, macOS ou Linux
-- Un IDE compatible MicroPython : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou tout autre éditeur compatible (Mu, VS Code, Vittascience, `mpremote`...).
+- 1 câble USB de données (micro-USB pour une STeaMi V1a ou V1b, USB-C pour une V1c). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
+- 1 ordinateur avec le navigateur Chrome, Edge ou un autre navigateur basé sur Chromium, pour le bouton « Essayer sur la carte »
+- Un éditeur : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou tout autre éditeur MicroPython, Vittascience pour les blocs (voir la fiche [Prendre en main la STeaMi sur l'éditeur Vittascience](/ressources/inovmicro-exao/t05-vittascience)), ou l'Arduino IDE avec la [bibliothèque STeaMi](https://wiki.steami.cc/docs/software/arduino/installation)
 
 </div>
 <img src="/img/ressources/inovmicro-exao/i14-minuteur-electronique/icone.svg" alt="Minuteur électronique sur la STeaMi" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
@@ -35,20 +43,20 @@ sidebar_position: 14
 
 ## De quoi parle-t-on ?
 
-Tu connais ces petits minuteurs en plastique en forme d'œuf qu'on trouve dans certaines cuisines ? On les remonte d'un tour, on les pose sur la table, et **ding !** ils sonnent quand c'est l'heure. C'est l'objet le plus simple imaginable, mais sans lui le drame est garanti : œuf trop cuit, blanc caoutchouteux, jaune sec et farineux.
+Un minuteur de cuisine qui sonne quand un gâteau est cuit, le compte à rebours d'un four à micro-ondes, le sablier que l'on retourne au début d'un tour de jeu de société : dans toutes ces situations, un objet mesure une durée fixée à l'avance et signale l'instant où elle s'achève.
 
-Dans cette activité, on va construire son propre minuteur à œufs avec la STeaMi. Pas besoin d'acheter le petit gadget en plastique : on a tout ce qu'il faut intégré dans la carte. Le minuteur affichera le décompte en grand sur l'écran (style chronomètre de four), une barre de progression montrera le temps qui passe, et le buzzer sonnera l'alarme quand l'œuf est prêt.
+Un **minuteur électronique** remplit ce rôle grâce à une horloge interne, un afficheur et un avertisseur sonore. Dans cette activité, vous allez programmer un minuteur à œufs directement sur la STeaMi : les boutons choisissent la durée, l'écran affiche le temps restant et une barre de progression, et le buzzer joue une alarme à la fin du décompte.
 
-Pour faire bouillir un œuf à la perfection, les chefs utilisent la règle des 3, 6, 9 minutes :
+Pour la cuisson d'un œuf dans l'eau bouillante, les cuisiniers retiennent souvent la règle des 3, 6 et 9 minutes :
 
-- **3 minutes** : œuf à la coque (blanc cuit, jaune coulant pour la mouillette)
-- **6 minutes** : œuf mollet (blanc cuit, jaune crémeux qui se savoure tiède)
-- **9 minutes** : œuf dur (idéal pour les salades et les pique-niques)
+- **3 minutes** : œuf à la coque (blanc pris, jaune coulant)
+- **6 minutes** : œuf mollet (blanc cuit, jaune encore crémeux)
+- **9 minutes** : œuf dur (blanc et jaune fermes)
 
-Et le même squelette de programme servira ensuite pour plein d'autres usages : compter tes 25 minutes de devoirs Pomodoro, chronométrer un sprint de 30 secondes, ou faire un sablier numérique pour les petits de la famille.
+La même structure de programme se transpose ensuite à d'autres usages : un minuteur de travail Pomodoro, un compte à rebours sportif ou un sablier numérique pour un jeu de société.
 
-:::info[Rien à câbler, tout est intégré]
-L'écran OLED, le buzzer et les boutons A et B sont déjà soudés à la STeaMi. Aucun montage à faire : on plonge directement dans le code.
+:::info[Aucun montage à réaliser]
+L'écran, le buzzer et les boutons A, B et MENU sont déjà soudés sur la STeaMi. Il suffit de brancher la carte à l'ordinateur.
 :::
 
 ---
@@ -57,416 +65,276 @@ L'écran OLED, le buzzer et les boutons A et B sont déjà soudés à la STeaMi.
 
 À la fin de cette activité, l'élève sera capable de :
 
-- **Construire un objet utile et amusant** qu'on n'a pas honte de poser sur la table de la cuisine : un vrai minuteur à œufs en état de marche.
-- **Faire dialoguer plusieurs composants intégrés** à la STeaMi (écran, buzzer, boutons) dans un seul programme cohérent, là où on les utilisait jusqu'ici un par un.
-- **Rendre une donnée brute lisible** : transformer un nombre de millisecondes en chrono `MM:SS`, en barre qui se vide, et en mélodie qui sonne. C'est exactement ce que font les apps du téléphone, le four à micro-ondes et le tableau de bord d'une voiture.
-- **Faire tourner un programme qui reste vivant** pendant qu'il attend, plutôt qu'un programme endormi qui ne se réveille qu'à la fin : l'écran continue de se rafraîchir, les boutons restent à l'écoute.
-- **Détourner ce squelette** pour inventer d'autres usages (Pomodoro pour les devoirs, chronomètre de sport, sablier numérique pour les jeux de société...), et comprendre qu'on n'a pas écrit « un minuteur à œufs » mais « un patron de programme qui compte le temps ».
+- **Combiner** plusieurs composants intégrés à la STeaMi (écran, boutons et buzzer) dans un programme découpé en fonctions.
+- **Mettre en forme** une durée en millisecondes sous forme d'affichage `MM:SS` et de barre de progression.
+- **Utiliser** une boucle non bloquante fondée sur `ticks_ms()` et `ticks_diff()` pour rafraîchir l'écran sans accumuler de retard.
+- **Vérifier** la précision d'un minuteur en comparant sa mesure à celle d'un chronomètre externe.
+- **Adapter** le programme à un autre usage du quotidien, comme un minuteur Pomodoro ou un sablier de jeu de société.
+
 ---
 
 ## Étape 1 : Construire
 
-« Construire » se résume ici à comprendre comment accéder aux composants de la carte : tout est déjà soudé.
+Tous les composants utilisés sont intégrés à la carte. Avant d'écrire le minuteur complet, voyons comment piloter chacun d'eux avec la bibliothèque `steami`.
 
-### L'écran OLED de la STeaMi
+### L'écran de la STeaMi
 
-La STeaMi intègre un [**écran OLED 128 × 128 pixels**](https://wiki.steami.cc/docs/hardware/main-components/display) piloté via SPI. On l'utilise à travers le module `steami_screen`, qui fournit une API haut niveau avec des widgets prêts à l'emploi : titre, valeur, barre de progression, jauge, etc.
+La STeaMi embarque un [écran](https://wiki.steami.cc/docs/hardware/main-components/display) rond de 240 × 240 pixels en couleur (TFT) sur la révision V1c, ou de 128 × 128 pixels en niveaux de gris sur les révisions V1a et V1b. La classe `Screen` du module `steami` fournit les mêmes fonctions sur toutes les révisions et gère les caractères accentués :
 
-L'initialisation est toujours la même séquence, on la copie telle quelle depuis les exemples :
-
-```python
-import ssd1327
-from machine import SPI, Pin
-from steami_screen import Screen, SSD1327Display
-
-spi = SPI(1)
-broche_dc = Pin("DATA_COMMAND_DISPLAY")
-broche_reset = Pin("RST_DISPLAY")
-broche_cs = Pin("CS_DISPLAY")
-
-oled_brut = ssd1327.WS_OLED_128X128_SPI(spi, broche_dc, broche_reset, broche_cs)
-pilote_oled = SSD1327Display(oled_brut)
-ecran = Screen(pilote_oled)
-```
-
-:::info[Première fois avec l'écran OLED ?]
-
-Si tu n'as encore jamais piloté l'écran OLED, la fiche [Afficher du texte sur l'écran OLED](/ressources/inovmicro-exao/i10-texte-oled) explique en détail le fonctionnement de la librairie `steami_screen`. Tu peux la consulter en parallèle si certaines lignes te paraissent obscures.
-
-:::
-
-Une fois l'objet `ecran` créé, on dispose notamment de :
-
-- `ecran.clear()` : efface l'écran
-- `ecran.title("texte")` : affiche un titre en haut
-- `ecran.value(val, label="...", unit="...")` : affiche une grande valeur au centre
-- `ecran.bar(val, max_val=100)` : dessine une barre de progression horizontale
-- `ecran.text("texte", at="S")` : texte positionné par point cardinal (N, S, E, W, CENTER...)
-- `ecran.show()` : envoie le tampon vers l'écran physique
+- `ecran.begin()` : initialise l'écran
+- `ecran.clear()` : efface le contenu préparé en mémoire
+- `ecran.title('...')` : affiche un titre en haut de l'écran
+- `ecran.value(val, label='...')` : affiche une grande valeur au centre, avec une légende optionnelle
+- `ecran.subtitle('...')` : affiche une à trois lignes en bas de l'écran
+- `ecran.bar(valeur, maximum)` : dessine une barre de progression
+- `ecran.text('...', at='CENTER')` : place un texte au centre, ou à un autre repère de l'écran (`'W'`, `'E'`...)
+- `ecran.show()` : envoie l'image préparée vers l'écran
 
 :::info[Le tampon d'affichage]
-L'écran ne se met pas à jour automatiquement quand on lui envoie du contenu. Toutes les fonctions de dessin modifient un **tampon en mémoire**. C'est seulement `ecran.show()` qui transfère ce tampon vers l'écran physique. Cette approche évite les scintillements : on prépare toute l'image, puis on l'affiche d'un coup.
+Les méthodes `clear()`, `title()`, `value()`, `subtitle()`, `bar()` et `text()` préparent l'image dans un **tampon** (une zone de mémoire temporaire). Rien n'apparaît à l'écran tant que `ecran.show()` n'est pas appelé. Ce principe évite les scintillements : toute l'image s'affiche d'un seul coup. Pour en savoir plus, consultez la fiche [Afficher du texte sur l'écran](/ressources/inovmicro-exao/i10-texte-oled).
 :::
 
 ### Le buzzer
 
-Le buzzer de la STeaMi est un [transducteur piézoélectrique](https://fr.wikipedia.org/wiki/Capteur_pi%C3%A9zo%C3%A9lectrique) passif : quand on lui applique une tension qui alterne rapidement, une fine plaque de céramique vibre et produit un son. La fréquence de l'alternance détermine la hauteur de la note. On le pilote avec une fonction `jouer_note()` qui génère la fréquence voulue par bit-banging :
+Le buzzer de la STeaMi est un transducteur électromagnétique passif : une tension qui alterne rapidement fait vibrer une petite membrane, et la fréquence de cette vibration fixe la hauteur de la note (en hertz).
 
-```python
-from machine import Pin
-import time
+La bibliothèque `steami` fournit `tone(frequence, duree_ms)` et `no_tone()`. Attention : `tone()` lance le son et rend aussitôt la main au programme. Il faut donc ajouter un `sleep_ms()` derrière si l'on veut attendre la fin de la note avant d'en jouer une autre (voir aussi la fiche [Composer une mélodie](/ressources/inovmicro-exao/i07-musique)) :
 
-buzzer = Pin("SPEAKER", Pin.OUT_PP)
+```python run
+from time import sleep_ms
+from steami import tone
 
-
-def jouer_note(broche, frequence, duree_ms):
-    """Fait sonner le buzzer à la fréquence demandée pendant duree_ms."""
-    if frequence == 0:
-        time.sleep_ms(duree_ms)
-        return
-    periode_us = int(1_000_000 / frequence)
-    demi_periode = periode_us // 2
-    fin = time.ticks_add(time.ticks_us(), duree_ms * 1000)
-    while time.ticks_diff(fin, time.ticks_us()) > 0:
-        broche.on()
-        time.sleep_us(demi_periode)
-        broche.off()
-        time.sleep_us(demi_periode)
+tone(880, 150)
+sleep_ms(230)
+tone(660, 150)
+sleep_ms(230)
+tone(440, 300)
+sleep_ms(300)
 ```
 
-Cette fonction `jouer_note()` est la même que celle qu'on a vue dans la fiche [Composer une mélodie](/ressources/inovmicro-exao/i07-musique) : on génère le signal par _bit-banging_ (allumer-éteindre rapidement la broche du buzzer).
+### Les boutons A, B et MENU
 
-### Les boutons A et B
+La classe `Buttons` (`boutons = Buttons()`, `boutons.begin()`) lit l'état des boutons de la carte :
 
-Les boutons se lisent via `Pin("A_BUTTON", Pin.IN)` et `Pin("B_BUTTON", Pin.IN)`. Rappel : un bouton **appuyé** renvoie `0`, **relâché** renvoie `1` (logique inverse, car la broche est tirée à 3,3 V au repos par une résistance de rappel externe). Voir la fiche [Utiliser des boutons-poussoirs](/ressources/inovmicro-exao/i03-boutons) pour le détail.
+- `boutons.wait_for_press()` : attend un nouvel appui et renvoie le nom du bouton (`'A'`, `'B'`, `'MENU'`...)
+- `boutons.was_pressed('A')` : renvoie `True` une seule fois si le bouton A a été appuyé depuis la dernière vérification
+- `boutons.is_pressed('A')` : renvoie `True` tant que le bouton A reste enfoncé
+
+L'anti-rebond (le filtrage des micro-contacts électriques qui surviennent quand on appuie sur un bouton mécanique) est déjà pris en charge par `steami`. Pour approfondir, voir la fiche [Utiliser des boutons-poussoirs](/ressources/inovmicro-exao/i03-boutons).
 
 ### Mesurer le temps sans bloquer
 
-La tentation naturelle pour faire un minuteur est d'écrire `time.sleep(180)`. Ça fonctionne, mais pendant ces 180 secondes, le programme ne peut rien faire d'autre : impossible de mettre à jour l'affichage, d'écouter les boutons, ou d'arrêter le minuteur.
+Écrire `sleep_ms(180000)` attend bien 3 minutes, mais fige le programme pendant tout ce temps : impossible de rafraîchir l'écran ni de détecter un appui sur un bouton.
 
-La bonne approche consiste à noter l'instant de départ, puis à vérifier régulièrement combien de temps s'est écoulé :
+La bonne méthode consiste à relever l'heure de départ avec `ticks_ms()`, puis à calculer régulièrement le temps écoulé grâce à `ticks_diff()`. Cet essai lance un mini-décompte de 3 secondes sur l'écran :
 
-```python
-debut = time.ticks_ms()
-duree_ms = 180_000  # 3 minutes en millisecondes
+```python run
+from time import sleep_ms, ticks_diff, ticks_ms
+from steami import Screen
 
-while True:
-    ecoule = time.ticks_diff(time.ticks_ms(), debut)
-    if ecoule >= duree_ms:
-        break  # terminé !
-    restant = duree_ms - ecoule
-    # mettre à jour l'affichage avec restant...
-    time.sleep_ms(100)  # petite pause pour ne pas saturer le processeur
+ecran = Screen()
+ecran.begin()
+
+duree_ms = 3000
+debut = ticks_ms()
+restant_ms = duree_ms
+
+while restant_ms > 0:
+    ecran.clear()
+    ecran.title('Essai')
+    ecran.value((restant_ms + 999) // 1000, unit='s')
+    ecran.bar(restant_ms, duree_ms)
+    ecran.show()
+    sleep_ms(100)
+    restant_ms = duree_ms - ticks_diff(ticks_ms(), debut)
+
+ecran.clear()
+ecran.title('Essai')
+ecran.value(0, unit='s')
+ecran.show()
 ```
 
 :::info[`ticks_ms()` et `ticks_diff()`]
-`time.ticks_ms()` renvoie le nombre de millisecondes écoulées depuis le démarrage de la carte. Ce compteur finit par revenir à zéro après quelques semaines. `ticks_diff(a, b)` calcule la différence `a - b` en tenant compte de ce rebouclage éventuel : c'est pour ça qu'on l'utilise à la place d'une simple soustraction.
+`ticks_ms()` renvoie le nombre de millisecondes écoulées depuis le démarrage de la carte. Comme ce compteur finit par revenir à zéro lorsqu'il atteint sa valeur maximale, on utilise `ticks_diff(a, b)` à la place de `a - b` : cette fonction calcule la durée écoulée correctement même lors de ce passage à zéro.
 :::
-
-### Connecter la carte à l'ordinateur
-
-Brancher la STeaMi à l'ordinateur via le câble USB. Si l'IDE est déjà configuré (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny) si vous démarrez), la console MicroPython doit afficher `>>>`. C'est **l'invite** (parfois appelée « prompt » en anglais) : un signe qui apparaît en début de ligne pour vous dire que la console est prête à recevoir une commande.
 
 ---
 
 ## Étape 2 : Programmer
 
-Le programme propose deux modes, sélectionnés au démarrage avec les boutons :
+Au démarrage, le programme affiche un menu qui propose trois durées : le bouton **A** lance 3 minutes (œuf à la coque), **B** lance 6 minutes (œuf mollet) et **MENU** lance 9 minutes (œuf dur) ; les autres boutons sont ignorés. Pendant le décompte, l'écran affiche le temps restant au format `MM:SS` et une barre de progression qui se vide peu à peu. Lorsque le compteur atteint zéro, le message « Temps écoulé ! » apparaît, le buzzer joue l'alarme, puis le menu revient.
 
-- **Bouton A** → minuteur de 3 minutes (œuf à la coque)
-- **Bouton B** → minuteur de 6 minutes (œuf mollet)
-- **Boutons A + B simultanément** → minuteur de 9 minutes (œuf dur)
-Pendant le décompte, l'écran affiche le temps restant en minutes et secondes, ainsi qu'une barre de progression qui se vide au fil du temps. Quand le minuteur atteint zéro, le buzzer joue une mélodie d'alarme.
+Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
 
-### Composants utilisés
+<Tabs groupId="langage" defaultValue="micropython">
+<TabItem value="blocs" label="Blocs">
 
-| Composant  | Nom dans le programme | Rôle                                                     |
-| ---------- | --------------------- | -------------------------------------------------------- |
-| Écran OLED | objet `ecran`         | Affichage du temps restant et de la barre de progression |
-| Buzzer     | objet `buzzer`        | Alarme sonore à la fin du décompte                       |
-| Bouton A   | objet `bouton_a`      | Sélectionner 3 min                                       |
-| Bouton B   | objet `bouton_b`      | Sélectionner 6 min                                       |
+<Blocs sample="inovmicro/i14-minuteur" alt="Programme en blocs Vittascience du minuteur électronique : il initialise l'écran et les boutons, définit les fonctions afficher_menu, minutes_choisies, afficher_temps, decompter, jouer_note et sonner_alarme, puis attend un appui dans une boucle principale pour décompter 3, 6 ou 9 minutes avant de faire sonner l'alarme." />
 
-### Programme
+</TabItem>
+<TabItem value="micropython" label="MicroPython">
 
-```python
-# Testée avec firmware STeaMi 0.23.1
-#
-# Minuteur à œufs : bouton A = 3 min, bouton B = 6 min, A+B = 9 min
-# L'écran OLED affiche le décompte (MM:SS) et une barre de progression.
-# Le buzzer sonne une mélodie d'alarme à la fin.
-
-import ssd1327
-import time
-from machine import SPI, Pin
-from steami_screen import Screen, SSD1327Display
-
-# --- Écran OLED ---
-spi = SPI(1)
-broche_dc = Pin("DATA_COMMAND_DISPLAY")
-broche_reset = Pin("RST_DISPLAY")
-broche_cs = Pin("CS_DISPLAY")
-oled_brut = ssd1327.WS_OLED_128X128_SPI(spi, broche_dc, broche_reset, broche_cs)
-pilote_oled = SSD1327Display(oled_brut)
-ecran = Screen(pilote_oled)
-
-# --- Boutons et buzzer ---
-buzzer = Pin("SPEAKER", Pin.OUT_PP)
-bouton_a = Pin("A_BUTTON", Pin.IN)
-bouton_b = Pin("B_BUTTON", Pin.IN)
-
-
-def jouer_note(broche, frequence, duree_ms):
-    """Fait sonner le buzzer à la fréquence demandée pendant duree_ms."""
-    if frequence == 0:
-        time.sleep_ms(duree_ms)
-        return
-    periode_us = int(1_000_000 / frequence)
-    demi_periode = periode_us // 2
-    fin = time.ticks_add(time.ticks_us(), duree_ms * 1000)
-    while time.ticks_diff(fin, time.ticks_us()) > 0:
-        broche.on()
-        time.sleep_us(demi_periode)
-        broche.off()
-        time.sleep_us(demi_periode)
-
-
-def jouer_alarme():
-    """Mélodie d'alarme : trois séries de bips descendants."""
-    for _ in range(3):
-        jouer_note(buzzer, 880, 150)
-        time.sleep_ms(80)
-        jouer_note(buzzer, 660, 150)
-        time.sleep_ms(80)
-        jouer_note(buzzer, 440, 300)
-        time.sleep_ms(200)
-
-
-def afficher_decompte(restant_ms, total_ms):
-    """Met à jour l'écran avec le temps restant et la barre de progression."""
-    restant_s = restant_ms // 1000
-    minutes = restant_s // 60
-    secondes = restant_s % 60
-    texte_temps = "{:02d}:{:02d}".format(minutes, secondes)
-
-    # Pourcentage de temps restant (0 a 100)
-    pourcent = (100 * restant_ms) // total_ms
-
-    ecran.clear()
-    ecran.value(texte_temps, label="Minuteur a oeufs")
-    ecran.bar(pourcent, max_val=100)
-    ecran.show()
-
-
-def choisir_duree():
-    """Affiche le menu de choix et attend un appui sur A, B ou A+B."""
-    ecran.clear()
-    ecran.title("Choisir duree")
-    ecran.text(" A  = 3 min", at="NW")
-    ecran.text(" B  = 6 min", at="W")
-    ecran.text(" A+B = 9 min", at="SW")
-    ecran.show()
-
-    # Attendre que les boutons soient relâchés avant de scruter
-    while bouton_a.value() == 0 or bouton_b.value() == 0:
-        time.sleep_ms(20)
-
-    while True:
-        a = bouton_a.value()
-        b = bouton_b.value()
-
-        if a == 0 and b == 0:
-            return 9 * 60 * 1000   # 9 minutes en ms
-        elif a == 0:
-            return 3 * 60 * 1000   # 3 minutes en ms
-        elif b == 0:
-            return 6 * 60 * 1000   # 6 minutes en ms
-
-        time.sleep_ms(20)
-
-
-def lancer_minuteur(duree_ms):
-    """Lance le décompte et met à jour l'écran toutes les 100 ms."""
-    debut = time.ticks_ms()
-
-    while True:
-        maintenant = time.ticks_ms()
-        ecoule = time.ticks_diff(maintenant, debut)
-        restant = duree_ms - ecoule
-
-        if restant <= 0:
-            ecran.clear()
-            ecran.value("00:00", label="Temps ecoule !")
-            ecran.show()
-            jouer_alarme()
-            return
-
-        afficher_decompte(restant, duree_ms)
-        time.sleep_ms(100)
-
-
-# --- Programme principal ---
-while True:
-    duree = choisir_duree()
-    lancer_minuteur(duree)
-    # Attendre que tous les boutons soient relâchés avant de recommencer
-    time.sleep_ms(500)
+```python file=.external/micropython-steami-sample/examples/inovmicro/i14-minuteur/main.py
 ```
+
+</TabItem>
+<TabItem value="arduino" label="Arduino">
+
+```cpp file=.external/arduino-steami-sample/examples/inovmicro/i14-minuteur/i14-minuteur.ino
+```
+
+<EssayerExemple id="inovmicro/i14-minuteur" source="sample" />
+
+</TabItem>
+</Tabs>
+
+<div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem 0'}}>
+  <figure style={{textAlign: 'center', margin: 0, flex: '1 1 200px', maxWidth: '260px'}}>
+    <img src="/img/ressources/inovmicro-exao/i14-minuteur-electronique/i14-menu.png" alt="Écran rond de la STeaMi V1c : le titre Minuteur, l'invitation Choisir au centre, puis A : 3 min, B : 6 min et MENU : 9 min" style={{width: '100%', height: 'auto'}} />
+    <figcaption>Le menu, au démarrage.</figcaption>
+  </figure>
+  <figure style={{textAlign: 'center', margin: 0, flex: '1 1 200px', maxWidth: '260px'}}>
+    <img src="/img/ressources/inovmicro-exao/i14-minuteur-electronique/i14-decompte.png" alt="Écran rond de la STeaMi V1c : le titre Minuteur, Temps restant 02:59 au centre et une barre presque pleine en dessous" style={{width: '100%', height: 'auto'}} />
+    <figcaption>Le décompte, une seconde après l'appui sur A.</figcaption>
+  </figure>
+  <figure style={{textAlign: 'center', margin: 0, flex: '1 1 200px', maxWidth: '260px'}}>
+    <img src="/img/ressources/inovmicro-exao/i14-minuteur-electronique/i14-temps-ecoule.png" alt="Écran rond de la STeaMi V1c : le titre Minuteur, 00:00 au centre et Temps écoulé ! en bas" style={{width: '100%', height: 'auto'}} />
+    <figcaption>La fin, pendant l'alarme.</figcaption>
+  </figure>
+</div>
 
 ### Fonctionnement du programme
 
-Le programme s'organise en **cinq fonctions** bien séparées, et la boucle principale n'a plus que trois lignes :
+En haut du fichier, les constantes `MINUTES_COQUE`, `MINUTES_MOLLET`, `MINUTES_DUR` et `PAUSE_MS` regroupent les réglages, puis `ecran = Screen()` et `boutons = Buttons()` sont initialisés avec `begin()`. Le programme est découpé en six fonctions :
 
-- **`jouer_note(broche, frequence, duree_ms)`** : génère une fréquence par _bit-banging_ sur la broche du buzzer. Elle alterne `broche.on()` / `broche.off()` à la vitesse correspondant à la fréquence demandée.
-- **`jouer_alarme()`** : enchaîne trois notes descendantes (880 Hz → 660 Hz → 440 Hz) répétées trois fois pour former une mélodie reconnaissable.
-- **`afficher_decompte(restant_ms, total_ms)`** : calcule le temps restant en minutes/secondes, convertit ce reste en pourcentage (0 à 100), puis utilise les widgets `steami_screen` : `ecran.value()` pour afficher le chrono `MM:SS` en grand, et `ecran.bar()` pour la barre de progression qui se vide au fil du temps.
-- **`choisir_duree()`** : affiche le menu avec `ecran.text(..., at="...")` positionné par points cardinaux, puis scrute les deux boutons. La détection A+B simultané est possible parce qu'on lit les deux broches au même instant dans la boucle.
-- **`lancer_minuteur(duree_ms)`** : c'est le cœur du programme, la **boucle non bloquante**. Elle calcule à chaque itération le temps restant grâce à `ticks_diff()`, met à jour l'écran, et se termine dès que le compteur atteint zéro.
+- **`afficher_menu()`** : efface le tampon, écrit le titre `'Minuteur'`, l'invitation `'Choisir :'` au centre et les trois durées (`A`, `B`, `MENU`) en bas de l'écran avec `ecran.subtitle()`, puis appelle `ecran.show()`.
+- **`minutes_choisies(bouton)`** : renvoie `3`, `6` ou `9` selon le bouton reçu, ou `0` pour tout autre bouton (qui sera ignoré).
+- **`afficher_temps(restant_ms, duree_ms)`** : convertit `restant_ms` en secondes en arrondissant à la seconde supérieure (`(restant_ms + 999) // 1000`), afin que `00:00` ne s'affiche qu'à la toute fin. Elle formate ensuite les minutes et les secondes sur deux chiffres (`MM:SS`) dans `ecran.value(..., label='Temps restant')` et met à jour la barre avec `ecran.bar(restant_ms, duree_ms)`.
+- **`decompter(duree_ms)`** : enregistre l'instant de départ `debut = ticks_ms()`. À chaque tour de la boucle `while restant_ms > 0`, elle rafraîchit l'écran, attend `PAUSE_MS` (100 ms), puis recalcule `restant_ms = duree_ms - ticks_diff(ticks_ms(), debut)`. Le temps étant toujours mesuré depuis `debut`, le minuteur ne dérive pas.
+- **`jouer_note(frequence, duree_ms, silence_ms)`** et **`sonner_alarme()`** : affichent `00:00` et le sous-titre `'Temps écoulé !'`, puis répètent trois fois une descente de trois notes (880 Hz, 660 Hz, 440 Hz). Comme `tone()` ne bloque pas, `sleep_ms(duree_ms + silence_ms)` laisse chaque note se terminer et ménage le silence avant la suivante.
+- **La boucle principale (`try: ... finally:`)** : affiche le menu, attend un appui avec `boutons.wait_for_press()`, puis lance `decompter(minutes * 60000)` et `sonner_alarme()` si `minutes > 0`. À l'arrêt du programme (Ctrl-C dans l'éditeur), le bloc `finally` coupe le buzzer avec `no_tone()` et efface l'écran.
 
-:::info[Pourquoi un écran qui se rafraîchit, et pas juste un long `sleep` ?]
+En Arduino, les mêmes fonctions s'appuient sur `SteamiScreen`, `SteamiButtons`, `millis()`, `delay()` et `tone(SPEAKER, ...)`, avec `setup()` pour l'initialisation et `loop()` pour la boucle principale.
 
-La façon la plus simple d'attendre 3 minutes en Python est d'écrire `time.sleep(180)`, mais pendant ces 180 secondes le programme dort comme une marmotte : il ne peut ni mettre à jour l'écran, ni écouter un bouton, ni interrompre le minuteur en cours de route. Si tu te trompes de durée, tu attends 3 minutes pour pouvoir recommencer.
-
-Notre minuteur fait autrement : il regarde l'horloge toutes les 100 millisecondes, recalcule combien il reste, redessine l'écran, et seulement après attend 100 ms avant de recommencer. C'est ce qui rend le chrono « vivant » : la barre se vide en continu, et le programme reste prêt à réagir.
-
-Les jeux vidéo, les applications de téléphone et les distributeurs de billets utilisent la même technique.
-
+:::info[Pourquoi une boucle toutes les 100 ms plutôt qu'une seule grande pause ?]
+Avec une pause unique de `sleep_ms(180000)`, le programme resterait figé pendant 3 minutes sans pouvoir rafraîchir l'écran ni réagir à un bouton. En consultant l'horloge toutes les 100 ms, l'affichage reste fluide et le programme demeure prêt à répondre à d'autres événements, comme une mise en pause.
 :::
 
-### Exécution
-
-- **Test rapide** : lancer le programme depuis votre IDE (bouton **Run** ▶ ou `F5`). L'écran affiche le menu de choix, appuyer sur A lance un minuteur de 3 minutes.
-- **Programme persistant** : enregistrer le fichier sous le nom **`main.py`** sur la carte. Il sera relancé à chaque démarrage.
-
-<div style={{display: 'flex', gap: '1rem', margin: '1rem auto', flexWrap: 'wrap', justifyContent: 'center'}}>
-  <figure style={{textAlign: 'center', margin: 0}}>
-    <img
-      src="/img/ressources/inovmicro-exao/i14-minuteur-electronique/steami_minuteur_1.jpeg"
-      alt="La STeaMi affichant le menu de choix de durée"
-      style={{maxWidth: '320px', width: '100%', height: 'auto', borderRadius: '8px', border: '1px solid #eee', boxShadow: '0 2px 8px rgba(0,0,0,0.05)'}}
-    />
-    <figcaption style={{fontStyle: 'italic', marginTop: '0.5rem'}}>
-      Le menu de sélection : A = 3 min, B = 6 min, A+B = 9 min.
-    </figcaption>
-  </figure>
-  <figure style={{textAlign: 'center', margin: 0}}>
-    <img
-      src="/img/ressources/inovmicro-exao/i14-minuteur-electronique/steami_minuteur_2.jpeg"
-      alt="La STeaMi affichant le décompte MM:SS et la barre de progression"
-      style={{maxWidth: '320px', width: '100%', height: 'auto', borderRadius: '8px', border: '1px solid #eee', boxShadow: '0 2px 8px rgba(0,0,0,0.05)'}}
-    />
-    <figcaption style={{fontStyle: 'italic', marginTop: '0.5rem'}}>
-      Le décompte en cours : chrono MM:SS en grand et barre de progression qui se vide.
-    </figcaption>
-  </figure>
-</div>
 ---
 
 ## Étape 3 : Améliorer
 
-Quatre pistes pour rendre ton minuteur encore plus utile (ou plus rigolo).
+Voici quatre pistes pour enrichir le minuteur ou vérifier son comportement.
 
 ### 1. Mode Pomodoro pour les devoirs
 
-Tes parents te tannent pour que tu fasses tes devoirs sans toucher au téléphone ? Essaie la **technique Pomodoro**, mise au point par un étudiant italien dans les années 1980 : on bosse 25 minutes, on souffle 5 minutes, on recommence. Au bout de 4 cycles, on prend une vraie pause de 15 minutes.
+La **technique Pomodoro**, imaginée par un étudiant italien dans les années 1980, alterne des séances de travail de 25 minutes et des pauses courtes de 5 minutes. En pratique, on prend souvent une pause plus longue de 15 minutes après quatre cycles.
 
-Adapte le minuteur en remplaçant les durées 3/6/9 par 25/5/15 :
+Pour transformer le minuteur à œufs en minuteur Pomodoro, remplacez les trois constantes `MINUTES_COQUE`, `MINUTES_MOLLET`, `MINUTES_DUR` ainsi que les fonctions `afficher_menu()` et `minutes_choisies()` par celles-ci :
 
-```python
-DUREE_TRAVAIL = 25 * 60 * 1000
-DUREE_PAUSE_COURTE = 5 * 60 * 1000
-DUREE_PAUSE_LONGUE = 15 * 60 * 1000
+```python norun
+MINUTES_TRAVAIL = 25
+MINUTES_PAUSE_COURTE = 5
+MINUTES_PAUSE_LONGUE = 15
+
+
+def afficher_menu():
+    ecran.clear()
+    ecran.title('Pomodoro')
+    ecran.text('Choisir :', at='CENTER')
+    ecran.subtitle(
+        f'A : {MINUTES_TRAVAIL} min',
+        f'B : {MINUTES_PAUSE_COURTE} min',
+        f'MENU : {MINUTES_PAUSE_LONGUE} min',
+    )
+    ecran.show()
+
+
+def minutes_choisies(bouton):
+    if bouton == 'A':
+        return MINUTES_TRAVAIL
+    if bouton == 'B':
+        return MINUTES_PAUSE_COURTE
+    if bouton == 'MENU':
+        return MINUTES_PAUSE_LONGUE
+    return 0
 ```
 
-Bonus : enchaîne automatiquement travail → pause courte → travail → ... et joue un son différent au début de chaque phase.
+La fonction `afficher_temps()` n'a pas besoin de changer : le décompte démarre directement à `25:00`.
 
-### 2. Mode pause sur le minuteur
+### 2. Ajouter un mode pause
 
-L'eau bout trop fort, tu dois baisser le feu, et pendant ce temps tu voudrais bien arrêter le décompte. En l'état, impossible : le minuteur fonce jusqu'au bout. Ajoute un **bouton pause** en surveillant le bouton A dans la boucle principale :
+Pour suspendre le décompte en cours de cuisson, on peut surveiller le bouton A à l'intérieur de `decompter()` avec `boutons.was_pressed('A')`. Pendant la pause, le temps restant reste figé à l'écran ; à la reprise, l'instant de départ `debut` est décalé de la durée de la pause.
 
-```python
-def lancer_minuteur(duree_ms):
-    debut = time.ticks_ms()
-    temps_pause = 0
+Remplacez la fonction `decompter()` par celle-ci :
+
+```python norun
+def decompter(duree_ms):
+    debut = ticks_ms()
+    restant_ms = duree_ms
     en_pause = False
+    debut_pause = 0
+    boutons.was_pressed('A')
 
-    while True:
-        if bouton_a.value() == 0 and not en_pause:
-            # Mettre en pause
-            en_pause = True
-            debut_pause = time.ticks_ms()
-            ecran.clear()
-            ecran.title("En pause")
-            ecran.text("A = reprendre", at="S")
-            ecran.show()
-            time.sleep_ms(300)   # anti-rebond
-
-        if bouton_a.value() == 0 and en_pause:
-            # Reprendre
-            temps_pause += time.ticks_diff(time.ticks_ms(), debut_pause)
-            en_pause = False
-            time.sleep_ms(300)
+    while restant_ms > 0:
+        if boutons.was_pressed('A'):
+            if not en_pause:
+                debut_pause = ticks_ms()
+                restant_ms = duree_ms - ticks_diff(debut_pause, debut)
+                if restant_ms <= 0:
+                    break
+                en_pause = True
+                secondes = (restant_ms + 999) // 1000
+                ecran.clear()
+                ecran.title('En pause')
+                ecran.value(f'{secondes // 60:02d}:{secondes % 60:02d}')
+                ecran.subtitle('A : reprendre')
+                ecran.show()
+            else:
+                debut += ticks_diff(ticks_ms(), debut_pause)
+                en_pause = False
 
         if not en_pause:
-            maintenant = time.ticks_ms()
-            ecoule = time.ticks_diff(maintenant, debut) - temps_pause
-            restant = duree_ms - ecoule
-            if restant <= 0:
-                # ...
-                return
-            afficher_decompte(restant, duree_ms)
+            restant_ms = duree_ms - ticks_diff(ticks_ms(), debut)
+            if restant_ms > 0:
+                afficher_temps(restant_ms, duree_ms)
 
-        time.sleep_ms(100)
+        sleep_ms(PAUSE_MS)
 ```
 
-<figure style={{textAlign: 'center', margin: '1rem auto'}}>
-  <img
-    src="/img/ressources/inovmicro-exao/i14-minuteur-electronique/steami_minuteur_pause.jpeg"
-    alt="La STeaMi affichant l'écran de pause du minuteur"
-    style={{maxWidth: '450px', width: '100%', height: 'auto', borderRadius: '8px', border: '1px solid #eee', boxShadow: '0 2px 8px rgba(0,0,0,0.05)'}}
-  />
-  <figcaption style={{fontStyle: 'italic', marginTop: '0.5rem'}}>
-    Mode pause : le minuteur s'arrête proprement sur appui du bouton A, le temps de baisser le feu.
-  </figcaption>
-</figure>
+### 3. Personnaliser la mélodie de fin
 
-### 3. Mélodie de fin personnalisée
+Pour remplacer l'alarme d'origine par une mélodie de votre choix, définissez une liste de couples `(frequence, duree_ms)` et remplacez la fonction `sonner_alarme()` en réutilisant `jouer_note()` :
 
-Le « bip-bip-bip » d'alarme c'est efficace, mais ça manque de personnalité. Remplace-le par une vraie mélodie : une gamme ascendante triomphale, le thème de Tetris, le générique d'un dessin animé... À toi de choisir ce qui joue dans ta cuisine quand l'œuf est prêt.
-
-```python
-# Mélodie : fréquence en Hz, durée en ms
+```python norun
 MELODIE = [
-    (523, 200),   # Do
-    (587, 200),   # Ré
-    (659, 200),   # Mi
-    (698, 400),   # Fa (tenu)
-    (659, 200),   # Mi
-    (587, 200),   # Ré
-    (523, 600),   # Do (final)
+    (523, 200),  # Do
+    (587, 200),  # Ré
+    (659, 200),  # Mi
+    (698, 400),  # Fa
+    (659, 200),  # Mi
+    (587, 200),  # Ré
+    (523, 600),  # Do
 ]
 
-def jouer_melodie():
+
+def sonner_alarme():
+    ecran.clear()
+    ecran.title('Minuteur')
+    ecran.value('00:00')
+    ecran.subtitle('Temps écoulé !')
+    ecran.show()
     for frequence, duree in MELODIE:
-        jouer_note(buzzer, frequence, duree)
-        time.sleep_ms(50)   # silence inter-note
+        jouer_note(frequence, duree, 50)
 ```
 
-Pour des mélodies plus ambitieuses (Mario, Tetris, Zelda), va voir la fiche [Composer une mélodie](/ressources/inovmicro-exao/i07-musique) qui propose plusieurs partitions de jeux vidéo.
+La fiche [Composer une mélodie](/ressources/inovmicro-exao/i07-musique) propose d'autres partitions à adapter.
 
-### 4. Calibrer ton minuteur pour qu'il soit précis à la seconde
+### 4. Vérifier la précision
 
-Le minuteur dérive légèrement : il met un peu plus de 3 minutes à atteindre zéro parce que rafraîchir l'écran et lire les boutons prend du temps. Pour les œufs, ce n'est pas grave (5 secondes d'écart ne ruinent pas une coque). Mais si tu veux chronométrer un sprint de 100 m précis, ça pose problème.
+Lancez le minuteur de 3 minutes sur la STeaMi en même temps que le chronomètre d'un téléphone, puis relevez la durée affichée sur le téléphone au moment où l'alarme sonne. Comme `decompter()` recalcule toujours le temps restant depuis `debut`, le minuteur ne dérive pas avec le temps d'affichage : le léger écart constaté vient surtout du temps de réaction au lancement (et du rafraîchissement toutes les 100 ms).
 
-**L'expérience scientifique** : lance le minuteur de 3 minutes et déclenche en même temps le chronomètre de ton téléphone. Quand le buzzer sonne, regarde combien de temps s'est vraiment écoulé. Si tu mesures 3 min 05 s (185 s) pour une consigne de 180 s, applique un produit en croix pour ajuster :
-
-```python
-# Si le minuteur affiche 0 alors qu'il s'est écoulé 185 s réelles
-# au lieu des 180 s annoncées, on accélère le décompte de 5/185 :
-time.sleep_ms(97)   # à la place de 100 (97 ≈ 100 × 180 / 185)
-```
-
-Les horlogers et les ingénieurs en métrologie utilisent la même méthode.
+À l'inverse, si l'on soustrayait simplement `PAUSE_MS` à chaque tour de boucle, le temps nécessaire pour dessiner l'écran s'ajouterait à chaque pause de 100 ms. Sur 3 minutes (environ 1 800 tours), quelques millisecondes perdues par tour finiraient par créer plusieurs secondes de retard. Vous pouvez le constater en remplaçant temporairement `restant_ms = duree_ms - ticks_diff(ticks_ms(), debut)` par `restant_ms -= PAUSE_MS`, puis en refaisant la comparaison avec le chronomètre du téléphone.
 
 ---
 
@@ -474,23 +342,18 @@ Les horlogers et les ingénieurs en métrologie utilisent la même méthode.
 
 ### Pour comprendre
 
-- **[Histoire de la mesure du temps (Wikipédia)](https://fr.wikipedia.org/wiki/Histoire_de_la_mesure_du_temps)** : du cadran solaire des Égyptiens (4 000 ans avant nous) au sablier des marins, en passant par les clepsydres (horloges à eau) et les premières horloges mécaniques des cathédrales. Pouvoir mesurer une heure, c'est pouvoir donner rendez-vous, prier ensemble, démarrer un travail à plusieurs.
-- **[Le quartz, ce minuscule cristal qui rythme toutes les montres (Wikipédia)](https://fr.wikipedia.org/wiki/Horloge_%C3%A0_quartz)** : à l'intérieur de ta montre, il y a un cristal qui vibre exactement 32 768 fois par seconde quand on lui applique une petite tension. La STeaMi utilise la même technologie, ce qui permet à `time.ticks_ms()` de compter juste.
-- **[Le temps n'est pas absolu : Einstein et la relativité (Wikipédia)](https://fr.wikipedia.org/wiki/Dilatation_du_temps)** : plus tu vas vite, plus le temps ralentit pour toi. Les satellites GPS qui filent à 14 000 km/h voient leur temps s'écouler 38 microsecondes par jour plus vite que sur Terre. Sans correction, ton smartphone te localiserait à 11 km de l'endroit où tu te trouves vraiment.
-- **[Pourquoi le temps passe-t-il plus vite quand on grandit ? (CNRS Journal)](https://lejournal.cnrs.fr/articles/pourquoi-le-temps-passe-de-plus-en-plus-vite)** : à 5 ans, une année représente 20 % de ta vie ; à 50 ans, à peine 2 %. Notre cerveau mesure le temps en proportions, ce qui explique pourquoi un cours d'une heure peut sembler durer un siècle, et pourquoi les vacances passent toujours trop vite.
+- **[Histoire de la mesure du temps (Wikipédia)](https://fr.wikipedia.org/wiki/Histoire_de_la_mesure_du_temps)** : du cadran solaire aux clepsydres, des sabliers aux horloges mécaniques, comment les sociétés ont appris à mesurer et partager le temps.
+- **[Horloge à quartz (Wikipédia)](https://fr.wikipedia.org/wiki/Horloge_%C3%A0_quartz)** : comment un minuscule cristal de quartz qui vibre 32 768 fois par seconde rythme la plupart des montres modernes.
+- **[Dilatation du temps (Wikipédia)](https://fr.wikipedia.org/wiki/Dilatation_du_temps)** : en relativité, le temps ne s'écoule pas exactement au même rythme selon la vitesse et la gravité ; les horloges des satellites GPS dérivent d'environ 38 microsecondes par jour par rapport au sol et doivent être corrigées en permanence.
+- **[Pourquoi le temps passe-t-il de plus en plus vite ? (CNRS Le Journal)](https://lejournal.cnrs.fr/articles/pourquoi-le-temps-passe-de-plus-en-plus-vite)** : une piste scientifique pour comprendre pourquoi la perception du temps varie avec l'âge et l'attention.
 
 ### Pour s'inspirer
 
-- **[Top Chef, le panier mystère et les épreuves de Speed Cuisine](https://fr.wikipedia.org/wiki/Top_Chef_(France))** : 30 minutes pour cuisiner avec un panier surprise, 15 minutes pour relever un défi flash, et un minuteur géant à l'écran qui rend la tension visible. Ton minuteur affiche le décompte de la même façon, en plus discret.
-- **[Le compte à rebours des fusées SpaceX et Apollo](https://fr.wikipedia.org/wiki/Compte_%C3%A0_rebours)** : « T moins 10... 9... 8... ». Quand des humains montent dans une fusée, chaque seconde du décompte est utile : test des moteurs, ouverture des vannes, vérification finale.
-- **[Mission Impossible et le détonateur qui clignote](https://fr.wikipedia.org/wiki/Mission_impossible_(film,_1996))** : au cinéma, le minuteur sur la bombe sert la mise en scène. Combien de fois Tom Cruise a-t-il coupé le bon fil à 0:00:01 ?
-- **[Speedrun de Super Mario 64](https://www.youtube.com/results?search_query=super+mario+64+speedrun+16+stars)** : il y a des joueurs qui terminent Mario 64 en moins de 15 minutes. Le chronomètre tourne en permanence en haut de l'écran, et une communauté entière compare les records à la milliseconde près. Ton minuteur peut servir d'arbitre pour tes propres records.
-- **[Time's Up et le sablier qu'on retourne](https://fr.wikipedia.org/wiki/Time%27s_Up_!)** : dans ce jeu de société, un sablier de 30 secondes rythme chaque manche. Avec ta STeaMi, tu peux remplacer le sablier en plastique qu'on perd toujours, et même afficher des cris « VITE ! » à l'écran quand il ne reste que 5 secondes.
-- **[Pomodoro Technique (Wikipédia)](https://fr.wikipedia.org/wiki/Technique_Pomodoro)** : la méthode des 25 minutes de travail / 5 minutes de pause, inventée par un étudiant italien équipé d'un... minuteur de cuisine en forme de tomate (_pomodoro_ en italien). Cf. l'amélioration n°1.
-- **[Time Timer, le minuteur pour les petits et les personnes autistes](https://www.timetimer.com/)** : un disque rouge qui se vide en temps réel, sans chiffres, comme notre barre de progression. On peut le suivre sans savoir encore lire l'heure.
-- **[Comment faire bouillir un œuf à la perfection (BBC Good Food)](https://www.bbcgoodfood.com/howto/guide/how-boil-egg-perfectly)** : la règle du 3, 6, 9 expliquée par des cuisiniers, avec toutes les nuances (eau bouillante vs froide, taille de l'œuf, altitude).
+- **[Compte à rebours (Wikipédia)](https://fr.wikipedia.org/wiki/Compte_%C3%A0_rebours)** : de l'astronautique au cinéma, comment le décompte synchronise les étapes critiques avant un lancement.
+- **[Technique Pomodoro (Wikipédia)](https://fr.wikipedia.org/wiki/Technique_Pomodoro)** : la méthode des 25 minutes de travail suivies de 5 minutes de pause, nommée d'après le minuteur de cuisine en forme de tomate (*pomodoro* en italien).
+- **[Time's Up ! (Wikipédia)](https://fr.wikipedia.org/wiki/Time%27s_Up!)** : dans ce jeu de société, un sablier de 30 secondes rythme chaque manche ; la STeaMi peut facilement le remplacer.
+- **[Time Timer](https://www.timetimer.com/)** : un minuteur visuel dont le disque coloré rétrécit au fil du temps, sur le même principe que la barre de progression de la STeaMi, utilisable sans savoir lire l'heure.
 
 ---
 
 _Cette fiche fait partie du projet [I-Novmicro #2 : Action EXAO](/projets/inovmicro-exao). Adaptée du projet [Let's STEAM](/projets/lets-steam) (fiche [`r1as14-minuteur`](/ressources/lets-steam/r1as14-minuteur)) sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
-

@@ -876,3 +876,10 @@ barometre
 etat
 println
 proximite
+decompter
+derniere
+dtostrf
+humidite
+hygrometre
+millis
+thermometre
