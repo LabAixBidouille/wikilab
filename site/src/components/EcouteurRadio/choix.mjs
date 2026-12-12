@@ -2,6 +2,7 @@
 // MicroPython échoue, texte de l'encart de confirmation, pastille et filtre.
 // Logique pure, testée sans navigateur (choix.test.mjs).
 
+import { statutCarte } from '../EssayerExemple/logique.mjs';
 import { VERSION_MIN_FIRMWARE } from './logique.mjs';
 import { ErreurSansMicroPython, ID_ECOUTEUR } from './sonde.mjs';
 
@@ -48,6 +49,15 @@ export function suiteConfirmation(reponse) {
 export function libellePastille({ ecoute, nomSonde }) {
   if (!ecoute) return undefined;
   return nomSonde ? `écoute en cours (${nomSonde})` : 'écoute en cours';
+}
+
+// Statut de la pastille (EtatCarte) : « programme » (vert) dès qu'une écoute
+// est active, quelle que soit la sonde. La sonde MicroPython tourne dans le
+// REPL et ne passe jamais par programmeActif. Hors écoute, une sonde Arduino
+// restée sur la carte ne compte pas : la carte est seulement connectée.
+export function statutPastille(etatCarte, sourceActive) {
+  const statut = statutCarte({ ...etatCarte, programmeActif: null }, ID_ECOUTEUR);
+  return sourceActive && statut === 'connectee' ? 'programme' : statut;
 }
 
 // Numéros de groupe de la liste déroulante : ceux déjà entendus, plus le
