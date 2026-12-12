@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 270" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>Câblage du servomoteur sur la STeaMi : rouge sur 3V, noir sur GND, jaune sur P10</title>
+  <defs>
+    <g id="carte">
+      <rect width="48" height="58" rx="8" fill="#1f4e79"/>
+      <circle cx="24" cy="24" r="15" fill="#e8f1fb"/>
+      <circle cx="13" cy="48" r="3.5" fill="#f2c94c"/>
+      <circle cx="35" cy="48" r="3.5" fill="#f2c94c"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="798" height="268" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- STeaMi -->
+  <use href="#carte" x="60" y="90"/>
+  <text x="84" y="168" text-anchor="middle" font-weight="bold">STeaMi</text>
+  <text x="84" y="185" text-anchor="middle" font-size="13" fill="#57606a">connecteur de bord</text>
+
+  <!-- Carte d'extension -->
+  <rect x="230" y="40" width="230" height="190" rx="10" fill="#f6f8fa" stroke="#57606a" stroke-width="2"/>
+  <text x="345" y="66" text-anchor="middle" font-weight="bold">Carte d'extension</text>
+  <text x="345" y="84" text-anchor="middle" font-size="13" fill="#57606a">compatible micro:bit</text>
+  <line x1="132" y1="119" x2="230" y2="119" stroke="#57606a" stroke-width="3"/>
+
+  <!-- Bornes -->
+  <g font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="bold">
+    <rect x="400" y="110" width="44" height="26" rx="5" fill="#ffffff" stroke="#57606a"/>
+    <text x="422" y="128" text-anchor="middle">3V</text>
+    <rect x="400" y="150" width="44" height="26" rx="5" fill="#ffffff" stroke="#57606a"/>
+    <text x="422" y="168" text-anchor="middle">GND</text>
+    <rect x="400" y="190" width="44" height="26" rx="5" fill="#ffffff" stroke="#57606a"/>
+    <text x="422" y="208" text-anchor="middle">P10</text>
+  </g>
+
+  <!-- Fils -->
+  <g stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M444 123 H560" stroke="#c92a2a"/>
+    <path d="M444 163 H560" stroke="#1f2328"/>
+    <path d="M444 203 H560" stroke="#e0a800"/>
+  </g>
+  <text x="502" y="114" text-anchor="middle" font-size="13" fill="#c92a2a">rouge</text>
+  <text x="502" y="154" text-anchor="middle" font-size="13" fill="#1f2328">noir</text>
+  <text x="502" y="194" text-anchor="middle" font-size="13" fill="#8a6d00">jaune</text>
+
+  <!-- Servomoteur -->
+  <rect x="560" y="100" width="150" height="120" rx="10" fill="#dbeafe" stroke="#1f4e79" stroke-width="2"/>
+    <circle cx="672" cy="160" r="16" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+  <rect x="650" y="152" width="52" height="16" rx="8" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
+  <text x="635" y="242" text-anchor="middle" font-weight="bold">Servomoteur</text>
+  <text x="635" y="258" text-anchor="middle" font-size="13" fill="#57606a">SG90, trois fils</text>
+</svg>

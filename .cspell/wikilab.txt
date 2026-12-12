@@ -862,3 +862,6 @@ cles
 privee
 recue
 echouee
+motdepasse
+passwore
+obifw

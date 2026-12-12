@@ -47,6 +47,48 @@
     "empreinte": "6ef9814e4f517611cec5588ecae11fdca061cc4ab7698c958087eee8e2b3991e",
     "interfaces": "a9b6830698324117726df3661718854114ee9775"
   },
+  "kit-cyber/ch07-coffre-fort": {
+    "page": "inovmicro-exao/c07-coffre-fort-radio.md",
+    "source": "main-vittascience.py",
+    "empreinte": "af86589e7b47bf10982ffafe6f3852d3d4863ae909ecc59a45f34042817ee924",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch07-emettrice": {
+    "page": "inovmicro-exao/c07-coffre-fort-radio.md",
+    "source": "main-vittascience.py",
+    "empreinte": "92f27f7e701e30efff75b5b66ecf9005936c27b2d76f2318e95e8d10b13df4a8",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch08-attaquante": {
+    "page": "inovmicro-exao/c08-attaque-dictionnaire.md",
+    "source": "main-vittascience.py",
+    "empreinte": "f85e824ea5cb7041764d1e89a2433a543e802123ab89254939dc833c3d5a3f6d",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch09-coffre-fort": {
+    "page": "inovmicro-exao/c09-hachage-mots-de-passe.md",
+    "source": "main-vittascience.py",
+    "empreinte": "7168a2b9d5d3db54c1727ba6c244cc14bb183d5bb9597f65e3ceb1ff8df72599",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch09-coffre-fort-depart": {
+    "page": "inovmicro-exao/c09-hachage-mots-de-passe.md",
+    "source": "main-vittascience.py",
+    "empreinte": "8e2b9290d521a637578cf836771b2fbeb6fbfd23473d00f193ebf5b7ba66770b",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch09-emettrice": {
+    "page": "inovmicro-exao/c09-hachage-mots-de-passe.md",
+    "source": "main-vittascience.py",
+    "empreinte": "30d2d9a9762804d03f3f637cf27bf780fd6c73dfdb3ea9ba731338eaf3ec0886",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "kit-cyber/ch09-emettrice-depart": {
+    "page": "inovmicro-exao/c09-hachage-mots-de-passe.md",
+    "source": "main-vittascience.py",
+    "empreinte": "1f2083990147594efc51a689ccba5ce967da1dec6bdaefa97d7a180428508111",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
   "kit-cyber/ch10-client": {
     "page": "inovmicro-exao/c10-calculatrice-a-distance.md",
     "source": "main-vittascience.py",

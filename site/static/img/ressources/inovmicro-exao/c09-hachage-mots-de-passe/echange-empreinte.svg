@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>Échange avec empreintes : le coffre-fort compare l'empreinte reçue à celle qu'il garde ; le mot de passe en clair ne l'ouvre plus</title>
+  <defs>
+    <g id="carte">
+      <rect width="48" height="58" rx="8" fill="#1f4e79"/>
+      <circle cx="24" cy="24" r="15" fill="#e8f1fb"/>
+      <circle cx="13" cy="48" r="3.5" fill="#f2c94c"/>
+      <circle cx="35" cy="48" r="3.5" fill="#f2c94c"/>
+    </g>
+    <marker id="fleche-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e8590c"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="328" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <use href="#carte" x="86" y="18"/>
+  <text x="110" y="96" text-anchor="middle" font-weight="bold">Émettrice</text>
+  <text x="110" y="113" text-anchor="middle" font-size="13" fill="#57606a">calcule l'empreinte</text>
+  <use href="#carte" x="666" y="18"/>
+  <text x="690" y="96" text-anchor="middle" font-weight="bold">Coffre-fort</text>
+  <text x="690" y="113" text-anchor="middle" font-size="13" fill="#57606a">garde l'empreinte 77323989</text>
+
+  <!-- Empreinte exacte -->
+  <text x="40" y="150" font-weight="bold" fill="#e8590c">Bouton A</text>
+  <line x1="116" y1="170" x2="684" y2="170" stroke="#e8590c" stroke-width="2.5" marker-end="url(#fleche-o)"/>
+  <rect x="330" y="156" width="130" height="28" rx="14" fill="#fff3e0" stroke="#e8590c"/>
+  <text x="395" y="175" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">77323989</text>
+  <rect x="420" y="192" width="360" height="30" rx="10" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="600" y="212" text-anchor="middle" font-size="14" fill="#1a7f37" font-weight="bold">même empreinte : servo à 0°, écran « ouvert »</text>
+
+  <!-- Mot de passe en clair -->
+  <text x="40" y="250" font-weight="bold" fill="#e8590c">Ancien programme</text>
+  <line x1="116" y1="268" x2="684" y2="268" stroke="#e8590c" stroke-width="2.5" marker-end="url(#fleche-o)"/>
+  <rect x="330" y="254" width="130" height="28" rx="14" fill="#fff3e0" stroke="#e8590c"/>
+  <text x="395" y="273" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">password</text>
+  <rect x="420" y="290" width="360" height="30" rx="10" fill="#fff5f5" stroke="#c92a2a"/>
+  <text x="600" y="310" text-anchor="middle" font-size="14" fill="#c92a2a" font-weight="bold">en clair : ce n'est pas l'empreinte, verrou fermé</text>
+</svg>

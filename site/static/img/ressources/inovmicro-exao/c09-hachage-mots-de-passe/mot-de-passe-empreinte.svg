@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>Le hachage transforme un mot de passe en empreinte de 8 chiffres : password donne 77323989, NIMPORTE QUOI donne 74364386</title>
+  <defs>
+    <marker id="fleche-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e8590c"/>
+    </marker>
+    <marker id="fleche-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="248" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <text x="110" y="36" text-anchor="middle" font-weight="bold">Mot de passe</text>
+  <text x="400" y="36" text-anchor="middle" font-weight="bold">Fonction de hachage</text>
+  <text x="690" y="36" text-anchor="middle" font-weight="bold">Empreinte</text>
+
+  <!-- Ligne 1 -->
+  <rect x="30" y="62" width="160" height="34" rx="17" fill="#fff3e0" stroke="#e8590c"/>
+  <text x="110" y="84" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">password</text>
+  <line x1="196" y1="79" x2="296" y2="79" stroke="#e8590c" stroke-width="2.5" marker-end="url(#fleche-o)"/>
+  <rect x="300" y="52" width="200" height="54" rx="10" fill="#e8f1fb" stroke="#1f4e79" stroke-width="2"/>
+  <text x="400" y="76" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="bold">simple_hash</text>
+  <text x="400" y="94" text-anchor="middle" font-size="12" fill="#57606a">calcul dans un seul sens</text>
+  <line x1="504" y1="79" x2="594" y2="79" stroke="#e8590c" stroke-width="2.5" marker-end="url(#fleche-o)"/>
+  <rect x="600" y="62" width="180" height="34" rx="17" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="690" y="84" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">77323989</text>
+
+  <!-- Ligne 2 -->
+  <rect x="30" y="132" width="160" height="34" rx="17" fill="#fff3e0" stroke="#e8590c"/>
+  <text x="110" y="154" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">NIMPORTE QUOI</text>
+  <line x1="196" y1="149" x2="296" y2="149" stroke="#e8590c" stroke-width="2.5" marker-end="url(#fleche-o)"/>
+  <rect x="300" y="122" width="200" height="54" rx="10" fill="#e8f1fb" stroke="#1f4e79" stroke-width="2"/>
+  <text x="400" y="146" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="bold">simple_hash</text>
+  <text x="400" y="164" text-anchor="middle" font-size="12" fill="#57606a">calcul dans un seul sens</text>
+  <line x1="504" y1="149" x2="594" y2="149" stroke="#e8590c" stroke-width="2.5" marker-end="url(#fleche-o)"/>
+  <rect x="600" y="132" width="180" height="34" rx="17" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="690" y="154" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">74364386</text>
+
+  <!-- Sens inverse impossible -->
+  <line x1="594" y1="212" x2="206" y2="212" stroke="#c92a2a" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#fleche-g)"/>
+  <text x="400" y="206" text-anchor="middle" font-size="14" fill="#c92a2a" font-weight="bold">retrouver le mot de passe : très difficile</text>
+  <text x="400" y="234" text-anchor="middle" font-size="13" fill="#57606a">toujours 8 chiffres, et la même empreinte pour le même mot de passe</text>
+</svg>
