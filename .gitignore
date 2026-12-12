@@ -29,6 +29,8 @@ site/blocs-echecs.md
 *.mp4
 *.mov
 *.webm
+# Exception : courtes vidéos d'écran du kit cybersécurité (quelques centaines de Ko)
+!site/static/img/ressources/inovmicro-exao/**/*.webm
 
 # Claude Code working artifacts (les compétences partagées restent versionnées)
 .claude/*
