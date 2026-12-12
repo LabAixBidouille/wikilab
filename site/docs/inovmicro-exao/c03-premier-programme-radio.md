@@ -35,7 +35,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 ## Matériel
 
 - 2 cartes STeaMi (3 pour voir l'échange complet d'une équipe)
-- 1 câble USB de données (micro-USB pour la STeaMi V1, USB-C pour la STeaMi V2). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
+- 1 câble USB de données (micro-USB pour une STeaMi V1a ou V1b, USB-C pour une V1c). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
 - 1 ordinateur avec le navigateur Chrome, Edge ou un autre navigateur basé sur Chromium
 - Un éditeur : Vittascience pour les blocs et MicroPython (voir la fiche [Ouvrir l'éditeur Vittascience pour le kit cybersécurité](/ressources/inovmicro-exao/c02-editeur-vittascience)), ou l'Arduino IDE, installé et configuré comme dans la page [Installer l'Arduino IDE](https://wiki.steami.cc/docs/software/arduino/outils/arduino-ide), avec la [bibliothèque STeaMi](https://wiki.steami.cc/docs/software/arduino/installation)
 
@@ -98,6 +98,11 @@ Le bloc « configurer » ne règle qu'une chose, le groupe. Le livret d'origine,
 
 - **Au démarrage** exécute ses instructions une seule fois, quand la carte s'allume. **Répéter indéfiniment** les exécute en boucle, sans s'arrêter.
 - **Bouton A a été appuyé ?** est vrai si le bouton a été appuyé depuis le dernier test, même brièvement. Son voisin **bouton A appuyé ?** n'est vrai que si le bouton est enfoncé à l'instant précis du test. Pendant qu'une carte envoie, elle ne regarde plus ses boutons : seul « a été appuyé » garde la trace de l'appui.
+
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c03-premier-programme-radio/appui-pendant-envoi.svg" alt="Chronogramme. En haut, la carte est occupée par un envoi pendant lequel elle ne lit pas ses boutons. En dessous, le bouton A est appuyé puis relâché pendant cet envoi. Quand le programme teste le bouton, après l'envoi, « est appuyé » répond non car le bouton est déjà relâché, et « a été appuyé » répond oui car l'appui a été retenu." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Un appui fait pendant un envoi : seul « a été appuyé » s'en souvient.</figcaption>
+</figure>
 - **Faire défiler le texte** fait passer un texte de droite à gauche au milieu de l'écran, jusqu'au bout.
 - **Écrire dans la console** (non utilisé ici) envoie un texte à l'ordinateur plutôt qu'à l'écran de la carte, utile pour surveiller un programme.
 
@@ -105,7 +110,17 @@ Le bloc « configurer » ne règle qu'une chose, le groupe. Le livret d'origine,
 
 Les cartes ne s'adressent pas à une autre carte en particulier : un message part dans l'air et toutes les cartes du même groupe le reçoivent. C'est ce qui rend possibles les activités d'espionnage de la suite du kit, puisqu'une carte malveillante entend ce qui passe sans rien faire de spécial.
 
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c03-premier-programme-radio/diffusion.svg" alt="Une carte en groupe 0 envoie « Bonjour ! » après un appui sur A. Le message part vers trois cartes du groupe 0 : les deux cartes de l'équipe le reçoivent, et une carte de la table voisine, restée elle aussi sur le groupe 0, le reçoit également." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le message n'a pas de destinataire : toutes les cartes du groupe le reçoivent, même celle d'une autre table.</figcaption>
+</figure>
+
 Dans une salle, il faut donc séparer les équipes. Les programmes du kit sont fournis avec le groupe 0. Avec plusieurs équipes, chacune choisit un numéro différent (1, 2, 3...) et le règle sur ses trois cartes, avant de commencer. Si deux équipes gardent le même numéro, leurs cartes se parlent entre elles.
+
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c03-premier-programme-radio/groupes-salle.svg" alt="Trois tables dans une salle, avec trois cartes chacune. La table 1 est en groupe 1, la table 2 en groupe 2, la table 3 en groupe 3. Une carte de la table 1 envoie : ses deux voisines reçoivent « Bonjour ! », les cartes des tables 2 et 3 ignorent le message." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Un groupe par équipe : le message traverse la salle, mais seul le groupe 1 le garde.</figcaption>
+</figure>
 
 ---
 
@@ -115,6 +130,11 @@ Le programme est le même pour toutes les cartes. Au démarrage, il règle le gr
 
 1. si le bouton A **a été appuyé**, la carte envoie la chaîne « Bonjour ! » ;
 2. si une chaîne est reçue, elle défile sur l'écran.
+
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '640px'}}>
+  <img src="/img/ressources/inovmicro-exao/c03-premier-programme-radio/boucle-programme.svg" alt="Organigramme. Au démarrage, le programme règle le groupe radio sur 0 et affiche le titre et le nom radio. Puis il répète indéfiniment : si le bouton A a été appuyé, il envoie « Bonjour ! » ; si une chaîne est reçue, il la fait défiler ; il attend un peu et recommence." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le programme, tour après tour : un test pour envoyer, un test pour recevoir.</figcaption>
+</figure>
 
 Choisir un seul des trois langages : ils font la même chose et se parlent entre eux. Une carte programmée en blocs peut discuter avec une carte programmée en Arduino.
 

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>Un message radio part vers toutes les cartes du groupe</title>
+  <defs>
+    <g id="carte">
+      <rect width="48" height="58" rx="8" fill="#1f4e79"/>
+      <circle cx="24" cy="24" r="15" fill="#e8f1fb"/>
+      <circle cx="13" cy="48" r="3.5" fill="#f2c94c"/>
+      <circle cx="35" cy="48" r="3.5" fill="#f2c94c"/>
+    </g>
+    <marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e8590c"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="278" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- Carte qui envoie -->
+  <rect x="35" y="50" width="120" height="32" rx="16" fill="#fff3e0" stroke="#e8590c"/>
+  <text x="95" y="71" text-anchor="middle">« Bonjour ! »</text>
+  <use href="#carte" x="70" y="111"/>
+  <text x="94" y="194" text-anchor="middle" font-weight="bold">Carte qui envoie</text>
+  <text x="94" y="213" text-anchor="middle" font-size="13" fill="#57606a">appui sur A, groupe 0</text>
+
+  <!-- Ondes -->
+  <g fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round">
+    <path d="M139 120 A25 25 0 0 1 139 160"/>
+    <path d="M151 103 A45 45 0 0 1 151 177"/>
+    <path d="M162 87 A65 65 0 0 1 162 193"/>
+  </g>
+
+  <!-- Trajets -->
+  <g stroke="#e8590c" stroke-width="2" stroke-dasharray="7 6" fill="none" marker-end="url(#fleche)">
+    <line x1="200" y1="135" x2="440" y2="50"/>
+    <line x1="200" y1="140" x2="440" y2="140"/>
+    <line x1="200" y1="145" x2="440" y2="230"/>
+  </g>
+
+  <!-- Cartes de l'équipe -->
+  <use href="#carte" x="450" y="21"/>
+  <text x="515" y="45" font-weight="bold">Carte de l'équipe, groupe 0</text>
+  <text x="515" y="65" fill="#1a7f37">✓ reçoit « Bonjour ! »</text>
+
+  <use href="#carte" x="450" y="111"/>
+  <text x="515" y="135" font-weight="bold">Carte de l'équipe, groupe 0</text>
+  <text x="515" y="155" fill="#1a7f37">✓ reçoit « Bonjour ! »</text>
+
+  <!-- Carte d'une autre table restée sur le même groupe -->
+  <rect x="440" y="193" width="350" height="76" rx="10" fill="#fff5f5" stroke="#c92a2a" stroke-dasharray="6 4"/>
+  <use href="#carte" x="450" y="201"/>
+  <text x="515" y="225" font-weight="bold">Carte de la table voisine, groupe 0</text>
+  <text x="515" y="245" fill="#c92a2a">✓ reçoit aussi le message</text>
+</svg>

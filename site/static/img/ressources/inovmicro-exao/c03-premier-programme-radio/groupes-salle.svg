@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>Trois équipes dans une salle, chacune sur son groupe radio</title>
+  <defs>
+    <g id="carte">
+      <rect width="48" height="58" rx="8" fill="#1f4e79"/>
+      <circle cx="24" cy="24" r="15" fill="#e8f1fb"/>
+      <circle cx="13" cy="48" r="3.5" fill="#f2c94c"/>
+      <circle cx="35" cy="48" r="3.5" fill="#f2c94c"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="798" height="298" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- Table 1 -->
+  <rect x="20" y="40" width="240" height="200" rx="14" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="140" y="28" text-anchor="middle" font-weight="bold">Table 1 · groupe 1</text>
+  <rect x="38" y="111" width="56" height="70" rx="11" fill="none" stroke="#e8590c" stroke-width="3"/>
+  <use href="#carte" x="42" y="117"/>
+  <text x="66" y="104" text-anchor="middle" font-size="13" fill="#e8590c">envoie</text>
+  <use href="#carte" x="116" y="117"/>
+  <use href="#carte" x="190" y="117"/>
+  <text x="140" y="104" text-anchor="middle" font-size="20" fill="#1a7f37">✓</text>
+  <text x="214" y="104" text-anchor="middle" font-size="20" fill="#1a7f37">✓</text>
+  <text x="140" y="214" text-anchor="middle" fill="#1a7f37">reçoivent « Bonjour ! »</text>
+
+  <!-- Table 2 -->
+  <rect x="280" y="40" width="240" height="200" rx="14" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="400" y="28" text-anchor="middle" font-weight="bold">Table 2 · groupe 2</text>
+  <g opacity="0.45">
+    <use href="#carte" x="302" y="117"/>
+    <use href="#carte" x="376" y="117"/>
+    <use href="#carte" x="450" y="117"/>
+  </g>
+  <text x="400" y="214" text-anchor="middle" fill="#57606a">✗ ignorent le message</text>
+
+  <!-- Table 3 -->
+  <rect x="540" y="40" width="240" height="200" rx="14" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="660" y="28" text-anchor="middle" font-weight="bold">Table 3 · groupe 3</text>
+  <g opacity="0.45">
+    <use href="#carte" x="562" y="117"/>
+    <use href="#carte" x="636" y="117"/>
+    <use href="#carte" x="710" y="117"/>
+  </g>
+  <text x="660" y="214" text-anchor="middle" fill="#57606a">✗ ignorent le message</text>
+
+  <!-- Ondes de la carte qui envoie, qui traversent toute la salle -->
+  <g fill="none" stroke="#e8590c" stroke-width="2.5" stroke-linecap="round" opacity="0.7">
+    <path d="M101 128 A40 40 0 0 1 101 170"/>
+    <path d="M262 60 A300 300 0 0 1 262 232"/>
+    <path d="M522 60 A300 300 0 0 1 522 232"/>
+  </g>
+
+  <text x="400" y="276" text-anchor="middle" font-size="14" fill="#57606a">Le message traverse toute la salle, mais seules les cartes du groupe 1 le gardent.</text>
+</svg>
