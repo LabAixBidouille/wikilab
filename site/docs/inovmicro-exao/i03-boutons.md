@@ -136,7 +136,7 @@ Seul, on peut observer comment chaque appui et chaque relâchement modifient le 
 
 ### Le programme
 
-Le programme lit les boutons A et B toutes les 20 millisecondes. Le premier bouton appuyé allume sa LED, qui reste allumée tant qu'il est tenu ; l'autre bouton est alors ignoré. Quand les deux boutons sont relâchés, la LED s'éteint et un nouveau tour s'ouvre.
+Le programme lit les boutons A et B toutes les 20 millisecondes. Le premier bouton appuyé allume sa LED et l'autre bouton est alors ignoré. La LED ne s'éteint que lorsque les deux boutons sont relâchés : un nouveau tour commence.
 
 Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer. Pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
 
@@ -185,7 +185,7 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 - **La pause** : `sleep_ms(20)` espace les lectures. Le processeur n'est pas occupé en permanence, et les petits rebonds du contact au moment de l'appui sont moins gênants.
 - **L'arrêt** : la partie `finally` exécute `leds.off()` quand on arrête le programme (Ctrl-C dans l'éditeur) : la LED ne reste pas allumée.
 
-**`is_pressed` ou `was_pressed` ?** `is_pressed('A')` répond à la question « A est-il tenu en ce moment ? ». C'est ce qu'il faut ici, puisque la LED doit rester allumée tant que le doigt est sur le bouton. `was_pressed('A')` répond à « A a-t-il été appuyé depuis la dernière fois que je l'ai demandé ? » : chaque appui n'est compté qu'une fois, même si le doigt reste dessus. C'est l'outil adapté pour compter des appuis ou réagir à un clic, comme dans l'amélioration 1.
+**`is_pressed` ou `was_pressed` ?** `is_pressed('A')` répond à la question « A est-il tenu en ce moment ? ». C'est ce qu'il faut ici, puisque le programme doit savoir quand les deux boutons sont relâchés pour éteindre la LED. `was_pressed('A')` répond à « A a-t-il été appuyé depuis la dernière fois que je l'ai demandé ? » : chaque appui n'est compté qu'une fois, même si le doigt reste dessus. C'est l'outil adapté pour compter des appuis ou réagir à un clic, comme dans l'amélioration 1.
 
 **Question à poser** : que se passe-t-il si A et B sont appuyés exactement en même temps, c'est-à-dire pendant la même pause de 20 ms ? C'est A qui gagne, parce que le programme le teste avant B. Le jeu est-il vraiment équitable ?
 
