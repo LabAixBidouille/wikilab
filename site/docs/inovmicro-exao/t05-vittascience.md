@@ -234,7 +234,7 @@ Vous pouvez aussi lister les composants reliés au bus I2C interne de la carte (
 >>> [hex(adresse) for adresse in Steami.i2c().scan()]
 ```
 
-La liste d'adresses renvoyée dépend de la révision de la STeaMi. Sur une V1c, on y lit `0x1e` (magnétomètre), `0x29` (capteur de distance), `0x3b` (puce USB de la carte), `0x6b` (accéléromètre et gyroscope), `0x76` (température, humidité, pression), ainsi que `0x55` (jauge) si une batterie est branchée. La page [Communication I2C du wiki STeaMi](https://wiki.steami.cc/docs/software/micropython/communication/i2c) donne la liste par révision.
+La liste d'adresses renvoyée dépend de la révision de la STeaMi. Sur une V1c, on y lit `0x1e` (magnétomètre), `0x20` (extension d'entrées qui lit le pavé directionnel), `0x29` (capteur de distance), `0x3b` (puce USB de la carte), `0x6b` (accéléromètre et gyroscope), `0x76` (température, humidité, pression), ainsi que `0x55` (jauge) si une batterie est branchée. La page [Communication I2C du wiki STeaMi](https://wiki.steami.cc/docs/software/micropython/communication/i2c) donne la liste par révision.
 
 Raccourcis utiles dans le REPL :
 

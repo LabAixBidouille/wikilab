@@ -275,7 +275,7 @@ False
 >>> [hex(adresse) for adresse in Steami.i2c().scan()]
 ```
 
-La liste d'adresses renvoyée par `scan()` dépend de la révision de la carte. Sur une STeaMi V1c, on y trouve notamment `0x1e` (magnétomètre), `0x29` (capteur de distance), `0x3b` (puce USB de la carte), `0x6b` (accéléromètre et gyroscope), `0x76` (température, humidité et pression), ainsi que `0x55` (jauge) si une batterie est branchée. La page [I2C du wiki STeaMi](https://wiki.steami.cc/docs/software/micropython/communication/i2c) détaille la liste par révision.
+La liste d'adresses renvoyée par `scan()` dépend de la révision de la carte. Sur une STeaMi V1c, on y trouve notamment `0x1e` (magnétomètre), `0x20` (extension d'entrées qui lit le pavé directionnel), `0x29` (capteur de distance), `0x3b` (puce USB de la carte), `0x6b` (accéléromètre et gyroscope), `0x76` (température, humidité et pression), ainsi que `0x55` (jauge) si une batterie est branchée. La page [I2C du wiki STeaMi](https://wiki.steami.cc/docs/software/micropython/communication/i2c) détaille la liste par révision.
 
 Raccourcis utiles dans le REPL :
 
