@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>Les deux listes du serveur : un identifiant et son solde sont à la même position</title>
+  <defs>
+    <marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="298" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <text x="75" y="50" text-anchor="middle" font-weight="bold" fill="#57606a">position</text>
+  <text x="230" y="50" text-anchor="middle" font-weight="bold">identifiants</text>
+  <text x="575" y="50" text-anchor="middle" font-weight="bold">soldes</text>
+
+  <g font-size="15">
+    <!-- position 0, mise en avant -->
+    <text x="75" y="89" text-anchor="middle" fill="#57606a">0</text>
+    <rect x="150" y="64" width="160" height="38" rx="6" fill="#fff3e0" stroke="#e8590c" stroke-width="2"/>
+    <text x="230" y="89" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace">abcdef</text>
+    <rect x="420" y="64" width="310" height="38" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/>
+    <text x="575" y="89" text-anchor="middle">cent vingt cinq</text>
+    <line x1="314" y1="83" x2="414" y2="83" stroke="#1a7f37" stroke-width="2.5" marker-end="url(#fleche)"/>
+
+    <!-- positions 1 à 3 -->
+    <g fill="#f6f8fa" stroke="#8c959f">
+      <rect x="150" y="108" width="160" height="38" rx="6"/>
+      <rect x="150" y="152" width="160" height="38" rx="6"/>
+      <rect x="150" y="196" width="160" height="38" rx="6"/>
+      <rect x="420" y="108" width="310" height="38" rx="6"/>
+      <rect x="420" y="152" width="310" height="38" rx="6"/>
+      <rect x="420" y="196" width="310" height="38" rx="6"/>
+    </g>
+    <text x="75" y="133" text-anchor="middle" fill="#57606a">1</text>
+    <text x="75" y="177" text-anchor="middle" fill="#57606a">2</text>
+    <text x="75" y="221" text-anchor="middle" fill="#57606a">3</text>
+    <g font-family="ui-monospace, 'DejaVu Sans Mono', monospace" text-anchor="middle">
+      <text x="230" y="133">ghijkl</text>
+      <text x="230" y="177">mnopqr</text>
+      <text x="230" y="221">stuvwx</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="575" y="133">quarante six</text>
+      <text x="575" y="177">mille trois cents quarante quatre</text>
+      <text x="575" y="221">trois</text>
+    </g>
+  </g>
+
+  <text x="400" y="272" text-anchor="middle" font-size="14" fill="#57606a">abcdef est à la position 0 : le serveur renvoie le solde de la position 0.</text>
+</svg>
