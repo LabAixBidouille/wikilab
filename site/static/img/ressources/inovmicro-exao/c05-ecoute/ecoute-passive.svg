@@ -37,14 +37,14 @@
 
   <!-- Ce que capte la carte malveillante -->
   <g stroke="#c92a2a" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#fleche-r)">
-    <line x1="160" y1="134" x2="380" y2="258"/>
-    <line x1="330" y1="184" x2="398" y2="256"/>
+    <line x1="205" y1="146" x2="205" y2="256"/>
+    <line x1="235" y1="184" x2="235" y2="256"/>
   </g>
 
   <!-- Carte malveillante -->
-  <rect x="370" y="258" width="60" height="70" rx="11" fill="#fff5f5" stroke="#c92a2a" stroke-width="2.5"/>
-  <use href="#carte" x="376" y="264"/>
-  <text x="446" y="280" font-weight="bold" fill="#c92a2a">Carte malveillante, même groupe</text>
-  <text x="446" y="300" font-size="14">capte les deux messages</text>
-  <text x="446" y="318" font-size="14" fill="#57606a">n'envoie rien, ne laisse aucune trace</text>
+  <rect x="190" y="258" width="60" height="70" rx="11" fill="#fff5f5" stroke="#c92a2a" stroke-width="2.5"/>
+  <use href="#carte" x="196" y="264"/>
+  <text x="266" y="280" font-weight="bold" fill="#c92a2a">Carte malveillante, même groupe</text>
+  <text x="266" y="300" font-size="14">capte les deux messages</text>
+  <text x="266" y="318" font-size="14" fill="#57606a">n'envoie rien, ne laisse aucune trace</text>
 </svg>
