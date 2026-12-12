@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>Échange en clair entre le client et le serveur : une requête, puis une réponse</title>
+  <defs>
+    <g id="carte">
+      <rect width="48" height="58" rx="8" fill="#1f4e79"/>
+      <circle cx="24" cy="24" r="15" fill="#e8f1fb"/>
+      <circle cx="13" cy="48" r="3.5" fill="#f2c94c"/>
+      <circle cx="35" cy="48" r="3.5" fill="#f2c94c"/>
+    </g>
+    <marker id="fleche-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e8590c"/>
+    </marker>
+    <marker id="fleche-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="368" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- Les deux cartes -->
+  <use href="#carte" x="86" y="18"/>
+  <text x="110" y="96" text-anchor="middle" font-weight="bold">Client</text>
+  <text x="110" y="113" text-anchor="middle" font-size="13" fill="#57606a">l'application bancaire</text>
+  <use href="#carte" x="666" y="18"/>
+  <text x="690" y="96" text-anchor="middle" font-weight="bold">Serveur</text>
+  <text x="690" y="113" text-anchor="middle" font-size="13" fill="#57606a">la banque</text>
+
+  <g stroke="#8c959f" stroke-width="2" stroke-dasharray="5 5">
+    <line x1="110" y1="122" x2="110" y2="330"/>
+    <line x1="690" y1="122" x2="690" y2="330"/>
+  </g>
+
+  <!-- Requête -->
+  <text x="400" y="138" text-anchor="middle" font-weight="bold" fill="#e8590c">1. la requête (appui sur A)</text>
+  <line x1="116" y1="160" x2="684" y2="160" stroke="#e8590c" stroke-width="2.5" marker-end="url(#fleche-o)"/>
+  <rect x="290" y="146" width="220" height="28" rx="14" fill="#fff3e0" stroke="#e8590c"/>
+  <text x="400" y="165" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">demande_solde = abcdef</text>
+
+  <!-- Travail du serveur -->
+  <rect x="510" y="188" width="170" height="44" rx="8" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="595" y="206" text-anchor="middle" font-size="13">cherche abcdef</text>
+  <text x="595" y="223" text-anchor="middle" font-size="13">dans ses listes</text>
+
+  <!-- Réponse -->
+  <text x="400" y="246" text-anchor="middle" font-weight="bold" fill="#1a7f37">2. la réponse</text>
+  <line x1="684" y1="268" x2="116" y2="268" stroke="#1a7f37" stroke-width="2.5" marker-end="url(#fleche-v)"/>
+  <rect x="250" y="254" width="300" height="28" rx="14" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="400" y="273" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">reponse_solde = cent vingt cinq</text>
+
+  <!-- Travail du client -->
+  <rect x="120" y="294" width="190" height="34" rx="8" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="215" y="316" text-anchor="middle" font-size="13">fait défiler le solde</text>
+
+  <text x="400" y="354" text-anchor="middle" font-size="14" fill="#c92a2a">En clair : toute carte du même groupe peut lire ces deux messages.</text>
+</svg>

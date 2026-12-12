@@ -90,9 +90,24 @@ Deux messages suffisent. Chacun est un message radio « nom = valeur » : le nom
 | La requête       | le client  | `demande_solde` | l'identifiant du client      |
 | La réponse       | le serveur | `reponse_solde` | le solde du compte           |
 
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c04-messages-en-clair/echange-client-serveur.svg" alt="Diagramme d'échange. Le client, l'application bancaire, envoie au serveur, la banque, la requête demande_solde = abcdef après un appui sur A. Le serveur cherche abcdef dans ses listes, puis renvoie la réponse reponse_solde = cent vingt cinq, que le client fait défiler. Les deux messages sont en clair : toute carte du même groupe peut les lire." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Une requête, puis une réponse : deux messages « nom = valeur », lisibles par toutes les cartes du groupe.</figcaption>
+</figure>
+
 Le serveur garde deux listes de même longueur : les identifiants et les soldes. Le solde d'un compte est rangé à la même position que son identifiant. Dans les programmes, le premier compte est `abcdef` avec le solde « cent vingt cinq », le deuxième `ghijkl` avec « quarante six ». Les soldes sont déjà écrits en lettres, ce qui servira dans la fiche sur le chiffrement.
 
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c04-messages-en-clair/listes-paralleles.svg" alt="Deux listes côte à côte. Identifiants : abcdef en position 0, ghijkl en 1, mnopqr en 2, stuvwx en 3. Soldes : cent vingt cinq en 0, quarante six en 1, mille trois cents quarante quatre en 2, trois en 3. Une flèche relie abcdef à cent vingt cinq, tous deux en position 0." style={{width: '100%', height: 'auto'}} />
+  <figcaption>La position relie les deux listes : le solde de abcdef est à la même position que lui.</figcaption>
+</figure>
+
 Pour répondre, le serveur cherche la position de l'identifiant reçu, puis lit le solde à cette position. Si l'identifiant n'existe pas, la recherche échoue et provoque une erreur qui arrêterait la carte. Le serveur la rattrape alors et répond `-999`, une valeur qui signifie « compte inconnu ».
+
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c04-messages-en-clair/essayer-exception.svg" alt="Organigramme. Le serveur reçoit demande_solde et essaie de chercher la position de l'identifiant dans la liste. S'il le trouve, par exemple abcdef, il envoie le solde de la même position, reponse_solde = cent vingt cinq. S'il ne le trouve pas, par exemple zzzzzz, l'erreur est rattrapée et il envoie reponse_solde = -999." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le bloc « essayer » : une réponse dans tous les cas, même pour un compte inconnu.</figcaption>
+</figure>
 
 ### Les blocs nouveaux
 
