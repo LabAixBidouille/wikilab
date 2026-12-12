@@ -95,9 +95,9 @@ Le texte reçu est une chaîne de caractères, pas encore un calcul. Pour obteni
 
 | Bloc                                   | Ce qu'il fait                                                                  |
 | -------------------------------------- | ------------------------------------------------------------------------------ |
-| exécuter le code python ...            | Exécute le texte donné comme du code Python (c'est le `exec` de Python).       |
-| créer le texte ( ... , ... )           | Colle plusieurs textes bout à bout : ici `resultat = ` et le calcul reçu.      |
-| essayer ... en cas d'exception ...     | Tente d'exécuter les blocs ; en cas d'erreur, passe à la partie « exception ». |
+| <Bloc type="io_steami_exec" /> | Exécute le texte donné comme du code Python (c'est le `exec` de Python).       |
+| <Bloc type="text_join" /> | Colle plusieurs textes bout à bout : ici `resultat = ` et le calcul reçu.      |
+| <Bloc type="exception_try" /> | Tente d'exécuter les blocs ; en cas d'erreur, passe à la partie « exception ». |
 
 Le bloc d'exécution se trouve dans la catégorie **Entrées/Sorties**, le bloc « essayer » dans la catégorie **Exceptions**. Ce dernier évite que la carte s'arrête si le texte reçu n'est pas un calcul valable : le serveur répond alors `erreur`.
 

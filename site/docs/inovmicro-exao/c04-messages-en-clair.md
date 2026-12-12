@@ -98,11 +98,11 @@ Pour répondre, le serveur cherche la position de l'identifiant reçu, puis lit 
 
 | Bloc                                                   | Ce qu'il fait                                                                                    |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| [Radio] envoyer la valeur ... = ...                    | Envoie un message avec un nom et une valeur (voir la fiche précédente).                          |
-| [Radio] si une valeur est reçue dans ... ... alors     | Exécute ses instructions quand un message arrive. Le nom et la valeur sont rangés dans deux variables. |
-| dans la liste ... trouver la première occurrence de l'élément | Donne la position d'un élément dans une liste. Si l'élément n'y est pas, c'est une erreur.        |
-| dans la liste ... obtenir l'élément                    | Donne l'élément qui se trouve à une position.                                                    |
-| essayer ... en cas d'exception                         | Exécute la première partie ; si une erreur survient, exécute la seconde au lieu d'arrêter la carte. |
+| <Bloc type="communication_steami_radio_sendValue" /> | Envoie un message avec un nom et une valeur (voir la fiche précédente).                          |
+| <Bloc type="communication_steami_radio_onValueReceived" /> | Exécute ses instructions quand un message arrive. Le nom et la valeur sont rangés dans deux variables. |
+| <Bloc type="lists_indexOf" /> | Donne la position d'un élément dans une liste. Si l'élément n'y est pas, c'est une erreur.        |
+| <Bloc type="lists_getIndex" /> | Donne l'élément qui se trouve à une position.                                                    |
+| <Bloc type="exception_try" /> | Exécute la première partie ; si une erreur survient, exécute la seconde au lieu d'arrêter la carte. |
 
 Les blocs de liste se trouvent dans la catégorie **Listes**, et le bloc « essayer » dans la catégorie **Exceptions**.
 

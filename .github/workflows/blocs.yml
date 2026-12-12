@@ -3,17 +3,21 @@
 # micropython-steami-sample cités par les pages du wiki
 # (<Blocs sample="<page>/<exemple>">) : site/static/blocs/<page>__<exemple>.py
 # (code régénéré par Vittascience), site/static/blocs/<page>__<exemple>.svg
-# (image des blocs) et le manifeste site/static/blocs/blocs.json.
+# (image des blocs) et le manifeste site/static/blocs/blocs.json ; et les
+# blocs isolés cités dans site/docs/ (<Bloc type="<type>" />) :
+# site/static/blocs/bloc__<type>.svg (le bloc tel qu'il apparaît dans la boîte
+# à outils de l'éditeur) et le manifeste site/static/blocs/blocs-isoles.json.
 #
 # Le travail est fait par site/scripts/blocs/generer.sh avec les outils de
-# steamicc/interfaces (py2vitta.py, render-blocks.mjs) au commit que le sample
+# steamicc/interfaces (py2vitta.py, render-blocks.mjs, et son navigateur pour
+# site/scripts/blocs/rendre-blocs.mjs) au commit que le sample
 # épingle dans son interfaces.json (racine de l'archive de la version épinglée
 # par site/exemples-micropython-sample.json).
 #
 # S'il y a un changement dans site/static/blocs/, le workflow pousse la branche
 # chore/blocs-<run_id> et ouvre une PR, dont le corps liste les programmes en
-# échec (site/blocs-echecs.md). Un programme en échec garde ses anciens
-# fichiers. Pas de fusion automatique : la PR est relue et fusionnée à la main.
+# échec, programmes et blocs isolés (site/blocs-echecs.md). Un programme ou
+# un bloc en échec garde ses anciens fichiers. Pas de fusion automatique : la PR est relue et fusionnée à la main.
 #
 # La branche et la PR passent par GITHUB_TOKEN (aucune GitHub App). Conséquence :
 # une PR ouverte avec ce jeton ne déclenche pas build.yml ; pour lancer les
@@ -88,9 +92,9 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      # Code de sortie 0 même avec des programmes en échec (listés dans
-      # blocs-echecs.md). Échec du job si tous les programmes cités échouent :
-      # outillage en panne.
+      # Code de sortie 0 même avec des programmes ou blocs isolés en échec
+      # (listés dans blocs-echecs.md). Échec du job si tous ceux qui sont cités
+      # échouent : outillage en panne.
       - name: Régénère les blocs
         id: generation
         working-directory: wiki/site
@@ -142,7 +146,7 @@ jobs:
           git push origin "$BRANCHE"
           corps="$RUNNER_TEMP/corps.md"
           {
-            echo "Régénération des blocs des programmes cités par les pages du wiki (workflow \`blocs\`, run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})."
+            echo "Régénération des blocs des programmes cités par les pages du wiki et des blocs isolés \`<Bloc type>\` (workflow \`blocs\`, run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})."
             echo
             echo "Outils de steamicc/interfaces au commit \`$COMMIT\`, épinglé par le sample."
             echo

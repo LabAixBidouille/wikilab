@@ -100,7 +100,7 @@ Le chiffre de César ne décale que les lettres. Les chiffres, les espaces et le
 
 | Bloc                                                                | Ce qu'il fait                                                                                    |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| chiffrement César de ... avec un décalage de ... en mode ... | Chiffre ou déchiffre un texte, selon le mode choisi (**chiffrer** ou **déchiffrer**).            |
+| <Bloc type="text_caesar_cipher" /> | Chiffre ou déchiffre un texte, selon le mode choisi (**chiffrer** ou **déchiffrer**).            |
 
 Il se trouve dans la catégorie **Texte**, sous-catégorie **Chiffrement**. Les programmes utilisent un décalage de 3.
 

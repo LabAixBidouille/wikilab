@@ -1,0 +1,12 @@
+/* Bloc isolé en ligne, centré sur la ligne. La hauteur (en em, fixée par le
+   composant) suit la taille du texte ; la largeur suit, sans déformation.
+   Le sélecteur l'emporte sur `.markdown img` de custom.css, qui met les
+   images des fiches en bloc avec des marges. Un petit écart vertical sépare
+   deux blocs qui passent à la ligne dans une cellule de tableau. */
+:global(.markdown) img.bloc {
+  display: inline-block;
+  width: auto;
+  max-width: none;
+  margin: 0.15em 0;
+  vertical-align: middle;
+}

@@ -124,10 +124,10 @@ Dans le programme du client, rien ne dit qui a envoyé le certificat. C'est la f
 
 | Bloc                                         | Ce qu'il fait                                                              |
 | -------------------------------------------- | -------------------------------------------------------------------------- |
-| séparer le texte ... avec ...                | Coupe un texte en morceaux et rend la liste des morceaux.                  |
-| convertir le texte ... en clé                | Relit un texte pour refaire la clé. Refuse tout ce qui n'est pas une clé.  |
-| répéter 10 fois                              | Refait les blocs qui sont dedans 10 fois de suite.                         |
-| écrire dans la console                       | Écrit un texte dans la console de l'ordinateur.                            |
+| <Bloc type="text_split" /> | Coupe un texte en morceaux et rend la liste des morceaux.                  |
+| <Bloc type="communication_steami_keyFromText" /> | Relit un texte pour refaire la clé. Refuse tout ce qui n'est pas une clé.  |
+| <Bloc type="controls_repeat" /> | Refait les blocs qui sont dedans 10 fois de suite.                         |
+| <Bloc type="communication_serialWrite" /> | Écrit un texte dans la console de l'ordinateur.                            |
 
 ---
 

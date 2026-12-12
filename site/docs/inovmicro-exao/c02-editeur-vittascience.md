@@ -112,17 +112,17 @@ Un clic sur une catégorie de la boîte à outils déplie ses blocs. La petite f
 
 | Catégorie › sous-catégorie     | Blocs du kit                                                                       | Partie du kit |
 | ------------------------------ | ---------------------------------------------------------------------------------- | ------------- |
-| Affichage › STeaMi             | effacer l'écran, dessiner le titre, dessiner le sous-titre, faire défiler le texte | toutes        |
-| Entrées/Sorties › STeaMi       | bouton A a été appuyé ?, jouer un son                                              | toutes        |
-| Communication › Radio intégrée | [Radio] configurer Groupe, envoyer, si une chaîne est reçue...                     | toutes        |
-| Communication › Bluetooth      | nom Bluetooth de la carte                                                          | toutes        |
-| Texte › Chiffrement            | chiffrement César                                                                  | II            |
-| Actionneurs › Moteurs          | [Servomoteur] contrôler l'angle                                                    | III           |
-| Math › Chiffrement             | blocs RSA (clés, chiffrer, déchiffrer)                                             | V             |
+| Affichage › STeaMi             | <Bloc type="display_steami_clearOledScreen" /> <Bloc type="display_steami_title" /> <Bloc type="display_steami_subtitle" /> <Bloc type="display_steami_scroll" /> | toutes        |
+| Entrées/Sorties › STeaMi       | <Bloc type="io_steami_buttonWasPressed" /> <Bloc type="io_steami_tone" /> | toutes        |
+| Communication › Radio intégrée | <Bloc type="communication_steami_radio_config" /> <Bloc type="communication_steami_radio_sendString" /> <Bloc type="communication_steami_radio_onStringReceived" /> | toutes        |
+| Communication › Bluetooth      | <Bloc type="communication_steami_radio_name" /> | toutes        |
+| Texte › Chiffrement            | <Bloc type="text_caesar_cipher" /> | II            |
+| Actionneurs › Moteurs          | <Bloc type="actuators_setServoAngle" /> | III           |
+| Math › Chiffrement             | <Bloc type="math_RSA_generate_keys" /> <Bloc type="math_RSA_cipher_message" /> <Bloc type="math_RSA_decipher_message" /> | V             |
 
 Pour trouver un bloc sans connaître sa catégorie, taper un mot de son nom dans **Rechercher** (8) : la boîte à outils ne garde que les catégories où il apparaît.
 
-La forme d'un bloc dit où il se place. Un bloc avec une encoche en haut et une languette en bas, comme **effacer l'écran**, est une instruction : il s'empile avec les autres. Un bloc arrondi aux deux bouts, comme **nom Bluetooth de la carte**, donne une valeur : il se glisse dans le trou d'un autre bloc.
+La forme d'un bloc dit où il se place. Un bloc avec une encoche en haut et une languette en bas, comme <Bloc type="display_steami_clearOledScreen" />, est une instruction : il s'empile avec les autres. Un bloc arrondi aux deux bouts, comme <Bloc type="communication_steami_radio_name" />, donne une valeur : il se glisse dans le trou d'un autre bloc.
 
 ---
 
@@ -203,9 +203,9 @@ Le programme téléversé reste aussi dans la carte : le bouton **Fichiers**, so
 
 Dans le kit, chaque carte affiche son rôle en titre et son nom radio en dessous, pour que l'équipe sache qui est qui. Construire ce premier écran.
 
-1. Dans **Au démarrage**, empiler ces blocs de la catégorie **Affichage › STeaMi** : **effacer l'écran**, **dessiner le titre**, **dessiner le sous-titre**, **actualiser l'écran**.
+1. Dans **Au démarrage**, empiler ces blocs de la catégorie **Affichage › STeaMi** : <Bloc type="display_steami_clearOledScreen" />, <Bloc type="display_steami_title" />, <Bloc type="display_steami_subtitle" />, <Bloc type="display_steami_show" />.
 2. Dans le bloc **dessiner le titre**, remplacer le texte par le nom de l'équipe ou le rôle de la carte, par exemple « Serveur ». L'écran est petit : préférer un mot court.
-3. Dans le trou du bloc **dessiner le sous-titre**, glisser le bloc **nom Bluetooth de la carte**, de la catégorie **Communication › Bluetooth**.
+3. Dans le trou du bloc **dessiner le sous-titre**, glisser le bloc <Bloc type="communication_steami_radio_name" />, de la catégorie **Communication › Bluetooth**.
 4. Démarrer le simulateur : l'écran dessiné affiche le titre et un nom radio fictif, le même pour toutes les cartes simulées.
 5. Téléverser sur la carte : l'écran affiche le titre et le vrai nom radio de la carte, celui noté sur l'étiquette dans la fiche [Repérer la STeaMi dans le kit cybersécurité](/ressources/inovmicro-exao/c01-carte-steami).
 6. Passer en mode hybride et retrouver la ligne de code produite par chaque bloc.
