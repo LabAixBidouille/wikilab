@@ -329,12 +329,10 @@ L'ordre de démarrage des cartes compte. Pendant qu'une carte envoie, sa radio n
 5. Démarrer le vrai serveur, puis attendre quelques secondes et appuyer une seule fois sur le bouton A du client. Le client fait défiler `MDP SAUVEGARDE`, comme si tout s'était bien passé.
 6. Regarder l'écran de Mallory : `saucisse` défile. Elle a volé le mot de passe, que le vrai serveur ne comprend pas.
 
-<div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
-    <video src="/img/ressources/inovmicro-exao/c14-faux-certificat/malveillante-vol.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran de Mallory sur la V1c : le titre Malveillante avec l'icône d'envoi pendant la rafale, puis le mot de passe volé, saucisse, qui traverse l'écran." style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Mallory envoie sa rafale, puis fait défiler le mot de passe volé (attente raccourcie).</figcaption>
-  </figure>
-</div>
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <video src="/img/ressources/inovmicro-exao/c14-faux-certificat/trois-cartes.webm" autoPlay loop muted playsInline aria-label="Vidéo de trois V1c côte à côte : Alice, le client, Mallory et Bob, le vrai serveur. Alice reçoit le certificat de Mallory ; après l'appui sur A, elle envoie le mot de passe chiffré pour Mallory et fait défiler MDP SAUVEGARDE ; Mallory fait défiler le mot de passe volé, saucisse ; Bob reçoit le message sans rien afficher." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Alice croit parler à Bob : Mallory vole le mot de passe.</figcaption>
+</figure>
 
 :::info[Si Mallory n'a rien volé]
 Le client a peut-être démarré pendant la rafale, et Mallory n'a pas reçu sa clé, ou le vrai serveur était déjà allumé et son certificat est arrivé le premier. Débrancher les trois cartes, puis recommencer dans l'ordre : Mallory seule jusqu'à la fin de sa rafale, puis le client, puis le serveur.
