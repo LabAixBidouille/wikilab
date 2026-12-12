@@ -270,7 +270,7 @@ Le programme Arduino de la page est déjà compilé et fixé sur le groupe 0, av
 
 - **[Envoyer un premier message par radio](/ressources/inovmicro-exao/c03-premier-programme-radio)** : le groupe radio et les blocs d'envoi.
 - **[Utiliser les boutons](/ressources/inovmicro-exao/i03-boutons)** : pour aller plus loin avec A et B.
-- **[Afficher du texte sur l'écran OLED](/ressources/inovmicro-exao/i10-texte-oled)** : pour changer l'aspect de la réponse affichée.
+- **[Afficher du texte sur l'écran](/ressources/inovmicro-exao/i10-texte-oled)** : pour changer l'aspect de la réponse affichée.
 - **[Cybermalveillance.gouv.fr](https://www.cybermalveillance.gouv.fr/)** : conseils publics pour se protéger en ligne.
 
 ---

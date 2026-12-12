@@ -275,7 +275,7 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 - **[Interroger un serveur par radio](/ressources/inovmicro-exao/c04-messages-en-clair)** : le même dialogue client-serveur, avec un solde au lieu d'un calcul.
 - **[Comprendre l'injection de code](/ressources/inovmicro-exao/c11-injection-de-code)** : la suite, où un message bien choisi détourne ce serveur.
 - **[Découvrir les bases de MicroPython](/ressources/inovmicro-exao/t06-bases-micropython)** : variables, fonctions et gestion d'erreur en Python.
-- **[Afficher du texte sur l'écran OLED](/ressources/inovmicro-exao/i10-texte-oled)** : faire défiler un message sur l'écran de la carte.
+- **[Afficher du texte sur l'écran](/ressources/inovmicro-exao/i10-texte-oled)** : faire défiler un message sur l'écran de la carte.
 - **[Cybermalveillance.gouv.fr](https://www.cybermalveillance.gouv.fr/)** : conseils publics pour se protéger en ligne.
 
 ---

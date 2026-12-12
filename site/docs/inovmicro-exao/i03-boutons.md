@@ -241,7 +241,7 @@ Faire de même avec `Led.BLUE` dans la branche du bouton B. La fiche [Faire clig
 
 ### 3. Afficher le résultat sur l'écran
 
-Combiner cette activité avec la fiche [Afficher du texte sur l'écran OLED](/ressources/inovmicro-exao/i10-texte-oled) pour écrire le nom du gagnant en grand sur l'écran de la carte.
+Combiner cette activité avec la fiche [Afficher du texte sur l'écran](/ressources/inovmicro-exao/i10-texte-oled) pour écrire le nom du gagnant en grand sur l'écran de la carte.
 
 ### 4. Jeu de réaction (bonus)
 

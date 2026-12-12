@@ -242,7 +242,7 @@ Le programme Arduino de la page est déjà compilé et fixé sur le groupe 0 : p
 
 - **[Repérer la STeaMi dans le kit cybersécurité](/ressources/inovmicro-exao/c01-carte-steami)** : l'écran, les boutons et la radio de la carte.
 - **[Ouvrir l'éditeur Vittascience pour le kit cybersécurité](/ressources/inovmicro-exao/c02-editeur-vittascience)** : l'éditeur et ses commandes.
-- **[Afficher du texte sur l'écran OLED](/ressources/inovmicro-exao/i10-texte-oled)** : pour changer l'aspect du message affiché.
+- **[Afficher du texte sur l'écran](/ressources/inovmicro-exao/i10-texte-oled)** : pour changer l'aspect du message affiché.
 - **[Utiliser les boutons](/ressources/inovmicro-exao/i03-boutons)** : pour aller plus loin avec A et B.
 - **[Enigma (Wikipédia)](https://fr.wikipedia.org/wiki/Enigma_(machine))** : la machine qui chiffrait les messages radio de l'armée allemande, des messages que n'importe qui pouvait capter.
 - **[Cybermalveillance.gouv.fr](https://www.cybermalveillance.gouv.fr/)** : conseils publics pour se protéger en ligne.

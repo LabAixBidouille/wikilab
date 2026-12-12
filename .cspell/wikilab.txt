@@ -872,3 +872,7 @@ nRF
 précompilé
 précompilée
 vidéoprojecteur
+barometre
+etat
+println
+proximite
