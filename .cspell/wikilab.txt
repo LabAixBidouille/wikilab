@@ -863,3 +863,5 @@ privee
 recue
 echouee
 motdepasse
+passwore
+obifw
