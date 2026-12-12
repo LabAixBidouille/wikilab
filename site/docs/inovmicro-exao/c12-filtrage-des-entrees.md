@@ -52,6 +52,11 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 Dans la fiche précédente, le serveur acceptait tout et laissait passer l'injection. Cette fiche lui ajoute un **filtre** : avant d'exécuter un texte, le serveur vérifie qu'il ne contient que les caractères d'un calcul. Si ce n'est pas le cas, il le refuse sans rien exécuter. La tête de mort n'apparaît plus, alors que les calculs ordinaires du client continuent de marcher.
 
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c12-filtrage-des-entrees/filtre-liste-blanche.svg" alt="Un filtre, est_valide, se dresse entre le texte reçu et la réponse du serveur. Le calcul 3*(2+7) passe : le serveur l'exécute et répond RESULTAT = 27. Le texte 3a+4 est arrêté par une croix rouge parce que la lettre a est interdite : réponse RESULTAT = erreur. Le message injecté de la fiche précédente, 1+1 suivi de steami_screen.face('skull') et steami_screen.show(), est arrêté aussi : rien n'est exécuté, réponse RESULTAT = erreur. Une bande en bas rappelle les caractères autorisés, 0123456789 + - * / ( ), et que tout le reste est refusé." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le filtre laisse passer un calcul ordinaire et refuse tout texte qui contient un autre caractère.</figcaption>
+</figure>
+
 :::info[Composants intégrés, rien à câbler]
 L'écran, les boutons et la radio sont déjà sur la STeaMi. Aucun montage à faire : on programme directement.
 :::
@@ -94,6 +99,11 @@ La fonction `est_valide` reçoit un texte et le parcourt caractère par caractè
 | `( )`                | les parenthèses                                       |
 
 Tout le reste est refusé : les lettres, les espaces, les points, les guillemets, les sauts de ligne. Or l'injection de la fiche précédente contient des lettres, des points, des guillemets et des sauts de ligne.
+
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c12-filtrage-des-entrees/parcours-caracteres.svg" alt="Le message injecté de la fiche précédente, lu un caractère à la fois. Le premier caractère, 1, est autorisé. Le deuxième, +, est autorisé. Le troisième, 1, est autorisé. Le quatrième est le saut de ligne : il est absent de la liste, une croix rouge le marque, est_valide rend faux et la suite du message n'est pas lue." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le saut de ligne qui suit 1+1 est le quatrième caractère : il suffit à refuser tout le message.</figcaption>
+</figure>
 
 ### Les blocs du filtre
 
