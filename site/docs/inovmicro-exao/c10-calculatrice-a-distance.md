@@ -89,9 +89,19 @@ Les deux cartes se parlent avec deux messages, de la forme « nom = valeur » :
 
 Au démarrage, et à chaque appui sur le bouton A, le client envoie le calcul `3*(2+7)`. Le serveur le calcule, ce qui donne 27, et le renvoie. Le client fait défiler la valeur reçue sur son écran. Toutes les cartes du groupe entendent aussi la réponse, y compris le client : c'est lui qui l'affiche.
 
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c10-calculatrice-a-distance/echange-calcul.svg" alt="Le client à gauche envoie au serveur à droite le message CALCUL = 3*(2+7), flèche orange. Le serveur exécute le texte reçu, resultat = 3*(2+7), et répond RESULTAT = 27, flèche verte. Le client fait défiler 27 sur son écran : il ne calcule jamais." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le dialogue : le client envoie le calcul, le serveur le fait et renvoie le résultat.</figcaption>
+</figure>
+
 ### Exécuter du texte
 
 Le texte reçu est une chaîne de caractères, pas encore un calcul. Pour obtenir le résultat, le serveur compose la phrase `resultat = 3*(2+7)` et la fait exécuter comme si elle faisait partie du programme. Après cette ligne, la variable `resultat` vaut 27 et le serveur peut l'envoyer.
+
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c10-calculatrice-a-distance/execution-texte.svg" alt="Quatre étapes de gauche à droite. 1, le texte reçu 3*(2+7). 2, la phrase composée resultat = 3*(2+7). 3, exec exécute la phrase et la variable resultat vaut 27. 4, le serveur envoie RESULTAT = 27, la variable et non le texte. Si l'exécution échoue, par exemple avec 3+, une flèche rouge en pointillés mène à l'envoi de RESULTAT = erreur. Aucune étape ne vérifie que le texte reçu est bien un calcul." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le serveur compose une phrase avec le calcul reçu, l'exécute, puis envoie la variable ou erreur.</figcaption>
+</figure>
 
 | Bloc                                   | Ce qu'il fait                                                                  |
 | -------------------------------------- | ------------------------------------------------------------------------------ |
