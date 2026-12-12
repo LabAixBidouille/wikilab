@@ -156,6 +156,11 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 6. Attendre la fin de l'attaque : l'attaquante affiche « terminé » au bout d'environ 35 secondes.
 7. Appuyer sur RESET sur le coffre-fort pour le refermer.
 
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '640px'}}>
+  <video src="/img/ressources/inovmicro-exao/c08-attaque-dictionnaire/deux-cartes.webm" autoPlay loop muted playsInline aria-label="Vidéo de deux V1c côte à côte, l'attaquante et le coffre-fort. L'attaquante envoie les mots de sa liste l'un après l'autre ; le coffre-fort reçoit chacun, puis affiche ouvert quand arrive password ; l'attaquante continue jusqu'à la fin de sa liste." style={{width: '100%', height: 'auto'}} />
+  <figcaption>L'attaquante essaie les mots de sa liste : le coffre-fort s'ouvre quand arrive « password ».</figcaption>
+</figure>
+
 ### Un mot de passe qui résiste
 
 Dans le programme du coffre-fort, remplacer `password` par un mot de passe qui n'est pas dans la liste, par exemple un mot inventé avec un chiffre et un signe. Relancer l'attaque : l'attaquante envoie les 50 mots, affiche « terminé », et le coffre-fort reste fermé.
