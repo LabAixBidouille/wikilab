@@ -184,12 +184,10 @@ Ce programme, écrit à la main, fait la même chose que les blocs. Le bouton «
 4. Observer la seconde : « Bonjour ! » défile sur son écran.
 5. Appuyer sur A de la seconde carte : le message défile sur la première.
 
-<div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
-    <video src="/img/ressources/inovmicro-exao/c03-premier-programme-radio/reception.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran de la V1c : le titre Premier programme en haut et le nom radio en bas, puis l'icône de réception apparaît et le texte Bonjour ! traverse l'écran de droite à gauche." style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Sur la carte : le titre et le nom radio, puis « Bonjour ! » qui défile à la réception.</figcaption>
-  </figure>
-</div>
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '640px'}}>
+  <video src="/img/ressources/inovmicro-exao/c03-premier-programme-radio/deux-cartes.webm" autoPlay loop muted playsInline aria-label="Vidéo de deux V1c côte à côte, l'émettrice et la réceptrice. Après l'appui sur A, l'émettrice montre son icône d'envoi ; la réceptrice montre l'icône de réception, puis fait défiler Bonjour !." style={{width: '100%', height: 'auto'}} />
+  <figcaption>L'émettrice envoie « Bonjour ! », la réceptrice le fait défiler.</figcaption>
+</figure>
 
 « Bonjour ! » tient dans une seule trame : pendant l'envoi, la carte ne répond plus à ses boutons pendant environ 0,6 s, et jusqu'à 3 s de plus si d'autres cartes émettent. C'est normal : elle émet, et elle ne peut pas écouter en même temps.
 
