@@ -10,6 +10,7 @@ import {
   ajouterMessages,
   construireCsv,
   construireJson,
+  sondeUsbDisponible,
   enregistrerFiltreStocke,
   etatWebBluetooth,
   filtrerMessages,
@@ -149,5 +150,18 @@ describe('export CSV et JSON', () => {
     assert.equal(formaterEcouleSecondes(1234), '1.234');
     const incomplet = fauxMessage({ complet: false, recues: 1, total: 3 });
     assert.equal(texteLigneMessage(incomplet), 'Message incomplet (1/3 trames reçues)');
+  });
+});
+
+describe('sondeUsbDisponible', () => {
+  it('vrai avec WebUSB dans la fenêtre principale', () => {
+    assert.equal(sondeUsbDisponible({ usb: {} }, true), true);
+  });
+  it('faux sans WebUSB (Firefox, Safari)', () => {
+    assert.equal(sondeUsbDisponible({}, true), false);
+    assert.equal(sondeUsbDisponible(null, true), false);
+  });
+  it('faux dans une iframe', () => {
+    assert.equal(sondeUsbDisponible({ usb: {} }, false), false);
   });
 });

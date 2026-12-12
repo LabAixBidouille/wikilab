@@ -14,7 +14,7 @@ import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { usePluginData } from '@docusaurus/useGlobalData';
 import { ETAT_INITIAL, carte } from '../EssayerExemple/carte.mjs';
-import { etatWebUSB, telechargerExemple, urlBin } from '../EssayerExemple/logique.mjs';
+import { telechargerExemple, urlBin } from '../EssayerExemple/logique.mjs';
 import { creerRepl } from '../EssayerMicroPython/repl.mjs';
 import {
   SESSION_INITIALE,
@@ -35,6 +35,7 @@ import {
   construireJson,
   enregistrerFiltreStocke,
   etatWebBluetooth,
+  sondeUsbDisponible,
   filtrerMessages,
   formaterHeure,
   indiceCouleurGroupe,
@@ -192,7 +193,10 @@ function EcouteurInterne() {
   enPauseRef.current = enPause;
 
   const etatBt = etatWebBluetooth();
-  const usbDisponible = etatWebUSB() === 'disponible';
+  const usbDisponible = sondeUsbDisponible(
+    typeof navigator !== 'undefined' ? navigator : null,
+    typeof window !== 'undefined' && window.self === window.top,
+  );
 
   function enregistrerMessages(nouveaux) {
     if (!nouveaux || nouveaux.length === 0) return;
