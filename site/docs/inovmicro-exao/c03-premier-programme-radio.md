@@ -185,13 +185,9 @@ Ce programme, écrit à la main, fait la même chose que les blocs. Le bouton «
 5. Appuyer sur A de la seconde carte : le message défile sur la première.
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
-    <img src="/img/ressources/inovmicro-exao/c03-premier-programme-radio/demarrage.png" alt="Écran rond d'une STeaMi V1c au démarrage : le titre Premier programme en haut, le nom radio STeaMi-39FA en bas" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Au démarrage. Le nom radio, ici STeaMi-39FA, change d'une carte à l'autre.</figcaption>
-  </figure>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
-    <img src="/img/ressources/inovmicro-exao/c03-premier-programme-radio/reception.png" alt="Écran rond d'une STeaMi V1c qui reçoit un message : le titre et le nom radio restent, le texte Bonjour ! défile au milieu" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>À la réception. Le titre reste en place, « Bonjour ! » défile au milieu.</figcaption>
+  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
+    <video src="/img/ressources/inovmicro-exao/c03-premier-programme-radio/reception.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran de la V1c : le titre Premier programme en haut et le nom radio en bas, puis l'icône de réception apparaît et le texte Bonjour ! traverse l'écran de droite à gauche." style={{width: '100%', height: 'auto'}} />
+    <figcaption style={{margin: 0}}>Sur la carte : le titre et le nom radio, puis « Bonjour ! » qui défile à la réception.</figcaption>
   </figure>
 </div>
 

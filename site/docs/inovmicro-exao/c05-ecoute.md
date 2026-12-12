@@ -159,13 +159,9 @@ En Arduino, la console est le moniteur série de l'Arduino IDE, réglé sur 1152
 5. Observer la carte qui écoute : le texte composé `abcdef : cent vingt cinq` défile sur son écran, et la console affiche chaque message de l'échange en clair. Pour lire la console, la carte qui écoute doit rester branchée à l'ordinateur.
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
-    <img src="/img/ressources/inovmicro-exao/c05-ecoute/demarrage.png" alt="Écran rond d'une STeaMi V1c au démarrage : le titre Malveillante en haut, le nom radio de la carte en bas" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>La carte qui écoute au démarrage.</figcaption>
-  </figure>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
-    <img src="/img/ressources/inovmicro-exao/c05-ecoute/ecoute.png" alt="Écran rond de la carte qui écoute : le titre Malveillante reste en haut, le texte deux-points cent vingt cinq défile au milieu, le début abcdef étant déjà sorti de l'écran" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Elle a capté l'échange : le texte défile (ici, l'identifiant est déjà sorti de l'écran).</figcaption>
+  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
+    <video src="/img/ressources/inovmicro-exao/c05-ecoute/ecoute.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran de la carte qui écoute sur la V1c : le titre Malveillante, l'icône de réception à chaque message capté, puis le texte abcdef : cent vingt cinq qui traverse l'écran." style={{width: '100%', height: 'auto'}} />
+    <figcaption style={{margin: 0}}>La carte qui écoute capte l'échange et fait défiler « abcdef : cent vingt cinq ».</figcaption>
   </figure>
 </div>
 

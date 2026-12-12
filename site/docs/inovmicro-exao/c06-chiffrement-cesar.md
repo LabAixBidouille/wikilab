@@ -251,8 +251,8 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 5. Observer la carte qui écoute : rien ne défile sur son écran, et sa console n'affiche que des textes chiffrés. Le solde y apparaît sous la forme `fhqw ylqjw flqt`.
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
-    <img src="/img/ressources/inovmicro-exao/c06-chiffrement-cesar/client-reponse.png" alt="Écran rond du client : le titre Client reste en haut, le texte cent vingt cinq défile au milieu" style={{width: '100%', height: 'auto'}} />
+  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
+    <video src="/img/ressources/inovmicro-exao/c06-chiffrement-cesar/client-reponse.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran du client sur la V1c : le titre Client, l'icône d'envoi après l'appui sur A, puis la réponse déchiffrée cent vingt cinq qui traverse l'écran." style={{width: '100%', height: 'auto'}} />
     <figcaption style={{margin: 0}}>Le client déchiffre la réponse et affiche « cent vingt cinq ».</figcaption>
   </figure>
 </div>

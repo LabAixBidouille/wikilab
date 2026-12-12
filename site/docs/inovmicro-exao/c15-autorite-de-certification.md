@@ -312,17 +312,17 @@ L'autorité est reprogrammée en carte malveillante, parce que sa clé publique 
 4. Quand le certificat signé du vrai serveur arrive, le client l'accepte et fait défiler `certificat serveur valide`. Appuyer sur le bouton A : le client fait défiler `MDP SAUVEGARDE`, et, d'après le code, Mallory ne reçoit aucun mot de passe : son écran n'en affiche pas.
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
-    <img src="/img/ressources/inovmicro-exao/c15-autorite-de-certification/ca-signature.png" alt="Écran rond de la carte autorité : le titre CA en haut, le texte certificat signe : SRV qui défile au milieu, le nom radio de la carte en bas" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>L'autorité vient de signer le certificat du serveur.</figcaption>
+  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
+    <video src="/img/ressources/inovmicro-exao/c15-autorite-de-certification/ca-signature.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran de l'autorité sur la V1c : le titre CA, l'icône de réception de la demande, puis certificat signe : SRV qui traverse l'écran." style={{width: '100%', height: 'auto'}} />
+    <figcaption style={{margin: 0}}>L'autorité signe le certificat du serveur.</figcaption>
   </figure>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
-    <img src="/img/ressources/inovmicro-exao/c15-autorite-de-certification/client-valide.png" alt="Écran rond du client : le titre Client en haut, le texte certificat serveur qui défile au milieu, le nom radio de la carte en bas" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Le client accepte le certificat signé.</figcaption>
+  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
+    <video src="/img/ressources/inovmicro-exao/c15-autorite-de-certification/client-valide.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran du client sur la V1c : le titre Client, puis certificat serveur valide qui traverse l'écran." style={{width: '100%', height: 'auto'}} />
+    <figcaption style={{margin: 0}}>Le client vérifie la signature et accepte le vrai certificat.</figcaption>
   </figure>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
-    <img src="/img/ressources/inovmicro-exao/c15-autorite-de-certification/client-refuse.png" alt="Écran rond du client : l'icône de radio en haut, le titre Refuse sous l'icône, le centre vide" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Le client refuse un certificat qui n'est pas signé.</figcaption>
+  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
+    <video src="/img/ressources/inovmicro-exao/c15-autorite-de-certification/client-refuse.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran du client sur la V1c : le titre Client, l'icône de réception du certificat de Mallory, puis le titre est remplacé par Refuse." style={{width: '100%', height: 'auto'}} />
+    <figcaption style={{margin: 0}}>Sans signature valide, le client refuse le certificat de Mallory.</figcaption>
   </figure>
 </div>
 

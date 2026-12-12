@@ -202,9 +202,9 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
     <img src="/img/ressources/inovmicro-exao/c12-filtrage-des-entrees/serveur-demarrage.png" alt="Écran rond du serveur filtré après le démarrage : le titre Serveur en haut, le nom radio de la carte en bas, le centre vide" style={{width: '100%', height: 'auto'}} />
     <figcaption style={{margin: 0}}>Le serveur filtré. Après l'injection, son écran ne change pas.</figcaption>
   </figure>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
-    <img src="/img/ressources/inovmicro-exao/c12-filtrage-des-entrees/malveillante-erreur.png" alt="Écran rond de la carte malveillante : le titre Malveillante reste en haut, le mot erreur défile au milieu" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>La carte malveillante reçoit « erreur » : son message est refusé.</figcaption>
+  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
+    <video src="/img/ressources/inovmicro-exao/c12-filtrage-des-entrees/malveillante-erreur.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran de la carte malveillante sur la V1c : le titre Malveillante, l'icône d'envoi de l'injection, puis la réponse erreur du serveur qui traverse l'écran." style={{width: '100%', height: 'auto'}} />
+    <figcaption style={{margin: 0}}>Le serveur filtré refuse l'injection : « erreur » défile chez Mallory.</figcaption>
   </figure>
 </div>
 

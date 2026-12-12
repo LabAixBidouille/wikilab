@@ -204,9 +204,9 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
     <img src="/img/ressources/inovmicro-exao/c11-injection-de-code/malveillante-demarrage.png" alt="Écran rond de la carte malveillante au démarrage : le titre Malveillante en haut, le nom radio de la carte en bas, le centre vide" style={{width: '100%', height: 'auto'}} />
     <figcaption style={{margin: 0}}>La carte malveillante au démarrage.</figcaption>
   </figure>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
-    <img src="/img/ressources/inovmicro-exao/c11-injection-de-code/serveur-injection.png" alt="Écran rond du serveur : une tête de mort (écran d'une V1c) dessinée en gros carrés, avec deux orbites noires et des dents, et le nom radio de la carte en bas" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Le serveur après l'injection : la tête de mort s'affiche.</figcaption>
+  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
+    <video src="/img/ressources/inovmicro-exao/c11-injection-de-code/serveur-injection.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran du serveur sur la V1c : le titre Serveur, puis un message arrive et le code injecté remplace tout l'écran par la tête de mort jaune." style={{width: '100%', height: 'auto'}} />
+    <figcaption style={{margin: 0}}>Le serveur exécute le code reçu : la tête de mort remplace son écran.</figcaption>
   </figure>
 </div>
 
