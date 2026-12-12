@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 290" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>Un appui sur A pendant un envoi : « est appuyé » le rate, « a été appuyé » le retient</title>
+  <defs>
+    <marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="288" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- Ligne « Carte » -->
+  <text x="24" y="67" font-weight="bold">Carte</text>
+  <rect x="140" y="47" width="60" height="30" rx="6" fill="#f6f8fa" stroke="#8c959f"/>
+  <rect x="200" y="47" width="240" height="30" rx="6" fill="#fff3e0" stroke="#e8590c"/>
+  <text x="320" y="67" text-anchor="middle" font-size="14">envoi en cours, boutons non lus</text>
+  <rect x="440" y="47" width="60" height="30" rx="6" fill="#f6f8fa" stroke="#8c959f"/>
+
+  <!-- Ligne « Bouton A » -->
+  <text x="24" y="142" font-weight="bold">Bouton A</text>
+  <polyline points="140,142 290,142 290,112 350,112 350,142 740,142" fill="none" stroke="#1f4e79" stroke-width="3" stroke-linejoin="round"/>
+  <text x="320" y="104" text-anchor="middle" font-size="13" fill="#1f4e79">appui</text>
+  <text x="744" y="146" font-size="13" fill="#57606a">relâché</text>
+
+  <!-- Moment du test -->
+  <line x1="470" y1="36" x2="470" y2="250" stroke="#9a6700" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="478" y="100" font-size="13" fill="#9a6700">le programme</text>
+  <text x="478" y="116" font-size="13" fill="#9a6700">teste le bouton</text>
+
+  <!-- Réponses -->
+  <text x="486" y="180" fill="#c92a2a" font-weight="bold">✗ « est appuyé ? » : non</text>
+  <text x="506" y="198" font-size="13" fill="#57606a">le bouton est déjà relâché</text>
+  <text x="486" y="226" fill="#1a7f37" font-weight="bold">✓ « a été appuyé ? » : oui</text>
+  <text x="506" y="244" font-size="13" fill="#57606a">l'appui a été retenu</text>
+
+  <!-- Axe du temps -->
+  <line x1="140" y1="268" x2="760" y2="268" stroke="#57606a" stroke-width="2" marker-end="url(#fleche)"/>
+  <text x="760" y="258" text-anchor="end" font-size="13" fill="#57606a">temps</text>
+</svg>
