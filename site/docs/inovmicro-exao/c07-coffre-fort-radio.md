@@ -202,6 +202,11 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 6. Appuyer **une fois** sur le bouton A, puis patienter : le coffre-fort reçoit `password`, le servomoteur tourne et l'écran affiche « ouvert ».
 7. Appuyer sur RESET sur le coffre-fort pour le refermer.
 
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '640px'}}>
+  <video src="/img/ressources/inovmicro-exao/c07-coffre-fort-radio/deux-cartes.webm" autoPlay loop muted playsInline aria-label="Vidéo de deux V1c côte à côte, l'émettrice et le coffre-fort. Après l'appui sur B, le coffre-fort reçoit NIMPORTE QUOI et reste fermé ; après l'appui sur A, il reçoit password et affiche ouvert." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le mauvais mot de passe ne change rien, le bon ouvre le coffre-fort.</figcaption>
+</figure>
+
 Un envoi bloque la carte émettrice un moment : elle n'entend plus ses boutons pendant ce temps. Le programme teste « a été appuyé », qui garde la trace d'un appui même bref. Il suffit donc d'appuyer une seule fois et d'attendre.
 
 :::info[Essayer d'autres mots de passe]
