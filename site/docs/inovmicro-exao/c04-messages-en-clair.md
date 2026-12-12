@@ -208,16 +208,10 @@ Le serveur n'a pas de bouton : il attend. Pour chaque message reçu :
 3. Appuyer une fois sur le bouton A du client, puis patienter.
 4. Après quelques secondes, « cent vingt cinq » défile sur l'écran du client : c'est le solde du compte `abcdef`.
 
-<div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 220px'}}>
-    <img src="/img/ressources/inovmicro-exao/c04-messages-en-clair/serveur-demarrage.png" alt="Écran rond d'une STeaMi V1c au démarrage : le titre Serveur en haut, le nom radio de la carte en bas" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Le serveur au démarrage.</figcaption>
-  </figure>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
-    <video src="/img/ressources/inovmicro-exao/c04-messages-en-clair/client-reponse.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran du client sur la V1c : le titre Client, puis l'icône d'envoi après l'appui sur A, et la réponse cent vingt cinq qui traverse l'écran." style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Le client envoie sa demande, puis « cent vingt cinq » défile.</figcaption>
-  </figure>
-</div>
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '640px'}}>
+  <video src="/img/ressources/inovmicro-exao/c04-messages-en-clair/deux-cartes.webm" autoPlay loop muted playsInline aria-label="Vidéo de deux V1c côte à côte, le client et le serveur. Le client envoie sa demande, le serveur montre son icône radio en la recevant puis en répondant, et le client fait défiler la réponse cent vingt cinq." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le client demande, le serveur répond : le solde défile chez le client.</figcaption>
+</figure>
 
 Un envoi bloque la carte de 1,6 à 3 s, car le message compte plusieurs trames de [environ 0,6 s chacune](/ressources/inovmicro-exao/c03-premier-programme-radio). Le client ne regarde plus ses boutons pendant ce temps, et le serveur, lui non plus, ne peut pas écouter pendant qu'il répond. Appuyer une seule fois sur A et attendre la réponse.
 
