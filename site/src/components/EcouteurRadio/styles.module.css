@@ -17,7 +17,8 @@
   border-radius: 0;
   border: none;
   padding: 1.25rem 1.5rem;
-  background: var(--ifm-background-color);
+  /* --ifm-background-color vaut transparent dans le thème clair : fond opaque obligatoire. */
+  background: var(--ifm-background-surface-color);
   overflow: auto;
 }
 
