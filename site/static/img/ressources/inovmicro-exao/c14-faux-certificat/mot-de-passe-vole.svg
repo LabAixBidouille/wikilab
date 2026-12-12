@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>Le client chiffre le mot de passe avec la clé de Mallory : Mallory le lit, le vrai serveur ne comprend rien</title>
+  <defs>
+    <g id="carte">
+      <rect width="48" height="58" rx="8" fill="#1f4e79"/>
+      <circle cx="24" cy="24" r="15" fill="#e8f1fb"/>
+      <circle cx="13" cy="48" r="3.5" fill="#f2c94c"/>
+      <circle cx="35" cy="48" r="3.5" fill="#f2c94c"/>
+    </g>
+    <marker id="fleche-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e8590c"/>
+    </marker>
+    <marker id="fleche-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="fleche-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c92a2a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="348" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- Trois cartes -->
+  <use href="#carte" x="86" y="18"/>
+  <text x="110" y="96" text-anchor="middle" font-weight="bold">Alice, le client</text>
+  <rect x="368" y="12" width="64" height="70" rx="11" fill="#fff5f5" stroke="#c92a2a" stroke-width="2.5"/>
+  <use href="#carte" x="376" y="18"/>
+  <text x="400" y="102" text-anchor="middle" font-weight="bold" fill="#c92a2a">Mallory</text>
+  <use href="#carte" x="666" y="18"/>
+  <text x="690" y="96" text-anchor="middle" font-weight="bold">Bob, le vrai serveur</text>
+
+  <!-- Le client croit parler à Bob -->
+  <line x1="116" y1="158" x2="684" y2="158" stroke="#e8590c" stroke-width="2.5" marker-end="url(#fleche-o)"/>
+  <rect x="180" y="116" width="440" height="84" rx="12" fill="#fff3e0" stroke="#e8590c"/>
+  <text x="400" y="134" text-anchor="middle" font-size="12" fill="#57606a">bouton A, chiffré avec la clé du certificat gardé, celle de Mallory</text>
+  <g font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="12">
+    <text x="196" y="156">nom : 23592 13009 18386 6481 6716 20251 16199 19673</text>
+    <text x="196" y="178">valeur : 25127 17638 14589 10573 4623 25127 25127 25088</text>
+  </g>
+
+  <!-- Mallory capte et lit -->
+  <line x1="400" y1="202" x2="400" y2="246" stroke="#c92a2a" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#fleche-r)"/>
+
+  <!-- Réponse de Mallory -->
+  <line x1="396" y1="228" x2="116" y2="228" stroke="#1a7f37" stroke-width="2.5" marker-end="url(#fleche-v)"/>
+  <rect x="140" y="214" width="236" height="28" rx="14" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="258" y="233" text-anchor="middle" font-size="12">SMDP_SET, chiffré pour Alice</text>
+
+  <!-- Effets -->
+  <rect x="16" y="262" width="200" height="66" rx="10" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="116" y="282" text-anchor="middle" font-size="13">croit avoir parlé à Bob</text>
+  <text x="116" y="302" text-anchor="middle" font-size="13">fait défiler</text>
+  <text x="116" y="320" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a7f37">MDP SAUVEGARDE</text>
+  <rect x="270" y="262" width="260" height="66" rx="10" fill="#fff5f5" stroke="#c92a2a" stroke-width="2"/>
+  <text x="400" y="282" text-anchor="middle" font-size="13">déchiffre avec sa clé privée</text>
+  <text x="400" y="300" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="12">(28199, 11249)</text>
+  <text x="400" y="320" text-anchor="middle" font-size="13" font-weight="bold" fill="#c92a2a">saucisse défile sur son écran</text>
+  <rect x="584" y="262" width="200" height="66" rx="10" fill="#f6f8fa" stroke="#57606a"/>
+  <text x="684" y="282" text-anchor="middle" font-size="13">reçoit le même message</text>
+  <text x="684" y="302" text-anchor="middle" font-size="13">chiffré pour Mallory :</text>
+  <text x="684" y="320" text-anchor="middle" font-size="13" font-weight="bold" fill="#57606a">il ne le comprend pas</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>Échange des clés publiques entre le client et le serveur, chaque clé privée restant sur sa carte</title>
+  <defs>
+    <g id="carte">
+      <rect width="48" height="58" rx="8" fill="#1f4e79"/>
+      <circle cx="24" cy="24" r="15" fill="#e8f1fb"/>
+      <circle cx="13" cy="48" r="3.5" fill="#f2c94c"/>
+      <circle cx="35" cy="48" r="3.5" fill="#f2c94c"/>
+    </g>
+    <marker id="fleche-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e8590c"/>
+    </marker>
+    <marker id="fleche-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="338" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- Client et serveur -->
+  <use href="#carte" x="86" y="18"/>
+  <text x="110" y="96" text-anchor="middle" font-weight="bold">Client</text>
+  <use href="#carte" x="666" y="18"/>
+  <text x="690" y="96" text-anchor="middle" font-weight="bold">Serveur</text>
+
+  <!-- Le client envoie sa clé publique -->
+  <line x1="116" y1="130" x2="684" y2="130" stroke="#e8590c" stroke-width="2.5" marker-end="url(#fleche-o)"/>
+  <rect x="250" y="116" width="300" height="28" rx="14" fill="#fff3e0" stroke="#e8590c"/>
+  <text x="400" y="135" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">CLE = (20567, 65537)</text>
+
+  <!-- Le serveur répond avec la sienne -->
+  <line x1="684" y1="180" x2="116" y2="180" stroke="#1a7f37" stroke-width="2.5" marker-end="url(#fleche-v)"/>
+  <rect x="250" y="166" width="300" height="28" rx="14" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="400" y="185" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">CLE = (20413, 65537)</text>
+
+  <!-- Clés du client -->
+  <rect x="16" y="208" width="190" height="46" rx="10" fill="#e8f1fb" stroke="#1f4e79"/>
+  <text x="111" y="226" text-anchor="middle" font-size="13">clé publique (n, e)</text>
+  <text x="111" y="244" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="13">(20567, 65537)</text>
+  <rect x="16" y="264" width="190" height="46" rx="10" fill="#f6f8fa" stroke="#57606a" stroke-width="2"/>
+  <text x="111" y="282" text-anchor="middle" font-size="13">clé privée (n, d)</text>
+  <text x="111" y="300" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="13">(20567, 19913)</text>
+
+  <!-- Clés du serveur -->
+  <rect x="594" y="208" width="190" height="46" rx="10" fill="#e8f1fb" stroke="#1f4e79"/>
+  <text x="689" y="226" text-anchor="middle" font-size="13">clé publique (n, e)</text>
+  <text x="689" y="244" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="13">(20413, 65537)</text>
+  <rect x="594" y="264" width="190" height="46" rx="10" fill="#f6f8fa" stroke="#57606a" stroke-width="2"/>
+  <text x="689" y="282" text-anchor="middle" font-size="13">clé privée (n, d)</text>
+  <text x="689" y="300" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="13">(20413, 6945)</text>
+
+  <!-- Légendes -->
+  <text x="400" y="238" text-anchor="middle" font-size="13" fill="#57606a">les clés publiques voyagent par radio</text>
+  <text x="400" y="288" text-anchor="middle" font-size="13" fill="#57606a">les clés privées ne quittent jamais leur carte</text>
+  <text x="400" y="326" text-anchor="middle" font-size="12" fill="#57606a">Exemple : n = p × q, avec p = 131 et q = 157 pour le client, p = 137 et q = 149 pour le serveur. e vaut toujours 65537.</text>
+</svg>

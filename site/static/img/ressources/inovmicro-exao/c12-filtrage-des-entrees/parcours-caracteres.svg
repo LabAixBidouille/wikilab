@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>est_valide parcourt le texte de la fiche précédente caractère par caractère et s'arrête au saut de ligne</title>
+  <defs>
+    <marker id="fleche-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c92a2a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="248" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <text x="20" y="32" font-size="13" font-weight="bold">Le début du message injecté, lu un caractère à la fois</text>
+
+  <!-- Quatre caractères -->
+  <g font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="22" text-anchor="middle">
+    <rect x="40" y="52" width="90" height="64" rx="10" fill="#dafbe1" stroke="#1a7f37"/>
+    <text x="85" y="92">1</text>
+    <rect x="160" y="52" width="90" height="64" rx="10" fill="#dafbe1" stroke="#1a7f37"/>
+    <text x="205" y="92">+</text>
+    <rect x="280" y="52" width="90" height="64" rx="10" fill="#dafbe1" stroke="#1a7f37"/>
+    <text x="325" y="92">1</text>
+    <rect x="400" y="52" width="90" height="64" rx="10" fill="#fff5f5" stroke="#c92a2a" stroke-width="2.5"/>
+    <text x="445" y="86" font-size="14">saut</text>
+    <text x="445" y="104" font-size="14">de ligne</text>
+  </g>
+  <g font-size="12" fill="#57606a" text-anchor="middle">
+    <text x="85" y="134">1er</text>
+    <text x="205" y="134">2e</text>
+    <text x="325" y="134">3e</text>
+    <text x="445" y="134">4e</text>
+  </g>
+
+  <!-- Coches et croix -->
+  <g fill="none" stroke="#1a7f37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M75 158 L83 166 L97 150"/>
+    <path d="M195 158 L203 166 L217 150"/>
+    <path d="M315 158 L323 166 L337 150"/>
+  </g>
+  <path d="M435 150 L455 168 M455 150 L435 168" stroke="#c92a2a" stroke-width="3" stroke-linecap="round"/>
+  <g font-size="13" text-anchor="middle">
+    <text x="85" y="190" fill="#1a7f37">autorisé</text>
+    <text x="205" y="190" fill="#1a7f37">autorisé</text>
+    <text x="325" y="190" fill="#1a7f37">autorisé</text>
+    <text x="445" y="190" fill="#c92a2a">absent de la liste</text>
+  </g>
+
+  <!-- Arrêt -->
+  <line x1="492" y1="84" x2="548" y2="84" stroke="#c92a2a" stroke-width="2.5" marker-end="url(#fleche-r)"/>
+  <rect x="550" y="52" width="230" height="64" rx="10" fill="#fff5f5" stroke="#c92a2a"/>
+  <text x="665" y="78" text-anchor="middle" font-size="13">est_valide rend faux</text>
+  <text x="665" y="98" text-anchor="middle" font-size="13">la suite n'est pas lue</text>
+
+  <text x="20" y="226" font-size="13" fill="#57606a">Le saut de ligne qui suit 1+1 est le quatrième caractère : il suffit à refuser tout le message.</text>
+</svg>

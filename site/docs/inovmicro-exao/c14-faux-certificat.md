@@ -112,11 +112,21 @@ Le serveur envoie son certificat quand il reçoit `CCERTIFICAT`. Le client ne ga
 
 Les messages radio partent vers toutes les cartes du groupe. Mallory se comporte comme le serveur, avec ses propres clés, et se fait passer pour lui :
 
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c14-faux-certificat/faux-certificat.svg" alt="Trois cartes : Alice, le client, Mallory, encadrée de rouge, et Bob, le vrai serveur. Mallory envoie dix fois de suite, au démarrage, SCERTIFICAT = SRV;28199 65537 à Alice. Le certificat du vrai serveur, SCERTIFICAT = SRV;20413 65537, arrive après, en pointillés verts. Alice garde le premier certificat reçu, SRV;28199 65537, la clé de Mallory. Mallory a sa propre paire de clés : publique (28199, 65537), privée (28199, 11249). Le certificat de Bob est ignoré, car le client en a déjà un." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Quand la rafale de Mallory arrive la première, le client garde son certificat et ignore celui du vrai serveur.</figcaption>
+</figure>
+
 1. au démarrage, elle envoie dix fois de suite son certificat `SCERTIFICAT` ;
 2. elle répond aussi à chaque `CCERTIFICAT` ;
 3. quand le client lui envoie `CMDP_SET`, chiffré avec la clé de Mallory, elle le déchiffre avec sa clé privée et fait défiler le mot de passe sur son écran.
 
 Le vrai serveur reçoit le même message, mais il est chiffré pour Mallory : il ne le comprend pas.
+
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c14-faux-certificat/mot-de-passe-vole.svg" alt="Alice envoie, après un appui sur le bouton A, un message chiffré avec la clé du certificat gardé, celle de Mallory : le nom 23592 13009 18386 6481 6716 20251 16199 19673, qui est CMDP_SET, et la valeur 25127 17638 14589 10573 4623 25127 25127 25088, qui est saucisse. Mallory déchiffre avec sa clé privée (28199, 11249) et saucisse défile sur son écran. Elle répond SMDP_SET, chiffré pour Alice, qui croit avoir parlé à Bob et fait défiler MDP SAUVEGARDE. Bob reçoit le même message chiffré pour Mallory : il ne le comprend pas." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le message chiffré pour Mallory est lu par Mallory, et le client ne voit aucune différence.</figcaption>
+</figure>
 
 Dans le programme du client, rien ne dit qui a envoyé le certificat. C'est la faille de la fiche.
 

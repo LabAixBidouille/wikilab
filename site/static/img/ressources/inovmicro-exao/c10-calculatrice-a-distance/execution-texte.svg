@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>Ce que fait le serveur d'un calcul reçu : composer la phrase, l'exécuter, envoyer la variable</title>
+  <defs>
+    <marker id="fleche-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e8590c"/>
+    </marker>
+    <marker id="fleche-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="fleche-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c92a2a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="248" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- Quatre étapes -->
+  <g font-size="13" text-anchor="middle">
+    <text x="100" y="34" font-weight="bold">1. Texte reçu</text>
+    <text x="300" y="34" font-weight="bold">2. Phrase composée</text>
+    <text x="500" y="34" font-weight="bold">3. exec</text>
+    <text x="700" y="34" font-weight="bold">4. Envoi</text>
+  </g>
+  <g font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="13" text-anchor="middle">
+    <rect x="20" y="48" width="160" height="56" rx="10" fill="#fff3e0" stroke="#e8590c"/>
+    <text x="100" y="82">3*(2+7)</text>
+    <rect x="220" y="48" width="160" height="56" rx="10" fill="#fff3e0" stroke="#e8590c"/>
+    <text x="300" y="82">resultat = 3*(2+7)</text>
+    <rect x="420" y="48" width="160" height="56" rx="10" fill="#f6f8fa" stroke="#57606a"/>
+    <text x="500" y="82">resultat vaut 27</text>
+    <rect x="620" y="48" width="160" height="56" rx="10" fill="#dafbe1" stroke="#1a7f37"/>
+    <text x="700" y="82">RESULTAT = 27</text>
+  </g>
+  <g stroke-width="2.5">
+    <line x1="182" y1="76" x2="218" y2="76" stroke="#e8590c" marker-end="url(#fleche-o)"/>
+    <line x1="382" y1="76" x2="418" y2="76" stroke="#e8590c" marker-end="url(#fleche-o)"/>
+    <line x1="582" y1="76" x2="618" y2="76" stroke="#1a7f37" marker-end="url(#fleche-v)"/>
+  </g>
+  <g font-size="12" fill="#57606a" text-anchor="middle">
+    <text x="100" y="122">le calcul de la requête</text>
+    <text x="300" y="122">collé derrière resultat =</text>
+    <text x="500" y="122">exécuté comme du code</text>
+    <text x="700" y="122">la variable, pas le texte</text>
+  </g>
+
+  <!-- Échec -->
+  <path d="M500 130 V176 H614" fill="none" stroke="#c92a2a" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#fleche-r)"/>
+  <text x="488" y="164" text-anchor="end" font-size="13" fill="#c92a2a">si l'exécution échoue,</text>
+  <text x="488" y="181" text-anchor="end" font-size="13" fill="#c92a2a">par exemple avec 3+</text>
+  <rect x="620" y="152" width="160" height="48" rx="10" fill="#fff5f5" stroke="#c92a2a"/>
+  <text x="700" y="182" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="13">RESULTAT = erreur</text>
+  <text x="20" y="226" font-size="13" fill="#57606a">Aucune de ces étapes ne vérifie que le texte reçu est bien un calcul.</text>
+</svg>

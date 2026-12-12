@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 270" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>Le texte exécuté par le serveur, ligne par ligne, et l'effet de chaque ligne</title>
+  <defs>
+    <marker id="fleche-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="fleche-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c92a2a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="268" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <text x="40" y="34" font-size="13" font-weight="bold">Texte que le serveur exécute</text>
+  <text x="440" y="34" font-size="13" font-weight="bold">Effet</text>
+
+  <g font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">
+    <rect x="20" y="48" width="320" height="42" rx="10" fill="#fff3e0" stroke="#e8590c"/>
+    <text x="36" y="74">resultat = 1+1</text>
+    <rect x="20" y="104" width="320" height="42" rx="10" fill="#fff5f5" stroke="#c92a2a"/>
+    <text x="36" y="130">steami_screen.face('skull')</text>
+    <rect x="20" y="160" width="320" height="42" rx="10" fill="#fff5f5" stroke="#c92a2a"/>
+    <text x="36" y="186">steami_screen.show()</text>
+  </g>
+
+  <line x1="342" y1="69" x2="428" y2="69" stroke="#1a7f37" stroke-width="2.5" marker-end="url(#fleche-v)"/>
+  <line x1="342" y1="125" x2="428" y2="125" stroke="#c92a2a" stroke-width="2.5" marker-end="url(#fleche-r)"/>
+  <line x1="342" y1="181" x2="428" y2="181" stroke="#c92a2a" stroke-width="2.5" marker-end="url(#fleche-r)"/>
+  <g font-size="14">
+    <text x="440" y="74">calcule 2, envoyé dans la réponse</text>
+    <text x="440" y="130">prépare la tête de mort (skull)</text>
+    <text x="440" y="186">affiche l'écran : la tête de mort apparaît</text>
+  </g>
+
+  <text x="20" y="228" font-size="13" fill="#57606a">Le serveur colle resultat = devant le message reçu, puis exécute chaque ligne l'une après l'autre.</text>
+  <text x="20" y="248" font-size="13" fill="#57606a">Orange : le calcul attendu. Rouge : les instructions glissées dans le message.</text>
+</svg>

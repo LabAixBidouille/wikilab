@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 290" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>Le client vérifie la signature avec la clé publique de l'autorité : le vrai certificat est accepté, celui de Mallory refusé</title>
+  <defs>
+    <marker id="fleche-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="fleche-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c92a2a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="288" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- Vrai certificat -->
+  <text x="20" y="28" font-size="13" font-weight="bold" fill="#1a7f37">Certificat du vrai serveur, coupé au point-virgule</text>
+  <g font-size="12" fill="#57606a" text-anchor="middle">
+    <text x="65" y="50">identité</text>
+    <text x="190" y="50">clé publique</text>
+    <text x="365" y="50">signature</text>
+  </g>
+  <g font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="13" text-anchor="middle">
+    <rect x="20" y="58" width="90" height="40" rx="10" fill="#f6f8fa" stroke="#57606a"/>
+    <text x="65" y="83">SRV</text>
+    <rect x="120" y="58" width="140" height="40" rx="10" fill="#f6f8fa" stroke="#57606a"/>
+    <text x="190" y="83">20413 65537</text>
+    <rect x="270" y="58" width="190" height="40" rx="10" fill="#fff3e0" stroke="#e8590c"/>
+    <text x="365" y="83">27530 41047 14252</text>
+    <rect x="500" y="58" width="130" height="40" rx="10" fill="#f6f8fa" stroke="#57606a"/>
+    <text x="565" y="83">50429 65537</text>
+    <rect x="680" y="58" width="100" height="40" rx="10" fill="#dafbe1" stroke="#1a7f37"/>
+    <text x="730" y="83" font-weight="bold" fill="#1a7f37">SRV</text>
+  </g>
+  <text x="565" y="50" font-size="12" fill="#57606a" text-anchor="middle">clé publique de l'autorité</text>
+  <line x1="462" y1="78" x2="498" y2="78" stroke="#1a7f37" stroke-width="2.5" marker-end="url(#fleche-v)"/>
+  <line x1="632" y1="78" x2="678" y2="78" stroke="#1a7f37" stroke-width="2.5" marker-end="url(#fleche-v)"/>
+  <text x="730" y="50" font-size="12" fill="#57606a" text-anchor="middle">déchiffré</text>
+  <text x="730" y="116" font-size="13" font-weight="bold" fill="#1a7f37" text-anchor="middle">accepté</text>
+  <text x="565" y="116" font-size="12" fill="#57606a" text-anchor="middle">déchiffre la signature</text>
+
+  <!-- Certificat de Mallory -->
+  <text x="20" y="158" font-size="13" font-weight="bold" fill="#c92a2a">Certificat de Mallory, coupé au point-virgule</text>
+  <g font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="13" text-anchor="middle">
+    <rect x="20" y="168" width="90" height="40" rx="10" fill="#f6f8fa" stroke="#57606a"/>
+    <text x="65" y="193">SRV</text>
+    <rect x="120" y="168" width="140" height="40" rx="10" fill="#f6f8fa" stroke="#57606a"/>
+    <text x="190" y="193">28199 65537</text>
+  </g>
+  <rect x="270" y="168" width="190" height="40" rx="10" fill="#ffffff" stroke="#c92a2a" stroke-dasharray="6 5"/>
+  <text x="365" y="193" font-size="13" text-anchor="middle" fill="#c92a2a">pas de signature</text>
+  <line x1="462" y1="188" x2="498" y2="188" stroke="#c92a2a" stroke-width="2.5" marker-end="url(#fleche-r)"/>
+  <rect x="500" y="160" width="280" height="56" rx="10" fill="#fff5f5" stroke="#c92a2a"/>
+  <text x="640" y="182" font-size="13" text-anchor="middle" font-weight="bold" fill="#c92a2a">refusé : l'écran affiche Refuse</text>
+  <text x="640" y="202" font-size="13" text-anchor="middle">le client attend un autre certificat</text>
+
+  <text x="20" y="260" font-size="13" fill="#57606a">La clé publique de l'autorité est écrite dans le client : elle ne vient pas de la radio.</text>
+</svg>

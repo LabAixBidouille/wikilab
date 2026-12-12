@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>Le filtre est_valide : un calcul ordinaire passe, un texte avec une lettre ou une injection est refusé</title>
+  <defs>
+    <marker id="fleche-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="fleche-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c92a2a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="338" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <g font-size="13" font-weight="bold" text-anchor="middle">
+    <text x="130" y="30">Texte reçu (CALCUL)</text>
+    <text x="400" y="30">Filtre est_valide</text>
+    <text x="665" y="30">Réponse du serveur</text>
+  </g>
+
+  <!-- Barrière -->
+  <rect x="385" y="40" width="30" height="240" rx="8" fill="#f6f8fa" stroke="#57606a" stroke-width="2"/>
+
+  <!-- Ligne 1 : passe -->
+  <rect x="20" y="52" width="220" height="40" rx="10" fill="#fff3e0" stroke="#e8590c"/>
+  <text x="130" y="77" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">3*(2+7)</text>
+  <line x1="242" y1="72" x2="548" y2="72" stroke="#1a7f37" stroke-width="2.5" marker-end="url(#fleche-v)"/>
+  <rect x="550" y="48" width="230" height="48" rx="10" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="665" y="68" text-anchor="middle" font-size="13">passe : le serveur exécute</text>
+  <text x="665" y="86" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="bold" fill="#1a7f37">RESULTAT = 27</text>
+
+  <!-- Ligne 2 : une lettre -->
+  <rect x="20" y="124" width="220" height="40" rx="10" fill="#fff5f5" stroke="#c92a2a"/>
+  <text x="130" y="149" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">3a+4</text>
+  <line x1="242" y1="144" x2="381" y2="144" stroke="#c92a2a" stroke-width="2.5" marker-end="url(#fleche-r)"/>
+  <path d="M393 136 L407 152 M407 136 L393 152" stroke="#c92a2a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="417" y1="144" x2="548" y2="144" stroke="#c92a2a" stroke-width="2.5" marker-end="url(#fleche-r)"/>
+  <rect x="550" y="120" width="230" height="48" rx="10" fill="#fff5f5" stroke="#c92a2a"/>
+  <text x="665" y="140" text-anchor="middle" font-size="13">refusé : la lettre a est interdite</text>
+  <text x="665" y="158" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="bold" fill="#c92a2a">RESULTAT = erreur</text>
+
+  <!-- Ligne 3 : l'injection -->
+  <rect x="20" y="196" width="220" height="68" rx="10" fill="#fff5f5" stroke="#c92a2a"/>
+  <g font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="middle">
+    <text x="130" y="216">1+1</text>
+    <text x="130" y="233">steami_screen.face('skull')</text>
+    <text x="130" y="250">steami_screen.show()</text>
+  </g>
+  <line x1="242" y1="230" x2="381" y2="230" stroke="#c92a2a" stroke-width="2.5" marker-end="url(#fleche-r)"/>
+  <path d="M393 222 L407 238 M407 222 L393 238" stroke="#c92a2a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="417" y1="230" x2="548" y2="230" stroke="#c92a2a" stroke-width="2.5" marker-end="url(#fleche-r)"/>
+  <rect x="550" y="206" width="230" height="48" rx="10" fill="#fff5f5" stroke="#c92a2a"/>
+  <text x="665" y="226" text-anchor="middle" font-size="13">refusé : rien n'est exécuté</text>
+  <text x="665" y="244" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="bold" fill="#c92a2a">RESULTAT = erreur</text>
+
+  <!-- Liste blanche -->
+  <rect x="20" y="294" width="760" height="34" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="36" y="316" font-size="13" fill="#57606a">Caractères autorisés :</text>
+  <text x="196" y="316" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">0123456789 + - * / ( )</text>
+  <text x="764" y="316" text-anchor="end" font-size="13" fill="#57606a">tout le reste est refusé</text>
+</svg>
