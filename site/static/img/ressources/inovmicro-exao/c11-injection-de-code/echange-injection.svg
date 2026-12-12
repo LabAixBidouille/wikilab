@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
+  <title>Injection de code : la carte malveillante envoie un faux calcul de trois lignes, le serveur les exécute toutes</title>
+  <defs>
+    <g id="carte">
+      <rect width="48" height="58" rx="8" fill="#1f4e79"/>
+      <circle cx="24" cy="24" r="15" fill="#e8f1fb"/>
+      <circle cx="13" cy="48" r="3.5" fill="#f2c94c"/>
+      <circle cx="35" cy="48" r="3.5" fill="#f2c94c"/>
+    </g>
+    <marker id="fleche-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="fleche-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c92a2a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="318" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- Carte malveillante et serveur -->
+  <rect x="68" y="12" width="84" height="70" rx="11" fill="#fff5f5" stroke="#c92a2a" stroke-width="2.5"/>
+  <use href="#carte" x="86" y="18"/>
+  <text x="110" y="102" text-anchor="middle" font-weight="bold" fill="#c92a2a">Malveillante</text>
+  <use href="#carte" x="666" y="18"/>
+  <text x="690" y="96" text-anchor="middle" font-weight="bold">Serveur</text>
+
+  <!-- Requête : un faux calcul de trois lignes -->
+  <line x1="116" y1="150" x2="684" y2="150" stroke="#c92a2a" stroke-width="2.5" marker-end="url(#fleche-r)"/>
+  <rect x="250" y="112" width="300" height="76" rx="12" fill="#fff5f5" stroke="#c92a2a"/>
+  <g font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="13" text-anchor="middle">
+    <text x="400" y="130">CALCUL =</text>
+    <text x="400" y="148">1+1</text>
+    <text x="400" y="164">steami_screen.face('skull')</text>
+    <text x="400" y="180">steami_screen.show()</text>
+  </g>
+
+  <!-- Réponse -->
+  <line x1="684" y1="222" x2="116" y2="222" stroke="#1a7f37" stroke-width="2.5" marker-end="url(#fleche-v)"/>
+  <rect x="320" y="208" width="160" height="28" rx="14" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="400" y="227" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14">RESULTAT = 2</text>
+
+  <!-- Effets -->
+  <rect x="16" y="254" width="190" height="50" rx="10" fill="#dafbe1" stroke="#1a7f37"/>
+  <text x="111" y="274" text-anchor="middle" font-size="13">fait défiler sur l'écran</text>
+  <text x="111" y="293" text-anchor="middle" font-weight="bold" fill="#1a7f37">2</text>
+  <rect x="594" y="254" width="190" height="50" rx="10" fill="#fff5f5" stroke="#c92a2a"/>
+  <text x="689" y="274" text-anchor="middle" font-size="13">exécute les trois lignes</text>
+  <text x="689" y="293" text-anchor="middle" font-weight="bold" fill="#c92a2a">tête de mort à l'écran</text>
+  <text x="400" y="284" text-anchor="middle" font-size="13" fill="#57606a">la réponse n'a rien d'anormal</text>
+</svg>

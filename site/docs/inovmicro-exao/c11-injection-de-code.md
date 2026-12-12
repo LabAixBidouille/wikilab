@@ -101,6 +101,11 @@ steami_screen.show()
 
 La première ligne calcule 2. La deuxième dit à l'écran de la carte de préparer une tête de mort (`skull`), la troisième l'affiche. Le serveur renvoie ensuite `resultat`, donc 2, et personne ne voit rien d'anormal sur la réponse. Le nom `steami_screen` est celui de l'écran dans le programme du serveur : l'attaquant doit le connaître, comme il doit connaître les noms `CALCUL` et `RESULTAT`.
 
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c11-injection-de-code/lignes-executees.svg" alt="Trois lignes exécutées par le serveur, chacune avec son effet. La première, resultat = 1+1, en orange, calcule 2 qui part dans la réponse. La deuxième, steami_screen.face('skull'), en rouge, prépare la tête de mort. La troisième, steami_screen.show(), en rouge, affiche l'écran : la tête de mort apparaît. Le serveur colle resultat = devant le message reçu puis exécute chaque ligne. Orange : le calcul attendu ; rouge : les instructions glissées dans le message." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le message contient un vrai calcul suivi de deux instructions : le serveur exécute les trois lignes.</figcaption>
+</figure>
+
 ### Écrire le message en blocs
 
 Le message est un seul bloc de texte qui contient trois lignes : un retour à la ligne sépare le calcul de la première instruction, puis la première de la seconde. L'éditeur affiche ce texte sur une seule ligne, abrégé par des points de suspension : le contenu complet se lit en cliquant dans le bloc. Les blocs « créer le texte » et « saut(s) de ligne » donnent le même message, en collant les trois morceaux.
@@ -188,6 +193,11 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 2. Vérifier que les deux cartes sont dans le même groupe radio.
 3. Démarrer le serveur en premier, puis la carte malveillante. Si le message part avant que le serveur écoute, appuyer sur le bouton A de la carte malveillante.
 4. Patienter quelques secondes. Sur l'écran du serveur, une tête de mort apparaît. Sur l'écran de la carte malveillante, `2` défile : c'est la réponse du serveur à son « calcul ».
+
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c11-injection-de-code/echange-injection.svg" alt="La carte malveillante, encadrée de rouge à gauche, envoie au serveur à droite le message CALCUL composé de trois lignes : 1+1, steami_screen.face('skull') et steami_screen.show(). Le serveur exécute les trois lignes et affiche une tête de mort à l'écran. Il répond RESULTAT = 2, flèche verte, que la carte malveillante fait défiler sur son écran : la réponse n'a rien d'anormal." style={{width: '100%', height: 'auto'}} />
+  <figcaption>L'attaque se cache derrière une réponse ordinaire : le serveur répond 2 et affiche pourtant la tête de mort.</figcaption>
+</figure>
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
   <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
