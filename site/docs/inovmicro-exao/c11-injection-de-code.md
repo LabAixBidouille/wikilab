@@ -269,7 +269,7 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 - **[Faire calculer un serveur à distance](/ressources/inovmicro-exao/c10-calculatrice-a-distance)** : le serveur attaqué ici.
 - **[Filtrer les entrées d'un programme](/ressources/inovmicro-exao/c12-filtrage-des-entrees)** : la parade, qui refuse le message injecté.
 - **[Écouter une conversation radio](/ressources/inovmicro-exao/c05-ecoute)** : une autre attaque sur les mêmes cartes, qui lit au lieu d'agir.
-- **[Afficher du texte sur l'écran OLED](/ressources/inovmicro-exao/i10-texte-oled)** : dessiner et écrire sur l'écran de la carte.
+- **[Afficher du texte sur l'écran](/ressources/inovmicro-exao/i10-texte-oled)** : dessiner et écrire sur l'écran de la carte.
 - **[Cybermalveillance.gouv.fr](https://www.cybermalveillance.gouv.fr/)** : conseils publics pour se protéger en ligne.
 
 ---

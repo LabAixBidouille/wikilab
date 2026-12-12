@@ -1,335 +1,242 @@
 ---
 id: i10-texte-oled
-title: Afficher du texte sur l'écran OLED
-sidebar_label: "Afficher du texte sur l'écran OLED"
+title: Afficher du texte sur l'écran
+sidebar_label: "Afficher du texte sur l'écran"
 sidebar_position: 17
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
 <div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
 <div style={{flex: 1}}>
-# Afficher du texte sur l'écran OLED
+# Afficher du texte sur l'écran
 
 <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem'}}>
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
-  <span className="badge badge--info">SteaMi</span>
+  <span className="badge badge--info">STeaMi</span>
   <span className="badge badge--warning">MicroPython</span>
+  <span className="badge badge--secondary">Vittascience</span>
+  <span className="badge badge--secondary">Arduino</span>
+  <span className="badge badge--info">Écran</span>
 </div>
 
-| Projet        | Durée  | Difficulté | Âge       | Logiciel STeaMi testé |
-| ------------- | ------ | ---------- | --------- | -------------------------- |
-| I-Novmicro #2 | 60 min | Intermédiaire   | 11-15 ans | 0.23.1                     |
+| Projet | Durée | Difficulté | Âge | Logiciel STeaMi testé |
+| --- | --- | --- | --- | --- |
+| I-Novmicro #2 | 60 min | Intermédiaire | 11-15 ans | 0.70.0 |
 
-## Matériel et Montage
+## Matériel
 
 - 1 carte STeaMi
-- 1 câble USB de données (micro-USB pour la STeaMi V1, USB-C pour la STeaMi V2).
-- 1 ordinateur sous Windows, macOS ou Linux
-- Un IDE compatible MicroPython : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou tout autre éditeur compatible (Mu, VS Code, Vittascience, `mpremote`...).
-
-<PdfLink href="/pdf/inovmicro-exao/STeaMi_Ecran.pdf">Télécharger en PDF</PdfLink>
+- 1 câble USB de données (micro-USB pour une STeaMi V1a ou V1b, USB-C pour une V1c). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
+- 1 ordinateur avec le navigateur Chrome, Edge ou un autre navigateur basé sur Chromium, pour le bouton « Essayer sur la carte »
+- Un éditeur : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou tout autre éditeur MicroPython, Vittascience pour les blocs (voir la fiche [Prendre en main la STeaMi sur l'éditeur Vittascience](/ressources/inovmicro-exao/t05-vittascience)), ou l'Arduino IDE avec la [bibliothèque STeaMi](https://wiki.steami.cc/docs/software/arduino/installation)
 
 </div>
-<img src="/img/ressources/inovmicro-exao/i10-texte-oled/icone.png" alt="Écran OLED de la STeaMi affichant du texte" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/inovmicro-exao/i10-texte-oled/icone.png" alt="Écran de la STeaMi affichant du texte" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 </div>
 
 ---
 
 ## De quoi parle-t-on ?
 
-Programmer une carte électronique n'est pas toujours simple, car son fonctionnement reste invisible : contrairement à un programme exécuté sur ordinateur, les **variables** de votre code restent souvent inaccessibles à l'œil. L'écran intégré à la STeaMi peut afficher les informations utiles pour suivre l'état du programme : la valeur d'un capteur, le résultat d'un calcul, l'évolution d'une variable dans le temps.
+Un réveil numérique indique l'heure sur une table de chevet. Un thermomètre de salon affiche la température de la pièce. Une montre connectée montre le nombre de pas ou un court message sur un cadran rond. Dans chacun de ces objets, un petit écran rend visibles des informations calculées en interne.
 
-Cette fiche met en pratique l'affichage de texte sur l'écran OLED 128×128 de la STeaMi, en MicroPython, à l'aide de la bibliothèque haut niveau `steami_screen`.
+Sur une carte électronique comme la STeaMi, les calculs et les **variables** (les cases mémoire dans lesquelles un programme stocke des valeurs qui peuvent changer) restent invisibles tant qu'on ne les affiche pas. L'écran intégré à la carte permet de suivre en direct la valeur d'un capteur, le résultat d'un calcul ou l'état d'un programme.
+
+Cette activité présente comment composer et afficher du texte sur l'écran de la STeaMi à l'aide du module `steami`.
 
 ---
 
 ## Objectifs d'apprentissage
 
-- Comprendre comment l'écran s'actualise (notion de **framebuffer**)
-- Composer un affichage à l'écran en plaçant texte et symboles aux **points cardinaux** (`N`, `S`, `CENTER`, etc.) ou à des coordonnées précises
-- Hiérarchiser l'information affichée avec les raccourcis `screen.title()` et `screen.subtitle()`
-- Faire vivre l'écran au rythme du programme pour suivre l'état d'une variable
+À la fin de cette activité, l'élève sera capable de :
+
+- **Expliquer** comment l'image est préparée en mémoire tampon (*framebuffer*) avant d'apparaître à l'écran avec `show()`
+- **Positionner** du texte à l'écran à l'aide des neuf ancres cardinales (`'N'`, `'S'`, `'CENTER'`...) ou de coordonnées en pixels
+- **Hiérarchiser** un affichage avec un titre, un texte agrandi, un sous-titre ou des couleurs
+- **Animer** l'écran en boucle pour suivre une position ou l'état d'un bouton
+- **Transposer** cette mise en page pour concevoir l'affichage d'un autre projet, comme une station météo ou un compteur de score
 
 ---
 
 ## Étape 1 : Construire
 
-Sur la STeaMi, l'écran est déjà câblé en interne, il n'y a aucun montage externe à réaliser. Le travail de préparation tient en quatre étapes.
+Sur la STeaMi, l'écran est intégré à la carte : aucun câblage externe n'est nécessaire.
 
-### 1. Connecter la carte à l'ordinateur
+### 1. Brancher la carte
 
-Brancher la STeaMi avec son câble USB (micro-USB sur la STeaMi V1, USB-C sur la STeaMi V2). Un nouveau lecteur appelé `STEAMI` apparaît sur l'ordinateur. Si l'IDE est déjà configuré (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny) si vous démarrez), la console MicroPython doit afficher `>>>`. C'est **l'invite** (parfois appelée « prompt » en anglais) : un signe qui apparaît en début de ligne pour vous dire que la console est prête à recevoir une commande.
+Relier la STeaMi à l'ordinateur avec son câble USB de données (micro-USB pour une V1a ou V1b, USB-C pour une V1c). Le module `steami` est déjà présent dans MicroPython sur la carte : aucune bibliothèque supplémentaire n'est à installer.
 
-<figure style={{textAlign: 'center', margin: '1rem auto'}}>
-  <img
-    src="/img/ressources/inovmicro-exao/i10-texte-oled/01-steami-oled-vide.jpeg"
-    alt="Carte STeaMi connectée en USB, écran OLED encore éteint"
-    style={{maxWidth: '450px', width: '100%', height: 'auto', borderRadius: '8px', border: '1px solid #eee', boxShadow: '0 2px 8px rgba(0,0,0,0.05)'}}
-  />
-  <figcaption style={{fontStyle: 'italic', marginTop: '0.5rem'}}>
-    La STeaMi prête à recevoir un programme : l'écran OLED est intégré, aucun câblage externe nécessaire.
-  </figcaption>
-</figure>
+### 2. Repérer la géométrie de l'écran
 
-<figure style={{textAlign: 'center', margin: '1rem auto'}}>
-  <img
-    src="/img/ressources/inovmicro-exao/i10-texte-oled/02-lecteur-steami.png"
-    alt="Le lecteur STEAMI apparaît dans l'explorateur de fichiers"
-    style={{maxWidth: '100%', height: 'auto'}}
-  />
-  <figcaption style={{fontStyle: 'italic', marginTop: '0.5rem'}}>
-    Une fois la carte branchée, le lecteur STEAMI apparaît comme un disque amovible.
-  </figcaption>
-</figure>
+Sur la STeaMi V1c, l'écran est **rond**, en couleur (TFT), et s'inscrit dans un carré de **240 × 240 pixels**. L'origine `(0, 0)` se trouve en haut à gauche du carré, l'axe horizontal va vers la droite et l'axe vertical vers le bas, jusqu'au coin `(239, 239)` en bas à droite. Comme l'écran est circulaire, les quatre coins du carré ne sont pas visibles. Sur les révisions V1a et V1b, l'écran mesure 128 × 128 pixels et affiche en niveaux de gris.
 
-### 2. Bibliothèques déjà incluses
-
-Les bibliothèques `ssd1327` (bas niveau) et `steami_screen` (haut niveau) sont déjà incluses dans MicroPython sur la STeaMi : il suffit de les importer, aucune installation préalable.
-
-### 3. Repérer la géométrie de l'écran
-
-L'écran de la STeaMi mesure **128 × 128 pixels**. L'origine `(0, 0)` se situe en haut à gauche, l'axe horizontal va vers la droite, l'axe vertical vers le bas. Tout pixel peut donc être désigné par un couple de coordonnées comprises entre `(0, 0)` et `(127, 127)`.
-
-Pour éviter de calculer chaque coordonnée à la main, la bibliothèque `steami_screen` introduit **neuf ancres** réparties sur l'écran : les quatre points cardinaux (`N`, `S`, `E`, `W`), les quatre diagonales (`NE`, `NW`, `SE`, `SW`) et le centre (`CENTER`). Chaque ancre sert de point de référence autour duquel le texte est aligné.
+Pour placer du texte sans calculer de coordonnées en pixels, le module `steami` propose **neuf ancres** qui fonctionnent sur toutes les révisions de la carte : les quatre points cardinaux (`'N'`, `'S'`, `'E'`, `'W'`), les quatre diagonales (`'NE'`, `'NW'`, `'SE'`, `'SW'`) et le centre (`'CENTER'`).
 
 <figure style={{textAlign: 'center', margin: '1.5rem auto'}}>
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="280" height="280" role="img" aria-label="Schéma des points cardinaux sur l'écran 128x128">
-    <rect x="10" y="10" width="180" height="180" rx="4" fill="none" stroke="#8a6e18" strokeWidth="1.5"/>
-    <line x1="10" y1="100" x2="190" y2="100" stroke="#8a6e18" strokeWidth="0.5" strokeDasharray="3 3" opacity="0.4"/>
-    <line x1="100" y1="10" x2="100" y2="190" stroke="#8a6e18" strokeWidth="0.5" strokeDasharray="3 3" opacity="0.4"/>
-    <text x="100" y="25" textAnchor="middle" fontFamily="monospace" fontSize="11" fontWeight="bold" fill="#8a6e18">"N"</text>
-    <text x="100" y="183" textAnchor="middle" fontFamily="monospace" fontSize="11" fontWeight="bold" fill="#8a6e18">"S"</text>
-    <text x="22" y="104" textAnchor="middle" fontFamily="monospace" fontSize="11" fontWeight="bold" fill="#8a6e18">"W"</text>
-    <text x="178" y="104" textAnchor="middle" fontFamily="monospace" fontSize="11" fontWeight="bold" fill="#8a6e18">"E"</text>
-    <text x="28" y="25" textAnchor="middle" fontFamily="monospace" fontSize="9" fill="#8a6e18">"NW"</text>
-    <text x="172" y="25" textAnchor="middle" fontFamily="monospace" fontSize="9" fill="#8a6e18">"NE"</text>
-    <text x="28" y="183" textAnchor="middle" fontFamily="monospace" fontSize="9" fill="#8a6e18">"SW"</text>
-    <text x="172" y="183" textAnchor="middle" fontFamily="monospace" fontSize="9" fill="#8a6e18">"SE"</text>
-    <text x="100" y="104" textAnchor="middle" fontFamily="monospace" fontSize="11" fontWeight="bold" fill="#8a6e18">"CENTER"</text>
-    <text x="100" y="200" textAnchor="middle" fontFamily="sans-serif" fontSize="8" fill="#8a6e18" opacity="0.7">Écran 128 × 128 pixels, origine (0,0) en haut à gauche</text>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="280" height="280" role="img" aria-label="Schéma des neuf ancres dans l'écran rond 240 par 240 pixels">
+    <rect x="30" y="30" width="200" height="200" fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 4" opacity="0.55" />
+    <circle cx="130" cy="130" r="100" fill="none" stroke="currentColor" strokeWidth="1.8" />
+    <line x1="30" y1="130" x2="230" y2="130" stroke="currentColor" strokeWidth="0.6" strokeDasharray="3 3" opacity="0.25" />
+    <line x1="130" y1="30" x2="130" y2="230" stroke="currentColor" strokeWidth="0.6" strokeDasharray="3 3" opacity="0.25" />
+    <circle cx="30" cy="30" r="2.5" fill="currentColor" />
+    <text x="30" y="21" textAnchor="start" fontFamily="monospace" fontSize="10" fill="currentColor">(0, 0)</text>
+    <circle cx="230" cy="230" r="2.5" fill="currentColor" />
+    <text x="230" y="247" textAnchor="end" fontFamily="monospace" fontSize="10" fill="currentColor">(239, 239)</text>
+    <text x="130" y="50" textAnchor="middle" fontFamily="monospace" fontSize="11" fontWeight="bold" fill="currentColor">'N'</text>
+    <text x="130" y="218" textAnchor="middle" fontFamily="monospace" fontSize="11" fontWeight="bold" fill="currentColor">'S'</text>
+    <text x="52" y="134" textAnchor="middle" fontFamily="monospace" fontSize="11" fontWeight="bold" fill="currentColor">'W'</text>
+    <text x="208" y="134" textAnchor="middle" fontFamily="monospace" fontSize="11" fontWeight="bold" fill="currentColor">'E'</text>
+    <text x="83" y="83" textAnchor="middle" fontFamily="monospace" fontSize="10" fill="currentColor">'NW'</text>
+    <text x="177" y="83" textAnchor="middle" fontFamily="monospace" fontSize="10" fill="currentColor">'NE'</text>
+    <text x="83" y="184" textAnchor="middle" fontFamily="monospace" fontSize="10" fill="currentColor">'SW'</text>
+    <text x="177" y="184" textAnchor="middle" fontFamily="monospace" fontSize="10" fill="currentColor">'SE'</text>
+    <text x="130" y="134" textAnchor="middle" fontFamily="monospace" fontSize="11" fontWeight="bold" fill="currentColor">'CENTER'</text>
   </svg>
   <figcaption style={{fontStyle: 'italic', marginTop: '0.5rem'}}>
-    Les neuf ancres utilisables avec `screen.text(texte, at=...)`.
+    L'écran rond de la STeaMi V1c inscrit dans son repère 240 × 240 pixels, avec les neuf ancres utilisables dans <code>ecran.text(texte, at=...)</code>.
   </figcaption>
 </figure>
 
-| Ancre | Effet |
-|---|---|
-| `"N"` / `"S"` | Haut / bas de l'écran, centré horizontalement |
-| `"E"` / `"W"` | Droite / gauche, centré verticalement |
-| `"NE"`, `"NW"`, `"SE"`, `"SW"` | Coins |
-| `"CENTER"` | Centre de l'écran |
-| `(x, y)` | Coordonnées explicites en pixels (origine en haut à gauche) |
+| Ancre | Position à l'écran |
+| --- | --- |
+| `'N'` / `'S'` | Haut / bas de l'écran, centré horizontalement |
+| `'E'` / `'W'` | Droite / gauche, centré verticalement |
+| `'NE'`, `'NW'`, `'SE'`, `'SW'` | Diagonales, dans la zone visible |
+| `'CENTER'` | Centre de l'écran |
+| `(x, y)` | Coordonnées exactes en pixels (origine en haut à gauche) |
 
-Avec `at="N"`, le texte est aligné en haut et centré horizontalement ; avec `at="E"`, il est aligné à droite et centré verticalement ; avec `at="CENTER"`, il est centré dans les deux directions. Cette logique évite d'avoir à mesurer la largeur d'une chaîne pour la placer correctement.
-
-### 4. Lancer le programme
-
-Le programme principal est donné à l'[Étape 2 : Programmer](#étape-2--programmer) ci-dessous. Copiez-le dans votre IDE.
-
-<figure style={{textAlign: 'center', margin: '1rem auto'}}>
-  <img
-    src="/img/ressources/inovmicro-exao/i10-texte-oled/03-ide-micropython-main-py.png"
-    alt="IDE MicroPython avec le fichier main.py ouvert, prêt à être téléversé"
-    style={{maxWidth: '100%', height: 'auto'}}
-  />
-  <figcaption style={{fontStyle: 'italic', marginTop: '0.5rem'}}>
-    Le fichier `main.py` prêt à être téléversé sur la carte depuis l'IDE.
-  </figcaption>
-</figure>
-
-Une fois le code en place, deux manières de le lancer :
-
-- **Test rapide** : lancer le programme depuis l'IDE (typiquement bouton **Run** ▶ ou `F5`). L'écran de la STeaMi affiche « Hello World » en haut, un cœur au centre et une ligne de tirets en bas.
-- **Programme persistant** : enregistrer le fichier sous le nom **`main.py`** sur la carte, puis redémarrer (bouton RESET, ou `Ctrl+D` dans la console MicroPython qui réinitialise l'interpréteur). Le programme sera relancé à chaque démarrage de la carte.
-
-Une fois le résultat à l'écran, vous pouvez ensuite faire évoluer le code : modifier le texte affiché, changer la position d'ancrage du cœur, jouer sur les couleurs ou afficher la valeur d'une variable qui évolue dans le temps.
-
-<figure style={{textAlign: 'center', margin: '1rem auto'}}>
-  <img
-    src="/img/ressources/inovmicro-exao/i10-texte-oled/04-steami-hello-world.jpeg"
-    alt="STeaMi affichant Hello World en haut, un cœur au centre et une ligne de tirets en bas"
-    style={{maxWidth: '450px', width: '100%', height: 'auto', borderRadius: '8px', border: '1px solid #eee', boxShadow: '0 2px 8px rgba(0,0,0,0.05)'}}
-  />
-  <figcaption style={{fontStyle: 'italic', marginTop: '0.5rem'}}>
-    Résultat attendu : titre en haut, cœur au centre, tirets en bas.
-  </figcaption>
-</figure>
+Avec `at='N'`, le texte est centré en haut ; avec `at='E'`, il est aligné à droite et centré verticalement ; avec `at='CENTER'`, il est centré dans les deux directions. On évite ainsi d'avoir à mesurer la largeur du texte pour l'aligner.
 
 ---
 
 ## Étape 2 : Programmer
 
-### Code
+Ce programme prépare une image unique en mémoire : le titre « Hello World » en haut, un cœur `<3` au centre et une ligne de tirets en bas. Il l'envoie ensuite d'un seul coup vers l'écran. Sans boucle, l'affichage reste fixe jusqu'au programme suivant.
 
-```python
-# Testée avec firmware STeaMi 0.23.1
-#
-# Affichage de texte sur l'écran OLED 128x128 (SSD1327) intégré à la STeaMi.
-# Hello World en haut, cœur au centre, ligne décorative en bas.
+Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
 
-import ssd1327
-from machine import SPI, Pin
-from steami_screen import Screen, SSD1327Display
+<Tabs groupId="langage" defaultValue="micropython">
+<TabItem value="blocs" label="Blocs">
 
-# Initialisation de l'écran intégré (SSD1327, 128x128)
-spi = SPI(1)
-dc  = Pin("DATA_COMMAND_DISPLAY")
-res = Pin("RST_DISPLAY")
-cs  = Pin("CS_DISPLAY")
-raw     = ssd1327.WS_OLED_128X128_SPI(spi, dc, res, cs)
-display = SSD1327Display(raw)
-screen  = Screen(display)
+<Blocs sample="inovmicro/i10-texte-ecran" alt="Programme en blocs Vittascience qui initialise l'écran, efface l'affichage, place le titre Hello World en haut, le symbole <3 au centre et une ligne de tirets en bas, puis actualise l'écran." />
 
-# Affichage
-screen.clear()                          # efface l'écran (noir)
-screen.title("Hello World")             # texte en haut, centré
-screen.text("<3", at="CENTER")          # cœur au centre de l'écran
-screen.text("------------", at="S")     # ligne de tirets en bas
-screen.show()                           # affiche enfin ce qu'on a préparé sur l'écran
+</TabItem>
+<TabItem value="micropython" label="MicroPython">
+
+```python file=.external/micropython-steami-sample/examples/inovmicro/i10-texte-ecran/main.py
 ```
+
+</TabItem>
+<TabItem value="arduino" label="Arduino">
+
+```cpp file=.external/arduino-steami-sample/examples/inovmicro/i10-texte-ecran/i10-texte-ecran.ino
+```
+
+<EssayerExemple id="inovmicro/i10-texte-ecran" source="sample" />
+
+</TabItem>
+</Tabs>
+
+{/* RENDU_ECRAN */}
 
 ### Fonctionnement du programme
 
-La fonction **`screen.text(texte, at=..., color=..., scale=...)`** affiche du texte sans que vous ayez à calculer de coordonnées en pixels : il suffit d'indiquer une **ancre cardinale** parmi celles décrites à l'[étape 1, section « Repérer la géométrie de l'écran »](#3-repérer-la-géométrie-de-lécran), ou un couple de coordonnées explicites.
+- `from steami import Screen` importe la classe qui pilote l'écran intégré.
+- `ecran = Screen()` puis `ecran.begin()` initialisent l'écran, quelle que soit la révision de la carte.
+- `ecran.clear()` efface l'image en préparation pour repartir sur un fond noir.
+- `ecran.title('Hello World')` place un titre centré en haut. Le raccourci `ecran.subtitle('...')` permet de même d'afficher un sous-titre en bas.
+- `ecran.text('<3', at='CENTER')` et `ecran.text('------------', at='S')` placent du texte à l'ancre choisie. Cette fonction accepte aussi les arguments optionnels `scale` (facteur d'agrandissement) et `color` (en important `GREEN`, `RED`, `YELLOW` ou `BLUE` depuis `steami_screen`). Sur la STeaMi V1c, l'écran affiche ces couleurs ; sur les V1a et V1b, elles deviennent des niveaux de gris.
+- `ecran.show()` transfère enfin l'image préparée vers l'écran.
 
-Deux raccourcis pratiques structurent l'affichage : `screen.title()` place un texte en haut en `GRAY`, `screen.subtitle()` un texte en bas en `DARK`. Pas besoin de préciser position ni couleur.
+En Arduino, les mêmes appels se trouvent dans `setup()` avec un objet `SteamiScreen ecran;` et les ancres `SteamiAt::CENTER` et `SteamiAt::S`, tandis que `loop()` reste vide.
 
-Couleurs disponibles dans `steami_screen` : `BLACK`, `DARK`, `GRAY`, `LIGHT`, `WHITE` (5 niveaux de gris du SSD1327), plus `RED`, `GREEN`, `BLUE`, `YELLOW` (qui dégradent automatiquement en niveaux de gris sur l'écran monochrome).
+:::info[Étape indispensable : `ecran.show()`]
 
-:::info[Étape importante : `screen.show()`]
+On peut imaginer l'écran de la STeaMi comme un tableau noir caché derrière un rideau. Les fonctions `ecran.clear()`, `ecran.title()` et `ecran.text()` dessinent sur ce tableau, mais rien ne change à l'écran tant qu'on n'a pas appelé `ecran.show()`. À ce moment, le rideau s'ouvre et toute l'image apparaît d'un coup.
 
-On peut imaginer l'écran de la STeaMi comme un tableau noir caché derrière un voile. Les fonctions `text()`, `clear()`, `pixel()`, etc. dessinent sur le tableau, mais le voile reste en place tant qu'on n'a pas appelé `screen.show()`. À ce moment-là, le voile tombe et tout ce qu'on a dessiné apparaît d'un coup.
-
-Techniquement, ce « tableau caché » s'appelle un **framebuffer** : une zone de mémoire dans laquelle on prépare l'image, avant de la transférer vers l'écran.
-:::
-
-:::info[API bas niveau]
-
-Si vous avez besoin de coordonnées exactes (par exemple pour une animation pixel par pixel), `steami_screen` expose aussi `screen.pixel()`, `screen.line()`, `screen.rect()` et `screen.circle()`.
+Cette zone de mémoire dans laquelle on prépare l'image avant de l'envoyer à l'écran s'appelle un **tampon d'image** (ou *framebuffer* en anglais).
 :::
 
 ---
 
 ## Étape 3 : Améliorer
 
-Quatre défis, à faire dans l'ordre. Chaque défi part du même bloc d'initialisation que l'étape 2, on le rappelle ici une fois pour gagner de la place :
-
-```python
-# Bloc d'initialisation commun à tous les défis ci-dessous.
-# À placer en haut de chaque main.py.
-
-import ssd1327
-from machine import SPI, Pin
-from steami_screen import Screen, SSD1327Display
-
-spi = SPI(1)
-dc  = Pin("DATA_COMMAND_DISPLAY")
-res = Pin("RST_DISPLAY")
-cs  = Pin("CS_DISPLAY")
-raw     = ssd1327.WS_OLED_128X128_SPI(spi, dc, res, cs)
-display = SSD1327Display(raw)
-screen  = Screen(display)
-```
+Quatre défis, à réaliser dans l'ordre en partant du programme de l'étape 2.
 
 ### Défi 1 : Afficher le cœur en grand
 
 <img src="/img/ressources/inovmicro-exao/i10-texte-oled/08-icone-defi-1-coeur.png" alt="Icône agrandissement" style={{float: 'right', width: '80px', height: '80px', marginLeft: '1rem', marginBottom: '0.5rem'}} />
 
-`screen.text()` accepte un paramètre `scale` qui agrandit le texte. Essayer `screen.text("<3", at="CENTER", scale=3)`. Quelle est la limite avant que le texte ne sorte de l'écran ?
-
-<figure style={{textAlign: 'center', margin: '1rem auto'}}>
-  <img
-    src="/img/ressources/inovmicro-exao/i10-texte-oled/05-steami-coeur-grand.jpeg"
-    alt="STeaMi affichant un cœur agrandi avec scale=3"
-    style={{maxWidth: '450px', width: '100%', height: 'auto', borderRadius: '8px', border: '1px solid #eee', boxShadow: '0 2px 8px rgba(0,0,0,0.05)'}}
-  />
-  <figcaption style={{fontStyle: 'italic', marginTop: '0.5rem'}}>
-    Le cœur agrandi avec scale=3 : chaque pixel du caractère devient un carré de 3×3 pixels.
-  </figcaption>
-</figure>
+La fonction `ecran.text()` accepte un paramètre `scale` qui agrandit le texte : avec `scale=3`, chaque pixel d'un caractère devient un carré de 3 × 3 pixels. Dans le programme de l'étape 2, remplacer la ligne du cœur par `ecran.text('<3', at='CENTER', scale=3)`. Jusqu'à quelle valeur de `scale` le texte tient-il encore dans l'écran ? Vous pouvez aussi colorer le cœur en ajoutant `from steami_screen import RED` en haut du programme puis `color=RED` dans `ecran.text()`.
 
 ### Défi 2 : Animation à La Linea
 
 <img src="/img/ressources/inovmicro-exao/i10-texte-oled/09-icone-defi-2-linea.png" alt="Icône La Linea" style={{float: 'right', width: '80px', height: '80px', marginLeft: '1rem', marginBottom: '0.5rem'}} />
 
-Avec une boucle `while`, créer une animation simple qui fait avancer un personnage minimaliste fait des symboles `|` et `_`. Utiliser `sleep_ms(100)` pour ralentir le mouvement et ne pas oublier d'appeler `screen.clear()` au début de chaque image pour effacer l'écran.
+À l'aide d'une boucle `while True`, faire avancer de gauche à droite un personnage minimaliste formé des caractères `|_`. On utilise `ecran.width` pour revenir au bord gauche quelle que soit la taille de l'écran et `ecran.center[1]` pour placer le personnage au milieu en hauteur. Ne pas oublier `ecran.clear()` au début de chaque image pour effacer la position précédente.
 
-```python
-# Testée avec firmware STeaMi 0.23.1
-# Le bloc d'initialisation ci-dessus doit précéder ce code.
-
+```python norun
 from time import sleep_ms
+from steami import Screen
+
+ecran = Screen()
+ecran.begin()
 
 x = 0
+y = ecran.center[1]
 while True:
-    screen.clear()
-    screen.text("|_", at=(x, 60))
-    screen.show()
-    x = (x + 4) % 128
+    ecran.clear()
+    ecran.text('|_', at=(x, y))
+    ecran.show()
+    x = (x + 4) % ecran.width
     sleep_ms(100)
 ```
 
-<figure style={{textAlign: 'center', margin: '1rem auto'}}>
-  <img
-    src="/img/ressources/inovmicro-exao/i10-texte-oled/06-steami-animation-linea.gif"
-    alt="Animation : un petit personnage |_ traverse l'écran de gauche à droite"
-    style={{maxWidth: '450px', width: '100%', height: 'auto', borderRadius: '8px', border: '1px solid #eee', boxShadow: '0 2px 8px rgba(0,0,0,0.05)'}}
-  />
-  <figcaption style={{fontStyle: 'italic', marginTop: '0.5rem'}}>
-    Le personnage |_ qui traverse l'écran : effacer, dessiner, afficher, attendre, puis recommencer.
-  </figcaption>
-</figure>
-
-### Défi 3 : État du bouton USER
+### Défi 3 : État du bouton A
 
 <img src="/img/ressources/inovmicro-exao/i10-texte-oled/10-icone-defi-3-bouton.png" alt="Icône bouton" style={{float: 'right', width: '80px', height: '80px', marginLeft: '1rem', marginBottom: '0.5rem'}} />
 
-Afficher en temps réel si le bouton A de la STeaMi est pressé ou non, par exemple avec `screen.title("A: ON")` ou `screen.title("A: OFF")`. Que se passe-t-il avec un `sleep_ms(1000)` long dans la boucle ? Comment améliorer la réactivité ? *(Indice : raccourcir le délai. Pour aller plus loin (terminale informatique), explorer la programmation asynchrone avec `uasyncio`.)*
+Afficher en temps réel si le bouton A de la STeaMi est pressé ou non, par exemple avec `ecran.title('A : ON')` ou `ecran.title('A : OFF')`. Pour lire le bouton, importer `Buttons` depuis `steami`, créer `boutons = Buttons()`, appeler `boutons.begin()`, puis tester `boutons.is_pressed('A')` dans une boucle `while True`.
+
+Que se passe-t-il si l'on met une pause longue (`sleep_ms(1000)`) dans la boucle ? Comment rendre l'affichage plus réactif ? *(Indice : raccourcir le délai entre deux lectures.)*
 
 ### Défi 4 : Tableau de bord capteurs
 
 <img src="/img/ressources/inovmicro-exao/i10-texte-oled/11-icone-defi-4-dashboard.png" alt="Icône tableau de bord" style={{float: 'right', width: '80px', height: '80px', marginLeft: '1rem', marginBottom: '0.5rem'}} />
 
-Afficher simultanément plusieurs valeurs en utilisant les positions cardinales pour répartir l'information sur l'écran. Voici un squelette qui anime des valeurs simulées, l'objectif ici est de maîtriser la **mise en page**, pas la lecture des capteurs.
+Afficher simultanément plusieurs valeurs en répartissant les textes sur l'écran uniquement avec les ancres (`'NW'`, `'NE'`, `'W'`, `'E'`, `'S'`). Le programme ci-dessous anime d'abord des valeurs simulées pour mettre au point la mise en page.
 
-```python
-# Testée avec firmware STeaMi 0.23.1
-# Le bloc d'initialisation ci-dessus doit précéder ce code.
-
-from time import sleep_ms
+```python norun
 from math import sin
+from time import sleep_ms
+from steami import Screen
+
+ecran = Screen()
+ecran.begin()
 
 t = 0
 while True:
-    # Valeurs simulées, à remplacer par la lecture réelle des capteurs.
+    # Valeurs simulées, à remplacer ensuite par les mesures réelles
     temp = 22 + 3 * sin(t / 5)
     humi = 50 + 10 * sin(t / 7)
     accel_z = sin(t / 3)
 
-    screen.clear()
-    screen.title("Capteurs")                     # bandeau haut
-    screen.text(f"T:{temp:.1f}", at=(4, 40))     # ligne 1, colonne gauche
-    screen.text(f"H:{humi:.0f}%", at=(70, 40))   # ligne 1, colonne droite
-    screen.text(f"Z:{accel_z:+.2f}", at=(4, 70)) # ligne 2
-    screen.show()
+    ecran.clear()
+    ecran.title('Capteurs')
+    ecran.text(f'T:{temp:.1f}°C', at='W')
+    ecran.text(f'H:{humi:.0f}%', at='E')
+    ecran.text(f'Z:{accel_z:+.2f} g', at='S')
+    ecran.show()
 
     t += 1
     sleep_ms(500)
 ```
 
-Une fois la mise en page maîtrisée, brancher de vraies valeurs en lisant les capteurs intégrés (HTS221 pour la température/humidité, ISM330DL pour l'accélération).
-
-<figure style={{textAlign: 'center', margin: '1rem auto'}}>
-  <img
-    src="/img/ressources/inovmicro-exao/i10-texte-oled/07-steami-tableau-bord.jpeg"
-    alt="STeaMi affichant un tableau de bord avec température, humidité et accélération"
-    style={{maxWidth: '450px', width: '100%', height: 'auto', borderRadius: '8px', border: '1px solid #eee', boxShadow: '0 2px 8px rgba(0,0,0,0.05)'}}
-  />
-  <figcaption style={{fontStyle: 'italic', marginTop: '0.5rem'}}>
-    Tableau de bord : titre en haut, température à gauche, humidité à droite, accélération en bas.
-  </figcaption>
-</figure>
+Une fois la mise en page validée, remplacer les valeurs simulées par les vraies mesures des capteurs intégrés à la STeaMi : `Temperature` (`read()` en °C), `Humidity` (`from steami import Humidity`, `read()` en %) et `Accelerometer` (`x, y, z = accelerometre.read()` en g), chacun initialisé avec `.begin()`.
 
 ---
 
@@ -337,17 +244,16 @@ Une fois la mise en page maîtrisée, brancher de vraies valeurs en lisant les c
 
 ### Pour comprendre
 
-- **[OLED (Wikipedia)](https://fr.wikipedia.org/wiki/Diode_%C3%A9lectroluminescente_organique)** : la technologie d'écran utilisée par la STeaMi. Contrairement à un LCD, chaque pixel émet sa propre lumière (pas de rétro-éclairage), ce qui permet des noirs profonds et une consommation très basse quand peu de pixels sont allumés.
-- **[Pixel art (Wikipedia)](https://fr.wikipedia.org/wiki/Pixel_art)** : histoire et esthétique du dessin en pixels, des premiers jeux vidéo aux installations contemporaines.
-- **[Framebuffer (Wikipedia)](https://fr.wikipedia.org/wiki/Tampon_d%27image)** : le « tableau caché » qu'on prépare avant de l'envoyer à l'écran. On le retrouve notamment dans les GPU (processeurs graphiques) et les navigateurs web.
+- **[OLED (Wikipédia)](https://fr.wikipedia.org/wiki/Diode_%C3%A9lectroluminescente_organique)** : la technologie d'écran utilisée sur les STeaMi V1a et V1b (la V1c dispose d'un écran TFT en couleur). Chaque pixel y émet sa propre lumière, sans rétroéclairage, ce qui donne des noirs profonds et une faible consommation lorsque peu de pixels sont allumés.
+- **[Pixel art (Wikipédia)](https://fr.wikipedia.org/wiki/Pixel_art)** : histoire et esthétique du dessin en pixels, des premiers jeux vidéo aux installations contemporaines.
+- **[Mémoire d'image (Wikipédia)](https://fr.wikipedia.org/wiki/M%C3%A9moire_d%27image)** : la mémoire tampon (*framebuffer*) dans laquelle une image est préparée avant d'être envoyée à l'écran, utilisée dans les processeurs graphiques comme dans les navigateurs web.
 
 ### Pour s'inspirer
 
-- **[Jenny Holzer, Survival Series (Centre Pompidou)](https://www.centrepompidou.fr/fr/ressources/oeuvre/c888Bex)** : depuis Times Square en 1982, l'artiste crée des œuvres avec des messages lumineux qui interrogent la société, programmés pour défiler sur des panneaux LED.
+- **[Jenny Holzer, Survival Series (Centre Pompidou)](https://www.centrepompidou.fr/fr/ressources/oeuvre/c888Bex)** : depuis Times Square en 1982, l'artiste crée des œuvres composées de messages lumineux qui interrogent la société, programmés pour défiler sur des panneaux LED.
 - **[Pixel Revival : quand l'esthétique 8-bit redéfinit les codes du design graphique (Étapes)](https://www.etapes.com/2025/04/18/pixel-revival-quand-lesthetique-8-bit-redefinit-les-codes-du-design-graphique/)** : comment la contrainte du pixel, autrefois subie, est devenue une esthétique revendiquée dans le design contemporain.
-- **[Susan Kare et les icônes du Macintosh](https://fr.wikipedia.org/wiki/Susan_Kare)** : la designer qui a dessiné les premières icônes du Mac en 1984 sur une grille de 16 × 16 pixels.
+- **[Susan Kare et les icônes du Macintosh (Wikipédia)](https://fr.wikipedia.org/wiki/Susan_Kare)** : la graphiste qui a dessiné les premières icônes du Macintosh en 1984 sur une grille de 16 × 16 pixels.
 
 ---
 
 _Cette fiche fait partie du projet [I-Novmicro #2 : Action EXAO](/projets/inovmicro-exao). Adaptée du projet [Let's STEAM](/projets/lets-steam) (fiche [`r1as10-ecran-oled`](/ressources/lets-steam/r1as10-ecran-oled)) sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). Informations basées sur la [documentation officielle STeaMi](https://wiki.steami.cc/)._
-

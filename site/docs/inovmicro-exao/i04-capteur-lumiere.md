@@ -5,6 +5,10 @@ sidebar_label: "Mesurer la lumière ambiante"
 sidebar_position: 11
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
 <div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
 <div style={{flex: 1}}>
 # Mesurer la lumière ambiante
@@ -13,122 +17,111 @@ sidebar_position: 11
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
   <span className="badge badge--primary">Sciences</span>
-  <span className="badge badge--info">SteaMi</span>
+  <span className="badge badge--info">STeaMi</span>
+  <span className="badge badge--info">Photorésistance</span>
+  <span className="badge badge--info">LED</span>
   <span className="badge badge--warning">MicroPython</span>
+  <span className="badge badge--secondary">Vittascience</span>
+  <span className="badge badge--secondary">Arduino</span>
 </div>
 
 | Projet        | Durée  | Difficulté | Âge       | Logiciel STeaMi testé |
 | ------------- | ------ | ---------- | --------- | --------------------- |
-| I-Novmicro #2 | 35 min | Débutant   | 11-99 ans | 0.23.1                |
+| I-Novmicro #2 | 35 min | Débutant   | 11-99 ans | 0.70.0                |
 
-## Matériel et montage
+## Matériel
 
 - 1 carte STeaMi
-- 1 câble USB de données (micro-USB pour la STeaMi V1, USB-C pour la STeaMi V2).
-- 1 ordinateur sous Windows, macOS ou Linux
-- Un IDE MicroPython installé et configuré pour la STeaMi. Voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny) pour la mise en place, tout autre éditeur compatible MicroPython (Mu, VS Code, Vittascience, `mpremote`...) fonctionne aussi.
-
-<PdfLink href="/pdf/inovmicro-exao/STeaMi_Lumiere.pdf">Télécharger en PDF</PdfLink>
+- 1 câble USB de données (micro-USB pour une STeaMi V1a ou V1b, USB-C pour une V1c). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
+- 1 ordinateur avec le navigateur Chrome, Edge ou un autre navigateur basé sur Chromium, pour le bouton « Essayer sur la carte »
+- Un éditeur : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou tout autre éditeur MicroPython, Vittascience pour les blocs (voir la fiche [Prendre en main la STeaMi sur l'éditeur Vittascience](/ressources/inovmicro-exao/t05-vittascience)), ou l'Arduino IDE avec la [bibliothèque STeaMi](https://wiki.steami.cc/docs/software/arduino/installation)
+- 1 plaque d'essai (breadboard)
+- 1 adaptateur pour le connecteur Edge
+- 1 photorésistance (LDR)
+- 1 résistance de 10 kΩ (anneaux marron, noir, orange, or)
+- Des fils de connexion
 
 </div>
-<img src="/img/ressources/inovmicro-exao/i04-capteur-lumiere/icone.png" alt="Capteur de lumière sur la STeaMi" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/inovmicro-exao/i04-capteur-lumiere/icone.png" alt="Mesurer la lumière ambiante avec la STeaMi" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 </div>
 
 ---
 
 ## De quoi parle-t-on ?
 
-Cette fiche montre comment, en informatique embarquée, on peut **mesurer une grandeur physique** avec un capteur et représenter graphiquement la façon dont cette grandeur **varie dans le temps**.
+Lorsque vous passez d'une pièce sombre au plein soleil, l'écran de votre téléphone augmente automatiquement sa luminosité. Le soir, les lampadaires d'une rue s'allument d'eux-mêmes quand le jour baisse, et les phares d'une voiture s'enclenchent dès l'entrée dans un tunnel.
 
-La STeaMi intègre un capteur **APDS-9960** capable de mesurer la lumière ambiante, mais aussi les composantes **rouge, verte et bleue** de cette lumière, ainsi que la proximité d'un objet et certains gestes. Pour cette fiche, on se concentre sur la mesure de la lumière ambiante, la couleur sera abordée dans l'étape « Améliorer ».
-
-L'avantage du capteur intégré : pas de breadboard ni de câblage. Tout passe par le bus **I2C** interne de la carte, ce qui permet de se concentrer sur la programmation et l'analyse des mesures.
+Dans tous ces objets, un composant électronique transforme la lumière reçue en un signal électrique que la carte peut mesurer. Dans cette activité, vous utilisez une **photorésistance** (souvent abrégée **LDR**, pour _Light-Dependent Resistor_) : sa résistance électrique diminue quand la lumière augmente. En la reliant à la carte STeaMi avec une résistance fixe, vous mesurez la luminosité ambiante, vous suivez ses variations dans le temps et vous commandez la LED couleur de la carte selon un seuil.
 
 ---
 
 ## Objectifs d'apprentissage
 
-- Lire la valeur d'un capteur de lumière intégré à une carte microcontrôleur
-- Comprendre la notion de capteur numérique communiquant via un bus I2C
-- Afficher périodiquement une mesure dans la console et observer ses variations
-- Utiliser une LED RGB comme indicateur visuel d'un seuil de mesure
-- Découvrir les autres mesures accessibles avec le capteur APDS-9960 (couleurs RGB)
+À la fin de cette activité, l'élève sera capable de :
+
+- **Monter** un diviseur de tension composé d'une photorésistance et d'une résistance de 10 kΩ sur une plaque d'essai.
+- **Expliquer** la différence entre un capteur analogique et un capteur numérique.
+- **Lire** une entrée analogique sur la carte STeaMi et observer l'évolution d'une grandeur physique dans le temps.
+- **Piloter** la LED RVB de la carte comme indicateur visuel d'un seuil de luminosité.
+- **Transposer** le principe d'une détection par seuil à un autre usage, comme une veilleuse automatique ou un éclairage déclenché à la tombée de la nuit.
 
 ---
 
 ## Étape 1 : Construire
 
-Ici, « construire » est rapide : tout le matériel nécessaire est déjà sur la carte.
+### 1. Monter le circuit sur la plaque d'essai
 
-### 1. Localiser le capteur de lumière
+Une photorésistance n'a pas de sens de branchement, pas plus que la résistance fixe de 10 kΩ. Si vous utilisez une plaque d'essai pour la première fois, consultez la fiche [Construire un premier circuit sur breadboard](/ressources/inovmicro-exao/i02-premier-circuit-breadboard).
 
-Le capteur **APDS-9960** est soudé sur la face avant de la STeaMi, près de l'écran OLED. Il n'a pas besoin d'être éclairé directement par une source : il mesure la **lumière ambiante** qui atteint sa petite fenêtre transparente.
+Réalisez le montage carte débranchée :
 
-<figure style={{textAlign: 'center', margin: '1rem auto'}}>
-  <img
-    src="/img/ressources/inovmicro-exao/i04-capteur-lumiere/01-emplacement-capteur.png"
-    alt="Emplacement du capteur APDS-9960 sur la face avant de la STeaMi"
-    style={{maxWidth: '450px', width: '100%', height: 'auto', borderRadius: '8px', border: '1px solid #eee', boxShadow: '0 2px 8px rgba(0,0,0,0.05)'}}
-  />
-  <figcaption style={{fontStyle: 'italic', marginTop: '0.5rem'}}>
-    Le capteur APDS-9960 sur la face avant de la STeaMi.
-  </figcaption>
-</figure>
+1. Insérer la STeaMi dans l'adaptateur du connecteur Edge.
+2. Placer la photorésistance sur la plaque d'essai : relier une de ses pattes à la broche **3V3** de l'adaptateur et l'autre à la broche **P3**.
+3. Placer la résistance de **10 kΩ** (anneaux marron, noir, orange, or) entre la broche **P3** et la broche **GND**.
+4. Vérifier les connexions avant de brancher le câble USB à l'ordinateur. Ne jamais appliquer une tension supérieure à **3,3 V** sur la broche **P3**.
 
-:::info[Qu'est-ce qu'un capteur numérique I2C ?]
+Ce montage forme un **diviseur de tension** (détaillé dans la fiche [Contrôler avec un potentiomètre](/ressources/inovmicro-exao/i05-potentiometre)). Quand la lumière augmente, la résistance de la photorésistance diminue et la tension sur **P3** monte ; dans l'obscurité, la tension sur **P3** baisse.
 
-Contrairement à une photorésistance qui fournit une tension variable lue par un convertisseur analogique-numérique, l'APDS-9960 est un **capteur numérique** : il fait lui-même la mesure et la conversion, puis envoie le résultat sous forme de **nombre** à la carte via une liaison appelée **I2C** (deux fils : SDA pour les données, SCL pour l'horloge). C'est ce qui permet d'avoir un seul composant qui mesure à la fois la lumière, la couleur, la proximité et les gestes, sans câblage supplémentaire.
+| Broche | Rôle dans le montage | Plage de mesure |
+| ------ | -------------------- | --------------- |
+| 3V3    | Alimentation 3,3 V (une patte de la photorésistance) | 3,3 V |
+| P3     | Entrée analogique (point commun entre les deux composants) | 0 à 65535 |
+| GND    | Masse 0 V (autre patte de la résistance de 10 kΩ) | 0 V |
+
+:::info[Capteur analogique et capteur numérique]
+
+Une photorésistance est un **capteur analogique** : le circuit produit une tension continue entre 0 V et 3,3 V sur la broche **P3**. Un convertisseur analogique-numérique intégré à la STeaMi mesure cette tension et la transforme en un nombre entier compris entre **0** et **65535**.
+
+À l'inverse, un **capteur numérique** effectue lui-même la mesure et la conversion, puis transmet directement un nombre à la carte.
 
 :::
 
-### 2. Connecter la carte à l'ordinateur
+### 2. Vérifier que le montage répond
 
-Brancher la STeaMi à l'ordinateur via le câble USB. Si votre IDE MicroPython est déjà configuré (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny) si vous démarrez), la console MicroPython doit afficher `>>>`. C'est **l'invite** (parfois appelée « prompt » en anglais) : un signe qui apparaît en début de ligne pour vous dire que la console est prête à recevoir une commande.
+Une fois la STeaMi reliée à l'ordinateur, vous pouvez tester le circuit en exécutant ce court script dans votre éditeur MicroPython : il affiche dix mesures successives, espacées de 300 ms. Passez la main au-dessus de la photorésistance pendant l'exécution pour vérifier que les nombres diminuent.
 
-### 3. Vérifier que le capteur répond
+```python norun
+from time import sleep_ms
 
-Avant d'écrire le programme principal, on peut vérifier que le capteur est bien détecté sur le bus I2C. Pour ça, on utilise la console MicroPython en mode interactif (appelé **REPL** pour _Read-Eval-Print Loop_ : on tape une commande, elle s'exécute, on voit le résultat, et la console attend la suivante). Les `>>>` ci-dessous sont l'invite affichée par la console pour signaler qu'elle attend votre commande : ne les tapez pas, écrivez seulement ce qui suit.
+from machine import ADC, Pin
 
-```python
->>> from machine import I2C
->>> i2c = I2C(1)
->>> [hex(a) for a in i2c.scan()]
-['0x1e', '0x29', '0x39', '0x55', '0x5d', '0x5f', '0x6b']
+capteur = ADC(Pin('P3'))
+for _ in range(10):
+    print(capteur.read_u16())
+    sleep_ms(300)
 ```
 
-L'adresse `0x39` correspond à l'APDS-9960. Si elle apparaît, le capteur répond, on peut passer à la suite.
+### 3. Observer les variations
 
-### 4. Lancer le programme
+Après avoir lancé le programme complet de l'[Étape 2 : Programmer](#étape-2--programmer), testez plusieurs conditions :
 
-Le premier programme lit la lumière ambiante toutes les demi-secondes et l'affiche dans la console. La LED RGB sert d'indicateur visuel (verte si lumière forte, rouge si sombre). Le code complet est donné à l'[Étape 2 : Programmer](#étape-2--programmer) ci-dessous. Copiez-le dans votre IDE.
+- Couvrir la photorésistance avec la main : la valeur affichée chute et la LED devient rouge.
+- Approcher le montage d'une fenêtre ou d'une lampe : la valeur augmente et la LED passe au vert.
+- Diriger la lampe d'un téléphone vers la photorésistance : la valeur grimpe nettement au-dessus du seuil.
 
-Une fois le code en place, deux manières de le lancer :
+:::info[Tracer un graphique dans Thonny]
 
-- **Test rapide** : lancer le programme depuis l'IDE (typiquement bouton **Run** ▶ ou `F5`). Les valeurs défilent dans la console MicroPython.
-- **Programme persistant** : enregistrer le fichier sous le nom **`main.py`** sur la carte. Il sera relancé à chaque démarrage.
-
-### 5. Observer les variations
-
-Une fois le programme lancé, plusieurs choses à essayer :
-
-- Couvrir le capteur avec la main : la valeur affichée chute, la LED devient rouge.
-- Approcher la carte d'une fenêtre ou d'une lampe : la valeur grimpe, la LED passe au vert.
-- Allumer la lampe d'un téléphone et la diriger vers le capteur : on voit clairement le seuil franchi.
-
-<figure style={{textAlign: 'center', margin: '1rem auto'}}>
-  <img
-    src="/img/ressources/inovmicro-exao/i04-capteur-lumiere/02-thonny-shell-mesures.png"
-    alt="Valeurs de lumière qui défilent dans la console MicroPython"
-    style={{maxWidth: '100%', height: 'auto'}}
-  />
-  <figcaption style={{fontStyle: 'italic', marginTop: '0.5rem'}}>
-    Les valeurs défilent dans la console MicroPython, et chutent quand on couvre le capteur.
-  </figcaption>
-</figure>
-
-:::info[Tracer un graphique (spécifique à Thonny)]
-
-Si vous utilisez Thonny, l'éditeur propose un **traceur de variables** : **Affichage > Plotter** (ou **View > Plotter** en anglais). Une fenêtre s'ouvre à côté de la console et trace en temps réel toutes les valeurs numériques affichées par `print()`. Pratique pour visualiser comment la lumière varie dans le temps quand on bouge un objet devant le capteur.
+Si vous utilisez Thonny, ouvrez **le traceur de variables de Thonny** via le menu **Affichage > Grapheur**. Une courbe apparaît à côté de la console et trace en temps réel les nombres affichés par `print()`. Vous observez ainsi comment la lumière varie lorsque vous approchez ou éloignez un objet de la photorésistance.
 
 :::
 
@@ -136,69 +129,45 @@ Si vous utilisez Thonny, l'éditeur propose un **traceur de variables** : **Affi
 
 ## Étape 2 : Programmer
 
-### Le code
+Ce programme lit la luminosité mesurée sur la broche **P3** toutes les 500 millisecondes et affiche le résultat dans la console. Si la valeur dépasse `SEUIL_CLAIR`, la LED RVB de la carte s'allume en vert ; sinon, elle s'allume en rouge. À l'arrêt du programme, la LED s'éteint automatiquement.
 
-```python
-# Testée avec firmware STeaMi 0.23.1
-#
-# Capteur de lumière, lecture périodique de la lumière ambiante
-# avec retour visuel sur la LED RGB :
-#   - lumière forte  -> LED verte
-#   - lumière faible -> LED rouge
+Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, enregistrez-le sur la carte sous le nom `main.py` depuis l'éditeur.
 
-from machine import I2C, Pin
-from apds9960 import uAPDS9960
-from time import sleep_ms
+<Tabs groupId="langage" defaultValue="micropython">
+<TabItem value="blocs" label="Blocs">
 
-# Initialisation du capteur sur le bus I2C interne
-i2c = I2C(1)
-sensor = uAPDS9960(i2c)
+<Blocs sample="inovmicro/i04-capteur-lumiere" alt="Programme en blocs Vittascience qui fixe SEUIL_CLAIR à 30000, lit la valeur analogique sur la broche P3 convertie entre 0 et 65535 et l'affiche dans la console toutes les 500 ms. La LED de la STeaMi s'allume en vert au-dessus du seuil et en rouge en dessous, puis s'éteint à l'arrêt." />
 
-# LED RGB de la STeaMi
-led_r = Pin('LED_RED', Pin.OUT)
-led_g = Pin('LED_GREEN', Pin.OUT)
-led_b = Pin('LED_BLUE', Pin.OUT)
+</TabItem>
+<TabItem value="micropython" label="MicroPython">
 
-# Seuil au-dessus duquel on considère qu'il fait clair.
-# À ajuster selon les conditions d'utilisation.
-SEUIL_CLAIR = 100
-
-
-def set_rgb(r, g, b):
-    """Allume chaque LED selon la composante (1 = on, 0 = off)."""
-    led_r.value(r)
-    led_g.value(g)
-    led_b.value(b)
-
-
-print("Lecture du capteur de lumière. Ctrl+C pour arrêter.")
-
-while True:
-    # Lecture de la lumière ambiante (canal "clear" du capteur, 16 bits)
-    lumiere = sensor.ambient_light()
-    print("Lumière :", lumiere)
-
-    # Indicateur visuel
-    if lumiere > SEUIL_CLAIR:
-        set_rgb(0, 1, 0)   # vert : il fait clair
-    else:
-        set_rgb(1, 0, 0)   # rouge : il fait sombre
-
-    sleep_ms(500)
+```python file=.external/micropython-steami-sample/examples/inovmicro/i04-capteur-lumiere/main.py
 ```
+
+</TabItem>
+<TabItem value="arduino" label="Arduino">
+
+```cpp file=.external/arduino-steami-sample/examples/inovmicro/i04-capteur-lumiere/i04-capteur-lumiere.ino
+```
+
+<EssayerExemple id="inovmicro/i04-capteur-lumiere" source="sample" />
+
+</TabItem>
+</Tabs>
 
 ### Fonctionnement du programme
 
-Le programme tient en quatre éléments :
+- `capteur = ADC(Pin('P3'))` prépare la broche `P3` en entrée analogique, et `leds = Led()` donne accès à la LED RVB de la carte.
+- `SEUIL_CLAIR = 30000` et `PAUSE_MS = 500` regroupent en début de fichier les deux réglages principaux : le seuil de basculement et le temps entre deux mesures.
+- Dans la boucle `while True`, `lumiere = capteur.read_u16()` lit la tension présente sur `P3` sous la forme d'un entier entre 0 et 65535, puis `print(lumiere)` l'écrit dans la console.
+- La condition `if lumiere > SEUIL_CLAIR:` commence par éteindre la LED avec `leds.off()`, puis allume le vert (`Led.GREEN`) s'il fait clair ou le rouge (`Led.RED`) s'il fait sombre. `sleep_ms(PAUSE_MS)` marque une pause d'une demi-seconde avant la mesure suivante.
+- La structure `try: ... finally:` garantit que `leds.off()` s'exécute quand vous interrompez le programme (Ctrl-C dans l'éditeur).
 
-- `from apds9960 import uAPDS9960` importe le pilote du capteur fourni avec MicroPython sur la STeaMi. La classe `uAPDS9960` est une version optimisée pour MicroPython.
-- `i2c = I2C(1)` ouvre le bus I2C interne de la carte (celui sur lequel se trouvent tous les capteurs intégrés).
-- `sensor.ambient_light()` retourne un nombre entre 0 et 65535 qui représente la **quantité de lumière** atteignant le capteur. Plus la valeur est grande, plus il fait clair. Le capteur est automatiquement activé à la première lecture.
-- La boucle `while True` répète la mesure toutes les 500 millisecondes, allume la LED en vert ou en rouge selon la valeur, et affiche le résultat dans la console.
+En Arduino, `analogReadResolution(16)` règle également la lecture de `analogRead(BROCHE_CAPTEUR)` entre 0 et 65535, et la mesure s'affiche dans le moniteur série à 115200 bauds avec `Serial.println(lumiere)`.
 
 :::info[Plage de valeurs]
 
-Le capteur retourne une valeur sur **16 bits**, donc entre **0** (obscurité totale) et **65535** (lumière très forte). En conditions normales d'éclairage de salle, on observe typiquement des valeurs de quelques dizaines à quelques milliers, il faudra peut-être ajuster `SEUIL_CLAIR` selon l'environnement. Une lampe pointée directement sur le capteur peut faire saturer la valeur à 65535.
+`read_u16()` renvoie un nombre entier sur 16 bits, de **0** (0 V, obscurité) à **65535** (3,3 V, lumière très forte). En pratique, les valeurs dépendent de l'éclairage de la pièce et de votre photorésistance : il faut souvent ajuster `SEUIL_CLAIR` d'après vos propres mesures. Sans montage relié à P3, la valeur varie au hasard sans provoquer d'erreur.
 
 :::
 
@@ -206,47 +175,49 @@ Le capteur retourne une valeur sur **16 bits**, donc entre **0** (obscurité tot
 
 ## Étape 3 : Améliorer
 
-Trois pistes pour aller plus loin avec le capteur de lumière.
+Trois pistes pour faire évoluer le programme.
 
-### 1. Ajuster le seuil et calibrer
+### 1. Régler le seuil par deux mesures
 
-La valeur de `SEUIL_CLAIR = 100` est arbitraire. Pour adapter le détecteur à un environnement précis, on peut :
+La valeur `SEUIL_CLAIR = 30000` ne convient pas à toutes les salles. Pour choisir un seuil adapté à votre environnement :
 
-1. Lancer le programme dans la condition « sombre » visée (par exemple capteur recouvert) et noter la valeur lue.
-2. Faire de même dans la condition « claire » (lumière ambiante normale).
-3. Choisir comme seuil la moyenne des deux valeurs.
+1. Lancez le programme et placez la photorésistance dans la situation « sombre » voulue (par exemple recouverte de la main), puis notez la valeur affichée.
+2. Revenez à la situation « claire » (éclairage normal de la pièce) et notez la nouvelle valeur.
+3. Calculez la moyenne des deux nombres et reportez-la dans `SEUIL_CLAIR`. Par exemple, entre 12000 et 42000, choisissez `SEUIL_CLAIR = 27000`.
 
-Une amélioration plus avancée consiste à **transformer la valeur brute en pourcentage** par rapport à un minimum et un maximum mesurés, ce qui rend la mesure plus parlante.
+### 2. Convertir la mesure en pourcentage
 
-### 2. Lire les composantes RGB de la lumière
+Un nombre entre 0 et 65535 parle peu au premier coup d'œil. En relevant un minimum dans le noir (`VAL_MIN`) et un maximum sous une lampe (`VAL_MAX`), vous pouvez convertir la lecture en pourcentage, borné entre 0 % et 100 %.
 
-L'APDS-9960 ne se contente pas de mesurer la quantité de lumière : il mesure aussi ses **composantes rouge, verte et bleue**. Alors que `ambient_light()` dit juste « il y a beaucoup ou peu de lumière », les canaux R, V, B disent **quelle couleur** est dominante. Le capteur peut donc distinguer la lumière d'une LED rouge de celle d'une LED verte, alors que `ambient_light()` donnerait à peu près la même valeur dans les deux cas.
+Ajoutez vos deux bornes juste sous `PAUSE_MS = 500` :
 
-Les lignes ci-dessous remplacent l'appel à `ambient_light()` dans la boucle du programme précédent, `sensor` est déjà initialisé en haut de fichier.
-
-```python
-# Lire les quatre canaux du capteur (clair + RGB)
-ambiant = sensor.ambient_light()
-rouge = sensor.red_light()
-vert = sensor.green_light()
-bleu = sensor.blue_light()
-
-print("Ambiant :", ambiant, "  R :", rouge, "  V :", vert, "  B :", bleu)
+```python norun
+VAL_MIN = 8000
+VAL_MAX = 55000
 ```
 
-À tester en éclairant le capteur avec différentes sources : la lampe d'un téléphone, l'écran allumé sur un fond rouge ou vert, une LED de couleur. Les valeurs des trois canaux varient de manière différente.
+Remplacez ensuite la ligne `print(lumiere)` dans la boucle `while True` par ces trois lignes (en conservant l'indentation) :
 
-### 3. Reproduire la couleur sur la LED RGB
+```python norun
+pourcentage = int((lumiere - VAL_MIN) * 100 / (VAL_MAX - VAL_MIN))
+pourcentage = max(0, min(100, pourcentage))
+print(pourcentage, '%')
+```
 
-En combinant les deux idées précédentes, on peut faire en sorte que la **LED RGB de la carte reproduise approximativement la couleur dominante** de la lumière reçue. Pour cela, comparer les trois canaux R, V, B et allumer la composante la plus forte. Une piste de structure, à placer après les lectures des canaux (`sensor` et `set_rgb` sont définis dans le programme principal) :
+### 3. Créer une veilleuse ou un indicateur à trois niveaux
 
-```python
-if rouge > vert and rouge > bleu:
-    set_rgb(1, 0, 0)
-elif vert > bleu:
-    set_rgb(0, 1, 0)
+Pour transformer le montage en **veilleuse automatique** qui ne s'allume que dans le noir, retirez simplement `leds.on(Led.GREEN)` dans le bloc `if lumiere > SEUIL_CLAIR:` : la LED reste éteinte tant qu'il fait clair et s'allume dès que la lumière baisse.
+
+Vous pouvez aussi distinguer trois niveaux d'éclairement à l'aide de deux seuils. Définissez `SEUIL_SOMBRE = 15000` et `SEUIL_CLAIR = 40000` en haut du fichier, puis remplacez le bloc `if ... else:` dans la boucle `while True` par (en conservant l'indentation) :
+
+```python norun
+leds.off()
+if lumiere < SEUIL_SOMBRE:
+    leds.on(Led.RED)
+elif lumiere < SEUIL_CLAIR:
+    leds.on(Led.BLUE)
 else:
-    set_rgb(0, 0, 1)
+    leds.on(Led.GREEN)
 ```
 
 ---
@@ -255,15 +226,15 @@ else:
 
 ### Pour comprendre
 
-- **[Photorésistance (Wikipedia)](https://fr.wikipedia.org/wiki/Photor%C3%A9sistance)** : le composant cousin de l'APDS-9960. Plus simple : sa résistance change avec la lumière, et c'est tout. Beaucoup de capteurs de lumière débutants en utilisent.
-- **[Effet photoélectrique (Wikipedia)](https://fr.wikipedia.org/wiki/Effet_photo%C3%A9lectrique)** : pourquoi la lumière fait du courant. C'est l'explication publiée par Einstein en 1905 qui lui a valu le prix Nobel de physique en 1921, pas la relativité comme on le croit souvent.
-- **[L'œil humain (Wikipedia)](https://fr.wikipedia.org/wiki/%C5%92il_humain)** : votre œil est un capteur de lumière biologique avec deux types de cellules (cônes pour la couleur, bâtonnets pour la nuit). C'est le même principe qu'un capteur RGB comme l'APDS-9960.
+- **[Photorésistance (Wikipedia)](https://fr.wikipedia.org/wiki/Photor%C3%A9sistance)** : le composant utilisé dans cette fiche et la manière dont sa résistance électrique varie avec l'éclairement.
+- **[Effet photoélectrique (Wikipedia)](https://fr.wikipedia.org/wiki/Effet_photo%C3%A9lectrique)** : comment la lumière agit sur les électrons d'un matériau (une photorésistance fonctionne grâce à l'effet photoélectrique interne, appelé photoconductivité). C'est l'explication publiée par Albert Einstein en 1905 qui lui a valu le prix Nobel de physique en 1921, et non la relativité comme on le croit souvent.
+- **[L'œil humain (Wikipedia)](https://fr.wikipedia.org/wiki/%C5%92il_humain)** : notre œil est un capteur de lumière biologique doté de deux types de cellules sensibles à la lumière : les cônes pour les couleurs et les bâtonnets pour la vision en faible luminosité.
 
 ### Pour s'inspirer
 
-- **[Public Lab, DIY spectromètre](https://publiclab.org/wiki/spectrometry)** : une communauté de scientifiques amateurs qui ont construit un spectromètre à partir d'un téléphone et d'un DVD. Sert à analyser la pollution de l'eau, identifier des matériaux, ou étudier la chlorophylle des plantes.
-- **[Éclairage public adaptatif (Cerema)](https://www.cerema.fr/fr/actualites/eclairage-public-adaptation-eclairage-presence)** : éteindre ou réduire les lampadaires quand la rue est vide, comme dans cette fiche mais à l'échelle d'une ville. Économies d'énergie + moins de pollution lumineuse.
-- **[Photographier la Voie Lactée](https://www.lemonde.fr/blog/autourduciel/2020/05/22/photographier-la-voie-lactee-en-pause-longue/)** : avec des poses de plusieurs secondes ou minutes, un capteur photo accumule la lumière la plus faible. C'est comme cela que les astronomes amateurs photographient des galaxies invisibles à l'œil nu.
+- **[Spectromètre (Wikipédia)](https://fr.wikipedia.org/wiki/Spectrom%C3%A8tre)** : un instrument qui sépare la lumière en couleurs et mesure l'intensité de chacune, pour analyser la pollution de l'eau, identifier des matériaux ou étudier la chlorophylle des plantes.
+- **[Éclairage public (Wikipédia)](https://fr.wikipedia.org/wiki/%C3%89clairage_public)** : réduire ou éteindre les lampadaires quand la rue est vide, pour économiser l'énergie et limiter la pollution lumineuse.
+- **[Photographier la Voie Lactée](https://www.lemonde.fr/blog/autourduciel/2020/05/22/photographier-la-voie-lactee-en-pause-longue/)** : avec des poses de plusieurs secondes ou minutes, un capteur photo accumule une lumière très faible et révèle des galaxies invisibles à l'œil nu.
 - **[Sextant (Wikipedia)](https://fr.wikipedia.org/wiki/Sextant)** : avant le GPS, les marins se repéraient en mesurant l'angle entre un astre et l'horizon.
 
 _Cette fiche fait partie du projet [I-Novmicro #2 : Action EXAO](/projets/inovmicro-exao). Adaptée du projet [Let's STEAM](/projets/lets-steam) (fiche [`r1as04-capteur-lumiere`](/ressources/lets-steam/r1as04-capteur-lumiere)) sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
