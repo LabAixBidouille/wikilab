@@ -5,6 +5,10 @@ sidebar_label: "Fabriquer un thérémine"
 sidebar_position: 8
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
 <div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
 <div style={{flex: 1}}>
 # Fabriquer un thérémine
@@ -14,20 +18,24 @@ sidebar_position: 8
   <span className="badge badge--primary">Technologie</span>
   <span className="badge badge--primary">Musique</span>
   <span className="badge badge--primary">Sciences</span>
-  <span className="badge badge--info">SteaMi</span>
+  <span className="badge badge--info">STeaMi</span>
+  <span className="badge badge--info">Capteur de distance</span>
+  <span className="badge badge--info">Buzzer</span>
   <span className="badge badge--warning">MicroPython</span>
+  <span className="badge badge--secondary">Vittascience</span>
+  <span className="badge badge--secondary">Arduino</span>
 </div>
 
 | Projet        | Durée  | Difficulté | Âge       | Logiciel STeaMi testé |
 | ------------- | ------ | ---------- | --------- | --------------------- |
-| I-Novmicro #2 | 30 min | Avancé     | 11-99 ans | 0.23.1                |
+| I-Novmicro #2 | 30 min | Avancé     | 11-99 ans | 0.70.0                |
 
-## Matériel et Montage
+## Matériel
 
 - 1 carte STeaMi
-- 1 câble USB de données (micro-USB pour la STeaMi V1, USB-C pour la STeaMi V2). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
-- 1 ordinateur sous Windows, macOS ou Linux
-- Un IDE compatible MicroPython : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou tout autre éditeur compatible (Mu, VS Code, Vittascience, `mpremote`...).
+- 1 câble USB de données (micro-USB pour une STeaMi V1a ou V1b, USB-C pour une V1c). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
+- 1 ordinateur avec le navigateur Chrome, Edge ou un autre navigateur basé sur Chromium, pour le bouton « Essayer sur la carte »
+- Un éditeur : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou tout autre éditeur MicroPython, Vittascience pour les blocs (voir la fiche [Prendre en main la STeaMi sur l'éditeur Vittascience](/ressources/inovmicro-exao/t05-vittascience)), ou l'Arduino IDE avec la [bibliothèque STeaMi](https://wiki.steami.cc/docs/software/arduino/installation)
 
 </div>
 <img src="/img/ressources/inovmicro-exao/i08-theremine/icone.png" alt="Thérémine sur la STeaMi" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
@@ -37,13 +45,15 @@ sidebar_position: 8
 
 ## De quoi parle-t-on ?
 
-Un [thérémine](https://fr.wikipedia.org/wiki/Th%C3%A9r%C3%A9mine) est un instrument de musique électronique dont on joue sans le toucher. Inventé en 1928 par le physicien russe Léon Thérémine, il utilise deux antennes pour détecter la position des mains : l'une contrôle la hauteur du son, l'autre le volume. La STeaMi intègre un **capteur de distance VL53L1X** à temps de vol, qui remplace ici l'antenne : approcher ou éloigner la main change la fréquence du son émis par le buzzer.
+Un robinet qui déclenche l'eau dès que vous passez les mains dessous, une porte automatique qui s'ouvre à votre approche, ou le radar de recul d'une voiture qui accélère ses bips à mesure qu'un obstacle se rapproche : tous ces objets détectent une distance sans aucun contact physique.
+
+Le [thérémine](https://fr.wikipedia.org/wiki/Th%C3%A9r%C3%A9mine) applique cette idée à la musique. Présenté en 1920 par le physicien russe Léon Thérémine puis breveté aux États-Unis en 1928, cet instrument électronique utilise deux antennes pour repérer la position des mains : l'une règle la hauteur du son, l'autre le volume. Sur la STeaMi, un **capteur de distance** (référence VL53L1X) mesure l'éloignement de la main devant la carte, et le **buzzer** joue une note plus ou moins aiguë selon cette mesure.
 
 :::info[Aux origines de la musique électronique]
 
-Quand Léon Thérémine présente son instrument à Moscou en 1920, l'électricité est encore une curiosité dans les foyers : la radio commence à peine, le synthétiseur n'existe pas, et la musique « se touche » (piano, violon, voix). Faire sortir un son d'un boîtier en agitant les mains dans le vide tient alors du tour de magie.
+Quand Léon Thérémine présente son instrument à Moscou en 1920, la radio débute à peine, le synthétiseur n'existe pas encore et tous les instruments se jouent par contact (cordes, touches, souffle). Faire sortir une mélodie d'un boîtier en déplaçant les mains dans le vide semble alors relever du tour de magie.
 
-Son brevet de 1928 et ses tournées en Europe puis aux États-Unis font connaître l'instrument : le thérémine est utilisé dans les bandes-son de films d'horreur des années 1940-1950 (_Spellbound_, _The Day the Earth Stood Still_), puis par les Beach Boys dans _Good Vibrations_ (1966), Led Zeppelin sur scène, et toute la pop électronique qui suivra. C'est aussi le premier instrument joué en concert sans contact physique, et un ancêtre des synthétiseurs, samplers, contrôleurs gestuels et autres instruments numériques d'aujourd'hui.
+Son brevet déposé aux États-Unis en 1928 et ses tournées en Europe puis outre-Atlantique font connaître l'instrument. On l'entend dans les bandes-son de films fantastiques des années 1940-1950 (*Spellbound*, *The Day the Earth Stood Still*), puis sur scène avec Led Zeppelin. Dans *Good Vibrations* (1966), les Beach Boys emploient un instrument voisin au son très proche, l'électro-thérémine. Premier instrument joué en concert sans contact physique, le thérémine ouvre la voie aux synthétiseurs, échantillonneurs et contrôleurs gestuels d'aujourd'hui.
 
 :::
 
@@ -51,246 +61,179 @@ Son brevet de 1928 et ses tournées en Europe puis aux États-Unis font connaît
 
 ## Objectifs d'apprentissage
 
-- Découvrir le **thérémine**, premier instrument joué sans contact (inventé en 1928), et plus largement l'origine de la musique électronique
-- Établir un lien sensible entre un **geste** (la distance de la main) et son **expression sonore** (la hauteur de la note)
-- Comprendre comment un capteur **traduit le monde physique en données numériques** grâce à un VL53L1X à temps de vol
-- Utiliser un **Timer PWM** pour générer un son continu et expressif, et écrire une fonction `map_val` pour transformer une plage de valeurs en une autre
-- Expérimenter la **gamme** et la **quantification** : passer du _glissando_ continu aux notes discrètes d'une mélodie
+À la fin de cette activité, l'élève sera capable de :
+
+- **Situer** le thérémine, présenté en 1920 par Léon Thérémine, dans l'histoire de la musique électronique.
+- **Expliquer** comment le capteur VL53L1X mesure une distance par temps de vol et comment le buzzer électromagnétique produit un son.
+- **Convertir** une mesure de distance en fréquence sonore à l'aide d'une fonction proportionnelle (`map_val`).
+- **Modifier** un programme pour changer la plage musicale, quantifier les notes sur une gamme ou afficher la distance sur l'écran.
+- **Transposer** la mesure de distance sans contact à un autre usage, comme un radar de recul ou un indicateur lumineux.
 
 ---
 
 ## Étape 1 : Construire
 
-« Construire » se résume ici à comprendre comment accéder aux composants de la carte : tout est déjà soudé.
+Aucun montage n'est nécessaire : le capteur de distance et le buzzer sont déjà soudés sur la STeaMi. Branchez simplement la carte à l'ordinateur avec le câble USB de données pour tester chaque composant.
 
-### Le capteur de distance VL53L1X
+### Mesurer une distance avec le capteur VL53L1X
 
-Le VL53L1X est un capteur **ToF** (**T**ime **o**f **F**light, soit « temps de vol ») : il émet un faisceau laser infrarouge invisible et mesure le temps que met la lumière à revenir après réflexion sur un obstacle. Ce temps, multiplié par la vitesse de la lumière et divisé par deux, donne la distance en millimètres.
+Quand vous approchez la main de la carte, le capteur VL53L1X envoie un faisceau laser infrarouge invisible et mesure le temps mis par la lumière pour revenir après réflexion. On appelle ce principe la mesure par **temps de vol** (souvent abrégée en **ToF**, pour *Time of Flight*). À partir de ce temps et de la vitesse de la lumière, le capteur calcule la distance en millimètres.
 
-:::info[Temps de vol vs ultrasons]
-Les capteurs à ultrasons utilisés dans d'autres projets mesurent aussi une distance par temps de vol, mais avec des ondes sonores (~340 m/s). Le VL53L1X utilise la lumière (~300 000 km/s), ce qui le rend beaucoup plus rapide et précis, avec une portée utile de 40 mm à 1300 mm environ.
+:::info[Temps de vol lumineux et ultrasons]
+Les capteurs à ultrasons mesurent aussi une distance par temps de vol, mais avec des ondes sonores (environ 340 m/s dans l'air). Le VL53L1X utilise la lumière (environ 300 000 km/s), ce qui permet des mesures rapides. Dans cette activité, le programme exploite les distances comprises entre 50 mm et 500 mm.
 :::
 
-```python
-from machine import I2C
-from vl53l1x import VL53L1X
+Avec la bibliothèque `steami`, `capteur.read()` renvoie la distance en millimètres, ou `-1` si aucun obstacle n'est détecté. Lancez cet exemple et déplacez votre main devant la carte pour observer les valeurs :
 
-i2c = I2C(1)
-tof = VL53L1X(i2c)
+```python run
+from time import sleep_ms
+from steami import Distance
 
-distance = tof.read()   # distance en millimètres
-print(distance)
+capteur = Distance()
+
+for _ in range(10):
+    distance = capteur.read()
+    print(distance, 'mm')
+    sleep_ms(300)
 ```
 
-### Générer un son continu avec un Timer PWM
+### Produire un son continu avec le buzzer
 
-Pour le thérémine, le son doit être **continu** et changer de fréquence en douceur quand on bouge la main. La technique du bit-banging vue dans d'autres fiches bloquerait la boucle principale et rendrait le son saccadé. On utilise à la place un **Timer matériel en mode PWM** : c'est le microcontrôleur lui-même qui génère le signal en arrière-plan, pendant que le programme continue à tourner.
+Le buzzer de la STeaMi est soudé au centre de la face arrière de la carte. C'est un **transducteur électromagnétique passif** : une petite bobine attire puis relâche une fine membrane, comme un haut-parleur miniature. Plus les allers-retours par seconde (la **fréquence**, en hertz) sont nombreux, plus la note est aiguë.
 
-```python
-from machine import Pin
-from pyb import Timer
+La fonction `tone(frequence)` appelée sans durée maintient la note jusqu'à l'appel suivant (qui change sa hauteur sans coupure) ou jusqu'à `no_tone()`, qui coupe le son :
 
-# Timer 1, canal 4 : broche SPEAKER
-buzzer_tim = Timer(1, freq=440)
-buzzer_ch = buzzer_tim.channel(4, Timer.PWM, pin=Pin("SPEAKER"))
+```python run
+from time import sleep_ms
+from steami import no_tone, tone
 
-buzzer_ch.pulse_width_percent(50)   # 50% : son actif
-buzzer_ch.pulse_width_percent(0)    # 0%  : silence
+tone(440)
+sleep_ms(500)
+tone(660)
+sleep_ms(500)
+tone(880)
+sleep_ms(500)
+no_tone()
 ```
 
-:::info[PWM et rapport cyclique]
-Un signal PWM alterne entre 0 V et 3,3 V à une fréquence donnée. Le **rapport cyclique** (ici `pulse_width_percent`) est le pourcentage du temps passé à 3,3 V. À 50 %, le signal est symétrique : c'est ce qui fait vibrer la membrane du buzzer à la fréquence du Timer et produit un son audible. À 0 %, le signal reste à 0 V : silence.
+:::info[Signal PWM et rapport cyclique]
+En interne, `tone()` pilote le buzzer par un signal **PWM** (*Pulse Width Modulation*, ou modulation de largeur d'impulsion) qui alterne très vite entre deux états : tension coupée et tension appliquée. La part du temps passé sous tension s'appelle le **rapport cyclique**. À 50 %, le signal est symétrique et fait vibrer la membrane à la fréquence demandée ; à 0 %, la tension reste coupée et le buzzer se tait.
 :::
 
-### La fonction `map`
+### Convertir une distance en fréquence
 
-MicroPython n'a pas de `map()` numérique intégré. On l'écrit en une ligne, c'est une simple règle de trois :
+La distance utile va de 50 à 500 mm, tandis que la fréquence voulue va de 440 à 880 Hz. La fonction `map_val()` effectue cette conversion proportionnelle (une règle de trois) :
 
-```python
+```python run
 def map_val(val, in_min, in_max, out_min, out_max):
     """Convertit val de la plage [in_min, in_max] vers [out_min, out_max]."""
-    return int((val - in_min) * (out_max - out_min) / (in_max - in_min) + out_min)
-```
+    rapport = (val - in_min) / (in_max - in_min)
+    return int(out_min + rapport * (out_max - out_min))
 
-Exemple : convertir une distance de 50 à 500 mm en fréquence de 440 à 880 Hz :
 
-```python
-freq = map_val(distance, 50, 500, 440, 880)
+for distance in (50, 275, 500):
+    print(distance, 'mm ->', map_val(distance, 50, 500, 440, 880), 'Hz')
 ```
 
 :::info[Fréquences et octave]
-Les fréquences 440 Hz et 880 Hz ne sont pas choisies au hasard : 880 = 2 × 440, ce qui correspond exactement à **une octave**. Entre ces deux valeurs se trouvent toutes les notes de la gamme : La, Si, Do, Ré, Mi, Fa, Sol.
+Les fréquences 440 Hz et 880 Hz ne sont pas choisies au hasard : 880 = 2 x 440, ce qui correspond exactement à **une octave**, du La 4 au La 5.
 :::
-
-### Connecter la carte à l'ordinateur
-
-Brancher la STeaMi à l'ordinateur via le câble USB. Si un des IDE proposés est déjà configuré (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny) si vous démarrez), la console MicroPython doit afficher `>>>`. C'est **l'invite** (parfois appelée « prompt » en anglais) : un signe qui apparaît en début de ligne pour vous dire que la console est prête à recevoir une commande.
-
-### Tester le capteur dans l'invite
-
-```python
->>> from machine import I2C
->>> from vl53l1x import VL53L1X
->>> tof = VL53L1X(I2C(1))
->>> tof.read()
-342
-```
-
-Agiter la main devant le capteur et observer les valeurs changer.
 
 ---
 
 ## Étape 2 : Programmer
 
-Le programme mesure la distance en continu. Si la main est dans la plage de jeu (50 à 500 mm), il calcule la fréquence correspondante et l'applique au Timer ; hors de cette plage, le buzzer se tait.
+Le programme mesure la distance de la main en continu. Quand elle se trouve entre 50 mm et 500 mm, il calcule la fréquence correspondante (entre 440 Hz et 880 Hz) et la joue sur le buzzer ; hors de cette plage, le son est coupé.
 
-### Composants utilisés
+Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, enregistrez-le sur la carte sous le nom `main.py` depuis votre éditeur.
 
-| Composant             | Nom dans le programme | Rôle                                          |
-| --------------------- | --------------------- | --------------------------------------------- |
-| Capteur de distance   | objet `tof`           | Mesure de la distance main-capteur en mm      |
-| Buzzer (via Timer PWM)| `buzzer_tim`, `buzzer_ch` | Génération du son continu à fréquence variable |
+<Tabs groupId="langage" defaultValue="micropython">
+<TabItem value="blocs" label="Blocs">
 
-### Programme
+<Blocs sample="inovmicro/i08-theremine" alt="Programme en blocs Vittascience qui définit les bornes de distance (50 à 500 mm) et de fréquence (440 à 880 Hz) ainsi que la fonction map_val. Dans une boucle infinie avec arrêt propre du son, il lit la distance de la main, joue la fréquence correspondante sur le buzzer dans la plage de jeu ou coupe le son en dehors." />
 
-```python
-# Testée avec firmware STeaMi 0.23.1
-#
-# Thérémine : la distance de la main au capteur VL53L1X
-# détermine la fréquence du son émis par le buzzer.
+</TabItem>
+<TabItem value="micropython" label="MicroPython">
 
-from machine import I2C, Pin
-from pyb import Timer
-from vl53l1x import VL53L1X
-import time
-
-# --- Capteur de distance ---
-i2c = I2C(1)
-tof = VL53L1X(i2c)
-
-# --- Buzzer via Timer PWM ---
-buzzer_tim = Timer(1, freq=440)
-buzzer_ch  = buzzer_tim.channel(4, Timer.PWM, pin=Pin("SPEAKER"))
-buzzer_ch.pulse_width_percent(0)   # silence au démarrage
-
-# --- Plages de jeu ---
-DIST_MIN = 50    # mm : en dessous, silence (trop proche)
-DIST_MAX = 500   # mm : au-dessus, silence (trop loin)
-FREQ_MIN = 440   # Hz : LA_4
-FREQ_MAX = 880   # Hz : LA_5 (une octave au-dessus)
-
-
-def map_val(val, in_min, in_max, out_min, out_max):
-    """Convertit val de la plage [in_min, in_max] vers [out_min, out_max]."""
-    return int((val - in_min) * (out_max - out_min) / (in_max - in_min) + out_min)
-
-
-print("Thérémine prêt. Bougez la main devant le capteur !")
-
-try:
-    while True:
-        distance = tof.read()
-
-        if DIST_MIN <= distance <= DIST_MAX:
-            # Convertir la distance en fréquence
-            freq = map_val(distance, DIST_MIN, DIST_MAX, FREQ_MIN, FREQ_MAX)
-            buzzer_tim.freq(freq)
-            buzzer_ch.pulse_width_percent(50)
-        else:
-            # Hors plage : silence
-            buzzer_ch.pulse_width_percent(0)
-
-        time.sleep_ms(30)
-
-except KeyboardInterrupt:
-    pass
-finally:
-    # Couper le son proprement à l'arrêt
-    buzzer_ch.pulse_width_percent(0)
+```python file=.external/micropython-steami-sample/examples/inovmicro/i08-theremine/main.py
 ```
+
+</TabItem>
+<TabItem value="arduino" label="Arduino">
+
+```cpp file=.external/arduino-steami-sample/examples/inovmicro/i08-theremine/i08-theremine.ino
+```
+
+<EssayerExemple id="inovmicro/i08-theremine" source="sample" />
+
+</TabItem>
+</Tabs>
 
 ### Fonctionnement du programme
 
-Le programme utilise trois éléments :
+- **Bornes de jeu** : `DIST_MIN` (50 mm), `DIST_MAX` (500 mm), `FREQ_MIN` (440 Hz) et `FREQ_MAX` (880 Hz) fixent les limites de distance et de hauteur de note.
+- **Mesure** : `capteur = Distance()` prépare le capteur, puis `distance = capteur.read()` lit la distance à chaque tour de boucle (ou renvoie `-1` si rien n'est détecté, valeur exclue du test suivant).
+- **Conversion et son** : si `DIST_MIN <= distance <= DIST_MAX`, `map_val()` calcule `frequence` et `tone(frequence)` met à jour la note sans l'interrompre. Une main proche donne une fréquence basse (son grave vers 440 Hz) ; en l'éloignant, le son monte vers 880 Hz. Hors plage, `no_tone()` coupe le buzzer.
+- **Cadence et arrêt propre** : `sleep_ms(30)` espace légèrement les mesures. Le bloc `try: ... finally: no_tone()` coupe le son quand vous arrêtez le programme (Ctrl-C dans l'éditeur), pour éviter qu'une note ne continue à sonner.
 
-- **`VL53L1X`** : `tof.read()` déclenche une mesure et retourne la distance en millimètres. Le capteur gère lui-même la synchronisation, pas besoin d'attendre manuellement.
-- **Timer PWM** : `buzzer_tim.freq(freq)` change la fréquence du Timer à la volée, sans interrompre le son ni bloquer la boucle. C'est ce qui donne l'effet glissando caractéristique du thérémine.
-- **`map_val()`** : transforme la distance (50 à 500 mm) en fréquence (440 à 880 Hz) par une règle de trois. Plus la main est proche, plus la valeur de distance est petite, plus la fréquence est basse, et inversement.
-
-Le bloc `try / finally` garantit que le buzzer est coupé proprement quand on arrête le programme avec `Ctrl+C`, pour ne pas laisser un son continu.
+En Arduino, le capteur est un objet `SteamiDistance` initialisé par `capteur.begin()` dans `setup()`, la fonction intégrée `map()` remplace `map_val()`, et `tone(SPEAKER, frequence)` et `noTone(SPEAKER)` commandent le buzzer dans `loop()`.
 
 :::info[Du geste au son]
 
-Cette boucle d'une dizaine de lignes transforme un mouvement du corps directement en musique, sans corde à pincer, sans touche à enfoncer, sans bouche à former. Le capteur lit la position de la main (donnée physique), `map_val` la convertit en fréquence (donnée musicale), le Timer PWM la rend audible.
+Cette courte boucle transforme un mouvement de la main en son continu, sans corde à pincer ni touche à enfoncer : `capteur.read()` saisit une grandeur physique, `map_val()` la traduit en fréquence musicale et `tone()` la rend audible.
 
-Dans un instrument numérique, le lien entre geste et son détermine si l'instrument est expressif (subtil, sensible à de petites variations) ou rigide (binaire, sans nuance). Les variables `DIST_MIN`, `DIST_MAX`, `FREQ_MIN` et `FREQ_MAX` sont donc aussi les **réglages de jeu** de notre instrument, à ajuster selon la main et l'oreille.
+Les constantes `DIST_MIN`, `DIST_MAX`, `FREQ_MIN` et `FREQ_MAX` jouent le rôle de **réglages de jeu** : elles déterminent la sensibilité de l'instrument, à adapter selon vos gestes et votre oreille.
 
 :::
-
-### Exécution
-
-- **Test rapide** : lancer le programme depuis votre IDE (bouton **Run** ▶ ou `F5`). Approcher et éloigner la main devant le capteur pour jouer.
-- **Programme persistant** : enregistrer le fichier sous le nom **`main.py`** sur la carte. Il sera relancé à chaque démarrage.
 
 ---
 
 ## Étape 3 : Améliorer
 
-Trois pistes pour aller plus loin.
+Trois pistes pour faire évoluer votre instrument.
 
 ### 1. Étendre la plage musicale
 
-Modifier `FREQ_MIN` et `FREQ_MAX` pour couvrir plusieurs octaves. En doublant la fréquence à chaque octave, on peut atteindre trois octaves avec 440 Hz à 3520 Hz. Attention : le buzzer piézo de la STeaMi a une réponse en fréquence limitée, les extrêmes peuvent sonner moins fort.
+Modifiez `FREQ_MIN` et `FREQ_MAX` en haut du programme pour couvrir plusieurs octaves. En doublant la fréquence à chaque octave, la plage de 220 Hz à 1760 Hz couvre trois octaves. Le buzzer électromagnétique de la STeaMi résonne vers 2500 Hz : il sonne plus fort autour de cette fréquence et plus faible dans le grave.
 
-```python
-FREQ_MIN = 220    # Hz : LA_3, une octave plus bas
-FREQ_MAX = 1760   # Hz : LA_6, deux octaves plus haut
+```python norun
+FREQ_MIN = 220   # Hz : La 3, une octave sous La 4
+FREQ_MAX = 1760  # Hz : La 6, une octave au-dessus de La 5
 ```
 
 ### 2. Quantifier les notes
 
-Entre 440 Hz et 880 Hz, il y a une infinité de fréquences possibles, mais l'oreille occidentale reconnaît surtout sept d'entre elles comme « musicales » : les notes de la gamme. Une **gamme** est ainsi un choix de fréquences que des siècles d'usage ont retenues comme harmonieuses ensemble (cf. la fiche [Composer une mélodie](/ressources/inovmicro-exao/i07-musique) pour le détail sur l'octave).
+Entre 440 Hz et 880 Hz, il existe une infinité de fréquences. La musique tonale découpe cette octave en douze demi-tons, parmi lesquels une **gamme majeure** retient sept notes (voir la fiche [Composer une mélodie](/ressources/inovmicro-exao/i07-musique) pour le détail sur l'octave).
 
-Notre thérémine joue pour l'instant en glissando continu, comme un violoniste : la main glisse, le son glisse avec elle, et on peut tomber « entre les notes ». C'est expressif mais difficile à maîtriser. À l'opposé, un piano joue en notes discrètes : on ne peut pas glisser, mais on tombe toujours juste. **Quantifier** la fréquence consiste justement à forcer notre instrument à se comporter comme un piano : peu importe la position exacte de la main, le programme choisit la note de la gamme la plus proche.
+Pour l'instant, votre thérémine joue en *glissando* continu, comme un violon : le son glisse avec la main et peut tomber entre deux notes. Un piano, au contraire, produit des notes discrètes. **Quantifier** la fréquence revient à arrondir chaque mesure à la note la plus proche de la gamme. Ajoutez `GAMME` et `quantifier()` avant la boucle `while True:`, puis remplacez le calcul de `frequence` dans le bloc `if DIST_MIN <= distance <= DIST_MAX:` :
 
-```python
+```python norun
 # Gamme de La majeur en Hz (La, Si, Do#, Ré, Mi, Fa#, Sol#, La)
 GAMME = [440, 494, 554, 587, 659, 740, 831, 880]
 
-def quantifier(freq, gamme):
-    """Retourne la note de la gamme la plus proche de freq."""
-    return min(gamme, key=lambda note: abs(note - freq))
 
-# Dans la boucle :
-freq_brute = map_val(distance, DIST_MIN, DIST_MAX, GAMME[0], GAMME[-1])
-freq = quantifier(freq_brute, GAMME)
-buzzer_tim.freq(freq)
+def quantifier(frequence, gamme):
+    """Retourne la note de la gamme la plus proche de frequence."""
+    return min(gamme, key=lambda note: abs(note - frequence))
+
+
+# Dans la boucle, à la place du calcul de frequence :
+frequence_brute = map_val(distance, DIST_MIN, DIST_MAX, GAMME[0], GAMME[-1])
+frequence = quantifier(frequence_brute, GAMME)
+tone(frequence)
 ```
 
 ### 3. Afficher la distance sur l'écran
 
-Ajouter l'écran OLED pour visualiser la distance et la fréquence en temps réel :
+Ce programme complet utilise la classe `Screen` pour afficher la distance mesurée en millimètres (ou `--` hors plage) ainsi qu'une barre de progression. Comme le rafraîchissement de l'écran prend du temps, le programme ne redessine l'affichage que toutes les 100 ms au plus (`AFFICHAGE_MS = 100`, vérifié avec `ticks_ms()` et `ticks_diff()`). Malgré cette précaution, la note suit la main un peu moins vite que dans la version sans écran.
 
-```python
-import ssd1327
-from machine import SPI
-from steami_screen import Screen, SSD1327Display
-
-spi = SPI(1)
-raw_display = ssd1327.WS_OLED_128X128_SPI(spi,
-    Pin("DATA_COMMAND_DISPLAY"), Pin("RST_DISPLAY"), Pin("CS_DISPLAY"))
-screen = Screen(SSD1327Display(raw_display))
-
-# Dans la boucle :
-screen.clear()
-screen.value(distance, label="Distance", unit="mm")
-screen.bar(map_val(distance, DIST_MIN, DIST_MAX, 0, 100), max_val=100)
-screen.show()
+```python file=.external/micropython-steami-sample/examples/inovmicro/i08-theremine-ecran/main.py
 ```
 
-<div style={{display: 'flex', justifyContent: 'center', margin: '1rem 0'}}>
-<img src="/img/ressources/inovmicro-exao/i08-theremine/steami_theremine.jpeg" alt="Thérémine sur la STeaMi avec écran" style={{width: '500px', height: '500px', objectFit: 'contain'}} />
-</div>
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '320px'}}>
+  <video src="/img/ressources/inovmicro-exao/i08-theremine/theremine-ecran.webm" autoPlay loop muted playsInline aria-label="Vidéo d'une STeaMi V1c. L'écran affiche Distance, puis 60, 200 et 450 mm avec une barre de plus en plus remplie, puis deux tirets et une barre vide quand la main sort de la plage de jeu." style={{width: '100%', height: 'auto'}} />
+  <figcaption>La distance de la main et la barre, puis « -- » hors de la plage de jeu.</figcaption>
+</figure>
 
 ---
 
@@ -298,17 +241,17 @@ screen.show()
 
 ### Pour comprendre
 
-- **[Thérémine (Wikipédia)](https://fr.wikipedia.org/wiki/Th%C3%A9r%C3%A9mine)** : histoire de l'instrument, inventé en 1928 par Léon Thérémine, premier instrument joué sans contact physique. Comment fonctionnent ses deux antennes capacitives et pourquoi il a fasciné les compositeurs de musique électronique.
-- **[Temps de vol (Wikipédia)](https://fr.wikipedia.org/wiki/Cam%C3%A9ra_temps_de_vol)** : la physique derrière le VL53L1X. Comment on peut mesurer une distance avec la vitesse de la lumière, et pourquoi on retrouve aujourd'hui cette technologie dans les téléphones (autofocus, déverrouillage facial) et les voitures autonomes (LIDAR).
-- **[Modulation de largeur d'impulsion (Wikipédia)](https://fr.wikipedia.org/wiki/Modulation_de_largeur_d%27impulsion)** : pourquoi un signal numérique qui ne sait dire que 0 ou 3,3 V peut produire un son audible, contrôler la vitesse d'un moteur ou faire varier la luminosité d'une LED.
+- **[Thérémine (Wikipédia)](https://fr.wikipedia.org/wiki/Th%C3%A9r%C3%A9mine)** : histoire de l'instrument présenté en 1920 par Léon Thérémine et breveté en 1928, fonctionnement de ses deux antennes capacitives et place dans la musique électronique.
+- **[Temps de vol (Wikipédia)](https://fr.wikipedia.org/wiki/Cam%C3%A9ra_temps_de_vol)** : le principe physique derrière le VL53L1X. Comment mesurer une distance grâce à la vitesse de la lumière, et comment cette technologie est utilisée dans les téléphones (mise au point automatique, déverrouillage facial) et les véhicules autonomes (LIDAR).
+- **[Modulation de largeur d'impulsion (Wikipédia)](https://fr.wikipedia.org/wiki/Modulation_de_largeur_d%27impulsion)** : comment un signal numérique à deux états peut produire un son audible, régler la vitesse d'un moteur ou faire varier la luminosité d'une LED.
+- **[Électroaimant (Wikipédia)](https://fr.wikipedia.org/wiki/%C3%89lectroaimant)** : le principe physique qui permet au buzzer électromagnétique de la carte de faire vibrer sa membrane.
 
 ### Pour s'inspirer
 
-- **[Clara Rockmore](https://fr.wikipedia.org/wiki/Clara_Rockmore)** : violoniste devenue première grande virtuose du thérémine dans les années 1930. Ses concerts ont montré que cet « instrument bizarre » pouvait jouer du Bach et du Tchaïkovski avec expressivité. À écouter sur YouTube avec les yeux fermés.
+- **[Clara Rockmore](https://fr.wikipedia.org/wiki/Clara_Rockmore)** : violoniste devenue première grande virtuose du thérémine dans les années 1930. Ses concerts ont montré que cet instrument sans contact pouvait interpréter Bach et Tchaïkovski avec expressivité.
 - **[Theremin Hero](https://www.thereminhero.com/)** : compositeur contemporain qui mêle thérémine, jeu vidéo rétro et pop électronique.
-- **[Capteur de distance à anneau LED (Instructables)](https://www.instructables.com/LED-Ring-Distance-Sensor/)** : un capteur de distance qui pilote un anneau de LED. Même principe que notre thérémine (convertir une distance en autre chose), appliqué à la lumière au lieu du son.
+- **[Capteur de distance à anneau LED (Instructables)](https://www.instructables.com/LED-Ring-Distance-Sensor/)** : un capteur de distance qui pilote un anneau de LED. Le même principe que le thérémine (associer une distance à une sortie), appliqué à la lumière au lieu du son.
 
 ---
 
 _Cette fiche fait partie du projet [I-Novmicro #2 : Action EXAO](/projets/inovmicro-exao). Adaptée du projet [Let's STEAM](/projets/lets-steam) (fiche [`r1as08-theremine`](/ressources/lets-steam/r1as08-theremine)) sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
-
