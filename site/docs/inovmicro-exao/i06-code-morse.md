@@ -83,7 +83,7 @@ Ici, rien à câbler : le buzzer et les boutons sont déjà sur la carte. Cette 
 
 ### Le buzzer de la STeaMi
 
-La carte est équipée d'un [**transducteur piézoélectrique**](https://fr.wikipedia.org/wiki/Capteur_pi%C3%A9zo%C3%A9lectrique), qu'on appelle ici buzzer. Quand on lui applique une tension qui change très vite, une fine plaque de céramique se déforme au même rythme, et ces vibrations produisent un son. Le nombre de vibrations par seconde s'appelle la **fréquence** et se mesure en **hertz** (Hz). Elle fixe la **hauteur** du son : 440 Hz donne la note La, 880 Hz le La de l'octave au-dessus. L'oreille humaine entend à peu près de 20 Hz à 20 000 Hz.
+La carte est équipée d'un petit **transducteur électromagnétique**, qu'on appelle ici buzzer. Il fonctionne comme un haut-parleur miniature : le courant qui traverse une bobine attire puis relâche une fine membrane. Quand le courant change très vite, la membrane vibre au même rythme et produit un son. Le nombre de vibrations par seconde s'appelle la **fréquence** et se mesure en **hertz** (Hz). Elle fixe la **hauteur** du son : 440 Hz donne la note La, 880 Hz le La de l'octave au-dessus. L'oreille humaine entend à peu près de 20 Hz à 20 000 Hz.
 
 :::info[Buzzer actif ou buzzer passif]
 
@@ -296,7 +296,7 @@ Placé ainsi, avant la boucle, l'appel `envoyer_message('SOS SALUT')` fait jouer
 ### Pour comprendre
 
 - **[Code Morse international (Wikipédia)](https://fr.wikipedia.org/wiki/Code_Morse_international)** : histoire, table complète et règles de durée détaillées.
-- **[Effet piézoélectrique (Wikipédia)](https://fr.wikipedia.org/wiki/Effet_pi%C3%A9zo%C3%A9lectrique)** : pourquoi certains cristaux et céramiques se déforment quand on leur applique une tension. Le même principe fait fonctionner les buzzers, les allume-gaz, certains micros de guitare et des capteurs de pression.
+- **[Électroaimant (Wikipédia)](https://fr.wikipedia.org/wiki/%C3%89lectroaimant)** : pourquoi une bobine parcourue par un courant attire le métal. Ce principe fait vibrer la membrane du buzzer ; on le retrouve dans les haut-parleurs, les sonnettes et les relais.
 - **[Samuel Morse (Wikipédia)](https://fr.wikipedia.org/wiki/Samuel_Morse)** : la vie du peintre américain qui a mis au point le télégraphe électrique et le code qui porte son nom.
 - **[Théorie de l'information (Wikipédia)](https://fr.wikipedia.org/wiki/Th%C3%A9orie_de_l%27information)** : le code Morse est un exemple ancien de codage à longueur variable, où les lettres fréquentes sont les plus courtes. On retrouve cette idée dans le codage de Huffman, utilisé pour compresser des données (zip, JPEG, MP3...).
 
