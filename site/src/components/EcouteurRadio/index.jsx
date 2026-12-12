@@ -16,7 +16,7 @@ import { usePluginData } from '@docusaurus/useGlobalData';
 import { ETAT_INITIAL, carte } from '../EssayerExemple/carte.mjs';
 import Encart from '../EssayerExemple/Encart';
 import { EtatCarte } from '../EssayerExemple';
-import { statutCarte, telechargerExemple, urlBin } from '../EssayerExemple/logique.mjs';
+import { telechargerExemple, urlBin } from '../EssayerExemple/logique.mjs';
 import { creerRepl } from '../EssayerMicroPython/repl.mjs';
 import {
   SESSION_INITIALE,
@@ -52,12 +52,12 @@ import {
   libellePastille,
   optionsFiltre,
   peutReprendreArduino,
+  statutPastille,
   suiteConfirmation,
   texteConfirmationArduino,
 } from './choix.mjs';
 import { demarrerEcouteNavigateur } from './webbluetooth.mjs';
 import {
-  ID_ECOUTEUR,
   demarrerSondeArduino,
   demarrerSondeMicroPython,
   reprendreSondeArduino,
@@ -661,10 +661,7 @@ function EcouteurInterne() {
 
   // Hors écoute, la carte garde le programme de la sonde (carte.mjs) : la
   // pastille dit « connectée », pas « programme en cours ».
-  const statutPastille = statutCarte(
-    sourceActive ? etatCarte : { ...etatCarte, programmeActif: null },
-    ID_ECOUTEUR,
-  );
+  const statutDeLaPastille = statutPastille(etatCarte, sourceActive);
 
   return (
     <section
@@ -704,9 +701,9 @@ function EcouteurInterne() {
             </button>
           )}
           <EtatCarte
-            statut={statutPastille}
+            statut={statutDeLaPastille}
             libelle={libellePastille({
-              statut: statutPastille,
+              statut: statutDeLaPastille,
               ecoute: sourceActive !== null,
               nomSonde,
             })}

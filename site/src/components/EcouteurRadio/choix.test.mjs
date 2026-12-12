@@ -10,6 +10,7 @@ import {
   libellePastille,
   optionsFiltre,
   peutReprendreArduino,
+  statutPastille,
   suiteConfirmation,
   texteConfirmationArduino,
 } from './choix.mjs';
@@ -122,5 +123,30 @@ describe('reprise de la sonde Arduino sans nouveau flash', () => {
       peutReprendreArduino({ ...carteSonde, programmeActif: 'c04-client' }, 'usb-arduino'),
       false,
     );
+  });
+});
+
+describe('statut de la pastille', () => {
+  const connectee = { connexion: false, connectee: true, occupee: false, programmeActif: null };
+
+  it('est « programme » (vert) pendant l’écoute MicroPython, qui tourne dans le REPL', () => {
+    assert.equal(statutPastille(connectee, 'usb-mpy'), 'programme');
+  });
+
+  it('est « programme » pendant l’écoute Arduino', () => {
+    assert.equal(
+      statutPastille({ ...connectee, programmeActif: ID_ECOUTEUR }, 'usb-arduino'),
+      'programme',
+    );
+  });
+
+  it('reste « connectee » hors écoute, même avec la sonde Arduino encore sur la carte', () => {
+    assert.equal(statutPastille({ ...connectee, programmeActif: ID_ECOUTEUR }, null), 'connectee');
+  });
+
+  it('garde les états de connexion, de téléversement et de déconnexion', () => {
+    assert.equal(statutPastille({ ...connectee, connexion: true }, null), 'connexion');
+    assert.equal(statutPastille({ ...connectee, occupee: true }, 'usb-mpy'), 'televersement');
+    assert.equal(statutPastille({ ...connectee, connectee: false }, 'usb-mpy'), 'deconnectee');
   });
 });
