@@ -243,15 +243,15 @@ Remplacer l'arbitre par la carte : attendre un délai tiré au hasard entre 1 et
 ### Pour comprendre
 
 - **[Bouton-poussoir (Wikipedia)](https://fr.wikipedia.org/wiki/Bouton-poussoir)** : histoire, types (à fermeture, à ouverture, à accrochage) et usages d'un composant présent dans presque toutes les interfaces.
-- **[Anti-rebond (Wikipedia)](https://fr.wikipedia.org/wiki/Anti-rebond)** : au moment de l'appui, les contacts rebondissent pendant quelques millisecondes, ce qui peut faire compter plusieurs appuis pour un seul. Les solutions sont logicielles (attendre que le contact se stabilise) ou matérielles (un condensateur).
+- **[Filtrer les rebonds d'un bouton (documentation Arduino, en anglais)](https://docs.arduino.cc/built-in-examples/digital/Debounce/)** : au moment de l'appui, les contacts rebondissent pendant quelques millisecondes, ce qui peut faire compter plusieurs appuis pour un seul. Les solutions sont logicielles (attendre que le contact se stabilise) ou matérielles (un condensateur).
 - **[Automate fini (Wikipedia)](https://fr.wikipedia.org/wiki/Automate_fini)** : le drapeau `tour_libre` forme une petite machine à deux états. Les automates finis décrivent aussi le fonctionnement des ascenseurs, des distributeurs ou des compilateurs.
 
 ### Pour s'inspirer
 
-- **[Le buzzer de jeu télévisé](https://fr.wikipedia.org/wiki/Buzzer_(jeu_t%C3%A9l%C3%A9vis%C3%A9))** : le principe de ce duel, sur les plateaux de télévision (*Questions pour un champion*, *Slam*, *Burger Quiz*...), où le premier qui appuie prend la main.
+- **[Le buzzer de jeu télévisé](https://fr.wikipedia.org/wiki/Questions_pour_un_champion)** : le principe de ce duel, sur les plateaux de télévision (*Questions pour un champion*, *Slam*, *Burger Quiz*...), où le premier qui appuie prend la main.
 - **[Borne d'arcade (projet JediTrack)](/ressources/jeditrack/borne-arcade)** : fiche du wiki sur la fabrication d'une borne d'arcade complète. Ses boutons fonctionnent comme ceux de la STeaMi, en plus gros et plus colorés.
-- **[Bouton STOP des bus](https://fr.wikipedia.org/wiki/Bus_%C3%A0_arr%C3%AAt_sur_demande)** : un simple bouton-poussoir qui demande l'arrêt d'un véhicule de transport en commun.
-- **[Manette NES (Nintendo)](https://fr.wikipedia.org/wiki/Manette_de_Nintendo_Entertainment_System)** : une croix directionnelle et quatre boutons sur un circuit imprimé, dans la manette d'une console des années 1980. L'occasion de regarder ce qu'il y a *à l'intérieur* d'un objet familier.
+- **[Bouton STOP des bus](https://fr.wikipedia.org/wiki/Arr%C3%AAt_de_bus)** : un simple bouton-poussoir qui demande l'arrêt d'un véhicule de transport en commun.
+- **[Manette NES (Nintendo)](https://fr.wikipedia.org/wiki/Nintendo_Entertainment_System)** : une croix directionnelle et quatre boutons sur un circuit imprimé, dans la manette d'une console des années 1980. L'occasion de regarder ce qu'il y a *à l'intérieur* d'un objet familier.
 
 ---
 

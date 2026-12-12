@@ -265,7 +265,7 @@ Imaginer un autre usage des trois LED. Quelques pistes :
 
 ### Pour comprendre
 
-- **[Platine d'essai (Wikipédia)](https://fr.wikipedia.org/wiki/Platine_d%27essais)** : histoire et fonctionnement de la plaque d'essai. Le nom anglais _breadboard_ (planche à pain) rappelle les prototypes du début du XXᵉ siècle, dont les composants étaient vissés sur de vraies planches en bois.
+- **[Platine d'expérimentation (Wikipédia)](https://fr.wikipedia.org/wiki/Platine_d%27exp%C3%A9rimentation)** : histoire et fonctionnement de la plaque d'essai. Le nom anglais _breadboard_ (planche à pain) rappelle les prototypes du début du XXᵉ siècle, dont les composants étaient vissés sur de vraies planches en bois.
 - **[Diode électroluminescente (Wikipédia)](https://fr.wikipedia.org/wiki/Diode_%C3%A9lectroluminescente)** : comment un semi-conducteur transforme un courant en lumière. Inventée en 1962, la LED s'est répandue dans les téléphones et l'éclairage à partir des années 2000.
 - **[Loi d'Ohm (Wikipédia)](https://fr.wikipedia.org/wiki/Loi_d%27Ohm)** : la relation `U = R × I`, qui permet de choisir la résistance placée en série avec une LED. Pour 1,3 V et 4 mA : `1,3 / 0,004 = 325 Ω`, d'où la valeur courante de 330 Ω.
 - **[Système binaire (Wikipédia)](https://fr.wikipedia.org/wiki/Syst%C3%A8me_binaire)** : pour le défi 3, comprendre pourquoi les ordinateurs représentent les nombres en base 2.
@@ -274,7 +274,6 @@ Imaginer un autre usage des trois LED. Quelques pistes :
 
 - **[Adafruit Industries](https://www.adafruit.com/)** : entreprise américaine fondée par Limor Fried, connue pour ses kits d'électronique pour débutants et leurs tutoriels détaillés, riches en idées de projets.
 - **[Leo Villareal](https://villareal.net/)** : en 2013, cet artiste a installé plus de 25 000 LED sur les câbles du Bay Bridge de San Francisco pour créer une œuvre lumineuse animée, _The Bay Lights_.
-- **[Concours Halloween d'Instructables](https://www.instructables.com/contest/halloween2024/)** : chaque année, le site Instructables organise un concours de bricolages d'Halloween. On y trouve des décorations animées par des LED et un microcontrôleur, qui réagissent au mouvement, à la voix ou au toucher.
 - **[Project Blinkenlights (Wikipédia, en anglais)](https://en.wikipedia.org/wiki/Project_Blinkenlights)** : en 2001, le Chaos Computer Club a transformé la façade de la Haus des Lehrers, à Berlin, en écran géant de 18 × 8 pixels : chacune des 144 fenêtres s'allumait ou s'éteignait sur commande d'un ordinateur. Le public pouvait y jouer à Pong par téléphone.
 
 ---

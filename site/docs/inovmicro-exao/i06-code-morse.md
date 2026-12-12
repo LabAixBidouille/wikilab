@@ -302,7 +302,7 @@ Placé ainsi, avant la boucle, l'appel `envoyer_message('SOS SALUT')` fait jouer
 
 ### Pour s'inspirer
 
-- **[Les « messages personnels » de Radio Londres](https://fr.wikipedia.org/wiki/Messages_personnels)** : pendant la Seconde Guerre mondiale, la BBC ouvrait ses émissions vers la France par les premières notes de la 5ᵉ symphonie de Beethoven. Leur rythme, ta-ta-ta-taa, est celui de la lettre **V** en Morse (`...-`), pour _Victoire_. Suivaient des phrases codées destinées à la Résistance.
+- **[Les « messages personnels » de Radio Londres](https://fr.wikipedia.org/wiki/Radio_Londres)** : pendant la Seconde Guerre mondiale, la BBC ouvrait ses émissions vers la France par les premières notes de la 5ᵉ symphonie de Beethoven. Leur rythme, ta-ta-ta-taa, est celui de la lettre **V** en Morse (`...-`), pour _Victoire_. Suivaient des phrases codées destinées à la Résistance.
 - **[SOS, le signal de détresse universel](https://fr.wikipedia.org/wiki/SOS)** : signal de détresse international depuis 1908, choisi pour sa simplicité en Morse (`...---...`). Le Titanic l'a utilisé lors de son naufrage en 1912.
 - **[Radioamateurisme](https://fr.wikipedia.org/wiki/Radioamateur)** : un loisir pratiqué dans le monde entier, avec des concours de transmission en Morse à très longue distance, parfois avec très peu d'énergie.
 - **[Chiptune (Wikipédia)](https://fr.wikipedia.org/wiki/Chiptune)** : un style musical né dans les années 1980, qui tire parti des puces sonores très simples des consoles 8 bits. Un buzzer et quelques notes bien choisies suffisent pour composer dans cet esprit.
