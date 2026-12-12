@@ -169,7 +169,17 @@ Le client n'a rien fait de différent et le serveur non plus : ils ne savent pas
 Changer l'identifiant du client (par exemple `ghijkl`) et refaire l'essai : le texte qui défile sur la carte qui écoute devient `ghijkl : quarante six`.
 :::
 
-Pour voir ce qui circule entre les cartes : [Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio).
+### Deuxième façon d'écouter : l'écouteur radio
+
+Les messages radio entre cartes STeaMi sont des annonces Bluetooth Low Energy publiques. Il n'est pas nécessaire d'écrire un programme ni même de connaître le numéro de groupe d'une équipe pour les observer : l'écouteur ci-dessous affiche en clair tous les messages du kit captés à portée (et ignore les autres appareils Bluetooth de la salle).
+
+<EcouteurRadio />
+
+:::info[Avec un téléphone]
+Une application d'analyse Bluetooth sur téléphone, comme **nRF Connect**, voit exactement les mêmes annonces brutes dans l'air, sans rien programmer : repérer les annonces sans nom dont la donnée fabricant (*Manufacturer Data*) commence par l'octet `0x03`, suivi du numéro de groupe puis du texte du message en clair.
+:::
+
+Pour ouvrir cet outil en pleine largeur pendant n'importe quelle autre séance du kit : [Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio).
 
 ---
 
@@ -199,6 +209,7 @@ Le programme Arduino de la page est déjà compilé et fixé sur le groupe 0 : p
 - Réponses à « Pour réfléchir » : elle lit les messages parce qu'elle est dans le même groupe radio ; changer son groupe suffit pour qu'elle n'entende plus rien. Le client et le serveur ne reçoivent aucun signe d'une écoute passive. Exemples de la vie courante : carte postale, conversation à voix haute, wifi public, talkie-walkie. La protection attendue est le chiffrement (fiche suivante).
 - Les trois langages utilisent les mêmes noms de messages et le même groupe : des cartes programmées dans des langages différents peuvent donc être mélangées (vérifié sur les cartes pour la fiche suivante).
 - Pour recompiler en Arduino, la bibliothèque STeaMi doit être en version 0.75.0 ou plus récente (fonction de défilement du texte).
+- **Écouteur radio intégré** : deux modes sont proposés, le navigateur seul (Web Bluetooth expérimental, à activer dans Chrome via `chrome://flags/#enable-experimental-web-platform-features`) et une carte sonde branchée en USB (MicroPython en mémoire ou Arduino précompilé). La sonde MicroPython demande un firmware STeaMi **v0.72.0** ou plus récent (`Radio.sniff`), alors que les programmes de la fiche restent testés sur la version 0.70.0.
 - Le simulateur ne simule pas plusieurs cartes. Cette séance demande trois vraies cartes.
 - Les cartes dont la puce n'a que 256 Kio de mémoire flash ne peuvent pas recevoir MicroPython, donc ni le programme en blocs ni celui en MicroPython.
 
