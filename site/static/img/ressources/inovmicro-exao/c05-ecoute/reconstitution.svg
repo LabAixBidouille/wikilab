@@ -1,5 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
   <title>La carte qui écoute assemble l'identifiant de la demande et le solde de la réponse</title>
+  <style>
+    .defile { transform: translateX(-88px); animation: defile 6s linear infinite; }
+    @keyframes defile { from { transform: translateX(0); } to { transform: translateX(-300px); } }
+    @media (prefers-reduced-motion: reduce) { .defile { animation: none; } }
+  </style>
   <defs>
     <marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
@@ -43,7 +48,7 @@
   <circle cx="710" cy="242" r="48" fill="#1f4e79"/>
   <circle cx="710" cy="242" r="44" fill="#000000"/>
   <g clip-path="url(#ecran)">
-    <text x="670" y="247" font-size="14" fill="#ffffff">def : cent vin</text>
+    <text class="defile" x="756" y="247" font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14" fill="#ffffff">abcdef : cent vingt cinq</text>
   </g>
   <text x="710" y="314" text-anchor="middle" font-size="13" fill="#57606a">défile sur l'écran,</text>
   <text x="710" y="330" text-anchor="middle" font-size="13" fill="#57606a">et dans la console</text>
