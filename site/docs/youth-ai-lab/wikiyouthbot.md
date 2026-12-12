@@ -259,7 +259,7 @@ Ils confrontent les hallucinations d'une IA lors d'une conférence de presse jou
 
 ### Choisir l'outil
 
-Trois familles d'outils permettent de configurer un chatbot sur mesure sans écrire de code, à partir d'instructions et d'une base de connaissances.
+Deux familles d'outils permettent de configurer un chatbot sur mesure sans écrire de code, à partir d'instructions et d'une base de connaissances.
 
 | Critère                       | Claude Projects (Anthropic)                                              | Gemini Gems (Google)                                                             |
 | ----------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
