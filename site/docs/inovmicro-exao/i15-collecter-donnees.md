@@ -5,6 +5,10 @@ sidebar_label: "Collecter des données avec la STeaMi"
 sidebar_position: 15
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
 <div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
 <div style={{flex: 1}}>
 # Collecter des données avec la STeaMi
@@ -13,21 +17,25 @@ sidebar_position: 15
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
   <span className="badge badge--primary">Sciences</span>
-  <span className="badge badge--info">SteaMi</span>
+  <span className="badge badge--info">STeaMi</span>
   <span className="badge badge--warning">MicroPython</span>
+  <span className="badge badge--secondary">Vittascience</span>
+  <span className="badge badge--secondary">Arduino</span>
+  <span className="badge badge--info">Capteurs</span>
+  <span className="badge badge--info">Écran</span>
 </div>
 
 | Projet        | Durée  | Difficulté | Âge       | Logiciel STeaMi testé |
 | ------------- | ------ | ---------- | --------- | --------------------- |
-| I-Novmicro #2 | 50 min | Avancé     | 11-99 ans | 0.23.1                |
+| I-Novmicro #2 | 50 min | Avancé     | 11-99 ans | 0.71.0                |
 
 ## Matériel et Montage
 
 - 1 carte STeaMi
-- 1 câble USB de données (micro-USB pour la STeaMi V1, USB-C pour la STeaMi V2)
-- 1 ordinateur sous Windows, macOS ou Linux
-- Un IDE compatible MicroPython : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou tout autre éditeur compatible (Mu, VS Code, Vittascience, `mpremote`...).
-- Un tableur (Google Sheets, LibreOffice Calc, Microsoft Excel...)
+- 1 câble USB de données (micro-USB pour une STeaMi V1a ou V1b, USB-C pour une V1c). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
+- 1 ordinateur avec le navigateur Chrome, Edge ou un autre navigateur basé sur Chromium, pour le bouton « Essayer sur la carte »
+- Un éditeur : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou tout autre éditeur MicroPython, Vittascience pour les blocs (voir la fiche [Prendre en main la STeaMi sur l'éditeur Vittascience](/ressources/inovmicro-exao/t05-vittascience)), ou l'Arduino IDE avec la [bibliothèque STeaMi](https://wiki.steami.cc/docs/software/arduino/installation)
+- Un tableur (LibreOffice Calc, Google Sheets, Microsoft Excel...)
 
 </div>
 <img src="/img/ressources/inovmicro-exao/i15-collecter-donnees/icone.png" alt="Collecte de données sur la STeaMi" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
@@ -37,19 +45,20 @@ sidebar_position: 15
 
 ## De quoi parle-t-on ?
 
-Tu veux savoir comment évolue la température de ton frigo entre deux ouvertures de porte ? Si la salle de classe est plus chaude le matin ou l'après-midi ? Si la fenêtre du salon laisse passer le froid les jours de gel ? Si l'humidité grimpe quand toute la famille rentre du sport ? Pour y répondre, il faut mesurer.
+Comment évolue la température d'un réfrigérateur entre deux ouvertures de porte ? La salle de classe est-elle plus chaude le matin ou l'après-midi ? L'humidité monte-t-elle dans une pièce fermée pendant une heure de cours ? Une fenêtre mal isolée laisse-t-elle entrer le froid durant la nuit ? Pour répondre à ces questions, il faut mesurer.
 
-Une mesure ponctuelle ne te dira pas grand-chose. Une mesure toutes les heures, pendant un jour entier, te montre les courbes, les pics et les creux, et tu peux décrire avec des chiffres ce qui s'est passé. C'est ce que font les météorologues, les climatologues, les biologistes, les ingénieurs qualité, les gens qui surveillent la pollution dans les rivières. On appelle ce principe le **datalogger** : un appareil qui enregistre automatiquement des mesures à intervalles réguliers, sans surveillance.
+Une mesure isolée ne suffit pas. Un relevé automatique toutes les minutes ou toutes les heures, sur une journée entière, fait apparaître les courbes, les pics et les creux, et permet de décrire par des chiffres ce qui s'est passé. C'est le principe de l'**enregistreur de données** (souvent appelé *datalogger* en anglais) : un appareil qui relève et stocke automatiquement des mesures à intervalles réguliers, sans intervention humaine. Météorologues, climatologues, biologistes ou ingénieurs qualité l'utilisent au quotidien.
 
-La STeaMi est un datalogger en puissance : elle embarque deux capteurs environnementaux et peut écrire ses mesures dans un fichier qu'on récupère ensuite sur l'ordinateur.
+La STeaMi possède tout ce qu'il faut pour jouer ce rôle. Elle mesure trois grandeurs (sur la révision V1c, un seul capteur, le BME280, s'en charge) :
 
-- **WSEN-PADS** : la pression atmosphérique (en hectopascals) et la température ambiante (en degrés Celsius)
-- **HTS221** : l'humidité relative de l'air (en pourcent)
+- la **température ambiante**, en degrés Celsius (°C) ;
+- la **pression atmosphérique**, en hectopascals (hPa) ;
+- l'**humidité relative** de l'air, en pourcent (%).
 
-Dans cette activité, on va programmer la STeaMi pour enregistrer ces trois grandeurs dans un fichier CSV sur sa mémoire interne, exporter ce fichier sur un ordinateur, et le visualiser dans un tableur. C'est la chaîne complète d'une expérience scientifique : poser une question, capturer les données, les analyser, décrire ce qu'on voit.
+Dans cette activité, vous allez programmer la STeaMi pour écrire ces trois mesures dans un fichier `MESURES.CSV` stocké sur son disque USB intégré, copier ce fichier sur un ordinateur, puis tracer des courbes dans un tableur. Vous suivez ainsi toute la démarche d'une expérience scientifique : poser une question, enregistrer des données, les visualiser et les interpréter.
 
 :::info[Capteurs intégrés, rien à câbler]
-Les deux capteurs sont déjà soudés à la STeaMi. Aucun montage à faire : on plonge directement dans le code.
+Le capteur environnemental, l'écran, les boutons et le disque USB sont déjà soudés sur la STeaMi. Aucun câblage n'est nécessaire.
 :::
 
 ---
@@ -58,417 +67,276 @@ Les deux capteurs sont déjà soudés à la STeaMi. Aucun montage à faire : on 
 
 À la fin de cette activité, l'élève sera capable de :
 
-- **Mener une vraie expérience scientifique** du début à la fin : choisir une question (mon frigo est-il assez froid ?), enregistrer les données pendant plusieurs heures, ouvrir le fichier sur l'ordinateur, et tirer une conclusion à partir d'une courbe.
-- **Faire dialoguer plusieurs capteurs** (température, pression, humidité) qui mesurent des choses différentes mais qui, réunis, décrivent l'environnement d'une pièce.
-- **Comprendre ce que veut dire « enregistrer »** pour un programme : ouvrir un fichier, y ajouter une ligne, le refermer proprement pour ne rien perdre, et le récupérer plus tard.
-- **Lire les données** dans un tableur et **les transformer en graphique** lisible : c'est l'étape où des chiffres bruts deviennent des résultats qu'on peut présenter à un copain ou à un prof.
-- **Imaginer d'autres usages** : suivre le confort thermique et l'humidité d'une salle de classe au fil de la journée, observer la météo d'un balcon pendant les vacances, comparer le micro-climat de deux pièces de la maison...
+- **Mener** une expérience scientifique complète : formuler une question, enregistrer des mesures pendant une durée choisie, puis tirer une conclusion à partir d'une courbe.
+- **Relever** simultanément trois grandeurs physiques (température, pression atmosphérique et humidité relative) à l'aide de la bibliothèque `steami`.
+- **Enregistrer** des mesures au format CSV sur le disque USB de la carte et les copier sur un ordinateur sans logiciel supplémentaire.
+- **Importer** un fichier CSV dans un tableur et **construire** un graphique lisible pour repérer des évolutions ou des anomalies.
+- **Transposer** cet enregistreur de données à d'autres situations du quotidien, comme le suivi du confort thermique d'une classe ou la comparaison de deux pièces d'un logement.
+
 ---
 
 ## Étape 1 : Construire
 
-« Construire » se résume ici à comprendre comment accéder aux composants de la carte : tout est déjà soudé.
+Tous les composants étant intégrés à la carte, cette étape consiste à découvrir les trois briques logicielles utilisées par l'enregistreur : les capteurs, le fichier sur le disque USB et la mesure du temps.
 
-### Les deux capteurs environnementaux
+### Lire les capteurs environnementaux
 
-La STeaMi dispose de deux capteurs pour mesurer l'environnement, accessibles via le bus I2C :
+La bibliothèque `steami` fournit une classe par grandeur physique : `Temperature`, `Pressure` et `Humidity`. Après un appel à `begin()`, la méthode `read()` renvoie la valeur mesurée. Vous pouvez tester ces lectures directement sur la carte :
 
-```python
-from machine import I2C
-from wsen_pads import WSEN_PADS
-from hts221 import HTS221
+```python run
+from steami import Humidity, Pressure, Temperature
 
-i2c = I2C(1)
-capteur_pads = WSEN_PADS(i2c)   # température + pression
-capteur_hts = HTS221(i2c)       # humidité
+thermometre = Temperature()
+thermometre.begin()
+barometre = Pressure()
+barometre.begin()
+hygrometre = Humidity()
+hygrometre.begin()
 
-temperature = capteur_pads.temperature()   # °C
-pression = capteur_pads.pressure_hpa()     # hPa
-humidite = capteur_hts.humidity()          # %
+print('Température :', round(thermometre.read(), 1), '°C')
+print('Pression :', round(barometre.read(), 1), 'hPa')
+print('Humidité :', round(hygrometre.read(), 1), '%')
 ```
 
-### Écrire dans un fichier sur la carte
+### Écrire dans le fichier du disque USB
 
-La STeaMi a une petite mémoire interne dans laquelle on peut écrire des fichiers, comme sur une clé USB. On les manipule depuis MicroPython avec la fonction `open()`, exactement comme en Python sur un ordinateur. Le format [CSV](https://fr.wikipedia.org/wiki/Comma-separated_values) (_Comma-Separated Values_, « valeurs séparées par des virgules ») est le format universel des tableurs : chaque ligne est une mesure, chaque valeur est séparée par un point-virgule.
+Lorsque la STeaMi est branchée à un ordinateur, elle présente un lecteur USB nommé **STEAMI** qui contient un unique fichier, ici `MESURES.CSV`. Ce fichier est stocké dans une mémoire flash externe de 8 Mo gérée par le second processeur de la carte (celui du port USB). Comme une ligne de mesure compte environ 20 caractères, la capacité disponible permet d'enregistrer des milliers de relevés sans souci de place. L'écriture prend environ 6 ms par caractère.
 
-```python
-# Ouvrir le fichier en mode ajout ("a") pour ne pas effacer les données existantes
-with open("log.csv", "a") as fichier:
-    fichier.write("{};{:.1f};{:.0f};{:.1f}\n".format(temps_s, temperature, pression, humidite))
+Le format [CSV](https://fr.wikipedia.org/wiki/Comma-separated_values) (*Comma-Separated Values*, valeurs séparées par des virgules) est un simple fichier texte reconnu par tous les tableurs : chaque ligne représente une mesure. Malgré son nom, le séparateur n'est pas toujours la virgule : les tableurs réglés en français attendent plutôt le point-virgule, que cette fiche utilise.
+
+En MicroPython, la classe `UsbFile` gère ce fichier :
+
+```python norun
+from steami import UsbFile
+
+fichier = UsbFile()
+if fichier.set_name('MESURES', 'CSV'):
+    if fichier.is_empty():
+        fichier.write_line('temps_s;temperature_C;pression_hPa;humidite_pct')
+    fichier.write_line('0;23.4;1013.2;48.7')
 ```
 
-:::info[Mode `"a"` ou mode `"w"` ?]
-`open("log.csv", "w")` (pour _write_) **recrée le fichier à zéro** à chaque ouverture. Pratique pour démarrer une expérience propre, mais catastrophique si on l'utilise au mauvais endroit : une nuit de mesures s'efface si la carte redémarre. `open("log.csv", "a")` (pour _append_, « ajouter ») ajoute la nouvelle ligne à la suite des précédentes, et crée le fichier s'il n'existe pas encore. C'est le mode à utiliser en permanence dans le datalogger.
+- `fichier.set_name('MESURES', 'CSV')` définit le nom du fichier (8 caractères au plus pour le nom) et renvoie `False` si le disque USB ne répond pas.
+- `fichier.is_empty()` indique si le fichier est vide, ce qui permet d'écrire la ligne d'en-tête une seule fois.
+- `fichier.write_line(texte)` ajoute une ligne à la fin du fichier, sans effacer les mesures précédentes.
+- `fichier.clear()` vide le fichier (moins d'une seconde pour un petit fichier, jusqu'à 20 secondes pour un fichier très volumineux).
 
-Pour repartir avec un fichier vierge volontairement (au début d'une nouvelle expérience), on supprime `log.csv` à la main depuis l'IDE plutôt que de réécrire `"w"` dans le code : on évite ainsi tout effacement accidentel.
+:::info[Et la mémoire interne de la carte ?]
+En MicroPython, l'instruction `with open('mesures.csv', 'a') as f: f.write('...\n')` écrit dans la mémoire interne de la carte (240 Ko). Il faut alors un logiciel comme Thonny pour récupérer le fichier, et celui-ci est effacé quand on installe un nouveau logiciel sur la carte. Le disque USB évite d'avoir besoin d'un logiciel dédié ; par précaution, copiez toujours vos mesures sur votre ordinateur avant d'installer un nouveau logiciel sur la carte.
 :::
 
 ### Mesurer le temps écoulé
 
-Pour horodater chaque mesure, on note l'instant de départ et on calcule le temps écoulé en secondes à chaque itération :
+Pour dater chaque relevé par rapport au début de l'expérience, on mémorise l'instant du départ avec `ticks_ms()` puis on calcule le temps écoulé en secondes grâce à `ticks_diff()` :
 
-```python
-import time
+```python norun
+from time import ticks_diff, ticks_ms
 
-debut = time.ticks_ms()
-
-# Dans la boucle :
-ecoule_s = time.ticks_diff(time.ticks_ms(), debut) // 1000
+debut = ticks_ms()
+# Plus tard, au moment d'une mesure :
+temps_s = ticks_diff(ticks_ms(), debut) // 1000
 ```
 
-### Connecter la carte à l'ordinateur
-
-Brancher la STeaMi à l'ordinateur via le câble USB. Si l'IDE est déjà configuré (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny) si vous démarrez), la console MicroPython doit afficher `>>>`. C'est **l'invite** (parfois appelée « prompt » en anglais) : un signe qui apparaît en début de ligne pour vous dire que la console est prête à recevoir une commande.
-
-### Tester les capteurs dans l'invite
-
-```python
->>> from machine import I2C
->>> from wsen_pads import WSEN_PADS
->>> from hts221 import HTS221
->>> i2c = I2C(1)
->>> capteur_pads = WSEN_PADS(i2c)
->>> capteur_hts = HTS221(i2c)
->>> capteur_pads.temperature()
-23.4
->>> capteur_pads.pressure_hpa()
-1013.2
->>> capteur_hts.humidity()
-48.7
-```
+Ce compteur `temps_s` mesure les secondes depuis le premier appui sur le bouton **A** (pauses comprises) pour une expérience de moins de 6 jours.
 
 ---
 
 ## Étape 2 : Programmer
 
-Le programme enregistre la température, la pression et l'humidité dans `log.csv` toutes les 10 secondes. Le bouton **A** démarre et met en pause l'enregistrement. L'écran OLED affiche les valeurs en temps réel ainsi que l'état de l'enregistrement.
+:::info[Découpage pour une séance de 50 minutes]
+La séance couvre les étapes 1 à 3 : découvrir les capteurs et le disque USB, lancer le programme, faire un enregistrement court (quelques minutes en classe), copier le fichier sur l'ordinateur et tracer une première courbe dans un tableur.
 
-:::info[Comment lire la fiche en 50 minutes]
-
-La séance d'une heure couvre les Étapes 1 à 3 : construire, programmer, tester avec un enregistrement court (quelques minutes en classe), récupérer le fichier sur l'ordinateur et l'ouvrir dans un tableur. C'est déjà toute la chaîne d'une expérience.
-
-L'Étape 4 « Améliorer » est conçue comme **prolongement** : à faire chez soi, sur une question comme « mon frigo est-il assez froid ? », avec un enregistrement de plusieurs heures, puis son analyse. C'est aussi à ce moment-là qu'on aborde les questions d'alimentation, de calibration et de rigueur scientifique.
-
+L'étape 4 (« Améliorer ») est prévue en prolongement, à réaliser chez soi ou sur plusieurs heures de cours, avec un enregistrement long, la prise en compte de l'échauffement de la carte et l'analyse des courbes.
 :::
 
-:::info[Attention avant de débrancher]
-Toujours arrêter l'enregistrement avec le bouton **A** avant de débrancher la carte ou de couper le programme. Interrompre une écriture en cours peut corrompre le fichier `log.csv`. Quand l'écran affiche **PAUSE**, le fichier est correctement fermé et peut être copié sur l'ordinateur.
+:::info[Mettre en pause avant de débrancher]
+Appuyez toujours sur le bouton **A** pour mettre l'enregistrement en pause (l'écran affiche **A / pour reprendre**) avant de débrancher la carte. Une coupure au milieu d'une écriture laisserait une ligne incomplète dans `MESURES.CSV`.
 :::
 
 ### Composants utilisés
 
-| Composant      | Nom dans le programme | Rôle                                        |
-| -------------- | --------------------- | ------------------------------------------- |
-| WSEN-PADS      | objet `capteur_pads`  | Température (°C) et pression (hPa)          |
-| HTS221         | objet `capteur_hts`   | Humidité relative (%)                       |
-| Bouton A       | objet `bouton_a`      | Démarrer / mettre en pause l'enregistrement |
-| Écran OLED     | objet `ecran`         | Affichage temps réel des valeurs et état    |
+| Composant               | Nom dans le programme                         | Rôle                                                                            |
+| ----------------------- | --------------------------------------------- | ------------------------------------------------------------------------------- |
+| Capteur d'environnement | `thermometre`, `barometre`, `hygrometre`      | Température (°C), pression atmosphérique (hPa) et humidité relative (%)         |
+| Disque USB (`STEAMI`)   | `fichier`                                     | Écriture des mesures dans `MESURES.CSV`                                         |
+| Boutons A et B          | `boutons`                                     | **A** : démarrer, mettre en pause, reprendre ; **B** au démarrage : tout effacer |
+| Écran                   | `ecran`                                       | Affichage des valeurs en direct et de l'état de l'enregistrement                |
 
 ### Programme
 
-```python
-# Testée avec firmware STeaMi 0.23.1
-#
-# Datalogger : enregistre température, pression et humidité
-# dans log.csv toutes les 10 secondes.
-# Bouton A : démarrer / mettre en pause l'enregistrement.
+Le programme enregistre la température, la pression et l'humidité toutes les 10 secondes dans le fichier `MESURES.CSV` du disque USB. Le bouton **A** démarre l'enregistrement, le met en pause et le reprend. Pour commencer une nouvelle expérience avec un fichier vierge, maintenez le bouton **B** enfoncé pendant le démarrage de la carte jusqu'à voir **Effacement** à l'écran ; sans appui sur **B**, les nouvelles mesures s'ajoutent à la suite et `temps_s` repart de 0 (copiez donc vos mesures avant d'effacer).
 
-import ssd1327
-import time
-from machine import I2C, SPI, Pin
-from wsen_pads import WSEN_PADS
-from hts221 import HTS221
-from steami_screen import Screen, SSD1327Display
+Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage (notamment sur batterie ou sur chargeur secteur), enregistrez-le sur la carte sous le nom `main.py` depuis votre éditeur.
 
-# --- Écran OLED ---
-spi = SPI(1)
-broche_dc = Pin("DATA_COMMAND_DISPLAY")
-broche_reset = Pin("RST_DISPLAY")
-broche_cs = Pin("CS_DISPLAY")
-oled_brut = ssd1327.WS_OLED_128X128_SPI(spi, broche_dc, broche_reset, broche_cs)
-pilote_oled = SSD1327Display(oled_brut)
-ecran = Screen(pilote_oled)
+<Tabs groupId="langage" defaultValue="micropython">
+<TabItem value="blocs" label="Blocs">
 
-# --- Capteurs ---
-i2c = I2C(1)
-capteur_pads = WSEN_PADS(i2c)
-capteur_hts = HTS221(i2c)
+<Blocs sample="inovmicro/i15-collecte-donnees" alt="Blocs Vittascience : au démarrage, prépare le fichier MESURES.CSV sur le disque USB, le vide si le bouton B est maintenu et écrit l'en-tête s'il est vide ; dans la boucle, le bouton A lance ou met en pause l'enregistrement toutes les 10 secondes de la température, de la pression et de l'humidité dans le fichier et sur l'écran." />
 
-# --- Bouton ---
-bouton_a = Pin("A_BUTTON", Pin.IN)
+</TabItem>
+<TabItem value="micropython" label="MicroPython">
 
-# --- Paramètres ---
-INTERVALLE_MS = 10_000   # 10 secondes entre deux mesures
-NOM_FICHIER = "log.csv"
-
-
-def lire_capteurs():
-    """Lit les trois grandeurs et retourne un tuple."""
-    temperature = capteur_pads.temperature()
-    pression = capteur_pads.pressure_hpa()
-    humidite = capteur_hts.humidity()
-    humidite = max(0.0, min(100.0, humidite))   # borner entre 0 et 100 %
-    return temperature, pression, humidite
-
-
-def afficher_mesures(temperature, pression, humidite, enregistrement, n):
-    """Met à jour l'écran avec les valeurs et l'état."""
-    etat = "REC #{}".format(n) if enregistrement else "PAUSE"
-    ecran.clear()
-    ecran.title(etat)
-    ecran.value("{:.1f}".format(temperature), unit="C")
-    ecran.subtitle(
-        "P:{:.0f}hPa".format(pression),
-        "H:{:.0f}%".format(humidite),
-    )
-    ecran.show()
-
-
-def attendre_avec_bouton(duree_ms):
-    """Attend duree_ms en restant réactif au bouton A.
-    Retourne True si le bouton A a été pressé pendant l'attente."""
-    bouton_precedent = bouton_a.value()
-    debut = time.ticks_ms()
-    while time.ticks_diff(time.ticks_ms(), debut) < duree_ms:
-        bouton = bouton_a.value()
-        if bouton == 0 and bouton_precedent == 1:
-            time.sleep_ms(300)   # anti-rebond
-            # Attendre le relâchement avant de rendre la main
-            # (évite un double toggle dans la boucle principale)
-            while bouton_a.value() == 0:
-                time.sleep_ms(20)
-            return True
-        bouton_precedent = bouton
-        time.sleep_ms(20)
-    return False
-
-
-# --- Initialisation du fichier CSV ---
-# Mode "a" : si le fichier existe déjà, on continue à la suite.
-# Si le fichier n'existe pas encore, on le crée et on écrit l'en-tête.
-# C'est ce qui évite d'effacer les mesures précédentes en cas de redémarrage.
-import os
-fichier_existe = NOM_FICHIER in os.listdir()
-with open(NOM_FICHIER, "a") as fichier:
-    if not fichier_existe:
-        fichier.write("temps_s;temperature_C;pression_hPa;humidite_pct\n")
-
-print("Datalogger pret. Appuyer sur A pour demarrer.")
-ecran.clear()
-ecran.value("A", label="Appuyer pour")
-ecran.subtitle("demarrer")
-ecran.show()
-
-# --- Attendre le premier appui ---
-while bouton_a.value() == 1:
-    time.sleep_ms(20)
-time.sleep_ms(300)   # anti-rebond
-# Attendre le relâchement avant d'entrer dans la boucle principale
-# (sinon la transition serait détectée à tort et basculerait en pause)
-while bouton_a.value() == 0:
-    time.sleep_ms(20)
-
-# --- Boucle principale ---
-enregistrement = True
-n_mesures = 0
-debut = time.ticks_ms()
-bouton_precedent = 1
-
-while True:
-    bouton = bouton_a.value()
-
-    # Détection de transition pour basculer pause / enregistrement
-    if bouton == 0 and bouton_precedent == 1:
-        enregistrement = not enregistrement
-        if enregistrement:
-            print("Enregistrement repris.")
-        else:
-            print("Enregistrement mis en pause, fichier securise.")
-        time.sleep_ms(300)   # anti-rebond
-    bouton_precedent = bouton
-
-    if enregistrement:
-        temperature, pression, humidite = lire_capteurs()
-        ecoule_s = time.ticks_diff(time.ticks_ms(), debut) // 1000
-        n_mesures += 1
-
-        # Écriture dans le fichier CSV
-        with open(NOM_FICHIER, "a") as fichier:
-            fichier.write("{};{:.1f};{:.0f};{:.1f}\n".format(
-                ecoule_s, temperature, pression, humidite))
-
-        print("#{} t={}s T={:.1f}C P={:.0f}hPa H={:.0f}%".format(
-            n_mesures, ecoule_s, temperature, pression, humidite))
-
-        afficher_mesures(temperature, pression, humidite, True, n_mesures)
-
-        # Attendre INTERVALLE_MS en restant réactif au bouton A
-        if attendre_avec_bouton(INTERVALLE_MS):
-            enregistrement = False
-            print("Enregistrement mis en pause, fichier securise.")
-    else:
-        # En pause : rafraîchir l'écran toutes les 500 ms
-        temperature, pression, humidite = lire_capteurs()
-        afficher_mesures(temperature, pression, humidite, False, n_mesures)
-        time.sleep_ms(500)
+```python file=.external/micropython-steami-sample/examples/inovmicro/i15-collecte-donnees/main.py
 ```
+
+</TabItem>
+<TabItem value="arduino" label="Arduino">
+
+```cpp file=.external/arduino-steami-sample/examples/inovmicro/i15-collecte-donnees/i15-collecte-donnees.ino
+```
+
+<EssayerExemple id="inovmicro/i15-collecte-donnees" source="sample" />
+
+</TabItem>
+</Tabs>
+
+{/* RENDU_ECRAN */}
 
 ### Fonctionnement du programme
 
-Le programme s'organise autour de trois mécanismes :
+- **Préparation du fichier et effacement volontaire** : `fichier.set_name('MESURES', 'CSV')` vérifie que le disque USB répond et stocke le résultat dans `disque_pret`. Si le bouton **B** est maintenu au démarrage (`boutons.is_pressed('B')`), `fichier.clear()` vide le fichier. Si le fichier est vide (`fichier.is_empty()`), la ligne d'en-tête `temps_s;temperature_C;pression_hPa;humidite_pct` est écrite une première fois.
+- **Démarrage et pause sans blocage** : la boucle `while disque_pret:` interroge `boutons.was_pressed('A')` toutes les 20 ms (`PAUSE_MS`). L'anti-rebond étant géré par `Buttons`, chaque appui n'est compté qu'une fois et inverse la variable `enregistrement`. À la reprise, `mesure_immediate` passe à `True` pour déclencher un relevé aussitôt. Entre deux mesures, le programme compare `ticks_diff(ticks_ms(), derniere_mesure)` à `INTERVALLE_MS` (10 000 ms), ce qui laisse le bouton **A** réactif à tout moment.
+- **Mesure, écriture et affichage** : à chaque échéance, le programme incrémente `numero`, lit `thermometre.read()`, `barometre.read()` et `hygrometre.read()`, formate la ligne avec une décimale par grandeur (`f'{temps_s};{temperature:.1f};{pression:.1f};{humidite:.1f}'`), l'ajoute au fichier par `fichier.write_line(ligne)` et l'affiche dans la console. Les fonctions `afficher_message()` et `afficher_mesure()` préparent l'affichage (`ecran.clear()`, `ecran.title()`, `ecran.value()`, `ecran.subtitle()`) puis le rendent visible avec `ecran.show()`.
+- **En Arduino** : le croquis suit exactement la même logique, en utilisant `millis()` à la place de `ticks_ms()`, `dtostrf()` et `snprintf()` pour mettre en forme les nombres décimaux, et `Serial` à 115 200 bauds pour la console série.
 
-- **`attendre_avec_bouton(duree_ms)`** : remplace le simple `time.sleep_ms(INTERVALLE_MS)` qui bloquerait tout. Elle regarde le bouton A toutes les 20 ms pendant la durée d'attente et retourne `True` immédiatement si un appui est détecté. C'est ce qui rend la pause immédiate même au milieu des 10 secondes entre deux mesures.
-- **Fichier CSV bien refermé** : à l'initialisation, on crée le fichier en mode `"w"` pour écrire l'en-tête. Ensuite on l'ouvre toujours en mode `"a"` (ajout). Chaque `with open(...) as fichier` ferme proprement le fichier après l'écriture. C'est ce qui garantit qu'aucune ligne n'est perdue si on appuie sur A au mauvais moment.
-- **Affichage clair** : `ecran.value()` affiche la température en grand au centre (la grandeur qui change le plus vite, donc la plus intéressante en temps réel), `ecran.subtitle()` place pression et humidité en bas sans chevauchement.
-
-:::info[Pourquoi un format CSV et pas un autre ?]
-
-Le CSV est un format simple pour échanger des données en tableau : un fichier `.csv`, c'est juste du texte, avec un point-virgule (ou une virgule, selon la convention) entre deux valeurs.
-
-Ton fichier `log.csv` s'ouvre directement dans Excel, dans Google Sheets, dans LibreOffice, dans Python (`import csv`), dans R, dans MATLAB, dans n'importe quel logiciel d'analyse de données. Les fichiers scientifiques que publient les laboratoires de physique, les capteurs de pollution des villes, les stations météo de Météo France utilisent souvent du CSV, ou un format dérivé.
-
+:::info[Pourquoi le format CSV ?]
+Comme un fichier CSV n'est que du texte, `MESURES.CSV` s'ouvre dans LibreOffice Calc, Microsoft Excel, Google Sheets, Python (`import csv`) ou tout logiciel d'analyse scientifique. De nombreuses stations météorologiques et plateformes de données ouvertes publient leurs relevés dans ce format.
 :::
-
-### Exécution
-
-- **Lancer** : bouton **Run** ▶ dans l'IDE, puis appuyer sur A pour démarrer.
-- **Arrêter proprement** : appuyer sur A pour mettre en pause (l'écran affiche **PAUSE**), puis couper le programme depuis l'IDE ou débrancher la carte.
-- **Programme persistant** : enregistrer sous `main.py` sur la carte. Il redémarre à chaque mise sous tension, idéal pour lancer une mesure longue puis venir récupérer le fichier le lendemain.
 
 ---
 
 ## Étape 3 : Récupérer et visualiser les données
 
+Aucun logiciel spécifique n'est nécessaire pour récupérer le fichier.
+
 ### 1. Copier le fichier sur l'ordinateur
 
-Depuis votre IDE, utiliser le gestionnaire de fichiers de la STeaMi pour télécharger `log.csv` sur votre disque. Dans Thonny, aller dans **View → Files**, naviguer jusqu'à `log.csv` sur la carte, clic droit → **Download to**.
+1. Appuyez sur le bouton **A** pour mettre l'enregistrement en pause.
+2. Débranchez le câble USB, et aussi la batterie si elle est branchée (appuyer sur le bouton Reset ne suffit pas).
+3. Rebranchez la carte à l'ordinateur.
+4. Ouvrez le lecteur USB nommé **STEAMI** dans l'explorateur de fichiers.
+5. **Copiez** `MESURES.CSV` sur votre ordinateur avant de l'ouvrir.
 
-### 2. Ouvrir dans un tableur
+Le lecteur **STEAMI** affiche en effet le fichier tel qu'il existait au démarrage du second processeur de la carte. Couper complètement l'alimentation puis rebrancher force ce processeur à redémarrer et à présenter les mesures les plus récentes.
 
-Ouvrir `log.csv` dans Google Sheets, LibreOffice Calc ou Excel. Si le tableur ne reconnaît pas automatiquement le séparateur point-virgule, utiliser la fonction **Importer** ou **Données → Texte en colonnes** et préciser `;` comme délimiteur.
+### 2. Ouvrir le fichier dans un tableur
 
-Le fichier contient quatre colonnes :
+Ouvrez la copie de `MESURES.CSV` dans LibreOffice Calc, Google Sheets ou Microsoft Excel. Dans un tableur configuré en français, importez le fichier en choisissant le **point-virgule** (`;`) comme séparateur de colonnes et le **point** (`.`) comme séparateur décimal : dans LibreOffice Calc, sélectionnez par exemple la langue « Anglais (États-Unis) » dans la fenêtre d'import. Sans ce réglage, un nombre comme `23.4` risque d'être interprété comme du texte ou une date.
+
+Le tableau obtenu comporte quatre colonnes, avec une décimale pour chaque grandeur mesurée :
 
 | temps_s | temperature_C | pression_hPa | humidite_pct |
-| --------- | --------------- | -------------- | -------------- |
-| 0         | 23.4            | 1013           | 48.7           |
-| 10        | 23.5            | 1013           | 48.9           |
-| ...       | ...             | ...            | ...            |
+| ------- | ------------- | ------------ | ------------ |
+| 0       | 23.4          | 1013.2       | 48.7         |
+| 10      | 23.5          | 1013.1       | 48.9         |
+| ...     | ...           | ...          | ...          |
 
 ### 3. Tracer un graphique
 
-Sélectionner les colonnes `temps_s` et `temperature_C`, puis insérer un graphique en courbes. Répéter pour la pression et l'humidité. On observe ainsi l'évolution de l'environnement sur la durée de l'expérience.
+Sélectionnez les colonnes `temps_s` et `temperature_C`, puis insérez un graphique en courbes. Répétez l'opération pour `pression_hPa` et `humidite_pct` afin d'observer l'évolution de l'environnement sur toute la durée de l'expérience.
 
 ---
 
 ## Étape 4 : Améliorer
 
-Quatre pistes pour améliorer le datalogger : adapter la fréquence des mesures, horodater avec l'horloge interne, voir la courbe en direct et mener une expérience à la maison.
+Quatre pistes pour adapter l'enregistreur de données : régler la cadence de mesure, horodater avec l'horloge interne, afficher la courbe en direct et mener une expérience longue.
 
-### 1. Adapter la fréquence à ce qu'on mesure
+### 1. Adapter la fréquence aux phénomènes mesurés
 
-L'intervalle de 10 secondes est utile pour vérifier rapidement que tout marche, mais c'est généralement trop fréquent pour une vraie expérience. Pour suivre la température d'une pièce sur une journée, une mesure par minute suffit largement. Pour observer la météo d'un week-end, une mesure toutes les 5 minutes laisse largement le temps.
+Un relevé toutes les 10 secondes convient bien pour vérifier le programme en classe, mais génère trop de lignes pour une expérience longue. Modifiez la constante `INTERVALLE_MS` en haut du programme selon la durée visée :
 
-```python
-INTERVALLE_MS = 60_000    # une mesure par minute (pour une journée de cours)
-INTERVALLE_MS = 300_000   # une mesure toutes les 5 minutes (pour un week-end)
+```python norun
+INTERVALLE_MS = 60000    # une mesure par minute (pour une journée de cours)
+INTERVALLE_MS = 300000   # une mesure toutes les 5 minutes (pour un week-end)
 ```
 
-Une expérience sur une journée entière (8 h) à raison d'une mesure par minute produit 480 lignes : tout à fait gérable dans un tableur, et juste assez dense pour voir se dessiner une courbe.
+Sur une journée de 8 heures, une mesure par minute représente 480 lignes : une taille confortable pour un tableur, et assez de points pour suivre les variations.
 
-### 2. Horodatage réel avec l'horloge interne
+### 2. Horodater avec l'horloge interne
 
-Le temps en secondes depuis le début est pratique pour comparer des durées, mais beaucoup moins parlant que « 14:32:08 le 18 mai ». Heureusement, la STeaMi a une **horloge interne** (RTC, pour _Real-Time Clock_) qu'on peut régler à l'heure de l'ordinateur puis interroger dans la boucle :
+Compter les secondes depuis le départ facilite le calcul d'une durée, mais une date et une heure exactes sont plus lisibles sur un graphique. La STeaMi dispose d'une **horloge temps réel** (`RTC`, pour *Real-Time Clock*) à régler au démarrage du programme :
 
-```python
-import pyb
+```python norun
+from machine import RTC
 
-rtc = pyb.RTC()
-rtc.datetime((2025, 1, 15, 0, 9, 30, 0, 0))   # régler à l'heure actuelle
+rtc = RTC()
+# (année, mois, jour, jour de la semaine de 1=lundi à 7=dimanche, heures, minutes, secondes, sous-secondes)
+rtc.datetime((2026, 1, 15, 4, 9, 30, 0, 0))
+```
 
-# Dans la boucle, à la place de ecoule_s :
+Changez ensuite la ligne d'en-tête pour remplacer `temps_s` par `date` :
+
+```python norun
+if fichier.is_empty():
+    fichier.write_line('date;temperature_C;pression_hPa;humidite_pct')
+```
+
+Dans la boucle de mesure, remplacez le calcul de `temps_s` et de `ligne` par :
+
+```python norun
 dt = rtc.datetime()
-horodatage = "{:04d}-{:02d}-{:02d} {:02d}:{:02d}:{:02d}".format(
-    dt[0], dt[1], dt[2], dt[4], dt[5], dt[6])
-
-with open(NOM_FICHIER, "a") as fichier:
-    fichier.write("{};{:.1f};{:.0f};{:.1f}\n".format(
-        horodatage, temperature, pression, humidite))
+date = f'{dt[0]:04d}-{dt[1]:02d}-{dt[2]:02d} {dt[4]:02d}:{dt[5]:02d}:{dt[6]:02d}'
+ligne = f'{date};{temperature:.1f};{pression:.1f};{humidite:.1f}'
 ```
 
-### 3. Voir la courbe se dessiner en direct
+:::info[Deux précautions avec l'horloge interne]
+L'heure réglée dans `RTC` est perdue dès que la carte n'est plus alimentée (par exemple si vous la débranchez pour la déplacer). Pensez aussi à vider `MESURES.CSV` en maintenant **B** au démarrage après avoir changé l'en-tête en `date`, afin de ne pas mélanger deux formats de colonnes dans le même fichier.
+:::
 
-Plutôt que de découvrir les courbes au moment du dépouillement, on peut afficher en temps réel les N dernières mesures sous forme de courbe directement sur l'écran de la STeaMi :
+### 3. Afficher la courbe en direct sur l'écran
 
-```python
-HISTORIQUE = []
-HISTORIQUE_MAX = 20
+Pour suivre l'évolution de la température sans attendre le transfert sur l'ordinateur, créez une liste `historique = []` avant la boucle `while disque_pret:`, puis remplacez l'appel à `afficher_mesure(...)` dans le bloc de mesure par :
 
-# Dans la boucle d'enregistrement :
-HISTORIQUE.append(temperature)
-if len(HISTORIQUE) > HISTORIQUE_MAX:
-    HISTORIQUE.pop(0)
+```python norun
+historique.append(temperature)
+if len(historique) > 20:
+    historique.pop(0)
 
 ecran.clear()
-ecran.title("Temperature")
-ecran.graph(HISTORIQUE, min_val=0, max_val=50)
+ecran.title(f'Mesure {numero}')
+ecran.graph(historique, 0, 50)
 ecran.show()
 ```
 
-<figure style={{textAlign: 'center', margin: '1rem auto'}}>
-  <img
-    src="/img/ressources/inovmicro-exao/i15-collecter-donnees/steami_graph.jpeg"
-    alt="STeaMi affichant la courbe de température en temps réel"
-    style={{maxWidth: '450px', width: '100%', height: 'auto', borderRadius: '8px', border: '1px solid #eee', boxShadow: '0 2px 8px rgba(0,0,0,0.05)'}}
-  />
-  <figcaption style={{fontStyle: 'italic', marginTop: '0.5rem'}}>
-    L'écran affiche la courbe des 20 dernières mesures de température en direct.
-  </figcaption>
-</figure>
+L'écran trace alors en continu la courbe des 20 dernières températures mesurées, entre 0 et 50 °C.
 
-### 4. Mener une vraie expérience à la maison
+### 4. Mener une expérience à la maison ou en classe
 
-Maintenant que le datalogger marche, choisis une question concrète et lance une mesure de plusieurs heures :
+Choisissez une question précise et lancez un enregistrement sur plusieurs heures (après avoir enregistré le programme sous le nom `main.py` sur la carte) :
 
-- **« Ma chambre se rafraîchit-elle vraiment la nuit ? »** : laisse la carte sur ta table de chevet du soir au matin, mesure toutes les 5 minutes.
-- **« Mon frigo tient-il bien le froid ? »** : pose la STeaMi entre deux yaourts pendant une nuit, mesure toutes les minutes, et observe si la température reste stable ou si elle remonte à chaque ouverture de porte.
-- **« Comment évolue le confort thermique de ma classe au fil d'une journée ? »** : pose la carte sur une étagère, mesure toutes les 5 minutes pendant plusieurs heures, et observe si la température et l'humidité montent quand les élèves respirent. C'est un argument scientifique pour aérer plus souvent.
-- **« Quelle pièce de la maison est la plus humide ? »** : déplace la carte de la salle de bain à la cuisine, mesure une heure dans chaque, et compare.
+- **« Une chambre se rafraîchit-elle vraiment la nuit ? »** : posez la carte sur une table de chevet du soir au matin, avec une mesure toutes les 5 minutes.
+- **« Un réfrigérateur garde-t-il une température stable ? »** : placez la STeaMi dans un réfrigérateur pendant une nuit (en la protégeant de la condensation, voir ci-dessous), avec une mesure par minute, et observez les cycles de refroidissement ainsi que les ouvertures de porte.
+- **« Comment évolue le confort thermique de la classe au fil de la journée ? »** : installez la carte sur une étagère, mesurez toutes les 5 minutes pendant plusieurs heures, et observez l'augmentation de la température et de l'humidité lorsque la salle est occupée.
+- **« Quelle pièce du logement est la plus humide ? »** : enregistrez une heure dans une salle de bain puis une heure dans une cuisine, et comparez les résultats.
 
-:::info[Conditions matérielles pour une mesure longue]
+:::info[Alimentation et précautions pour une mesure longue]
+Une nuit d'enregistrement représente 8 à 10 heures de fonctionnement continu. Trois solutions existent :
 
-Une nuit d'enregistrement, c'est 8 à 10 heures sans interruption. Trois options selon le contexte :
+- **USB sur ordinateur** : simple à mettre en place, mais mobilise l'ordinateur pendant toute la mesure.
+- **USB sur chargeur secteur 5 V** : solution recommandée pour une mesure longue, à condition que le programme soit enregistré sous le nom `main.py` sur la carte.
+- **Batterie** : si la carte a une batterie, vérifiez son autonomie sur une mesure courte avant de lancer 8 heures d'enregistrement (l'écran allumé et les capteurs consomment davantage qu'en veille).
 
-- **USB sur ordinateur** : carte branchée à un ordi laissé allumé. Solution la plus simple, mais elle bloque l'ordinateur.
-- **USB sur chargeur secteur** : la STeaMi se contente d'un chargeur 5 V (téléphone, multiprise USB). C'est l'option recommandée pour une mesure longue.
-- **Batterie LiPo intégrée** : si ta STeaMi est équipée d'une batterie LiPo, vérifie d'abord son autonomie réelle avec une mesure courte avant de lancer 8 heures (l'écran OLED + capteurs consomment davantage que le simple veille).
-
-Pour une expérience dans le frigo, glisse la carte dans un petit sachet plastique transparent ou une boîte en plastique fermée : ça la protège de la condensation quand on rouvre la porte et que l'air humide rencontre la carte froide. La condensation peut endommager l'électronique.
-
+Pour une expérience dans un réfrigérateur, glissez la carte dans un sachet plastique ou une boîte fermée : cela la protège de la condensation qui se forme quand l'air chaud et humide de la pièce rencontre la carte froide.
 :::
 
-:::info[Mesure vs réalité : ne pas conclure trop vite]
+:::info[Mesure et réalité : attention à l'échauffement de la carte]
+Les capteurs mesurent l'air juste au-dessus de la carte, pas au centre de la pièce ou de l'appareil étudié. Deux biais sont à prendre en compte :
 
-Les capteurs de la STeaMi sont précis, mais ils mesurent au niveau de la carte, pas au cœur de l'objet observé. Deux pièges classiques :
+- **Auto-échauffement** : l'électronique en fonctionnement dégage de la chaleur. Sur la STeaMi V1c, la carte chauffe et indique environ **4,7 °C de plus** que l'air ambiant ; par conséquent, l'humidité relative lue est plus basse que celle de la pièce.
+- **Emplacement** : une même pièce peut afficher des températures différentes près d'une fenêtre ou près d'un radiateur ; dans un réfrigérateur, l'air près de la porte se réchauffe davantage qu'au fond.
 
-- **Auto-échauffement** : l'électronique en marche dégage un peu de chaleur. Si la carte est posée au contact de l'air froid d'un frigo, le capteur indique souvent 1 à 3 °C de plus que la température réelle au centre du frigo.
-- **Emplacement** : poser la carte près de la porte du frigo, c'est mesurer l'air qui rentre à chaque ouverture, pas la zone froide du fond. La même pièce peut afficher 18 °C près d'une fenêtre et 23 °C près d'un radiateur.
+Pour travailler avec rigueur, comparez la STeaMi à un thermomètre de référence pendant quelques minutes au début de l'expérience, notez l'écart constant et appliquez-le. La fiche [Afficher un thermomètre très lisible](/ressources/inovmicro-exao/i11-thermometre-lisible) explique comment régler ce décalage avec `set_offset()`. Attention : `set_offset()` corrige la température, mais pas l'humidité.
 
-Pour rester scientifique : **compare toujours à un thermomètre de référence** (médical, station météo, thermomètre de cuisine, thermomètre du frigo si disponible) pendant 5 minutes au début de l'expérience. Note l'écart constant entre les deux, et corrige tes valeurs après coup. C'est exactement ce que fait la fiche [Afficher un thermomètre très lisible](/ressources/inovmicro-exao/i11-thermometre-lisible) avec `set_temp_offset()`.
-
-Et surtout : un capteur de température ne te dira jamais si ton frigo est conforme aux normes de sécurité alimentaire. Pour ça, il faut un thermomètre certifié et savoir où poser la sonde. Notre mesure est utile pour explorer, pas pour certifier.
-
+Enfin, un capteur embarqué sert à observer des variations, pas à vérifier la conformité d'un réfrigérateur aux normes de sécurité alimentaire.
 :::
 
-:::info[Et la « qualité de l'air » dans tout ça ?]
+:::info[Et la « qualité de l'air » ?]
+Température, pression et humidité renseignent sur le confort thermique et donnent des indices indirects d'aération (l'humidité augmente quand des personnes respirent dans une pièce fermée). En revanche, la STeaMi ne mesure ni le CO2, ni les particules fines (PM2,5, PM10), ni les composés organiques volatils (COV). Pour ces grandeurs, il faut des capteurs spécialisés, comme ceux des kits citoyens [sensor.community](https://sensor.community/). Ne concluez donc pas que l'air est sain à partir de ces seules mesures.
 
-Avec température / pression / humidité, on observe le confort thermique et des indices indirects d'aération (l'humidité monte quand des gens respirent dans une pièce mal aérée). Mais on ne mesure pas la qualité de l'air au sens scientifique : ni le CO2, ni les particules fines (PM2.5, PM10), ni les composés organiques volatils (COV, peintures, plastiques, parfums). Pour ça, il faut d'autres capteurs spécialisés ([sensor.community](https://sensor.community/) propose des kits citoyens). Ne pas conclure « l'air est bon » uniquement à partir de la STeaMi.
-
-Pour aller plus loin sur ces questions, le projet SteamCity propose deux fiches dédiées : [Mesurer la qualité de l'air en classe](/ressources/steamcity/indoor-air-quality) et [Mesurer la qualité de l'air extérieur](/ressources/steamcity/outdoor-air-quality), qui complètent la mesure de confort thermique faite ici.
-
+Les fiches SteamCity [Mesurer la qualité de l'air en classe](/ressources/steamcity/indoor-air-quality) et [Mesurer la qualité de l'air extérieur](/ressources/steamcity/outdoor-air-quality) complètent cette approche avec des capteurs dédiés.
 :::
 
-Une fois les données récupérées, raconte ce que tu vois : à quelle heure la température monte / descend ? Quelle est la valeur maximale / minimale ? Y a-t-il un pic surprenant ?
+Une fois les données tracées dans le tableur, décrivez ce que montre la courbe : à quels moments la température monte-t-elle ou descend-elle ? Quelles sont les valeurs minimale et maximale ? Repérez-vous un pic inattendu ?
 
 ---
 
@@ -476,49 +344,18 @@ Une fois les données récupérées, raconte ce que tu vois : à quelle heure la
 
 ### Pour comprendre
 
-- **[L'enregistrement de données dans l'histoire (Wikipédia)](https://fr.wikipedia.org/wiki/Enregistreur_de_donn%C3%A9es)** : avant les capteurs électroniques, les marins notaient température et pression toutes les heures à la main pendant des traversées de plusieurs mois. C'est cette accumulation patiente de mesures qui a permis aux scientifiques du 19e siècle de cartographier les courants océaniques et de comprendre les climats.
-- **[Le format CSV (Wikipédia)](https://fr.wikipedia.org/wiki/Comma-separated_values)** : pourquoi un format aussi simple que « valeurs séparées par des virgules » est devenu le format courant pour échanger des données entre logiciels, langages et machines depuis les années 1970.
-- **[Effet de serre et capteurs CO2 (CNRS Journal)](https://lejournal.cnrs.fr/articles/peut-on-evaluer-leffet-de-serre-en-laboratoire)** : comment les scientifiques mesurent en temps réel l'effet de serre dans l'atmosphère, et à quoi servent les capteurs environnementaux miniatures (cousins de ceux de la STeaMi) dans les sciences du climat.
-- **[Météo France et ses stations de mesure (Wikipédia)](https://fr.wikipedia.org/wiki/M%C3%A9t%C3%A9o-France)** : 600 stations de mesure réparties sur le territoire français, qui collectent température, pression, humidité, vent, pluie 24 h sur 24. C'est ce qu'on fait avec la STeaMi dans cette fiche, mais à l'échelle d'un pays.
-- **[Données vs contexte (SteamCity)](/ressources/steamcity/donnees-contexte)** : une fiche méthodologique sur l'interprétation des mesures (biais, marge d'erreur, représentativité), à lire avant de conclure quoi que ce soit à partir des courbes de ton datalogger.
-- **[Détective urbain (SteamCity)](/ressources/steamcity/city-detective-challenge)** : la démarche d'investigation scientifique appliquée à l'espace urbain, pour enquêter sur sa ville à partir de données ouvertes, en posant les bonnes questions et en croisant les sources.
+- **[L'enregistreur de données (Wikipédia)](https://fr.wikipedia.org/wiki/Enregistreur_de_donn%C3%A9es)** : histoire et principe des appareils qui relèvent des grandeurs physiques en continu, des carnets de bord maritimes aux capteurs électroniques actuels.
+- **[Le format CSV (Wikipédia)](https://fr.wikipedia.org/wiki/Comma-separated_values)** : pourquoi un format texte aussi simple est devenu le standard d'échange de tableaux entre tableurs, langages et logiciels scientifiques depuis les années 1970.
+- **[Météo-France (Wikipédia)](https://fr.wikipedia.org/wiki/M%C3%A9t%C3%A9o-France)** : comment un réseau national de stations météorologiques collecte en continu la température, la pression et l'humidité à l'échelle d'un territoire.
+- **[Données et contexte (SteamCity)](/ressources/steamcity/donnees-contexte)** : une fiche méthodologique sur l'interprétation des mesures (biais, marge d'erreur, représentativité), utile avant de conclure à partir des courbes de votre enregistreur.
 
-### Pour s'inspirer (le projet SteamCity du Wiki@LAB)
+### Pour s'inspirer
 
-Le projet [SteamCity](/projets/steamcity) du Wiki@LAB est entièrement dédié à la mesure citoyenne de l'environnement urbain. Maintenant que tu sais collecter des données, voici des sujets sur lesquels les appliquer.
-
-**Mesure de l'air et de l'atmosphère** :
-
-- **[Mesurer la qualité de l'air en classe](/ressources/steamcity/indoor-air-quality)** et **[Mesurer la qualité de l'air extérieur](/ressources/steamcity/outdoor-air-quality)** : avec des capteurs dédiés CO2, particules fines et COV (que la STeaMi seule ne mesure pas), en complément de la mesure de confort thermique.
-- **[Étudier les véhicules polluants en ville](/ressources/steamcity/trees-vs-cars)** : comparer la pollution générée par la circulation et le rôle absorbant des arbres.
-
-**Mesure sonore** :
-
-- **[Mesurer le bruit dans la classe](/ressources/steamcity/decibel-detective)** et **[Cartographier le son du quartier](/ressources/steamcity/sound-squad)** : mesurer les décibels là où on travaille, là où on dort, là où on joue.
-- **[Tester des matériaux isolants acoustiques](/ressources/steamcity/whisper-walls)** : tester différents matériaux pour atténuer le bruit, démarche purement expérimentale.
-
-**Mesure énergétique et lumineuse** :
-
-- **[Étudier l'isolation des murs et les îlots de fraîcheur](/ressources/steamcity/insulation)** : un cousin direct de notre datalogger thermique, appliqué aux bâtiments.
-- **[Concevoir un éclairage urbain intelligent](/ressources/steamcity/shine-smart)** et **[Étudier la lumière et le sommeil](/ressources/steamcity/zzz)** : comment la pollution lumineuse perturbe le sommeil et la biodiversité.
-- **[Simuler un mix énergétique](/ressources/steamcity/energy-mix)** : visualiser d'où vient l'électricité qui alimente une ville.
-
-**Biodiversité et nature en ville** :
-
-- **[Végétalisation urbaine](/ressources/steamcity/plants-city)** et **[Protéger les pollinisateurs](/ressources/steamcity/pollinisateurs)** : la science citoyenne appliquée au vivant urbain.
-
-**Programmation de capteurs** (cousins programmation de notre fiche) :
-
-- **[Programmation : capteur de bruit](/ressources/steamcity/programmation/programmation-decibel-detective)**, **[Programmation : qualité de l'air intérieur](/ressources/steamcity/programmation/programmation-indoor-air-quality)**, **[Programmation : qualité de l'air extérieur](/ressources/steamcity/programmation/programmation-outdoor-air-quality)**, **[Programmation : isolation](/ressources/steamcity/programmation/programmation-insulation)** : des fiches purement techniques sur l'écriture du code des dataloggers correspondants.
-
-**Et au-delà de SteamCity** :
-
-- **[Sensor.community, le réseau citoyen mondial](https://sensor.community/fr/)** : des milliers de bénévoles ont installé chez eux des capteurs de qualité de l'air qui publient leurs mesures en open data. Ta STeaMi peut faire pareil pour ta rue, ton balcon, ton école.
-- **[EPA Air Sensor Toolbox](https://www.epa.gov/air-sensor-toolbox)** : programme de l'agence de l'environnement américaine (EPA) pour aider les citoyens à mesurer eux-mêmes la qualité de l'air, avec choix de capteurs et bonnes pratiques d'interprétation.
-- **[Cartophonies, cartographie sonore française](https://cartophonies.fr/)** : ambiances sonores de villes entières grâce à des contributions citoyennes.
-- **[Greta Thunberg et la force des données](https://fr.wikipedia.org/wiki/Greta_Thunberg)** : son discours public s'appuie sur les courbes collectées par les climatologues depuis des décennies.
+- **[Mesurer la qualité de l'air en classe](/ressources/steamcity/indoor-air-quality)** : compléter le suivi du confort thermique avec des capteurs dédiés à la qualité de l'air intérieur (CO2, particules fines, COV).
+- **[Mesurer la qualité de l'air extérieur](/ressources/steamcity/outdoor-air-quality)** : étendre la démarche expérimentale aux relevés environnementaux hors de la classe.
+- **[Étudier l'isolation des murs et les îlots de fraîcheur](/ressources/steamcity/insulation)** : utiliser l'enregistrement thermique pour comparer l'isolation de bâtiments et les variations de température en ville.
+- **[Sensor.community, le réseau citoyen mondial](https://sensor.community/fr/)** : un réseau où des milliers de bénévoles mesurent leur environnement local et partagent leurs relevés en données ouvertes.
 
 ---
 
 _Cette fiche fait partie du projet [I-Novmicro #2 : Action EXAO](/projets/inovmicro-exao). Adaptée du projet [Let's STEAM](/projets/lets-steam) (fiche [`r1as15-collecte-donnees`](/ressources/lets-steam/r1as15-collecte-donnees)) sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
-
