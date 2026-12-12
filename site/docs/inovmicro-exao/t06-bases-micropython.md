@@ -5,6 +5,10 @@ sidebar_label: "Découvrir les bases de MicroPython"
 sidebar_position: 6
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
 <div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
 <div style={{flex: 1}}>
 # Découvrir les bases de MicroPython
@@ -12,20 +16,24 @@ sidebar_position: 6
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
   <span className="badge badge--primary">Sciences</span>
-  <span className="badge badge--info">SteaMi</span>
+  <span className="badge badge--info">STeaMi</span>
+  <span className="badge badge--info">LED</span>
+  <span className="badge badge--info">Boutons</span>
   <span className="badge badge--warning">MicroPython</span>
+  <span className="badge badge--secondary">Vittascience</span>
+  <span className="badge badge--secondary">Arduino</span>
 </div>
 
 | Projet        | Durée  | Difficulté | Âge       | Logiciel STeaMi testé |
 | ------------- | ------ | ---------- | --------- | --------------------- |
-| I-Novmicro #2 | 40 min | Débutant   | 11-99 ans | 0.23.1                |
+| I-Novmicro #2 | 40 min | Débutant   | 11-99 ans | 0.70.0                |
 
-## Matériel et Montage
+## Matériel
 
 - 1 carte STeaMi
-- 1 câble USB de données (micro-USB pour la STeaMi V1, USB-C pour la STeaMi V2). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
-- 1 ordinateur sous Windows, macOS ou Linux
-- Un IDE compatible MicroPython : [Thonny](/ressources/inovmicro-exao/t03-decouverte-thonny), Mu, [VS Code](/ressources/inovmicro-exao/t04-vscode), Vittascience, ou tout autre éditeur capable d'ouvrir une console série.
+- 1 câble USB de données (micro-USB pour une STeaMi V1a ou V1b, USB-C pour une V1c). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
+- 1 ordinateur avec le navigateur Chrome, Edge ou un autre navigateur basé sur Chromium, pour le bouton « Essayer sur la carte »
+- Un éditeur MicroPython doté d'une console interactive : [Thonny](/ressources/inovmicro-exao/t03-decouverte-thonny) ou [VS Code](/ressources/inovmicro-exao/t04-vscode)
 
 </div>
 <img src="/img/ressources/inovmicro-exao/t06-bases-micropython/icone.png" alt="Logo MicroPython" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
@@ -35,14 +43,14 @@ sidebar_position: 6
 
 ## De quoi parle-t-on ?
 
-Vous avez peut-être déjà entendu parler du **langage Python** : c'est l'un des langages de programmation les plus utilisés au monde, qu'on retrouve dans le développement de sites web (Instagram, Spotify), en sciences (analyse de données, intelligence artificielle), à la NASA pour des simulations, ou encore dans les outils de la station spatiale internationale. Si vous avez vu un personnage de série faire défiler du code, il y a une chance sur trois que ce soit du Python.
+Une lampe qui s'allume dès que la pièce s'assombrit, un chronomètre qui démarre quand on appuie sur un bouton, une station météo qui affiche la température sur un petit écran : dans chacun de ces objets, un composant minuscule lit des capteurs, prend des décisions et commande un affichage ou un voyant.
 
-**MicroPython** est une variante de Python adaptée aux **microcontrôleurs**, ces petits ordinateurs intégrés à la STeaMi et à beaucoup d'objets connectés. C'est le langage de tous les jours, mais en version compacte, capable de tourner avec très peu de mémoire et de piloter directement le matériel (LED, capteurs, écrans...).
+Ce composant est un **microcontrôleur**, un ordinateur de taille réduite intégré à la STeaMi comme à de nombreux objets électroniques. Pour lui donner des instructions, on utilise ici **MicroPython**, une version compacte du langage de programmation **Python** conçue pour fonctionner avec peu de mémoire et piloter directement le matériel (LED, boutons, capteurs, écran).
 
-Cette fiche pose les briques du langage : **variables, conditions, boucles, fonctions**. Elle démarre par une exploration interactive de l'environnement MicroPython déjà installé sur la STeaMi, à l'aide du **REPL**, avant d'introduire chaque notion sur un exemple. Le tout se conclut par un mini jeu de pile ou face joué avec la LED RGB et les boutons A/B de la carte.
+Cette fiche présente les quatre briques de base du langage : **variables, conditions, boucles et fonctions**. Elle commence par une exploration directe de la carte grâce à sa console interactive (le **REPL**), puis illustre chaque notion par de courts exemples exécutables sur la carte, avant de les réunir dans un jeu de pile ou face avec la LED RGB et les boutons A et B.
 
 :::info[Composants intégrés, rien à câbler]
-Le programme final pilote la LED RGB et lit les boutons A et B de la STeaMi. Ces composants sont déjà soudés à la carte : aucun câblage externe à faire.
+Le programme final utilise la LED RGB et les boutons A et B de la STeaMi. Ces composants sont intégrés à la carte : aucun montage externe n'est nécessaire.
 :::
 
 ---
@@ -51,454 +59,344 @@ Le programme final pilote la LED RGB et lit les boutons A et B de la STeaMi. Ces
 
 À la fin de cette activité, l'élève sera capable de :
 
-- **Distinguer** les principaux types de variables Python (entier, décimal, chaîne de caractères, booléen, **liste**) et les combiner avec les opérateurs du langage (arithmétiques, de comparaison, logiques).
-- **Écrire** une condition `if`/`elif`/`else` qui adapte le comportement du programme à une situation.
-- **Construire** une boucle `for` ou `while` pour répéter une action sans dupliquer le code.
-- **Définir** une fonction qui encapsule une suite d'instructions réutilisable, avec ou sans paramètres.
-- **Explorer** le REPL pour tester une instruction sur la carte sans écrire de fichier complet, et **identifier** les modules déjà disponibles sur la STeaMi (`machine`, `time`, `random`, drivers internes).
-- **Adapter** ces briques pour écrire d'autres petits programmes interactifs sur la STeaMi (chronomètre, jeu de réflexes, signalétique...).
+- **Distinguer** les principaux types de variables en MicroPython (entier, décimal, chaîne de caractères, booléen, liste) et les combiner avec les opérateurs arithmétiques, de comparaison et logiques.
+- **Écrire** une condition `if` / `elif` / `else` pour adapter le comportement d'un programme à une situation.
+- **Construire** une boucle `for` ou `while` pour répéter une action sans recopier le code.
+- **Définir** une fonction qui regroupe une suite d'instructions réutilisables, avec ou sans paramètres.
+- **Explorer** la carte depuis le REPL pour tester une instruction et identifier les modules intégrés (`steami`, `machine`, `time`, `random`).
+- **Adapter** ces briques pour créer d'autres petits programmes interactifs sur la STeaMi (chronomètre, jeu de réflexes, signal lumineux...).
 
 ---
 
 ## Étape 1 : Construire
 
-Pour cette fiche, « construire » veut dire poser les briques du langage. On commence par une exploration interactive de la carte via le REPL, puis on parcourt les quatre notions de base : variables, conditions, boucles, fonctions.
+Dans cette fiche, construire consiste à poser les briques du langage. On explore d'abord la carte en direct dans le REPL, puis on aborde les variables, les opérateurs, les listes, les conditions, les boucles et les fonctions.
 
 ### Explorer la STeaMi via le REPL
 
-Pour voir ce qui tourne déjà sur la STeaMi quand on la branche, on passe par le **REPL** (de l'anglais _Read-Eval-Print Loop_, « boucle Lecture-Évaluation-Affichage »), une console interactive qui s'exécute directement sur la carte.
+Quand on tape une ligne de code et que la carte l'exécute aussitôt en affichant le résultat, on utilise le **REPL** (de l'anglais _Read-Eval-Print Loop_, « boucle lecture-évaluation-affichage »). C'est une console interactive comparable au terminal d'un ordinateur, à une différence près : chaque commande est exécutée par le microcontrôleur de la STeaMi, et non par l'ordinateur.
 
-Le REPL est l'équivalent embarqué des consoles que vous connaissez peut-être : le terminal de macOS / Linux, l'invite de commandes de Windows. La différence : ici, chaque ligne tapée est exécutée par le microcontrôleur lui-même, pas par l'ordinateur.
-
-Brancher la STeaMi en USB, lancer la console MicroPython depuis l'IDE choisi, et l'invite `>>>` apparaît : la carte attend une instruction.
-
-:::info[`>>>` est l'invite du REPL, pas du code à recopier]
-Dans les exemples ci-dessous, les chevrons `>>>` sont affichés par MicroPython pour signaler qu'il attend une commande. Ne les tapez pas, écrivez seulement ce qui suit.
-:::
+Branchez la STeaMi en USB, puis ouvrez la console MicroPython dans votre éditeur : l'invite `>>>` apparaît pour signaler que la carte attend une commande.
 
 #### Inspecter ce qui est déjà chargé
 
-Trois commandes complémentaires permettent d'explorer ce qui est disponible :
+Les `>>>` ci-dessous sont l'invite affichée par MicroPython pour indiquer qu'il attend une commande : ne les tapez pas, écrivez seulement ce qui suit.
 
-```python
+Quatre commandes permettent de découvrir ce que contient déjà le logiciel de la carte :
+
+```python norun
 >>> dir()
-['__name__', 'machine']
 ```
 
-`dir()` sans argument liste ce qui est déjà chargé en mémoire au démarrage : peu de choses. La carte n'a pas encore importé quoi que ce soit, mais le module `machine` est rendu disponible d'office.
+`dir()` sans argument liste les noms déjà définis au démarrage : il y en a très peu, tout le reste s'importe à la demande.
 
-```python
+```python norun
 >>> help('modules')
-__main__          bq27441/__init__  json              ssd1327/device
-_asyncio          bq27441/const     lis2mdl/__init__  steami_config/__init__
-_onewire          bq27441/device    lis2mdl/const     steami_config/device
-aioble/__init__   bq27441/exceptions                  lis2mdl/device    steami_screen/__init__
-aioble/central    builtins          logging           steami_screen/colors
-aioble/client     cbor2/__init__    machine           steami_screen/device
-aioble/core       cbor2/_decoder    math              steami_screen/ssd1327
-aioble/device     cbor2/_encoder    mcp23009e/__init__                  stm
-aioble/l2cap      cmath             mcp23009e/active_low_pin            struct
-aioble/peripheral collections       mcp23009e/const   sys
-aioble/security   daplink_bridge/__init__             mcp23009e/device  time
-aioble/server     daplink_bridge/const                mcp23009e/pin     time
-apds9960/__init__ daplink_bridge/device               micropython       uasyncio
-apds9960/const    daplink_flash/__init__              network           uctypes
-apds9960/device   daplink_flash/const                 onewire           vfs
-apds9960/exceptions                 daplink_flash/device                os                vl53l1x/__init__
-array             deflate           platform          vl53l1x/const
-asyncio/__init__  dht               pyb               vl53l1x/device
-asyncio/core      errno             random            wsen_hids/__init__
-asyncio/event     framebuf          re                wsen_hids/const
-asyncio/funcs     gc                select            wsen_hids/device
-asyncio/lock      hashlib           senml/__init__    wsen_hids/exceptions
-asyncio/stream    heapq             senml/senml_base  wsen_pads/__init__
-binascii          hts221            senml/senml_pack  wsen_pads/const
-bluetooth         io                senml/senml_record                  wsen_pads/device
-bme280/__init__   ism330dl/__init__ senml/senml_unit  wsen_pads/exceptions
-bme280/const      ism330dl/const    socket
-bme280/device     ism330dl/device   ssd1327/__init__
-bme280/exceptions ism330dl/exceptions                 ssd1327/const
-Plus any modules on the filesystem
 ```
 
-`help('modules')` liste tout ce qui est disponible à l'import. On y retrouve les classiques Python (`time`, `random`, `os`, `json`, `math`...) mais aussi les **drivers spécifiques à la STeaMi** (`steami_screen` pour l'écran OLED, `ism330dl` pour l'accéléromètre, `hts221` pour la température et l'humidité, `apds9960` pour la lumière, `vl53l1x` pour la distance, `lis2mdl` pour le magnétomètre, `mcp23009e` pour les boutons directionnels). Ces drivers sont des modules Python comme les autres, simplement déjà compilés dans MicroPython.
+`help('modules')` affiche tous les modules prêts à être importés : on y trouve `steami` (la couche qui donne accès à toute la carte : LED, boutons, écran, capteurs), `steami_screen` (l'écran), ainsi que les modules Python connus comme `time`, `random`, `math` et `json`.
 
-Une fois un module choisi, `dir(module)` zoome sur son contenu :
-
-```python
+```python norun
 >>> import machine
 >>> dir(machine)
-['__class__', '__name__', 'ADC', 'DEEPSLEEP_RESET', 'HARD_RESET', 'I2C', 'I2CTarget', 'PWM', 'PWRON_RESET', 'Pin', 'RTC', 'SOFT_RESET', 'SPI', 'Signal', 'SoftI2C', 'SoftSPI', 'Timer', 'UART', 'WDT', 'WDT_RESET', '__dict__', 'bitstream', 'bootloader', 'deepsleep', 'dht_readinto', 'disable_irq', 'enable_irq', 'freq', 'idle', 'info', 'lightsleep', 'mem16', 'mem32', 'mem8', 'reset', 'reset_cause', 'rng', 'sleep', 'soft_reset', 'time_pulse_us', 'unique_id']
 ```
 
-Et `help(element)` donne l'aide intégrée sur un objet précis :
+`dir(machine)` liste les classes et fonctions disponibles dans le module `machine` (broches, bus de communication, gestion du redémarrage...).
 
-```python
+```python norun
 >>> help(machine.Pin)
-object <class 'Pin'> is of type type
-  init -- <function>
-  value -- <function>
-  off -- <function>
-  on -- <function>
-  irq -- <function>
-  low -- <function>
-  high -- <function>
-  name -- <function>
-  names -- <function>
-  af_list -- <function>
-  port -- <function>
-  pin -- <function>
-  gpio -- <function>
-  mode -- <function>
-  pull -- <function>
-  af -- <function>
-  mapper -- <classmethod>
-...
 ```
+
+`help(machine.Pin)` affiche l'aide intégrée sur la classe `Pin` et le nom de ses méthodes (`on`, `off`, `value`...).
 
 #### Tester une commande à la volée
 
-```python
->>> from machine import Pin
->>> led_rouge = Pin('LED_RED', Pin.OUT)
->>> led_rouge.on()           # LED rouge allumée
->>> led_rouge.off()          # éteinte
->>> 2 + 3 * 5                # MicroPython est aussi une calculatrice
+On peut piloter la LED, lire un bouton ou faire un calcul directement ligne par ligne :
+
+```python norun
+>>> from steami import Buttons, Led
+>>> leds = Led()
+>>> leds.on(Led.RED)
+>>> leds.off()
+>>> boutons = Buttons()
+>>> boutons.begin()
+>>> boutons.is_pressed('A')
+False
+>>> 2 + 3 * 5
 17
->>> "Bonjour " + "STeaMi"
+>>> 'Bonjour ' + 'STeaMi'
 'Bonjour STeaMi'
 ```
-
-Tout ce qui suit dans cette fiche peut être testé d'abord ligne par ligne dans le REPL avant d'être assemblé en programme dans un fichier.
 
 #### Raccourcis utiles dans le REPL
 
 | Raccourci  | Effet                                                              |
 | ---------- | ------------------------------------------------------------------ |
 | `Ctrl+C`   | Interrompre le programme en cours (utile en cas de boucle infinie) |
-| `Ctrl+D`   | Redémarrer l'interpréteur (relance `main.py` s'il y en a un)       |
-| `Flèche ↑` | Rappeler la dernière commande tapée                                |
-| `Tab`      | Autocomplétion sur les noms disponibles                            |
+| `Ctrl+D`   | Redémarrer MicroPython (relance `main.py` s'il existe)             |
+| `Flèche ↑` | Rappeler la commande précédente                                    |
+| `Tab`      | Compléter automatiquement un nom disponible                        |
 
-:::info[Le REPL et les fichiers, deux modes complémentaires]
-Le REPL sert à explorer la carte et à tester une idée ou une formule à la volée. Les fichiers (typiquement `main.py`) sont nécessaires dès qu'on veut un programme persistant qui se relance au démarrage de la carte, sans connexion à un ordinateur. La suite de cette fiche bascule progressivement du REPL vers les fichiers.
+:::info[Le REPL et les fichiers]
+Le REPL sert à explorer la carte et à tester une commande à la volée. Pour conserver un programme qui démarre tout seul à l'allumage de la carte, sans ordinateur, il faut l'enregistrer dans un fichier nommé `main.py`.
 :::
 
 ### Les variables
 
-Une **variable** est une « boîte » nommée qui contient une valeur. En MicroPython, comme en Python, il existe plusieurs **types** de variables, chacun adapté à un usage différent :
+Une **variable** est une boîte nommée qui conserve une valeur en mémoire. Chaque valeur possède un **type** adapté à son usage :
 
-| Type de variable               | Description                              | Exemple    |
-| ------------------------------ | ---------------------------------------- | ---------- |
-| Entier (`int`)                 | Représente un nombre entier              | `5`        |
-| Décimal (`float`)              | Représente un nombre à virgule           | `3.14`     |
-| Chaîne de caractères (`str`)   | Représente du texte                      | `"Alice"`  |
-| Booléen (`bool`)               | Représente une valeur vraie ou fausse    | `True`     |
+| Type de variable             | Description                           | Exemple   |
+| ---------------------------- | ------------------------------------- | --------- |
+| Entier (`int`)               | Représente un nombre entier           | `5`       |
+| Décimal (`float`)            | Représente un nombre à virgule        | `3.14`    |
+| Chaîne de caractères (`str`) | Représente du texte                   | `'Alice'` |
+| Booléen (`bool`)             | Représente une valeur vraie ou fausse | `True`    |
 
-Pour créer une variable en MicroPython, il suffit de lui donner un nom et de lui attribuer une valeur avec le signe égal `=`. À tester dans le REPL :
+Pour créer une variable, on lui donne un nom et on lui associe une valeur avec le signe `=` :
 
-```python
->>> age = 15
->>> prix = 3.50
->>> prenom = "Nathan"
->>> vivant = True
->>> print(age, prix, prenom, vivant)
-15 3.5 Nathan True
+```python run
+age = 15
+prix = 3.50
+prenom = 'Nathan'
+actif = True
+print(age, prix, prenom, actif)  # 15 3.5 Nathan True
 ```
 
-Pour mélanger du texte fixe et des valeurs de variables dans un même affichage, le plus pratique est la **f-string** (« formatted string ») : on préfixe la chaîne d'un `f` et on insère les variables entre accolades `{}`.
+Pour insérer la valeur d'une variable dans un texte, on utilise une **chaîne formatée** (ou _f-string_) : on place la lettre `f` devant la chaîne et le nom de la variable ou du calcul entre accolades `{}`.
 
-```python
->>> print(f"Bonjour {prenom}, vous avez {age} ans.")
-Bonjour Nathan, vous avez 15 ans.
->>> print(f"Avec la TVA, le prix devient {prix * 1.20} €.")
-Avec la TVA, le prix devient 4.2 €.
+```python run
+prenom = 'Nathan'
+age = 15
+prix = 3.5
+print(f'Bonjour {prenom}, vous avez {age} ans.')           # Bonjour Nathan, vous avez 15 ans.
+print(f'Pour deux articles, le total vaut {prix * 2} €.')  # Pour deux articles, le total vaut 7.0 €.
 ```
 
 :::info[Typage dynamique : garder le même type]
-En MicroPython, une variable peut **changer de type** en cours de programme (`age = 15` puis `age = "quinze"` est accepté). C'est ce qu'on appelle le **typage dynamique** : pratique pour bricoler vite, dangereux pour la lisibilité. Convention : **garder le même type tout au long de la vie d'une variable**. Si vous avez besoin d'autre chose, créez une nouvelle variable au nom explicite.
+MicroPython accepte qu'une variable change de type en cours de route (`age = 15` puis `age = 'quinze'`). C'est le **typage dynamique**. Pour garder un programme lisible, la bonne pratique consiste à conserver le même type pour une même variable et à en créer une nouvelle si besoin.
 :::
 
-Quand on a besoin de changer volontairement le type d'une valeur (par exemple lire un nombre saisi par l'utilisateur, qui arrive toujours sous forme de chaîne de caractères), Python propose des fonctions de **conversion** :
+Pour changer volontairement le type d'une valeur (par exemple transformer un texte en nombre ou un nombre en texte), on dispose de fonctions de **conversion** :
 
-```python
->>> int("15")           # str -> int
-15
->>> float("3.14")       # str -> float
-3.14
->>> str(15)             # int -> str
-'15'
->>> int(3.7)            # float -> int (tronque vers 0, ne pas confondre avec round())
-3
->>> bool(0), bool(1)    # int -> bool (0 = False, tout le reste = True)
-(False, True)
+```python run
+print(int('15') + 5)         # 20 (chaîne convertie en entier)
+print(float('3.14'))         # 3.14 (chaîne convertie en décimal)
+print('Score : ' + str(15))  # Score : 15 (entier converti en chaîne)
+print(int(3.7))              # 3 (tronque vers 0, sans arrondir)
+print(bool(0), bool(1))      # False True (0 vaut False, tout autre nombre vaut True)
 ```
 
-Une conversion impossible (`int("abc")`) lève une erreur ; on apprendra plus tard à les attraper avec `try / except`.
+Une conversion impossible comme `int('abc')` déclenche une erreur ; on peut l'intercepter dans un bloc `try` / `except`.
 
 ### Les opérateurs
 
-Les **opérateurs** sont les symboles qui combinent les valeurs. Python en propose quatre familles utiles dès les premiers programmes :
+Les **opérateurs** combinent ou comparent des valeurs. Quatre familles reviennent dans la plupart des programmes :
 
-| Famille     | Opérateurs                       | Exemple                              |
-| ----------- | -------------------------------- | ------------------------------------ |
-| Arithmétique | `+ - * / // % **`                | `7 // 2` vaut `3`, `7 % 2` vaut `1`  |
-| Comparaison | `== != < > <= >=`                | `age >= 18` renvoie `True` ou `False` |
-| Logique     | `and` `or` `not`                 | `age >= 13 and age < 18` (adolescent) |
-| Affectation | `= += -= *= /=`                  | `compteur += 1` équivaut à `compteur = compteur + 1` |
+| Famille      | Opérateurs         | Exemple                                            |
+| ------------ | ------------------ | -------------------------------------------------- |
+| Arithmétique | `+ - * / // % **`  | `7 // 2` vaut `3`, `7 % 2` vaut `1`                |
+| Comparaison  | `== != < > <= >=`  | `age >= 18` renvoie `True` ou `False`              |
+| Logique      | `and` `or` `not`   | `age >= 13 and age < 18`                           |
+| Affectation  | `= += -= *= /=`    | `compteur += 1` équivaut à `compteur = compteur + 1` |
 
-À tester dans le REPL :
+```python run
+print(10 + 3 * 2)              # 16 (priorités habituelles : * avant +)
+print(10 / 3)                  # 3.333333 (division décimale en simple précision)
+print(10 // 3)                 # 3 (division entière : partie entière)
+print(10 % 3)                  # 1 (modulo : reste de la division entière)
+print(2 ** 8)                  # 256 (puissance : 2 à la puissance 8)
 
-```python
->>> 10 + 3 * 2              # priorités habituelles : * avant +
-16
->>> 10 / 3                  # division flottante : résultat décimal
-3.3333333333333335
->>> 10 // 3                 # division entière : on garde la partie entière
-3
->>> 10 % 3                  # modulo : reste de la division entière
-1
->>> 2 ** 8                  # puissance : 2 à la puissance 8
-256
->>> age = 15
->>> age >= 13 and age < 18  # combinaison logique
-True
->>> not (age == 15)         # négation
-False
+age = 15
+print(age >= 13 and age < 18)  # True (combinaison logique)
+print(not (age == 15))         # False (négation)
 ```
 
-Quelques pièges classiques :
+Deux erreurs fréquentes à éviter :
 
-- **`=` versus `==`** : `=` _affecte_ une valeur à une variable (`age = 15`), `==` _compare_ deux valeurs (`age == 15`). Confondre les deux est l'erreur la plus fréquente des débutant·es.
-- **Division `/` versus `//`** : `7 / 2` vaut `3.5` (flottant), `7 // 2` vaut `3` (entier). Utile à connaître quand on travaille avec des index ou des compteurs.
+- **`=` et `==`** : `=` affecte une valeur à une variable (`age = 15`), tandis que `==` compare deux valeurs (`age == 15`).
+- **`/` et `//`** : `7 / 2` donne `3.5` (décimal), alors que `7 // 2` donne `3` (entier).
 
 ### Les listes
 
-Une **liste** regroupe plusieurs valeurs dans une même variable, dans un ordre défini. C'est la structure de données la plus utilisée en Python, et celle qu'on retrouve dans le programme de l'Étape 2 (`['rouge', 'bleu']`).
+Une **liste** regroupe plusieurs valeurs dans un ordre précis au sein d'une même variable. Le jeu de l'Étape 2 s'en sert pour stocker les couleurs possibles (`COULEURS = ['rouge', 'bleu']`).
 
-```python
->>> couleurs = ['rouge', 'bleu', 'vert']
->>> couleurs
-['rouge', 'bleu', 'vert']
->>> len(couleurs)             # nombre d'éléments
-3
->>> couleurs[0]               # accès par index, le premier élément est en position 0
-'rouge'
->>> couleurs[-1]              # un index négatif compte depuis la fin
-'vert'
->>> couleurs.append('jaune')  # ajouter un élément à la fin
->>> couleurs
-['rouge', 'bleu', 'vert', 'jaune']
->>> 'bleu' in couleurs        # tester l'appartenance
-True
+```python run
+couleurs = ['rouge', 'bleu', 'vert']
+print(couleurs)            # ['rouge', 'bleu', 'vert']
+print(len(couleurs))       # 3 (nombre d'éléments)
+print(couleurs[0])         # rouge (premier élément, à l'indice 0)
+print(couleurs[-1])        # vert (un indice négatif compte depuis la fin)
+couleurs.append('jaune')   # ajoute un élément à la fin
+print(couleurs)            # ['rouge', 'bleu', 'vert', 'jaune']
+print('bleu' in couleurs)  # True (test d'appartenance)
 ```
 
-Une liste peut contenir n'importe quel type de valeur, voire mélanger des types (`[1, "deux", 3.0, True]`), même si en pratique on garde des éléments de même nature.
+Une liste peut contenir des valeurs de types différents, mais on regroupe en pratique des éléments de même nature. On la parcourt élément par élément avec une boucle `for` :
 
-On parcourt une liste avec une boucle `for`, sans avoir besoin de gérer un index à la main :
-
-```python
->>> for couleur in couleurs:
-...     print(f"Une couleur : {couleur}")
-Une couleur : rouge
-Une couleur : bleu
-Une couleur : vert
-Une couleur : jaune
+```python run
+couleurs = ['rouge', 'bleu', 'vert', 'jaune']
+for couleur in couleurs:
+    print(f'Une couleur : {couleur}')
+# Une couleur : rouge
+# Une couleur : bleu
+# Une couleur : vert
+# Une couleur : jaune
 ```
 
-C'est ce que fera implicitement `random.choice(['rouge', 'bleu'])` dans le jeu de l'Étape 2 : il pioche un élément au hasard parmi ceux de la liste.
+Dans le jeu de l'Étape 2, `choice(COULEURS)` pioche un élément au hasard dans cette liste.
 
 ### Les conditions
 
-Les **conditions** permettent d'adapter le comportement du programme à une situation : si telle valeur est dépassée, faire ceci, sinon faire cela.
+Les **conditions** adaptent l'exécution du programme selon la valeur d'un test :
 
-| Mot-clé         | Effet                                                                       |
-| --------------- | --------------------------------------------------------------------------- |
-| `if` (si)       | Exécute le bloc qui suit si la condition est vraie.                         |
-| `elif` (sinon si) | Testé si toutes les conditions précédentes étaient fausses.                |
-| `else` (sinon)  | Exécute son bloc si aucune des conditions précédentes n'était vraie.        |
+| Mot-clé           | Effet                                                                 |
+| ----------------- | --------------------------------------------------------------------- |
+| `if` (si)         | Exécute le bloc qui suit si la condition est vraie.                   |
+| `elif` (sinon si) | Testé si toutes les conditions précédentes étaient fausses.           |
+| `else` (sinon)    | Exécute son bloc si aucune des conditions précédentes n'était vraie.  |
 
-Exemple : trier une note sur 20.
-
-```python
+```python run
 note = 15
 
 if note >= 16:
-    print("Très bien")
+    print('Très bien')
 elif note >= 12:
-    print("Bien")
+    print('Bien')
 elif note >= 10:
-    print("Passable")
+    print('Passable')
 else:
-    print("Insuffisant")
+    print('Insuffisant')
+# Bien
 ```
 
-En Python, c'est l'**indentation** (les espaces en début de ligne) qui dit ce qui appartient au bloc `if`/`elif`/`else`. Convention : 4 espaces (la plupart des éditeurs le font automatiquement quand vous appuyez sur `Tab`).
+En Python, c'est l'**indentation** (le décalage par des espaces en début de ligne) qui indique quelles lignes appartiennent au bloc. La convention est d'utiliser 4 espaces, insérés automatiquement par la touche `Tab` dans la plupart des éditeurs.
 
 ### Les boucles
 
-Les **boucles** répètent un bloc d'instructions plusieurs fois, sans avoir à le recopier.
+Les **boucles** répètent un bloc d'instructions sans avoir à le recopier :
 
-| Mot-clé         | Effet                                                                      |
-| --------------- | -------------------------------------------------------------------------- |
-| `for` (pour)    | Répète un bloc un **nombre de fois défini à l'avance**.                    |
-| `while` (tant que) | Répète un bloc **tant qu'une condition reste vraie**.                   |
+| Mot-clé            | Effet                                                      |
+| ------------------ | ---------------------------------------------------------- |
+| `for` (pour)       | Répète un bloc un nombre de fois défini à l'avance.        |
+| `while` (tant que) | Répète un bloc tant qu'une condition reste vraie.          |
 
-```python
-# Boucle for : afficher les nombres 0 à 4
+```python run
+# Boucle for : afficher les nombres de 0 à 4
 for i in range(5):
-    print(i)
+    print(i)  # 0, 1, 2, 3, 4
 
-# Boucle while : compter jusqu'à 5
+# Boucle while : compter de 0 à 4
 compteur = 0
 while compteur < 5:
-    print(compteur)
+    print(compteur)  # 0, 1, 2, 3, 4
     compteur += 1
 ```
 
-Une boucle `while` mal écrite peut tourner indéfiniment ; `Ctrl+C` dans le REPL interrompt l'exécution.
+Si la condition d'une boucle `while` reste toujours vraie, le programme ne s'arrête plus : `Ctrl+C` dans la console permet alors de l'interrompre.
 
 ### Les fonctions
 
-Une **fonction** est un bloc d'instructions auquel on donne un nom, pour pouvoir le réutiliser ailleurs dans le programme. C'est l'outil principal pour éviter de répéter du code et garder un programme lisible.
+Une **fonction** rassemble plusieurs instructions sous un même nom pour les réutiliser facilement et clarifier le programme.
 
-```python
-# Définition de la fonction
+```python run
 def saluer(prenom):
-    print(f"Bonjour, {prenom} !")
+    print(f'Bonjour, {prenom} !')
 
-# Appel de la fonction, avec deux prénoms différents
-saluer("Alice")
-saluer("Bob")
+saluer('Alice')  # Bonjour, Alice !
+saluer('Bob')    # Bonjour, Bob !
 ```
 
-Une fonction peut aussi **retourner** une valeur avec `return`, qu'on récupère dans la variable de son choix :
+Une fonction peut aussi renvoyer un résultat avec le mot-clé `return`, afin de le ranger dans une variable :
 
-```python
+```python run
 def aire_rectangle(largeur, hauteur):
     return largeur * hauteur
 
 surface = aire_rectangle(4, 5)
-print(surface)   # 20
+print(surface)  # 20
 ```
 
 ---
 
 ## Étape 2 : Programmer
 
-Avec ces quatre briques (variables, conditions, boucles, fonctions), on a déjà de quoi écrire un petit programme interactif sur la STeaMi. On va construire un **jeu de pile ou face** : l'élève choisit une couleur avec un bouton (rouge pour A, bleu pour B), la carte tire une couleur au hasard, et on compare.
+Ces quatre briques suffisent pour écrire un jeu de pile ou face sur la STeaMi. L'élève choisit une couleur en appuyant sur A (rouge) ou sur B (bleu), la LED affiche son choix pendant une demi-seconde, puis la carte tire une couleur au hasard et l'allume pendant une seconde. La console affiche alors « Gagné ! » si les deux couleurs sont identiques ou « Perdu ! » dans le cas contraire, avant de lancer la manche suivante.
 
-### Broches utilisées
-
-| Composant     | Nom de broche STeaMi | Variable Python | Comportement             |
-| ------------- | -------------------- | --------------- | ------------------------ |
-| LED RGB Rouge | `LED_RED`            | `led_rouge`     | 1 = allumée, 0 = éteinte |
-| LED RGB Bleue | `LED_BLUE`           | `led_bleue`     | 1 = allumée, 0 = éteinte |
-| Bouton A      | `A_BUTTON`           | `bouton_a`      | 0 = appuyé, 1 = relâché  |
-| Bouton B      | `B_BUTTON`           | `bouton_b`      | 0 = appuyé, 1 = relâché  |
+:::info[Sous le capot : les broches]
+Les classes `Led` et `Buttons` pilotent pour nous les broches `LED_RED`, `LED_GREEN`, `LED_BLUE` (1 = allumée, 0 = éteinte), `A_BUTTON` et `B_BUTTON` (1 au repos, 0 quand on appuie, à cause de résistances de la carte) ; on peut aussi les lire avec `machine.Pin`.
+:::
 
 ### Programme
 
-```python
-# Testée avec firmware STeaMi 0.23.1
-#
-# Jeu de pile ou face avec la LED RGB et les boutons A/B :
-# l'élève choisit une couleur (A = rouge, B = bleu), la carte
-# en tire une au hasard, et on compare.
+Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, enregistrez-le sur la carte sous le nom `main.py` depuis votre éditeur.
 
-import random
-from machine import Pin
-from time import sleep_ms
+<Tabs groupId="langage" defaultValue="micropython">
+<TabItem value="blocs" label="Blocs">
 
-# LED RGB : value(1) allume, value(0) éteint
-led_rouge = Pin('LED_RED', Pin.OUT)
-led_bleue = Pin('LED_BLUE', Pin.OUT)
+<Blocs sample="inovmicro/t06-bases-micropython" alt="Programme en blocs Vittascience du jeu de pile ou face : une fonction montrer allume la LED rouge ou bleue pendant une durée donnée, et la boucle principale attend un appui sur A ou B, affiche le choix, tire un nombre 1 ou 2 au hasard pour choisir rouge ou bleu, puis affiche Gagné ! ou Perdu ! dans la console." />
 
-# Boutons A et B (résistances pull-up sur la carte : 1 au repos, 0 quand on appuie)
-bouton_a = Pin('A_BUTTON', Pin.IN)
-bouton_b = Pin('B_BUTTON', Pin.IN)
+</TabItem>
+<TabItem value="micropython" label="MicroPython">
 
-
-def lire_choix_joueur():
-    """Attend que A ou B soit pressé, allume la LED correspondante,
-    et retourne 'rouge' ou 'bleu'."""
-    while True:
-        if bouton_a.value() == 0:
-            led_rouge.on()
-            sleep_ms(500)
-            led_rouge.off()
-            return 'rouge'
-        if bouton_b.value() == 0:
-            led_bleue.on()
-            sleep_ms(500)
-            led_bleue.off()
-            return 'bleu'
-        sleep_ms(20)
-
-
-def annoncer_carte(couleur):
-    """Allume brièvement la LED de la couleur tirée par la carte."""
-    if couleur == 'rouge':
-        led_rouge.on()
-    else:
-        led_bleue.on()
-    sleep_ms(1000)
-    led_rouge.off()
-    led_bleue.off()
-
-
-# Boucle principale du jeu
-while True:
-    print("Choisissez une couleur : A pour rouge, B pour bleu.")
-    choix_joueur = lire_choix_joueur()
-    sleep_ms(500)
-
-    choix_carte = random.choice(['rouge', 'bleu'])
-    annoncer_carte(choix_carte)
-
-    if choix_joueur == choix_carte:
-        print("Gagné !")
-    else:
-        print("Perdu !")
-
-    sleep_ms(500)
+```python file=.external/micropython-steami-sample/examples/inovmicro/t06-bases-micropython/main.py
 ```
+
+</TabItem>
+<TabItem value="arduino" label="Arduino">
+
+```cpp file=.external/arduino-steami-sample/examples/inovmicro/t06-bases-micropython/t06-bases-micropython.ino
+```
+
+<EssayerExemple id="inovmicro/t06-bases-micropython" source="sample" />
+
+</TabItem>
+</Tabs>
 
 ### Fonctionnement du programme
 
-1. **Imports** : `random` pour tirer une couleur au hasard, `Pin` pour piloter les broches, `sleep_ms` pour les pauses.
-2. **Initialisation** : on prépare les deux LED en sortie et les deux boutons en entrée. Les boutons ont des **résistances pull-up externes** câblées directement sur la carte STeaMi (à ne pas confondre avec la pull-up interne du microcontrôleur) : elles maintiennent leur valeur à 1 au repos, donc on ne déclare rien de plus côté code.
-3. **`lire_choix_joueur()`** : boucle d'attente qui scrute les deux boutons et retourne dès que l'un est pressé. Le clignotement de la LED sert d'**accusé de réception** visuel pour le joueur.
-4. **`annoncer_carte()`** : affiche le tirage de la carte par un éclat de la LED correspondante, pendant 1 seconde.
-5. **Boucle principale** : propose un message dans la console, lit le choix du joueur, tire au sort, annonce le résultat de la manche, recommence. Pas de condition de fin : le jeu tourne tant que la carte est alimentée (sortie par `Ctrl+C`).
+1. **Imports et constantes** : le programme importe `choice` (de `random`), `sleep_ms` (de `time`), ainsi que `Buttons` et `Led` (de `steami`). Les paramètres du jeu (`COULEURS`, `DUREE_CHOIX_MS`, `DUREE_TIRAGE_MS`, `PAUSE_MS`) sont regroupés en début de fichier, puis `leds = Led()`, `boutons = Buttons()` et `boutons.begin()` préparent le matériel.
+2. **`lire_choix()`** : cette fonction boucle avec `while True` et attend un appui grâce à `boutons.wait_for_press()`. Elle renvoie `'rouge'` si le bouton est `'A'`, `'bleu'` s'il s'agit de `'B'`, et ignore tous les autres boutons en poursuivant l'attente.
+3. **`montrer(couleur, duree_ms)`** : elle allume la LED en rouge (`leds.on(Led.RED)`) ou en bleu (`leds.on(Led.BLUE)`), attend `duree_ms` millisecondes avec `sleep_ms`, puis l'éteint avec `leds.off()`.
+4. **Boucle principale et `try ... finally`** : à chaque tour, la console demande `'Rouge (A) ou bleu (B) ?'`, lit `choix = lire_choix()`, l'affiche avec `montrer(choix, DUREE_CHOIX_MS)`, puis tire `tirage = choice(COULEURS)` et l'affiche avec `montrer(tirage, DUREE_TIRAGE_MS)`. Le test `if choix == tirage` affiche `'Gagné !'` ou `'Perdu !'`. Quand on interrompt le programme (`Ctrl+C`), le bloc `finally` appelle `leds.off()` pour éteindre la LED.
 
-### Exécuter le programme
-
-- **Test rapide** : lancer le programme depuis l'IDE (typiquement bouton **Run** ▶ ou `F5`). Le code s'exécute sur la carte tant qu'on reste connecté.
-- **Programme persistant** : enregistrer le fichier sous le nom **`main.py`** sur la carte. Il sera relancé automatiquement à chaque démarrage, même sans ordinateur.
+En Arduino, `SteamiLed` et `SteamiButtons` remplacent `Led` et `Buttons`, `randomSeed(micros())` rend le tirage imprévisible à partir de l'instant d'appui sur le bouton, et `random(2)` remplace `choice(COULEURS)` avec un affichage sur le moniteur série à 115 200 bauds.
 
 ---
 
 ## Étape 3 : Améliorer
 
-Une fois que le jeu marche, quelques bonnes pratiques permettent de rendre le code plus lisible et plus facile à faire évoluer.
+Une fois que le jeu fonctionne, quelques habitudes rendent le code plus lisible et plus simple à faire évoluer.
 
 ### Bien nommer
 
-- Préférer des noms **explicites** plutôt que des abréviations cryptiques (`choix_joueur` plutôt que `cj`, `lire_choix_joueur` plutôt que `lcj`).
-- **Garder une seule langue** : ne pas passer du français à l'anglais en milieu de programme.
-- **Une convention par projet** : `snake_case` (mots séparés par `_`, en minuscules) pour les variables et fonctions Python, c'est la norme.
+- Choisir des noms explicites plutôt que des abréviations (`choix`, `tirage`, `lire_choix`, `montrer` plutôt que `c`, `t`, `lc`, `m`).
+- Garder une seule langue tout au long du fichier.
+- Suivre une convention constante : `snake_case` (mots en minuscules séparés par `_`) pour les variables et fonctions, et majuscules pour les constantes comme `COULEURS` ou `DUREE_CHOIX_MS`.
 
 ### Organiser
 
-- Découper en **fonctions courtes** : une fonction = une responsabilité claire. `lire_choix_joueur()` lit, `annoncer_carte()` annonce. Si vous écrivez une fonction qui « fait beaucoup de choses », envisagez de la couper en deux.
-- Utiliser des **constantes** plutôt que des nombres magiques dans le code. Par exemple `DUREE_FLASH_MS = 1000` en début de fichier rend la prochaine modification triviale.
-- **Commenter le pourquoi**, pas le quoi : un bon commentaire explique l'intention ou la contrainte (pourquoi attendre 500 ms, par exemple), pas la mécanique évidente du code.
+- Découper en fonctions courtes ayant chacune un rôle précis : `lire_choix()` gère l'attente des boutons, `montrer(couleur, duree_ms)` gère l'affichage lumineux.
+- Regrouper les réglages dans des constantes (`COULEURS`, `DUREE_CHOIX_MS`, `DUREE_TIRAGE_MS`, `PAUSE_MS`) plutôt que d'éparpiller des nombres dans le code : modifier le rythme du jeu ne demande alors qu'une retouche.
+- Commenter le pourquoi (une contrainte ou un choix de conception) plutôt que ce que la ligne dit déjà.
 
 ### Aérer
 
-- Mettre **des espaces autour des opérateurs** : `x = 5` (et non `x=5`), `a + b` (et non `a+b`). Plus lisible.
-- Une **ligne vide** entre deux fonctions ou deux paragraphes logiques aide à scanner le fichier d'un coup d'œil.
+- Placer des espaces autour des opérateurs (`x = 5`, `a + b`) et une ligne vide entre deux fonctions ou deux étapes logiques pour parcourir le fichier d'un coup d'œil.
+
+### Défi : compter les victoires
+
+Ajoutez un score qui s'actualise dans la console à chaque manche. Déclarez deux compteurs juste avant `try:` (`victoires = 0` et `manches = 0`), puis remplacez les quatre lignes du `if choix == tirage:` par ce fragment :
+
+```python norun
+manches += 1
+if choix == tirage:
+    victoires += 1
+    print(f'Gagné ! Score : {victoires} / {manches}')
+else:
+    print(f'Perdu ! Score : {victoires} / {manches}')
+```
+
+Pour aller plus loin, vous pouvez aussi allumer brièvement la LED en vert (`leds.on(Led.GREEN)`) lorsqu'une manche est gagnée.
 
 ---
 
@@ -506,29 +404,22 @@ Une fois que le jeu marche, quelques bonnes pratiques permettent de rendre le co
 
 ### Pour comprendre
 
-- **[Python (Wikipédia)](https://fr.wikipedia.org/wiki/Python_%28langage%29)** : créé en 1991 par le Néerlandais **Guido van Rossum**, qui voulait un langage « lisible avant tout ». Le nom vient de la troupe comique britannique **Monty Python**, pas du reptile. Aujourd'hui dans le top 3 des langages les plus utilisés au monde, autant chez les débutants que chez les chercheurs en IA.
-- **[L'histoire de MicroPython (Wikipédia)](https://fr.wikipedia.org/wiki/MicroPython)** : lancé en 2013 par **Damien George** via une campagne Kickstarter, MicroPython est une réécriture de Python pensée pour tourner sur des cartes avec très peu de mémoire (typiquement 256 ko de RAM, contre plusieurs Go pour un ordinateur).
-- **[Read-eval-print loop (Wikipédia anglais)](https://en.wikipedia.org/wiki/Read-eval-print_loop)** : le concept de boucle interactive remonte aux années 60 avec **Lisp**. Toutes les consoles interactives modernes (Python, Ruby, JavaScript, R...) en sont des héritières directes. (La page Wikipédia n'existe qu'en anglais à ce jour.)
-- **[Le Zen de Python (PEP 20)](https://peps.python.org/pep-0020/)** : les 19 aphorismes guides de la conception du langage. À taper dans n'importe quelle console Python : `import this`. Notamment « Beautiful is better than ugly », « Simple is better than complex », « Readability counts ».
+- **[Python (Wikipédia)](https://fr.wikipedia.org/wiki/Python_%28langage%29)** : créé en 1991 par le Néerlandais **Guido van Rossum**, qui voulait un langage lisible avant tout. Son nom vient de la troupe comique britannique **Monty Python**, et non du reptile.
+- **[L'histoire de MicroPython (Wikipédia)](https://fr.wikipedia.org/wiki/MicroPython)** : lancé en 2013 par **Damien George**, MicroPython réécrit Python pour des cartes électroniques disposant de très peu de mémoire vive par rapport à un ordinateur.
+- **[Read-eval-print loop (Wikipédia, en anglais)](https://en.wikipedia.org/wiki/Read-eval-print_loop)** : le principe de console interactive remonte aux années 1960 avec le langage **Lisp**, et se retrouve aujourd'hui dans Python, Ruby, JavaScript ou R.
 
 ### Pour s'inspirer
 
-- **[MicroPython sur l'ISS (programme Astro Pi)](https://astro-pi.org/)** : depuis 2015, l'ESA et la Raspberry Pi Foundation mettent des cartes Sense HAT à bord de la Station Spatiale Internationale et invitent des élèves à y faire tourner leurs programmes en MicroPython. Des collégien·nes et lycéen·nes français·es y participent chaque année.
-- **[Python à la NASA et SpaceX](https://www.python.org/about/success/usa/)** : Python pilote des simulations de mission, du traitement d'images de télescopes, ou la chaîne de tests des fusées Falcon. Ce que vous tapez dans le REPL et ce que tape un ingénieur de Mission Control utilisent la même syntaxe.
-- **[Advent of Code](https://adventofcode.com/)** : calendrier de l'avent de défis de programmation, ouvert à tout le monde et gratuit. Python est le langage le plus utilisé chaque année par les participant·es. On peut y pratiquer les briques de la fiche sous forme de jeu.
-- **[Olympiades de programmation et de mathématiques (France-IOI)](http://www.france-ioi.org/)** : plateforme gratuite avec des centaines d'exercices progressifs, beaucoup résolubles en Python. Bon parcours pour un·e élève qui accroche.
+- **[Programme Astro Pi](https://astro-pi.org/)** : depuis 2015, l'Agence spatiale européenne (ESA) et la fondation Raspberry Pi invitent des élèves à faire tourner leurs programmes Python sur des Raspberry Pi à bord de la Station spatiale internationale.
+- **[Advent of Code](https://adventofcode.com/)** : calendrier de l'Avent gratuit composé de défis de programmation, où Python est largement utilisé pour pratiquer les bases vues dans cette fiche.
+- **[France-IOI](http://www.france-ioi.org/)** : plateforme gratuite proposant des centaines d'exercices progressifs d'algorithmique et de programmation, accessibles en Python.
 
 ### Pour approfondir
 
-Documentation technique pour préparer une séquence ou répondre aux questions :
-
-- **[Documentation MicroPython](https://docs.micropython.org/)** : référence officielle complète.
-- **[Découverte du firmware MicroPython (stm32python)](https://stm32python.gitlab.io/fr/docs/Micropython/firmware/index)** : présentation en français de l'architecture firmware + REPL, base de l'introduction de cette fiche.
-- **[mpremote en français (stm32python)](https://stm32python.gitlab.io/fr/docs/Micropython/tools/mpremote)** : commande en ligne pour parler à n'importe quelle carte MicroPython depuis le terminal.
-- **[Wiki STeaMi : Premiers pas](https://wiki.steami.cc/docs/software/getting-started)**
-- **[Wiki STeaMi : Hardware](https://wiki.steami.cc/docs/hardware/)** : pinout détaillé de la carte.
-- **[Drivers MicroPython STeaMi](https://github.com/steamicc/micropython-steami-lib)** : code source des modules `steami_*` exposés par l'environnement MicroPython de la carte.
-- **[MOOC FUN : Programmer un objet avec MicroPython](https://www.fun-mooc.fr/fr/cours/programmer-un-objet-avec-micropython/)**
+- **[Documentation MicroPython](https://docs.micropython.org/)** : référence officielle complète du langage.
+- **[Wiki STeaMi : Premiers pas](https://wiki.steami.cc/docs/premiers-pas)** : prise en main de la carte STeaMi.
+- **[Wiki STeaMi : Matériel](https://wiki.steami.cc/docs/hardware/)** : présentation détaillée du matériel et du brochage de la carte.
+- **[Bibliothèque MicroPython STeaMi](https://github.com/steamicc/micropython-steami-lib)** : code source de la couche `steami` et des modules intégrés à la carte.
 
 ---
 
