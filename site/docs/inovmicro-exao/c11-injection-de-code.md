@@ -199,16 +199,10 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
   <figcaption>L'attaque se cache derrière une réponse ordinaire : le serveur répond 2 et affiche pourtant la tête de mort.</figcaption>
 </figure>
 
-<div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
-    <img src="/img/ressources/inovmicro-exao/c11-injection-de-code/malveillante-demarrage.png" alt="Écran rond de la carte malveillante au démarrage : le titre Malveillante en haut, le nom radio de la carte en bas, le centre vide" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>La carte malveillante au démarrage.</figcaption>
-  </figure>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
-    <video src="/img/ressources/inovmicro-exao/c11-injection-de-code/serveur-injection.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran du serveur sur la V1c : le titre Serveur, puis un message arrive et le code injecté remplace tout l'écran par la tête de mort jaune." style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Le serveur exécute le code reçu : la tête de mort remplace son écran.</figcaption>
-  </figure>
-</div>
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '640px'}}>
+  <video src="/img/ressources/inovmicro-exao/c11-injection-de-code/deux-cartes.webm" autoPlay loop muted playsInline aria-label="Vidéo de deux V1c côte à côte, la carte malveillante et le serveur. Le serveur reçoit le message injecté : son écran est remplacé par la tête de mort, puis la carte malveillante fait défiler la réponse, 2." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le serveur exécute le code injecté : la tête de mort s'affiche, et la réponse n'a rien d'anormal.</figcaption>
+</figure>
 
 :::info[Changer le visage]
 Dans le programme de la carte malveillante, remplacer `skull` par un autre nom de visage (`happy`, `sad`, `love`, par exemple) pour afficher une autre image sur le serveur.
