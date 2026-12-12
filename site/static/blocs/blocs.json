@@ -1,4 +1,40 @@
 {
+  "inovmicro/i01-led": {
+    "page": "inovmicro-exao/i01-led.md",
+    "source": "main-vittascience.py",
+    "empreinte": "5cbff6863fd7410e168323601336218d207cd9d5caa617bfa5c2afac0285f853",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "inovmicro/i02-premier-circuit-breadboard": {
+    "page": "inovmicro-exao/i02-premier-circuit-breadboard.md",
+    "source": "main-vittascience.py",
+    "empreinte": "fc8ea19c0022e5227f3422999f72f836f439aca39019402928aa7eea58aaada6",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "inovmicro/i03-boutons": {
+    "page": "inovmicro-exao/i03-boutons.md",
+    "source": "main-vittascience.py",
+    "empreinte": "a5aac9b137dc01a89b76e371feefb0837b31d12fe4fe6ae2526fffd9617c7144",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "inovmicro/i05-potentiometre": {
+    "page": "inovmicro-exao/i05-potentiometre.md",
+    "source": "main-vittascience.py",
+    "empreinte": "849087bb4070772f6a42456cb94aeb68d740e52c1e8aa062f4dab4fb0d4d3312",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "inovmicro/i06-code-morse": {
+    "page": "inovmicro-exao/i06-code-morse.md",
+    "source": "main-vittascience.py",
+    "empreinte": "23e92c5dca750b72515699177bf35e0494e790e6e12f1072f3a07386b975e8e8",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
+  "inovmicro/i13-servomoteur": {
+    "page": "inovmicro-exao/i13-servomoteur.md",
+    "source": "main-vittascience.py",
+    "empreinte": "4ae787a1b4232b1dd2ee69ad144db16f4463692a6d33c466ca0a58bbd109e73a",
+    "interfaces": "a9b6830698324117726df3661718854114ee9775"
+  },
   "kit-cyber/ch03-premier-programme": {
     "page": "inovmicro-exao/c02-editeur-vittascience.md",
     "source": "main-vittascience.py",

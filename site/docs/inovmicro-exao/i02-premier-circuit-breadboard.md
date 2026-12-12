@@ -5,6 +5,10 @@ sidebar_label: "Construire un premier circuit sur breadboard"
 sidebar_position: 2
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
 <div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
 <div style={{flex: 1}}>
 
@@ -14,35 +18,37 @@ sidebar_position: 2
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
   <span className="badge badge--primary">Sciences</span>
-  <span className="badge badge--info">SteaMi</span>
+  <span className="badge badge--info">STeaMi</span>
   <span className="badge badge--warning">MicroPython</span>
+  <span className="badge badge--secondary">Vittascience</span>
+  <span className="badge badge--secondary">Arduino</span>
+  <span className="badge badge--info">LED</span>
+  <span className="badge badge--info">Plaque d'essai</span>
 </div>
 
 | Projet        | Durée  | Difficulté | Âge       | Logiciel STeaMi testé |
 | ------------- | ------ | ---------- | --------- | --------------------- |
-| I-Novmicro #2 | 30 min | Débutant   | 11-99 ans | 0.23.1                |
+| I-Novmicro #2 | 30 min | Débutant   | 11-99 ans | 0.70.0                |
 
 ## Matériel et montage
 
 - 1 carte STeaMi
-- 1 câble USB de données (micro-USB pour la STeaMi V1, USB-C pour la STeaMi V2). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
-- 1 ordinateur sous Windows, macOS ou Linux
-- Un IDE compatible MicroPython : [Thonny](/ressources/inovmicro-exao/t03-decouverte-thonny), Mu, [VS Code](/ressources/inovmicro-exao/t04-vscode), Vittascience, ou tout autre éditeur capable d'ouvrir une console série.
-- **1 breadboard** (« planche à pain », plaque de prototypage sans soudure)
-- **3 LED** (couleurs au choix : rouge, jaune, verte forment un beau feu tricolore)
-- **3 résistances 330 Ω** (pour limiter le courant à travers chaque LED)
-- **Câbles de connexion** (« fils dupont »), idéalement mâle-mâle pour relier breadboard à breadboard, mâle-femelle ou pinces crocodile pour relier la STeaMi à la breadboard
+- 1 câble USB de données (micro-USB pour une STeaMi V1a ou V1b, USB-C pour une V1c). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
+- 1 ordinateur avec le navigateur Chrome, Edge ou un autre navigateur basé sur Chromium, pour le bouton « Essayer sur la carte »
+- Un éditeur : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou tout autre éditeur MicroPython, Vittascience pour les blocs (voir la fiche [Prendre en main la STeaMi sur l'éditeur Vittascience](/ressources/inovmicro-exao/t05-vittascience)), ou l'Arduino IDE avec la [bibliothèque STeaMi](https://wiki.steami.cc/docs/software/arduino/installation)
+- **1 plaque d'essai** (breadboard), pour assembler les composants sans soudure
+- **1 adaptateur « edge breakout »** pour le connecteur de bord de la carte
+- **3 LED** : une rouge, une orange et une verte
+- **3 résistances de 330 Ω**, une par LED, pour limiter le courant
+- **Des fils de connexion** (fils « dupont »), mâle-mâle et mâle-femelle selon l'adaptateur
 
-:::info[Comment relier la STeaMi à une breadboard ?]
-La STeaMi expose deux familles de broches utilisables avec une breadboard :
-
-- Le **connecteur Edge** (compatible micro:bit) en bas de la carte expose une vingtaine de broches GPIO, ADC et bus série. Pour s'y brancher facilement, il existe des adaptateurs « Edge connector breakout » (carte intermédiaire avec rangée de pins mâles) qu'on peut clipser sur la STeaMi puis brancher sur la breadboard avec des fils dupont.
-- À défaut d'adaptateur, **trois pads dorés** en forme de bandes au bas de la carte (notées `P0`, `P1`, `P2`) acceptent directement des pinces crocodile. Plus rudimentaire mais sans matériel additionnel, et amplement suffisant pour cette première fiche.
+:::info[Comment relier la STeaMi à la plaque d'essai ?]
+Les LED se branchent sur le **connecteur de bord** de la STeaMi, la rangée de contacts située sur le bord de la carte. L'adaptateur « edge breakout » s'enfiche sur ce connecteur et donne accès à chaque broche par un picot, sur lequel on branche un fil de connexion. Cette fiche utilise les broches `P6`, `P7`, `P8` et `GND`.
 :::
 
 </div>
 
-<img src="/img/ressources/inovmicro-exao/i02-premier-circuit-breadboard/icone.png" alt="Breadboard avec LED et résistances" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/inovmicro-exao/i02-premier-circuit-breadboard/icone.png" alt="Plaque d'essai avec trois LED et leurs résistances" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 
@@ -50,12 +56,12 @@ La STeaMi expose deux familles de broches utilisables avec une breadboard :
 
 ## De quoi parle-t-on ?
 
-Quand vous appuyez sur un interrupteur dans une pièce, démarrez une console de jeu, ou allumez le moteur d'une voiture, vous fermez un **circuit électrique**. Sans même y penser, vous reliez une source d'énergie (pile, prise) à un composant (ampoule, moteur, écran) via des câbles. Dans tout appareil électronique, des composants sont assemblés pour que le courant les traverse selon un chemin précis.
+Vous appuyez sur un interrupteur et la lumière s'allume. Vous mettez en marche une console de jeu. Le voyant d'un chargeur passe au vert. À chaque fois, un courant parcourt un **circuit électrique**, c'est-à-dire un chemin fermé qui relie une source d'énergie (pile, prise, batterie) à des composants (ampoule, écran, voyant) par des fils conducteurs. Si le chemin est coupé, plus rien ne fonctionne.
 
-Les fiches I-Novmicro précédentes utilisaient les composants déjà soudés à la STeaMi (LED RGB, écran, accéléromètre...). On change de logique ici : on va monter un circuit de toutes pièces sur une breadboard (planche à essais), brancher des LED externes à la STeaMi via son connecteur Edge, et apprendre à les piloter depuis MicroPython. C'est la base de tous les projets makers : dès qu'on veut piloter quelque chose qui n'est pas déjà sur la carte (relais, capteur exotique, ruban LED, mini-moteur), il faut savoir le câbler.
+Jusqu'ici, les fiches I-Novmicro utilisaient les composants déjà soudés sur la STeaMi, comme ses LED ou ses boutons. Ici, vous allez monter vous-même un circuit sur une **plaque d'essai** (en anglais _breadboard_), une plaque percée de trous qui relie les composants sans soudure, puis le commander depuis la carte en MicroPython. Ce savoir-faire sert dès qu'on veut piloter un élément que la carte ne possède pas : un relais, un ruban de LED, un petit moteur.
 
-:::info[Pourquoi quitter les composants intégrés ?]
-La STeaMi est volontairement équipée d'un connecteur Edge et de pads externes pour qu'on puisse y brancher des composants supplémentaires. C'est ce qui permet d'élargir les expériences au-delà de ce que la carte sait faire seule. Cette fiche pose les bases, les fiches suivantes (potentiomètre, servomoteur) s'en serviront.
+:::info[Pourquoi brancher des composants externes ?]
+Le connecteur de bord de la STeaMi permet d'ajouter des composants et d'aller au-delà de ce que la carte sait faire seule. Cette fiche en pose les bases ; les fiches sur le potentiomètre et le servomoteur s'en serviront.
 :::
 
 ---
@@ -64,92 +70,88 @@ La STeaMi est volontairement équipée d'un connecteur Edge et de pads externes 
 
 À la fin de cette activité, l'élève sera capable de :
 
-- **Décrire** ce qu'est une breadboard et comment elle est organisée (rangées de bus pour l'alimentation, rangées de raccordement pour les composants).
-- **Reconnaître** l'orientation d'une LED (anode plus longue = +, cathode plus courte = -) et **expliquer** pourquoi il faut une résistance en série pour la protéger.
-- **Câbler** une ou plusieurs LED externes au connecteur Edge ou aux pads de la STeaMi, avec leur résistance de protection.
-- **Écrire** un programme MicroPython qui allume et éteint plusieurs LED branchées sur des broches GPIO différentes.
-- **Faire le lien** entre le pin physique de la STeaMi (`P6`, `P7`, `P8`...) et la variable Python qui le manipule.
-- **Adapter** ce flux pour créer des animations simples (clignotement séquentiel, feu de signalisation, compteur binaire) et **transposer** ces briques aux fiches suivantes qui utilisent du matériel externe (potentiomètre, servomoteur).
+- **Décrire** l'organisation d'une plaque d'essai : bandes d'alimentation sur les bords, groupes de trous reliés au centre.
+- **Reconnaître** le sens d'une LED (patte longue : anode, patte courte : cathode) et **expliquer** pourquoi on place une résistance en série.
+- **Câbler** trois LED sur les broches de la STeaMi, chacune avec sa résistance.
+- **Relier** chaque broche de la carte (`P6`, `P7`, `P8`) à l'objet Python qui la commande.
+- **Modifier** le programme pour créer d'autres animations : chenille, feu tricolore, compteur binaire.
+- **Transposer** ce montage à d'autres composants externes, comme le potentiomètre ou le servomoteur des fiches suivantes.
 
 ---
 
 ## Étape 1 : Construire
 
-### Comprendre la breadboard
+### Comprendre la plaque d'essai
 
-Une **breadboard** (de l'anglais _bread board_, « planche à pain ») est une plaque de plastique percée de petits trous. Sous chaque trou, un ressort métallique mord la patte qu'on y insère, créant une connexion électrique sans soudure. C'est l'outil de prototypage le plus utilisé en électronique : on monte, on teste, on démonte, on remonte autrement.
+La plaque d'essai est une plaque de plastique percée de petits trous. Sous chaque trou, une lame métallique pince la patte du composant qu'on y enfonce et établit le contact électrique. On peut ainsi monter un circuit, l'essayer, le démonter et le refaire autrement.
 
-Les trous d'une breadboard ne sont pas tous indépendants. Ils sont **regroupés en bandes connectées** :
+Les trous ne sont pas tous indépendants : ils sont **reliés par groupes**.
 
-- Les **rangées de bus** (deux longues bandes horizontales en haut et en bas, souvent marquées `+` et `−`) servent à distribuer l'**alimentation** sur toute la longueur de la breadboard. Tous les trous d'une même bande sont reliés entre eux.
-- Les **rangées de raccordement** (les colonnes au centre, séparées par un sillon) servent à connecter les composants. Sur chaque ligne, les **cinq trous d'un côté du sillon sont reliés entre eux** (et indépendants des cinq trous de l'autre côté). Le sillon central permet de placer à cheval les composants qui ont des pattes de chaque côté (typiquement les circuits intégrés type DIP).
-
-Pour visualiser, un dessin rapide :
+- Les **bandes d'alimentation**, deux longues rangées sur chaque bord, souvent marquées `+` (ligne rouge) et `-` (ligne bleue ou noire), distribuent l'alimentation sur toute la longueur. Tous les trous d'une même bande sont reliés entre eux.
+- Au centre, les trous sont **groupés par cinq**, perpendiculairement au sillon central. Les cinq trous d'un groupe sont reliés entre eux, mais pas au groupe voisin ni aux trous situés de l'autre côté du sillon. Ce sillon permet de placer à cheval les composants qui ont des pattes des deux côtés, comme les circuits intégrés.
 
 ```text
-+ - - - - - - - - - - - - - - - - +     ← bus du +
-- - - - - - - - - - - - - - - - - -     ← bus du −
-. . . . . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . . . .     ← rangées de raccordement (5 trous reliés)
-. . . . . . . . . . . . . . . . . .       chaque colonne est indépendante
-. . . . . . . . . . . . . . . . . .       de sa voisine
-. . . . . . . . . . . . . . . . . .
-+----------- sillon ---------------+     ← séparation entre les deux moitiés
-. . . . . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . . . .
-+ - - - - - - - - - - - - - - - - +
-- - - - - - - - - - - - - - - - - -
++ + + + + + + + + + + + + + + + + +    bande +
+- - - - - - - - - - - - - - - - - -    bande -
+
+o o o o o o o o o o o o o o o o o o
+o o o o o o o o o o o o o o o o o o    les 5 trous d'une même colonne
+o o o o o o o o o o o o o o o o o o    sont reliés entre eux ;
+o o o o o o o o o o o o o o o o o o    chaque colonne est indépendante
+o o o o o o o o o o o o o o o o o o    de ses voisines
+----------- sillon central ----------
+o o o o o o o o o o o o o o o o o o
+o o o o o o o o o o o o o o o o o o
+o o o o o o o o o o o o o o o o o o
+o o o o o o o o o o o o o o o o o o
+o o o o o o o o o o o o o o o o o o
+
++ + + + + + + + + + + + + + + + + +    bande +
+- - - - - - - - - - - - - - - - - -    bande -
 ```
 
-### Préparer l'alimentation
+### Relier la masse
 
-Avant de câbler les composants, on relie la STeaMi à la breadboard pour distribuer l'alimentation :
-
-1. Brancher un fil entre une broche **GND** de la STeaMi (côté Edge ou pad `GND`) et la **bande − (bleue ou noire)** de la breadboard.
-2. Brancher un autre fil entre une broche **3V3** (3,3 volts) de la STeaMi et la **bande + (rouge)** de la breadboard.
-
-Désormais, **chaque trou de la bande + est relié à 3,3 V**, et chaque trou de la bande − est relié à GND. On peut tirer du courant depuis n'importe où sur ces bandes pour alimenter les composants.
+Brancher un fil entre une broche **GND** de l'adaptateur et la **bande -** de la plaque d'essai. Tous les trous de cette bande sont alors reliés à la masse (0 V) de la carte. La bande + n'est pas utilisée ici : chaque LED est alimentée par sa propre broche.
 
 ### Câbler la première LED
 
-Une **LED** (Light Emitting Diode, _diode électroluminescente_) ne s'allume que dans un sens. Il faut respecter son **orientation** :
+Une **LED** (de l'anglais _Light Emitting Diode_, diode électroluminescente) ne laisse passer le courant, et donc ne s'allume, que dans un sens :
 
-- L'**anode** (la patte longue, le `+`) reçoit le courant.
-- La **cathode** (la patte courte, le `−`) le renvoie vers la masse.
+- l'**anode** (patte longue, côté `+`) reçoit le courant ;
+- la **cathode** (patte courte, côté `-`) le renvoie vers la masse.
 
-Branchée à l'envers, la LED ne s'allume pas (et risque d'être détruite si la tension est trop élevée). Pour la protéger d'un courant trop fort, on met une **résistance** en série, typiquement **330 Ω** pour une LED standard alimentée en 3,3 V.
+Branchée à l'envers, la LED reste éteinte. Une **résistance** placée en série limite le courant qui la traverse. Une broche de la carte fournit 3,3 V ; une LED rouge en consomme environ 2 V. La résistance reçoit le reste, soit 1,3 V, et le courant vaut (3,3 V - 2 V) / 330 Ω, soit environ 4 mA.
 
-Câblage pour cette première LED :
+1. Enfoncer la **LED rouge** dans deux colonnes différentes de la plaque. Dans une même colonne, ses deux pattes seraient reliées et le courant ne la traverserait pas.
+2. Placer une **résistance de 330 Ω** entre la colonne de la cathode et la **bande -**.
+3. Relier la colonne de l'**anode** à la broche **P6** de l'adaptateur avec un fil de connexion.
 
-1. Insérer la **LED** dans deux trous d'une rangée de raccordement (anode à gauche par exemple, cathode à droite, sur deux rangées différentes pour éviter le court-circuit).
-2. Insérer une **résistance 330 Ω** entre la cathode de la LED et la **bande −** de la breadboard.
-3. Relier l'**anode** de la LED à une broche de sortie de la STeaMi :
-   - **Avec adaptateur Edge breakout** : à la broche **P6** (signal `GPIO2_EDGE`) du connecteur Edge, via un fil dupont.
-   - **Sans adaptateur Edge** : au pad **P0** (broche du bas, accessible par pince crocodile).
+Quand le programme met la broche P6 à 3,3 V, le courant part de la broche, traverse la LED puis la résistance et rejoint la masse : la LED s'allume.
 
-Quand la STeaMi écrira `1` sur cette broche, le courant ira de la broche → anode → cathode → résistance → GND, et la LED s'allumera.
+Pour vérifier ce premier câblage, lancer ce court programme depuis l'éditeur : la LED rouge doit s'allumer deux secondes.
+
+```python norun
+from machine import Pin
+from time import sleep_ms
+
+rouge = Pin('P6', Pin.OUT)
+rouge.on()
+sleep_ms(2000)
+rouge.off()
+```
 
 ### Câbler les deux autres LED
 
-Sur le même principe, brancher :
+Sur le même principe, câbler la **LED orange** sur **P7** et la **LED verte** sur **P8**, chacune avec sa résistance reliée à la bande -. Les trois LED sont maintenant commandées par trois broches différentes.
 
-- **Avec adaptateur Edge** : une deuxième LED sur **P7** (signal `GPIO3_EDGE`) et une troisième sur **P8** (signal `GPIO4_EDGE`), chacune avec sa résistance vers GND.
-- **Sans adaptateur Edge** : une deuxième LED sur le pad **P1** et une troisième sur le pad **P2** (toujours via pinces crocodile).
-
-On a maintenant trois LED indépendamment pilotables par trois broches différentes.
-
-:::info[Quel parcours choisir ?]
-Les deux variantes mènent au même résultat. Les pads P0/P1/P2 sont parfaits pour démarrer : pas d'adaptateur à acheter, branchement direct par pinces crocodile. Le connecteur Edge offre en revanche une vingtaine de broches utilisables et reste indispensable pour les fiches qui demandent plusieurs entrées/sorties simultanées (potentiomètre + LED, plusieurs capteurs, etc.).
-
-Dans la suite de la fiche, le code et le tableau sont présentés pour les deux variantes : choisissez la ligne qui correspond à votre montage.
+:::info[Sans adaptateur : les pinces crocodile]
+Les grands contacts percés `0`, `1`, `2` et `GND`, en bas de la carte, acceptent des pinces crocodile. Relier alors la LED rouge au contact `0`, l'orange au `1`, la verte au `2`, la bande - au `GND`, et remplacer dans le programme `'P6'`, `'P7'`, `'P8'` par `'P0'`, `'P1'`, `'P2'`.
 :::
 
 ### Connecter la STeaMi à l'ordinateur
 
-Brancher la STeaMi en USB. La carte apparaît comme un disque amovible `STEAMI` et le port série devient disponible dans l'IDE choisi.
+Brancher la STeaMi à l'ordinateur avec le câble USB.
 
 ---
 
@@ -157,130 +159,105 @@ Brancher la STeaMi en USB. La carte apparaît comme un disque amovible `STEAMI` 
 
 ### Broches utilisées
 
-Selon le montage choisi à l'étape précédente, les LED sont branchées soit sur le connecteur Edge (P6/P7/P8), soit sur les pads crocodile (P0/P1/P2).
-
-| Composant | Avec adaptateur Edge       | Sans adaptateur (pads) | Variable Python | Comportement             |
-| --------- | -------------------------- | ---------------------- | --------------- | ------------------------ |
-| LED 1     | `P6` (signal `GPIO2_EDGE`) | `P0`                   | `led_1`         | 1 = allumée, 0 = éteinte |
-| LED 2     | `P7` (signal `GPIO3_EDGE`) | `P1`                   | `led_2`         | 1 = allumée, 0 = éteinte |
-| LED 3     | `P8` (signal `GPIO4_EDGE`) | `P2`                   | `led_3`         | 1 = allumée, 0 = éteinte |
-
-:::info[Nom court `P6` ou nom de signal `GPIO2_EDGE` ?]
-Les broches du connecteur Edge ont deux noms : un **nom court** style micro:bit (`P6`, `P7`, `P8`...) et un **nom de signal** explicite documenté côté STeaMi (`GPIO2_EDGE`, `GPIO3_EDGE`, etc., cf. [wiki.steami.cc → Pin Mapping → Signaux](https://wiki.steami.cc/docs/hardware/pin-mapping/signals)). Selon la version du firmware MicroPython STeaMi, les deux notations peuvent être acceptées par `Pin(...)`, ou seulement l'une des deux.
-
-Le code de cette fiche utilise la forme courte `Pin('P6')`. Si vous obtenez `ValueError: invalid pin name`, essayez `Pin('GPIO2_EDGE')` (et `'GPIO3_EDGE'`, `'GPIO4_EDGE'` pour les deux autres).
-:::
+| Composant  | Broche | Élément de la liste `leds` | Commande                        |
+| ---------- | ------ | -------------------------- | ------------------------------- |
+| LED rouge  | `P6`   | `leds[0]`                  | `on()` allume, `off()` éteint   |
+| LED orange | `P7`   | `leds[1]`                  | `on()` allume, `off()` éteint   |
+| LED verte  | `P8`   | `leds[2]`                  | `on()` allume, `off()` éteint   |
 
 ### Programme
 
-Le programme principal est identique pour les deux variantes. **Seules les trois lignes d'initialisation des broches changent** selon votre montage.
+Le programme allume chaque LED pendant une seconde, dans l'ordre rouge, orange, verte, puis recommence sans fin. À l'arrêt, il éteint les trois LED. Sans le montage, il fonctionne sans erreur mais rien ne s'allume.
 
-```python
-# Testée avec firmware STeaMi 0.23.1
-#
-# Premier circuit sur breadboard : trois LED externes connectées
-# à la STeaMi. Le programme allume chaque LED à tour de rôle
-# pendant une seconde, puis recommence.
+Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer. Pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
 
-from machine import Pin
-from time import sleep_ms
+<Tabs groupId="langage" defaultValue="micropython">
+<TabItem value="blocs" label="Blocs">
 
-# --- Variante AVEC adaptateur Edge breakout ---
-led_1 = Pin('P6', Pin.OUT)
-led_2 = Pin('P7', Pin.OUT)
-led_3 = Pin('P8', Pin.OUT)
+<Blocs sample="inovmicro/i02-premier-circuit-breadboard" alt="Dans une boucle répétée sans fin, les blocs mettent tour à tour les broches P6, P7 et P8 à l'état haut pendant 1000 ms, puis à l'état bas. À l'arrêt, les trois broches repassent à l'état bas." />
 
-# --- Variante SANS adaptateur (pads crocodile) ---
-# Commentez les trois lignes ci-dessus et décommentez
-# celles ci-dessous si vous utilisez les pads P0/P1/P2.
-# led_1 = Pin('P0', Pin.OUT)
-# led_2 = Pin('P1', Pin.OUT)
-# led_3 = Pin('P2', Pin.OUT)
+</TabItem>
+<TabItem value="micropython" label="MicroPython">
 
-while True:
-    led_1.value(1)   # allume LED 1
-    sleep_ms(1000)
-    led_1.value(0)   # éteint LED 1
-
-    led_2.value(1)
-    sleep_ms(1000)
-    led_2.value(0)
-
-    led_3.value(1)
-    sleep_ms(1000)
-    led_3.value(0)
+```python file=.external/micropython-steami-sample/examples/inovmicro/i02-premier-circuit-breadboard/main.py
 ```
+
+</TabItem>
+<TabItem value="arduino" label="Arduino">
+
+```cpp file=.external/arduino-steami-sample/examples/inovmicro/i02-premier-circuit-breadboard/i02-premier-circuit-breadboard.ino
+```
+
+<EssayerExemple id="inovmicro/i02-premier-circuit-breadboard" source="sample" />
+
+</TabItem>
+</Tabs>
 
 ### Fonctionnement du programme
 
-1. **Imports** : `Pin` pour piloter les broches GPIO, `sleep_ms` pour les pauses entre les changements d'état.
-2. **Initialisation** : trois broches du connecteur Edge sont configurées en sortie (`Pin.OUT`). À partir de ce moment, écrire `1` sur la broche y impose 3,3 V, écrire `0` la met à 0 V.
-3. **Boucle principale** : pour chaque LED, on l'allume (`value(1)`), on attend 1 seconde, on l'éteint (`value(0)`), et on enchaîne sur la suivante.
+1. **Imports** : `sleep_ms` (module `time`) sert aux pauses, `Pin` (module `machine`) commande les broches d'entrée-sortie, appelées **GPIO**.
+2. **Constante** : `DELAI = 1000` fixe la durée, en millisecondes, pendant laquelle chaque LED reste allumée.
+3. **Initialisation** : `leds = [Pin('P6', Pin.OUT), Pin('P7', Pin.OUT), Pin('P8', Pin.OUT)]` range les trois broches dans une liste, configurées en sortie (`Pin.OUT`). Ensuite, `led.on()` met la broche à 3,3 V et `led.off()` la remet à 0 V.
+4. **Boucle principale** : dans `while True:`, la boucle `for led in leds:` prend les LED une par une ; pour chacune, `led.on()`, puis `sleep_ms(DELAI)`, puis `led.off()`.
+5. **Arrêt** : la boucle est placée dans un bloc `try`. À l'arrêt du programme (Ctrl-C dans l'éditeur), la partie `finally` éteint les trois LED.
 
-Si une LED ne s'allume pas, vérifier dans l'ordre :
+En Arduino, le tableau `BROCHES` remplace la liste : `setup()` configure chaque broche avec `pinMode(broche, OUTPUT)`, puis `loop()`, répétée sans fin, allume et éteint chaque LED avec `digitalWrite` (`HIGH` ou `LOW`) et `delay(DELAI)`.
 
-- **Polarité inversée** : la LED a été branchée cathode en haut. La désinsérer et la remettre dans l'autre sens.
-- **Résistance absente ou mauvaise valeur** : sans résistance, la LED peut griller en quelques secondes. Mauvaise valeur (trop forte) : la LED est très faible. Vérifier le marquage des bandes de couleur (orange-orange-marron-or pour 330 Ω).
-- **Mauvaise broche** : le fil va sur la voisine plutôt que celle attendue (P5 au lieu de P6, ou un pad voisin de P0) ? Recompter sur la STeaMi en s'aidant du [pin mapping officiel](https://wiki.steami.cc/docs/hardware/pin-mapping/signals).
-- **Variante choisie ≠ code** : LED branchées sur les pads P0/P1/P2 mais code laissé sur P6/P7/P8 (ou inversement). Vérifier que le code initialise bien les broches que vous avez réellement câblées.
+Si une LED ne s'allume pas, faire ces quatre vérifications :
 
-### Exécution
-
-- **Test rapide** : lancer le programme depuis l'IDE (typiquement bouton **Run** ▶ ou `F5`). Les trois LED clignotent l'une après l'autre.
-- **Programme persistant** : enregistrer le fichier sous le nom **`main.py`** sur la carte. Le programme se relance à chaque démarrage de la STeaMi, sans ordinateur.
+- **LED à l'envers** : retirer la LED et la remettre dans l'autre sens, patte longue côté broche.
+- **Résistance absente ou de mauvaise valeur** : sans résistance, le courant n'est plus limité et la LED risque d'être abîmée ; avec une résistance trop forte, elle éclaire très faiblement. Une résistance de 330 Ω porte les anneaux orange, orange, marron, or.
+- **Mauvaise broche** : le fil est-il sur la broche voisine (P5 au lieu de P6, par exemple) ? Recompter en s'aidant de la [correspondance des broches](https://wiki.steami.cc/docs/hardware/pin-mapping/signals).
+- **Masse non reliée** : la résistance doit rejoindre la bande -, elle-même reliée au GND de la carte.
 
 ---
 
 ## Étape 3 : Améliorer
 
-Quatre défis dans l'ordre, du plus simple au plus stimulant. Le bloc d'initialisation reste le même que ci-dessus, on ne réécrit ici que la boucle principale.
+Les défis partent du programme MicroPython de l'étape 2. Seul le contenu de la boucle `while True:` change ; la liste `leds` et le bloc `try` / `finally` restent en place.
 
 ### Défi 1 : Animation en chenille
 
-Faire défiler une « vague » de LED qui s'allument l'une après l'autre, puis qui s'éteignent toutes ensemble.
+Allumer les LED l'une après l'autre, comme une vague, puis les éteindre toutes ensemble. Remplacer la boucle `for` et ses trois lignes par :
 
-```python
-while True:
-    led_1.value(1)
-    sleep_ms(150)
-    led_2.value(1)
-    sleep_ms(150)
-    led_3.value(1)
-    sleep_ms(500)
-    led_1.value(0)
-    led_2.value(0)
-    led_3.value(0)
-    sleep_ms(500)
+```python norun
+        for led in leds:
+            led.on()
+            sleep_ms(150)
+        sleep_ms(500)
+        for led in leds:
+            led.off()
+        sleep_ms(500)
 ```
 
-### Défi 2 : Feu de signalisation tricolore
+### Défi 2 : Feu tricolore
 
-Avec une LED rouge, une jaune et une verte, simuler un feu de signalisation : vert pendant quelques secondes, puis jaune court, puis rouge longtemps, puis on recommence. Vérifier que la durée du jaune est plus courte que celles du vert et du rouge.
+Simuler un feu de circulation : vert pendant quelques secondes, puis orange un court instant, puis rouge longtemps, et recommencer. Chaque couleur a sa propre durée : remplacer la boucle `for` par trois séquences `on()`, `sleep_ms(...)`, `off()`, pour `leds[2]` (verte), `leds[1]` (orange) puis `leds[0]` (rouge). Vérifier que l'orange dure moins longtemps que le vert et le rouge.
 
 ### Défi 3 : Compteur binaire de 0 à 7
 
-Trois LED, c'est aussi trois bits, donc de quoi représenter les huit nombres de 0 à 7 en binaire. Allumer/éteindre les LED selon le code binaire du nombre courant, incrémenter d'un toutes les secondes, et boucler à 0 après 7.
+Trois LED forment trois **bits** (chiffres binaires, 0 ou 1) : de quoi écrire les huit nombres de 0 à 7 en base 2. Afficher le nombre courant, ajouter 1 chaque seconde et revenir à 0 après 7.
 
-| Nombre décimal | Bits (LED3-LED2-LED1) | LED 3 | LED 2 | LED 1 |
-| -------------- | --------------------- | ----- | ----- | ----- |
-| 0              | 000                   | ⚫    | ⚫    | ⚫    |
-| 1              | 001                   | ⚫    | ⚫    | 🟢    |
-| 2              | 010                   | ⚫    | 🟢    | ⚫    |
-| 3              | 011                   | ⚫    | 🟢    | 🟢    |
-| 4              | 100                   | 🟢    | ⚫    | ⚫    |
-| 5              | 101                   | 🟢    | ⚫    | 🟢    |
-| 6              | 110                   | 🟢    | 🟢    | ⚫    |
-| 7              | 111                   | 🟢    | 🟢    | 🟢    |
+| Nombre décimal | Bits (verte, orange, rouge) | Verte (P8) | Orange (P7) | Rouge (P6) |
+| -------------- | --------------------------- | ---------- | ----------- | ---------- |
+| 0              | 000                         | ⚫         | ⚫          | ⚫         |
+| 1              | 001                         | ⚫         | ⚫          | 🔴         |
+| 2              | 010                         | ⚫         | 🟠          | ⚫         |
+| 3              | 011                         | ⚫         | 🟠          | 🔴         |
+| 4              | 100                         | 🟢         | ⚫          | ⚫         |
+| 5              | 101                         | 🟢         | ⚫          | 🔴         |
+| 6              | 110                         | 🟢         | 🟠          | ⚫         |
+| 7              | 111                         | 🟢         | 🟠          | 🔴         |
 
-Indice : pour extraire le bit de poids `i` d'un nombre `n`, utiliser `(n >> i) & 1`.
+Indice : le bit de rang `i` du nombre `n` vaut `(n >> i) & 1`, et `leds[i].value(1)` allume la LED de rang `i`, `leds[i].value(0)` l'éteint.
 
 ### Défi 4 : Détourner
 
-Imaginer un autre usage des trois LED, sans contrainte. Quelques pistes :
+Imaginer un autre usage des trois LED. Quelques pistes :
 
-- Un **indicateur d'humeur** que vous changez avec un appui sur les boutons A/B intégrés de la STeaMi (rouge = pas le moral, jaune = ça va, vert = au top).
+- Un **indicateur d'humeur** qui change de couleur à chaque appui sur les boutons A ou B de la STeaMi (rouge : pas le moral, orange : ça va, vert : en pleine forme). La couche `steami` fournit `Buttons` et `boutons.was_pressed('A')`.
 - Un **chronomètre visuel** où chaque LED représente un tiers du temps écoulé.
-- Un **dé électronique** qui s'allume une fraction de seconde sur une LED choisie au hasard à chaque appui sur le bouton A.
+- Un **dé électronique** qui allume brièvement une LED choisie au hasard à chaque appui sur le bouton A.
 
 ---
 
@@ -288,17 +265,17 @@ Imaginer un autre usage des trois LED, sans contrainte. Quelques pistes :
 
 ### Pour comprendre
 
-- **[Breadboard (Wikipédia)](https://fr.wikipedia.org/wiki/Platine_d%27essais)** : histoire et anatomie de la plaque d'essai. Le nom « breadboard » (planche à pain) vient des prototypes du début du XXᵉ siècle, où les amateurs vissaient leurs composants sur de vraies planches en bois.
-- **[Diode électroluminescente (Wikipédia)](https://fr.wikipedia.org/wiki/Diode_%C3%A9lectroluminescente)** : comment une LED transforme un courant en lumière, à la rencontre de la physique des semi-conducteurs. Inventée en 1962, généralisée dans nos téléphones et nos plafonds à partir des années 2000.
-- **[Loi d'Ohm (Wikipédia)](https://fr.wikipedia.org/wiki/Loi_d%27Ohm)** : la formule `U = R × I` qui explique pourquoi on met une résistance en série de la LED. Avec une LED de 2 V et une alimentation de 3,3 V, on dissipe 1,3 V dans la résistance ; pour limiter le courant à 4 mA, il faut `1,3 / 0,004 = 325 Ω`, d'où le standard 330 Ω.
-- **[Système binaire (Wikipédia)](https://fr.wikipedia.org/wiki/Syst%C3%A8me_binaire)** : pour le défi 3, comprendre pourquoi tout ordinateur représente les nombres en base 2.
+- **[Platine d'essai (Wikipédia)](https://fr.wikipedia.org/wiki/Platine_d%27essais)** : histoire et fonctionnement de la plaque d'essai. Le nom anglais _breadboard_ (planche à pain) rappelle les prototypes du début du XXᵉ siècle, dont les composants étaient vissés sur de vraies planches en bois.
+- **[Diode électroluminescente (Wikipédia)](https://fr.wikipedia.org/wiki/Diode_%C3%A9lectroluminescente)** : comment un semi-conducteur transforme un courant en lumière. Inventée en 1962, la LED s'est répandue dans les téléphones et l'éclairage à partir des années 2000.
+- **[Loi d'Ohm (Wikipédia)](https://fr.wikipedia.org/wiki/Loi_d%27Ohm)** : la relation `U = R × I`, qui permet de choisir la résistance placée en série avec une LED. Pour 1,3 V et 4 mA : `1,3 / 0,004 = 325 Ω`, d'où la valeur courante de 330 Ω.
+- **[Système binaire (Wikipédia)](https://fr.wikipedia.org/wiki/Syst%C3%A8me_binaire)** : pour le défi 3, comprendre pourquoi les ordinateurs représentent les nombres en base 2.
 
 ### Pour s'inspirer
 
-- **[Adafruit Industries](https://www.adafruit.com/)** : entreprise américaine fondée par Limor Fried qui a popularisé l'électronique loisir grâce à des kits débutants très bien documentés. Ses tutoriels « learn » donnent beaucoup d'idées de projets STeaMi.
-- **[Lumière artistique de Leo Villareal](https://villareal.net/)** : l'artiste a installé en 2013 plus de 25 000 LED sous le Bay Bridge de San Francisco pour créer une œuvre lumineuse animée, _The Bay Lights_.
-- **[Concours de la Maison Hantée Open Source](https://www.instructables.com/contest/halloween2024/)** : tous les ans, le site Instructables organise un concours de bricolages Halloween. Les meilleurs projets utilisent justement breadboards + LED + microcontrôleur pour animer des décorations qui réagissent au mouvement, à la voix ou à la pression.
-- **[Project Blinkenlights (Wikipédia anglais)](https://en.wikipedia.org/wiki/Project_Blinkenlights)** : en 2001, le Chaos Computer Club a transformé la façade de la Haus des Lehrers à Berlin en écran géant de 18×8 pixels (144 fenêtres) en allumant et éteignant les lampes de chaque fenêtre depuis un ordinateur. Le public pouvait y jouer à Pong par téléphone. (Page Wikipédia anglais uniquement.)
+- **[Adafruit Industries](https://www.adafruit.com/)** : entreprise américaine fondée par Limor Fried, connue pour ses kits d'électronique pour débutants et leurs tutoriels détaillés, riches en idées de projets.
+- **[Leo Villareal](https://villareal.net/)** : en 2013, cet artiste a installé plus de 25 000 LED sur les câbles du Bay Bridge de San Francisco pour créer une œuvre lumineuse animée, _The Bay Lights_.
+- **[Concours Halloween d'Instructables](https://www.instructables.com/contest/halloween2024/)** : chaque année, le site Instructables organise un concours de bricolages d'Halloween. On y trouve des décorations animées par des LED et un microcontrôleur, qui réagissent au mouvement, à la voix ou au toucher.
+- **[Project Blinkenlights (Wikipédia, en anglais)](https://en.wikipedia.org/wiki/Project_Blinkenlights)** : en 2001, le Chaos Computer Club a transformé la façade de la Haus des Lehrers, à Berlin, en écran géant de 18 × 8 pixels : chacune des 144 fenêtres s'allumait ou s'éteignait sur commande d'un ordinateur. Le public pouvait y jouer à Pong par téléphone.
 
 ---
 

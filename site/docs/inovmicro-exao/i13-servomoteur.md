@@ -5,6 +5,10 @@ sidebar_label: "Animer avec un servomoteur"
 sidebar_position: 13
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
 <div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
 <div style={{flex: 1}}>
 
@@ -14,29 +18,32 @@ sidebar_position: 13
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
   <span className="badge badge--primary">Sciences</span>
-  <span className="badge badge--info">SteaMi</span>
+  <span className="badge badge--info">STeaMi</span>
   <span className="badge badge--warning">MicroPython</span>
+  <span className="badge badge--secondary">Vittascience</span>
+  <span className="badge badge--secondary">Arduino</span>
+  <span className="badge badge--info">Servomoteur</span>
+  <span className="badge badge--info">PWM</span>
 </div>
 
 | Projet        | Durée  | Difficulté    | Âge       | Logiciel STeaMi testé |
 | ------------- | ------ | ------------- | --------- | --------------------- |
-| I-Novmicro #2 | 30 min | Intermédiaire | 11-99 ans | 0.23.1                |
+| I-Novmicro #2 | 30 min | Intermédiaire | 11-99 ans | 0.70.0                |
 
-## Matériel et Montage
+## Matériel et montage
 
 - 1 carte STeaMi
-- 1 câble USB de données (micro-USB pour la STeaMi V1, USB-C pour la STeaMi V2). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
-- 1 ordinateur sous Windows, macOS ou Linux
-- Un IDE compatible MicroPython : [Thonny](/ressources/inovmicro-exao/t03-decouverte-thonny), Mu, [VS Code](/ressources/inovmicro-exao/t04-vscode), Vittascience, ou tout autre éditeur capable d'ouvrir une console série.
-- **1 mini-servomoteur** type SG-90 (le « tower pro » bleu et blanc à environ 3 €, présent dans tous les kits Arduino débutants)
-- **Câbles de connexion** (le servo est livré avec un connecteur 3 broches femelle, à brancher sur la STeaMi via le connecteur Edge ou les pads crocodile)
+- 1 câble USB de données (micro-USB pour une STeaMi V1a ou V1b, USB-C pour une V1c). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
+- 1 ordinateur avec le navigateur Chrome, Edge ou un autre navigateur basé sur Chromium, pour le bouton « Essayer sur la carte »
+- Un éditeur : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou tout autre éditeur MicroPython, Vittascience pour les blocs (voir la fiche [Prendre en main la STeaMi sur l'éditeur Vittascience](/ressources/inovmicro-exao/t05-vittascience)), ou l'Arduino IDE avec la [bibliothèque STeaMi](https://wiki.steami.cc/docs/software/arduino/installation)
+- **1 mini-servomoteur**, par exemple un SG-90
+- **1 alimentation externe d'environ 5 V**, par exemple un boîtier de 4 piles AA (4,8 V avec des piles rechargeables, 6 V avec des piles alcalines neuves : le SG-90 accepte les deux)
+- **Des fils de connexion** pour relier le servomoteur, l'alimentation et la carte (le servomoteur se termine par un connecteur femelle à trois broches)
 
 :::info[Alimentation du servomoteur]
-Un servomoteur consomme plus de courant qu'une LED (jusqu'à 200 mA en charge pour un SG-90, plus encore pour des modèles plus gros). Sur les 3,3 V que fournit la STeaMi, un SG-90 fonctionne à vide sans souci, mais devient mou si on lui demande de soulever quelque chose. Pour un projet réel avec charge, prévoir une alimentation externe 5 V (pile 4×AA, alim secteur, powerbank...). Le câblage devient alors :
+Un servomoteur consomme beaucoup plus de courant qu'une LED : de l'ordre de 200 mA en charge pour un SG-90, davantage pour les modèles plus gros. Le connecteur de la carte ne fournit que du 3,3 V : ne jamais y alimenter le servomoteur. Utiliser toujours l'alimentation externe de 5 V, sans aucun fil entre son + et la carte.
 
-- **V+ du servo** (fil rouge) → +5 V de l'alim externe (et **rien** côté STeaMi).
-- **GND du servo** (fil noir), GND de l'alim externe et GND de la STeaMi : les trois reliés entre eux (typiquement sur la même bande GND de la breadboard). Cette **masse commune est impérative** : sans elle, le signal PWM envoyé par la STeaMi n'a pas de référence électrique commune avec le servo, et le servo ne réagit pas (ou se met à vibrer).
-- **Signal du servo** (fil orange/jaune) → broche **P7** de la STeaMi, comme dans le câblage principal.
+En revanche, trois masses doivent être reliées entre elles : celle du servomoteur, celle de l'alimentation et le GND de la carte. Cette **masse commune** est indispensable : sans elle, le signal envoyé par la carte n'a pas de référence électrique partagée avec le servomoteur, qui tremble ou ne bouge pas.
 :::
 
 </div>
@@ -49,14 +56,14 @@ Un servomoteur consomme plus de courant qu'une LED (jusqu'à 200 mA en charge po
 
 ## De quoi parle-t-on ?
 
-Vous avez sans doute déjà ouvert un jouet motorisé et vu, à l'intérieur, un petit boîtier en plastique avec un bras qui tourne et claque dans un sens puis dans l'autre : c'est un **servomoteur**. On en retrouve dans les bras robotiques industriels, les drones qui ajustent l'angle de leurs hélices, les portails automatiques qui s'ouvrent à 90°, les figurines animées dans les vitrines de Noël, les fauteuils inclinables modernes. Partout où il faut positionner précisément un élément à un angle donné, le servomoteur est l'outil.
+Dans une vitrine de Noël, une figurine tourne la tête d'un côté, puis de l'autre. Sur un bateau de modélisme, le gouvernail s'oriente dès qu'on pousse le levier de la télécommande. Dans un jouet motorisé qu'on a ouvert, un petit boîtier en plastique fait pivoter un bras qui s'arrête net. Dans une usine, un bras robotisé pose une pièce exactement au même endroit, des milliers de fois de suite.
 
-À la différence d'un moteur classique qui tourne en continu (comme celui d'un ventilateur), un servomoteur ne tourne pas à proprement parler : il se positionne à un angle qu'on lui demande, et il y reste tant qu'on ne lui en demande pas un autre.
+Chaque fois, il faut amener une pièce à un angle précis et l'y maintenir. C'est le rôle du **servomoteur**. Un moteur ordinaire, comme celui d'un ventilateur, tourne tant qu'il est alimenté. Un servomoteur, lui, se place à l'angle qu'on lui demande et y reste jusqu'à l'ordre suivant.
 
-Dans cette fiche, vous allez brancher un mini-servomoteur à la STeaMi, lui faire balayer un angle de 0° à 180° en boucle, puis explorer comment l'arrêter à des positions intermédiaires pour fabriquer une aiguille de minuterie, un essuie-glace miniature ou un bras de tri.
+Dans cette fiche, vous allez relier un mini-servomoteur à la STeaMi et lui faire parcourir sa course de -90° à +90° en boucle. Vous apprendrez ensuite à l'arrêter sur des positions intermédiaires pour fabriquer une aiguille de minuterie, un essuie-glace miniature ou un bras de tri.
 
 :::info[Composant externe]
-Pas de servomoteur intégré à la STeaMi, il faut donc en ajouter un en externe. Le SG-90 « tower pro » est le standard dans les kits éducatifs ; n'importe quel servo PWM 50 Hz fonctionnera de la même façon.
+La STeaMi n'a pas de servomoteur intégré : il faut en ajouter un. Le SG-90 est courant dans les kits éducatifs. Un autre servomoteur commandé par impulsions à 50 Hz se pilote de la même façon, avec parfois une course un peu différente (voir le dépannage à l'étape 2).
 :::
 
 ---
@@ -65,12 +72,11 @@ Pas de servomoteur intégré à la STeaMi, il faut donc en ajouter un en externe
 
 À la fin de cette activité, l'élève sera capable de :
 
-- **Expliquer** ce qu'est un servomoteur, sa différence avec un moteur classique, et citer trois objets du quotidien qui en contiennent un (jouet motorisé, drone, bras robotique...).
-- **Décrire** le principe du signal PWM standardisé pour servo (50 Hz, impulsions de 1 à 2 ms encodant l'angle 0-180°).
-- **Câbler** un servomoteur trois fils à la STeaMi (GND, alimentation, broche signal sur P7) et **identifier** quand le servo va perdre du couple à cause de l'alimentation 3,3 V.
-- **Écrire** un programme MicroPython qui pilote le servo avec `machine.PWM` et une fonction `regler_servo(angle)` qui interpole linéairement entre les bornes.
-- **Construire** une animation simple (balayage gauche-droite) puis **détourner** ce code pour des usages plus utiles : minuterie analogique, signal de présence, télécommande de bras de tri.
-- **Imaginer** d'autres projets où le servo s'intègre dans un système plus large (couplé à un capteur de distance pour un radar, à un bouton pour une borne de scan, etc.).
+- **Expliquer** ce qu'est un servomoteur, en quoi il diffère d'un moteur à courant continu, et citer des objets qui en contiennent.
+- **Décrire** le signal de commande : une impulsion toutes les 20 ms (50 Hz), dont la durée, de 0,6 à 2,5 ms, fixe l'angle entre -90° et +90°.
+- **Câbler** un servomoteur sur une alimentation externe de 5 V, avec une masse commune à la carte.
+- **Modifier** le programme pour rendre le mouvement fluide ou le faire démarrer au bouton A.
+- **Transposer** ce montage à un autre usage : aiguille de minuterie, essuie-glace miniature, bras de tri, radar associé à un capteur de distance.
 
 ---
 
@@ -80,192 +86,164 @@ Pas de servomoteur intégré à la STeaMi, il faut donc en ajouter un en externe
 
 Sous son boîtier en plastique, un servomoteur rassemble quatre éléments :
 
-1. Un **petit moteur à courant continu** qui produit la rotation.
-2. Un **réducteur** (engrenages) qui démultiplie le couple et réduit la vitesse.
-3. Un **potentiomètre interne** solidaire de l'axe de sortie, qui mesure en permanence l'angle réel.
-4. Un **circuit de contrôle** qui compare l'angle réel à l'angle demandé et alimente le moteur dans le bon sens pour rattraper la différence.
+1. Un **petit moteur à courant continu**, qui produit la rotation.
+2. Un **réducteur**, une série d'engrenages qui ralentit la rotation et augmente la force (le couple).
+3. Un **potentiomètre interne**, fixé à l'axe de sortie, qui mesure en permanence l'angle réel.
+4. Un **circuit de commande**, qui compare l'angle réel à l'angle demandé et fait tourner le moteur dans le bon sens pour combler l'écart.
 
-Quand on dit au circuit de contrôle « va à 90° », il regarde sa position actuelle, et il fait tourner le moteur juste assez pour atteindre 90°, puis il s'arrête. Si on pousse le bras à la main, il résiste : le circuit voit la différence, rallume le moteur, et ramène à 90°. C'est cette **rétroaction** qui fait qu'un servomoteur tient sa position.
+Quand on demande au circuit d'aller à +45°, il mesure la position actuelle, fait tourner le moteur juste ce qu'il faut, puis l'arrête. Si l'on pousse le bras à la main, il résiste : le circuit détecte l'écart, relance le moteur et revient à +45°. Ce principe, mesurer puis corriger en continu, s'appelle la **rétroaction**. C'est lui qui permet au servomoteur de tenir sa position.
 
-:::info[Servomoteur vs moteur continu vs moteur pas-à-pas]
-- **Moteur DC classique** : tourne tant qu'on l'alimente, vitesse proportionnelle à la tension, **pas de notion d'angle**. Utilisé pour propulsion (ventilateur, robot mobile).
-- **Servomoteur** : se positionne à un angle entre 0 et 180° (parfois 360°), **tient sa position**, retour précis. Utilisé pour articulation, gouvernail, tri.
-- **Moteur pas-à-pas** : tourne par incréments (« pas ») de quelques degrés. Pas de retour de position, mais on connaît l'angle à condition d'avoir compté les pas. Utilisé dans imprimantes 3D, scanners.
+:::info[Moteur à courant continu, servomoteur, moteur pas à pas]
+- **Moteur à courant continu** : tourne tant qu'on l'alimente, d'autant plus vite que la tension est élevée, sans aucune notion d'angle. On l'utilise pour faire avancer ou tourner : ventilateur, robot mobile.
+- **Servomoteur** : se place à un angle précis sur une course d'environ 180° (de -90° à +90° dans cette fiche) et tient sa position. On l'utilise pour une articulation, un gouvernail, un tri.
+- **Moteur pas à pas** : tourne par petits crans de quelques degrés, les « pas ». Il ne mesure pas sa position, mais on connaît son angle si l'on a compté les pas. On le trouve dans les imprimantes 3D et les scanners.
 
-Le choix entre les trois dépend de ce dont on a besoin : vitesse libre, position précise tenue, ou comptage de pas.
+Le choix dépend du besoin : tourner librement, tenir une position précise ou avancer d'un nombre de pas connu.
 :::
 
 ### Comprendre le signal de commande
 
-Le servomoteur attend un signal **PWM (Pulse Width Modulation)** très particulier :
+Le servomoteur reçoit ses ordres par un seul fil, le fil de signal. La carte y envoie une impulsion, c'est-à-dire un bref passage de la tension à l'état haut, toutes les 20 ms, soit 50 fois par seconde (**50 Hz**). C'est la **durée** de chaque impulsion qui indique l'angle voulu :
 
-- **Fréquence : 50 Hz**, soit un cycle de **20 ms** qui se répète.
-- **Durée d'impulsion** dans chaque cycle :
-  - **1 ms** → bras à **0°**
-  - **1,5 ms** → bras à **90°** (centre)
-  - **2 ms** → bras à **180°**
+- **0,6 ms** (600 µs) : bras à **-90°**
+- **1,55 ms** (1550 µs) : bras à **0°**, au centre
+- **2,5 ms** (2500 µs) : bras à **+90°**
 
-C'est la durée de l'impulsion (pas son nombre, pas sa fréquence) qui code l'angle. Le servo lit cette durée toutes les 20 ms et ajuste sa position en conséquence.
+Entre ces valeurs, la durée suit l'angle de façon proportionnelle : durée en µs = 1550 + angle × 950 / 90. Cette façon de coder une information dans la largeur d'une impulsion s'appelle la **modulation de largeur d'impulsion**, souvent abrégée PWM (de l'anglais *Pulse Width Modulation*).
 
-En notation 16 bits MicroPython (qu'on utilise via `duty_u16`), avec une fréquence de 50 Hz, le cycle entier vaut `65535` :
+En MicroPython, on ne donne pas directement cette durée. La fonction `duty_u16()` attend la part du cycle de 20 ms pendant laquelle le signal reste haut, sur une échelle de 0 à 65535 (65535 : signal haut pendant tout le cycle). Pour 600 µs, cela donne 600 / 20000 × 65535 ≈ 1966. Ce petit programme fait le calcul pour quelques angles ; il n'a pas besoin du montage :
 
-- 1 ms / 20 ms × 65535 ≈ **3277** (pour 0°)
-- 2 ms / 20 ms × 65535 ≈ **6554** (pour 180°)
-
-On va encapsuler ce calcul dans une fonction `regler_servo(angle)` qui prend simplement un angle en degrés et fait l'interpolation.
+```python run
+for angle in (-90, -45, 0, 45, 90):
+    impulsion_us = 1550 + angle * 950 / 90
+    valeur = int(impulsion_us * 65535 / 20000)
+    print(angle, 'degres :', impulsion_us, 'microsecondes, duty_u16 =', valeur)
+```
 
 ### Câbler le servomoteur
 
-Le SG-90 (et la plupart des servos hobby) sort trois fils dans un connecteur **JST 3 broches femelle** :
+Le SG-90, comme la plupart des servomoteurs de modélisme, a trois fils réunis dans un connecteur femelle :
 
-| Couleur fil | Broche signal | Connexion STeaMi  |
-| ----------- | ------------- | ----------------- |
-| **Noir** (ou marron) | GND            | Pad / broche GND  |
-| **Rouge**            | V+ alimentation | Pad / broche 3V3 (ou alim externe 5 V, cf. callout) |
-| **Jaune** (ou orange) | Signal PWM    | Broche **P7** (signal `GPIO3_EDGE`, compatible PWM) |
+| Couleur du fil          | Rôle          | À relier à                                                   |
+| ----------------------- | ------------- | ------------------------------------------------------------ |
+| **Noir** (ou marron)    | Masse         | Masse (-) de l'alimentation externe, elle-même reliée au GND de la carte |
+| **Rouge**               | Alimentation  | + 5 V de l'alimentation externe, et rien côté carte          |
+| **Jaune** (ou orange)   | Signal        | Broche **P10** de la carte                                   |
 
-Brancher en respectant l'ordre des fils : c'est facile de tordre le servo si on inverse rouge et noir. À la première mise sous tension, le bras peut faire un petit sursaut, c'est normal.
+Vérifier les couleurs avant de mettre sous tension : inverser le rouge et le noir peut endommager le servomoteur. À la première mise sous tension, le bras peut faire un petit sursaut : c'est normal.
 
 ### Connecter la STeaMi à l'ordinateur
 
-Brancher la STeaMi en USB. Disque amovible `STEAMI` visible, port série prêt dans l'IDE.
+Relier la carte à l'ordinateur avec le câble USB de données, puis ouvrir l'éditeur.
 
 ---
 
 ## Étape 2 : Programmer
 
-### Broches utilisées
-
-| Composant     | Signal STeaMi (Edge) | Broche | Variable Python | Comportement                                     |
-| ------------- | -------------------- | ------ | --------------- | ------------------------------------------------ |
-| Servomoteur (signal) | `GPIO3_EDGE`  | `P7`   | `servo`         | PWM 50 Hz, duty 3277-6554 pour angle 0-180°      |
-| Servomoteur (V+)     | (alimentation) | 3V3 ou alim ext | (pas de variable) | Alimentation 3,3 V à vide, 5 V externe en charge |
-| Servomoteur (GND)    | (masse)        | GND  | (pas de variable) | Masse commune                                    |
-
-:::info[Nom court `P7` ou nom de signal `GPIO3_EDGE` ?]
-La broche du connecteur Edge a deux noms : un **nom court** style micro:bit (`P7`) et un **nom de signal** documenté côté STeaMi (`GPIO3_EDGE`, cf. [wiki.steami.cc → Pin Mapping → Signaux](https://wiki.steami.cc/docs/hardware/pin-mapping/signals)). Selon la version du firmware MicroPython STeaMi, l'une ou les deux notations peuvent être acceptées par `Pin(...)`.
-
-Le code de cette fiche utilise la forme courte `Pin('P7')`. Si vous obtenez `ValueError: invalid pin name`, essayez `Pin('GPIO3_EDGE')`.
-:::
-
 ### Programme
 
-```python
-# Testée avec firmware STeaMi 0.23.1
-#
-# Balayage 0° -> 180° -> 0° d'un servomoteur SG-90 (ou équivalent)
-# connecté à la broche P7 (signal GPIO3_EDGE, PWM).
-#
-# Le signal servo est un PWM 50 Hz dont la largeur d'impulsion code
-# l'angle :
-#   1 ms = 0°, 1.5 ms = 90°, 2 ms = 180°.
-# En 16 bits avec un cycle de 20 ms (50 Hz), 1 ms <=> 3277, 2 ms <=> 6554.
+Le programme fait aller le bras du servomoteur d'un bout à l'autre de sa course : -90°, une seconde de pause, +90°, une seconde de pause, et ainsi de suite. Il affiche chaque angle dans la console, ce qui permet de l'essayer même sans montage. À l'arrêt, il ramène le bras au centre.
 
-from machine import Pin, PWM
-from time import sleep_ms
+Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer. Pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
 
-servo = PWM(Pin('P7'))
-servo.freq(50)                       # 50 Hz pour servos hobby
+<Tabs groupId="langage" defaultValue="micropython">
+<TabItem value="blocs" label="Blocs">
 
-DUTY_MIN = 3277                      # impulsion 1 ms, angle 0°
-DUTY_MAX = 6554                      # impulsion 2 ms, angle 180°
+<Blocs sample="inovmicro/i13-servomoteur" alt="Dans une boucle répétée indéfiniment, le servomoteur branché sur P10 est placé à -90°, l'angle s'affiche et le programme attend une seconde, puis il fait de même à +90°. À l'arrêt, le servomoteur revient à 0°." />
 
+</TabItem>
+<TabItem value="micropython" label="MicroPython">
 
-def regler_servo(angle):
-    """Place le bras du servo à l'angle demandé (0 à 180 degrés)."""
-    angle = max(0, min(180, angle))  # borne l'angle à [0, 180]
-    duty = DUTY_MIN + (DUTY_MAX - DUTY_MIN) * angle // 180
-    servo.duty_u16(duty)
-
-
-while True:
-    regler_servo(0)
-    sleep_ms(1000)
-    regler_servo(180)
-    sleep_ms(1000)
+```python file=.external/micropython-steami-sample/examples/inovmicro/i13-servomoteur/main.py
 ```
+
+</TabItem>
+<TabItem value="arduino" label="Arduino">
+
+```cpp file=.external/arduino-steami-sample/examples/inovmicro/i13-servomoteur/i13-servomoteur.ino
+```
+
+<EssayerExemple id="inovmicro/i13-servomoteur" source="sample" />
+
+</TabItem>
+</Tabs>
 
 ### Fonctionnement du programme
 
-1. **Imports** : `PWM` et `Pin` depuis `machine`, `sleep_ms` pour les pauses.
-2. **Initialisation** : on crée un objet `PWM` sur la broche P7, on fixe sa fréquence à **50 Hz**.
-3. **Constantes `DUTY_MIN` / `DUTY_MAX`** : calculées une fois pour toutes en début de programme, pour ne pas écrire de nombres bruts dans le code de la boucle.
-4. **`regler_servo(angle)`** : protège d'abord l'angle avec `max(0, min(180, angle))` (on ne veut pas envoyer 250° ou -10° qui pourraient forcer le servo contre une butée mécanique et l'abîmer). Puis interpole linéairement entre `DUTY_MIN` et `DUTY_MAX`, et applique le duty cycle.
-5. **Boucle principale** : alterne entre 0° et 180° avec une pause d'une seconde entre chaque position. Le servo prend environ 0,1 à 0,2 seconde pour atteindre la position demandée selon le couple ; la seconde de pause garantit qu'il finit son mouvement avant le suivant.
+1. **Importations** : `sleep_ms` pour les pauses, `PWM` et `Pin` depuis `machine` pour produire le signal.
+2. **Constantes** : `PERIODE_US = 20000` est la durée d'un cycle en microsecondes (50 Hz) ; `PAUSE = 1000` est le temps d'arrêt, en millisecondes, à chaque bout de la course.
+3. **Sortie du signal** : `servo = PWM(Pin('P10'), freq=50, duty_u16=0)` prépare la broche P10 à 50 Hz. Avec `duty_u16=0`, aucune impulsion ne part avant le premier ordre.
+4. **`regler_servo(angle)`** : la fonction borne d'abord l'angle avec `max(-90, min(90, angle))`, pour ne jamais pousser le bras contre ses butées mécaniques, ce qui pourrait l'abîmer. Elle calcule ensuite la durée de l'impulsion, `impulsion_us = 1550 + angle * 950 / 90`, la convertit à l'échelle de 0 à 65535 avec `int(impulsion_us * 65535 / PERIODE_US)` et la transmet par `servo.duty_u16(...)`. Enfin, `print(angle)` affiche l'angle dans la console.
+5. **Boucle principale** : à l'intérieur de `try:`, la boucle `while True:` alterne `regler_servo(-90)` et `regler_servo(90)`, séparés par `sleep_ms(PAUSE)`. La pause laisse au bras le temps de finir son mouvement.
+6. **Arrêt** : la partie `finally:` s'exécute quand on arrête le programme (Ctrl-C dans l'éditeur). Elle ramène le bras au centre avec `regler_servo(0)`, attend 500 ms qu'il y arrive, puis coupe les impulsions avec `servo.duty_u16(0)`. Sans signal, le servomoteur ne tient plus sa position. La version en blocs ramène aussi le bras au centre mais ne coupe pas les impulsions : le servomoteur continue à tenir 0°.
 
-:::info[Pourquoi `// 180` et pas `/ 180` ?]
-L'opérateur `//` réalise une **division entière**, qui retourne un entier au lieu d'un flottant. On le préfère ici parce que `duty_u16()` attend un entier. Avec `/`, on aurait obtenu un flottant qu'il aurait fallu reconvertir avec `int()`.
+En Arduino, la bibliothèque `Servo` se charge du signal : `servo.attach(P10, 600, 2500)` fixe la course de 600 à 2500 µs, et `reglerServo` envoie la durée avec `servo.writeMicroseconds(...)` après avoir borné l'angle avec `constrain`. Les angles s'affichent sur la console série à 115200 bauds. Le croquis n'a pas de partie d'arrêt : il tourne tant que la carte est alimentée.
+
+:::info[Pourquoi `int()` ?]
+L'opérateur `/` donne toujours un nombre à virgule, alors que `duty_u16()` attend un nombre entier. `int()` ne garde que la partie entière du résultat.
 :::
 
-### Exécution
+### Dépannage : le servomoteur tremble ou ne tourne pas
 
-- **Test rapide** : lancer le programme depuis l'IDE. Le bras du servo balaie de 0° à 180° toutes les secondes.
-- **Programme persistant** : enregistrer sous **`main.py`** pour relancer le balayage à chaque démarrage.
+Si le servomoteur **tremble, bourdonne sur place ou n'atteint pas sa position**, vérifier dans cet ordre :
 
-### Dépannage : le servo vibre ou refuse de tourner
+1. **Masse commune** : la masse du servomoteur, celle de l'alimentation et le GND de la carte sont-elles bien reliées toutes les trois ? C'est la cause la plus fréquente d'un servomoteur qui tremble.
+2. **Alimentation** : le fil rouge est-il bien sur le + 5 V de l'alimentation externe, avec des piles en bon état ?
+3. **Obstacle mécanique** : le bras bute-t-il contre quelque chose ? Le dégager, puis relancer le programme sans charge.
+4. **Broche** : le fil de signal est-il bien sur **P10**, la broche indiquée dans `Pin('P10')` ?
+5. **Course** : si le bras force et bourdonne aux deux extrémités, ce servomoteur accepte une course plus courte. Dans `regler_servo`, réduire la valeur 950, par exemple à 500 : les impulsions iront alors de 1050 à 2050 µs.
 
-Si le servo **vibre, tremble sur place ou bourdonne sans atteindre la position**, dérouler la checklist dans cet ordre :
+Au démarrage, le bras part de sa position du moment et rejoint -90° d'un seul coup. Pour qu'il passe d'abord par le centre, insérer ces deux lignes juste avant `try:` :
 
-1. **Masse commune** : si vous utilisez une alim externe pour le servo, vérifier que GND alim ext + GND servo + GND STeaMi sont bien reliés ensemble (cf. callout « Alimentation du servomoteur »). Sans cette masse commune, le signal PWM n'a pas de référence et le servo réagit n'importe comment. C'est la cause la plus fréquente de servo qui vibre.
-2. **Tension trop faible** : sur les 3,3 V de la STeaMi, un SG-90 fonctionne à vide mais bloque dès qu'on lui demande un effort. Si le servo doit déplacer quelque chose (bras, levier, hélice), passer à une alim externe 5 V comme décrit dans le callout.
-3. **Charge mécanique** : le bras du servo bute contre quelque chose ou n'a pas la liberté de tourner ? Démonter pour vérifier que rien ne le bloque, puis relancer à vide.
-4. **Mauvaise broche** : le fil signal est-il bien sur **P7** ? Une broche non-PWM (ex. `GPIO2_EDGE` / P6 qui n'est pas listée PWM) donnera des résultats erratiques. Cf. tableau « Broches utilisées ».
-5. **Calibration PWM** : si tout le reste est OK mais que la course n'est pas 0-180°, ajuster `DUTY_MIN` et `DUTY_MAX` : certains servos demandent 0,5-2,5 ms (donc 1638-8192) au lieu de 1-2 ms (3277-6554).
-
-Si le servo **fait un mouvement bizarre au démarrage** (sursaut, position aléatoire) : c'est le premier appel à `duty_u16()` qui peut envoyer une impulsion à durée indéterminée. Pour éviter, ajouter `regler_servo(90)` (position médiane) au début, puis `sleep_ms(500)` avant la boucle.
+```python norun
+regler_servo(0)
+sleep_ms(500)
+```
 
 ---
 
 ## Étape 3 : Améliorer
 
-### Défi 1 : Mouvement fluide au lieu de saccadé
+### Défi 1 : Un mouvement fluide
 
-Le balayage 0 → 180 → 0 est brutal. Pour un mouvement fluide, faire passer le servo par toutes les valeurs intermédiaires avec un petit pas.
+Le passage direct de -90° à +90° est brutal. Pour un mouvement fluide, le bras doit passer par tous les angles intermédiaires, par petits pas. Remplacer la boucle `while True:` (à l'intérieur de `try:`) par :
 
-```python
-from time import sleep_ms
-
-while True:
-    for angle in range(0, 181, 2):
-        regler_servo(angle)
-        sleep_ms(20)
-    for angle in range(180, -1, -2):
-        regler_servo(angle)
-        sleep_ms(20)
+```python norun
+    while True:
+        for angle in range(-90, 91, 2):
+            regler_servo(angle)
+            sleep_ms(20)
+        for angle in range(90, -91, -2):
+            regler_servo(angle)
+            sleep_ms(20)
 ```
 
-90 pas de 2° pour aller de 0 à 180, à 20 ms par pas, donne un mouvement de 1,8 s du début à la fin, lisse comme un essuie-glace.
+Avec 90 pas de 2° et 20 ms par pas, chaque aller dure 1,8 s : le bras se déplace régulièrement, comme un essuie-glace.
 
-### Défi 2 : Arrêt court en position médiane
+### Défi 2 : Une pause au centre
 
-Ajouter un arrêt très court (200 ms) à 90° entre les deux extrêmes, pour donner l'effet d'une « pause respiratoire ».
+Dans la boucle principale, ajouter un arrêt de 200 ms au centre entre les deux extrémités, avec `regler_servo(0)` suivi de `sleep_ms(200)`, pour marquer une courte respiration.
 
-### Défi 3 : Minuterie analogique
+### Défi 3 : Une minuterie à aiguille
 
-Détourner le servomoteur en **aiguille de minuterie** : sur 60 secondes, déplacer le bras de 3° toutes les secondes (180° / 60 s = 3°/s). En fin de minuterie, faire clignoter une LED RGB intégrée de la STeaMi et sonner le buzzer.
+Transformer le servomoteur en **aiguille de minuterie** : en 60 secondes, le bras va de -90° à +90° en avançant de 3° chaque seconde (180° / 60 s = 3° par seconde). À la fin, faire clignoter la LED rouge de la carte et sonner le buzzer.
 
-Indice : `regler_servo(angle)` + une variable qu'on incrémente dans une boucle `for i in range(60):`.
+Indice : remplacer la boucle `while True:` par `for i in range(61):`, qui appelle `regler_servo(-90 + 3 * i)` puis `sleep_ms(1000)`. Pour le signal de fin, placé après cette boucle et toujours dans `try:`, utiliser `from steami import Led, tone`, `led = Led()`, `led.on(Led.RED)`, `led.off(Led.RED)` et `tone(880, 500)`. Une fois le signal terminé, la partie `finally:` ramène l'aiguille au centre.
 
 ### Défi 4 : Démarrer au bouton A
 
-Faire en sorte que le balayage ne commence qu'après un appui sur le bouton A intégré de la STeaMi. Avant l'appui, le servo est immobile à 90°.
+Faire attendre le programme : le bras reste immobile au centre jusqu'à un appui sur le bouton A, puis le mouvement commence. Insérer ces lignes juste avant `try:` :
 
-```python
-from machine import Pin
+```python norun
+from steami import Buttons
 
-bouton_a = Pin('A_BUTTON', Pin.IN)
+boutons = Buttons()
+boutons.begin()
 
-regler_servo(90)
-print("Appuyer sur A pour démarrer le balayage")
-while bouton_a.value() == 1:
+regler_servo(0)
+print('Appuyer sur A pour démarrer')
+while not boutons.was_pressed('A'):
     sleep_ms(20)
-
-# ici, l'utilisateur a appuyé sur A : démarrer le balayage
-while True:
-    regler_servo(0)
-    sleep_ms(1000)
-    regler_servo(180)
-    sleep_ms(1000)
 ```
 
 ---
@@ -274,17 +252,17 @@ while True:
 
 ### Pour comprendre
 
-- **[Servomoteur (Wikipédia)](https://fr.wikipedia.org/wiki/Servomoteur)** : histoire et anatomie détaillée. Né dans l'industrie pour piloter les gouvernails de bateau au début du XXᵉ siècle, démocratisé par le modélisme dans les années 60, très répandu aujourd'hui dans la domotique et la robotique éducative.
-- **[Moteur à courant continu (Wikipédia)](https://fr.wikipedia.org/wiki/Machine_%C3%A0_courant_continu)** : le moteur qui se cache dans tout servomoteur. Sa simplicité (deux fils, une tension, un sens de rotation) en fait l'un des composants les plus enseignés en collège-lycée.
-- **[Modulation de largeur d'impulsion (Wikipédia)](https://fr.wikipedia.org/wiki/Modulation_de_largeur_d%27impulsions)** : la technique de signal utilisée ici. Voir aussi la fiche « Contrôler avec un potentiomètre » pour un autre usage du PWM (variation de luminosité d'une LED).
-- **[Rétroaction (Wikipédia)](https://fr.wikipedia.org/wiki/R%C3%A9troaction)** : le concept derrière la « tenue de position » du servo. Notion centrale en automatique, qu'on retrouve dans le pilotage automatique d'un avion, le régulateur de vitesse d'une voiture, le thermostat d'un four.
+- **[Servomoteur (Wikipédia)](https://fr.wikipedia.org/wiki/Servomoteur)** : histoire et fonctionnement détaillé du servomoteur, de l'industrie au modélisme et à la robotique éducative.
+- **[Moteur à courant continu (Wikipédia)](https://fr.wikipedia.org/wiki/Machine_%C3%A0_courant_continu)** : le moteur caché dans chaque servomoteur. Il se branche avec deux fils, et inverser ces fils inverse le sens de rotation.
+- **[Modulation de largeur d'impulsion (Wikipédia)](https://fr.wikipedia.org/wiki/Modulation_de_largeur_d%27impulsions)** : la technique de signal utilisée pour commander le servomoteur, qui sert aussi à faire varier la luminosité d'une LED ou la vitesse d'un moteur.
+- **[Rétroaction (Wikipédia)](https://fr.wikipedia.org/wiki/R%C3%A9troaction)** : le principe qui permet au servomoteur de tenir sa position. Notion centrale en automatique, on la retrouve dans le régulateur de vitesse d'une voiture ou le thermostat d'un four.
 
 ### Pour s'inspirer
 
-- **[Bras robotiques industriels (Wikipédia)](https://fr.wikipedia.org/wiki/Robot_industriel)** : les énormes machines qui assemblent les voitures dans les usines Renault ou Toyota sont des chaînes de servomoteurs articulés (six axes typiquement). Un robot de ce genre à 50 000 € fonctionne sur le même principe qu'un jouet à 3 €.
-- **[OttoDIY](https://www.ottodiy.com/)** : projet open source européen de robot humanoïde imprimé en 3D, piloté par quatre servos (deux hanches + deux chevilles) sur micro:bit ou Arduino. Bon prolongement de cette fiche en classe, pour passer d'un servo seul à un robot qui marche.
-- **[Le bras robotique de tri par couleurs](https://thestempedia.com/project/diy-color-sorting-robotic-arm/)** : projet où un servomoteur déplace un bras au-dessus de jetons colorés, un capteur de lumière détermine la couleur, et un second servo trie. Tout est dans cette fiche + la fiche « Capteur de lumière », il ne reste qu'à imaginer la mécanique.
-- **[L'usine miniature LEGO Technic](https://www.lego.com/fr-fr/themes/technic)** : les sets Technic récents intègrent des servomoteurs LEGO « PowerUp » pilotés par smartphone via Bluetooth. La logique de commande est identique à celle de la STeaMi, mais avec des briques colorées qui se clipsent.
+- **[Robot industriel (Wikipédia)](https://fr.wikipedia.org/wiki/Robot_industriel)** : les bras qui assemblent les voitures dans les usines comptent le plus souvent six articulations motorisées. Chacune repose sur le même principe de mesure et de correction que le petit servomoteur de cette fiche.
+- **[OttoDIY](https://www.ottodiy.com/)** : robot open source imprimé en 3D, qui marche grâce à quatre servomoteurs (deux pour les jambes, deux pour les pieds) pilotés par une carte Arduino. Un bon prolongement en classe, pour passer d'un servomoteur seul à un robot qui se déplace.
+- **[Bras robotique de tri par couleurs](https://thestempedia.com/project/diy-color-sorting-robotic-arm/)** : projet où des servomoteurs déplacent un bras qui trie des objets selon leur couleur, repérée par un capteur.
+- **[LEGO Technic](https://www.lego.com/fr-fr/themes/technic)** : certains ensembles récents comportent des moteurs pilotés depuis un smartphone, pour animer des engins de construction en briques.
 
 ---
 

@@ -44,6 +44,14 @@ Toutes les fiches concernées ont leur schéma. Les fiches énergie (`energy-mix
 
 Dossiers qui ne contiennent que l'icône — à compléter avec des illustrations (étapes, productions, mises en situation) :
 
+### inovmicro-exao
+
+Photos des montages sur la STeaMi V1c (écran rond), à déposer dans `site/static/img/ressources/inovmicro-exao/<fiche-id>/` :
+
+- `i02-premier-circuit-breadboard` : trois LED et leurs résistances de 330 Ω sur P6, P7 et P8
+- `i05-potentiometre` : potentiomètre sur P3, LED et résistance de 330 Ω sur P10
+- `i13-servomoteur` : servomoteur sur P10, alimentation externe et masse commune
+
 ### jeditrack
 
 - `partager-donnees-open-source` — Partager ses données en open source

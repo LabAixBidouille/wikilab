@@ -5,6 +5,10 @@ sidebar_label: "Contrôler avec un potentiomètre"
 sidebar_position: 5
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
 <div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
 <div style={{flex: 1}}>
 
@@ -14,28 +18,33 @@ sidebar_position: 5
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
   <span className="badge badge--primary">Sciences</span>
-  <span className="badge badge--info">SteaMi</span>
+  <span className="badge badge--info">STeaMi</span>
   <span className="badge badge--warning">MicroPython</span>
+  <span className="badge badge--secondary">Vittascience</span>
+  <span className="badge badge--secondary">Arduino</span>
+  <span className="badge badge--info">Potentiomètre</span>
+  <span className="badge badge--info">LED</span>
 </div>
 
 | Projet        | Durée  | Difficulté    | Âge       | Logiciel STeaMi testé |
 | ------------- | ------ | ------------- | --------- | --------------------- |
-| I-Novmicro #2 | 30 min | Intermédiaire | 11-99 ans | 0.23.1                |
+| I-Novmicro #2 | 30 min | Intermédiaire | 11-99 ans | 0.70.0                |
 
 ## Matériel et montage
 
 - 1 carte STeaMi
-- 1 câble USB de données (micro-USB pour la STeaMi V1, USB-C pour la STeaMi V2). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
-- 1 ordinateur sous Windows, macOS ou Linux
-- Un IDE compatible MicroPython : [Thonny](/ressources/inovmicro-exao/t03-decouverte-thonny), Mu, [VS Code](/ressources/inovmicro-exao/t04-vscode), Vittascience, ou tout autre éditeur capable d'ouvrir une console série.
-- **1 breadboard**
-- **1 potentiomètre rotatif** (typiquement 10 kΩ, 3 broches)
-- **1 LED** (couleur libre)
-- **1 résistance 330 Ω**
-- **Câbles de connexion** (fils dupont ou pinces crocodile)
+- 1 câble USB de données (micro-USB pour une STeaMi V1a ou V1b, USB-C pour une V1c). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
+- 1 ordinateur avec le navigateur Chrome, Edge ou un autre navigateur basé sur Chromium, pour le bouton « Essayer sur la carte »
+- Un éditeur : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou tout autre éditeur MicroPython, Vittascience pour les blocs (voir la fiche [Prendre en main la STeaMi sur l'éditeur Vittascience](/ressources/inovmicro-exao/t05-vittascience)), ou l'Arduino IDE avec la [bibliothèque STeaMi](https://wiki.steami.cc/docs/software/arduino/installation)
+- **1 plaque d'essai** (breadboard)
+- **1 adaptateur** pour le connecteur Edge de la carte
+- **1 potentiomètre rotatif** à trois broches (10 kΩ en général)
+- **1 LED** de la couleur de votre choix
+- **1 résistance de 330 Ω**
+- **Des fils de connexion** (fils Dupont ou pinces crocodile)
 
-:::info[Prérequis : la breadboard]
-Si vous découvrez la breadboard et le connecteur Edge de la STeaMi, jetez d'abord un œil à la fiche [Construire un premier circuit sur breadboard](/ressources/inovmicro-exao/i02-premier-circuit-breadboard) qui pose les bases du câblage externe.
+:::info[Prérequis : la plaque d'essai]
+Si vous n'avez jamais utilisé la plaque d'essai ni le connecteur Edge de la STeaMi, commencez par la fiche [Construire un premier circuit sur breadboard](/ressources/inovmicro-exao/i02-premier-circuit-breadboard) : elle explique les bases du câblage.
 :::
 
 </div>
@@ -48,12 +57,12 @@ Si vous découvrez la breadboard et le connecteur Edge de la STeaMi, jetez d'abo
 
 ## De quoi parle-t-on ?
 
-Vous avez probablement déjà tourné le bouton du volume d'une chaîne hi-fi ou d'une enceinte, fait varier l'intensité d'un éclairage à variateur, ou poussé un slider (une glissière) dans un logiciel audio pour ajuster une voix. Tous ces dispositifs reposent sur le même composant : un **potentiomètre**. Ce qu'il fait au fond, c'est traduire une position physique (l'angle du bouton, la position du slider) en une tension électrique que le reste du circuit peut mesurer.
+On tourne le bouton de volume d'une enceinte, on règle une lampe avec un variateur, on pousse une glissière sur une table de mixage, on incline le mini-stick d'une manette de console. Dans chacun de ces gestes, la position d'un bouton commande un appareil électronique. Bien souvent, c'est le même composant qui fait le lien : le **potentiomètre**. Il transforme une position (un angle ou un déplacement) en une tension électrique que le circuit peut mesurer.
 
-Dans cette fiche, vous allez câbler un potentiomètre rotatif à la STeaMi via son connecteur Edge, lire sa valeur dans le code, et l'utiliser pour faire varier en temps réel la luminosité d'une LED. C'est l'occasion d'introduire deux concepts qui reviennent dans la plupart des projets matériels : l'**ADC** (conversion analogique vers numérique, pour lire le pot) et le **PWM** (modulation de largeur d'impulsion, pour piloter la LED en intensité variable).
+Dans cette activité, vous allez brancher un potentiomètre rotatif sur la STeaMi, lire sa position dans un programme et vous en servir pour régler la luminosité d'une LED. Deux notions qui reviennent dans beaucoup de projets électroniques y sont présentées. Le **convertisseur analogique-numérique** (ADC en anglais) transforme une tension en nombre. La **modulation de largeur d'impulsion** (PWM en anglais) fait varier la luminosité d'une LED avec une sortie qui n'a que deux états, allumée ou éteinte.
 
-:::info[Composants externes, câbles à brancher]
-Cette fiche utilise du matériel additionnel. Les LED RGB intégrées de la STeaMi pourraient suffire à voir un effet, mais le potentiomètre, lui, doit forcément être ajouté de l'extérieur via le connecteur Edge ou les pads crocodile.
+:::info[Matériel à ajouter]
+Le potentiomètre ne fait pas partie de la carte : il se branche sur le connecteur Edge, comme la LED externe.
 :::
 
 ---
@@ -62,11 +71,11 @@ Cette fiche utilise du matériel additionnel. Les LED RGB intégrées de la STea
 
 À la fin de cette activité, l'élève sera capable de :
 
-- **Expliquer** ce qu'est un potentiomètre et comment il fonctionne comme un **diviseur de tension** réglable (deux résistances en série dont on déplace le point de mesure).
-- **Câbler** un potentiomètre à trois broches à la STeaMi (GND, 3,3 V, broche analogique) et une LED externe sur une broche PWM, avec sa résistance de protection.
-- **Lire** une entrée analogique en MicroPython avec `machine.ADC` et `read_u16()`, et **écrire** une sortie analogique avec `machine.PWM` et `duty_u16()`.
-- **Faire le lien** entre la position du bouton (continue), la tension lue par l'ADC (discrétisée), et le rapport cyclique du PWM (équivalent d'une tension moyenne).
-- **Inventer** d'autres usages d'une commande analogique : contrôler le volume d'un buzzer, piloter la position d'un servomoteur, jouer le rôle de manette dans un mini-jeu, **adapter** ce flux à un capteur (lumière, distance) à la place du potentiomètre.
+- **Expliquer** ce qu'est un potentiomètre et pourquoi il forme un **diviseur de tension** réglable.
+- **Câbler** un potentiomètre sur une entrée analogique de la STeaMi, puis une LED et sa résistance de protection sur une sortie PWM.
+- **Utiliser** `machine.ADC` et `read_u16()` pour lire une tension, puis `machine.PWM` et `duty_u16()` pour régler la luminosité d'une LED.
+- **Relier** la position du bouton, la valeur donnée par le convertisseur et le rapport cyclique du signal PWM.
+- **Transposer** le montage à une autre commande : hauteur d'un son, consigne d'un thermostat, manette de jeu, ou capteur à la place du potentiomètre.
 
 ---
 
@@ -74,144 +83,166 @@ Cette fiche utilise du matériel additionnel. Les LED RGB intégrées de la STea
 
 ### Comprendre le potentiomètre
 
-Un **potentiomètre** est une résistance à **trois broches** dont la valeur change quand on tourne un bouton (modèle rotatif) ou qu'on déplace une tige (modèle linéaire dit _slider_). Concrètement :
+Un **potentiomètre** est une résistance à trois broches. On fait varier sa valeur en tournant un bouton (modèle rotatif) ou en déplaçant une glissière (modèle linéaire). À l'intérieur :
 
-- Les deux broches d'extrémité sont reliées à une piste résistive **complète**.
-- La broche du milieu est connectée à un **curseur** qui glisse le long de cette piste à mesure qu'on tourne le bouton.
+- les deux broches des extrémités sont reliées aux deux bouts d'une piste résistive ;
+- la broche du milieu est reliée à un **curseur**, un contact qui glisse le long de la piste quand on tourne le bouton.
 
-Si on alimente les deux extrémités (par exemple GND d'un côté, 3,3 V de l'autre), la tension présente sur la broche du milieu varie linéairement entre 0 V et 3,3 V selon la position du curseur. **C'est un diviseur de tension réglable manuellement**. C'est cette tension du milieu qu'on va lire avec la STeaMi.
+On relie une extrémité à GND (0 V) et l'autre à 3V3 (3,3 V). Quand on tourne le bouton d'une butée à l'autre, la tension sur la broche du milieu passe alors progressivement de 0 V à 3,3 V. Le curseur partage la piste en deux résistances en série, dont il fait varier le rapport : c'est un **diviseur de tension**. La STeaMi mesure la tension du curseur.
 
-:::info[Pourquoi 3 broches ?]
-Si on n'utilise que deux des trois broches (le curseur et **une** extrémité), le potentiomètre se comporte comme une simple **résistance variable** (un _rhéostat_). Cette configuration sert à limiter un courant. Avec les trois broches, on a un **diviseur de tension** qui nous donne une mesure absolue de la position, indépendante du courant : c'est ce qu'il nous faut ici.
+:::info[Pourquoi trois broches ?]
+Avec deux broches seulement (le curseur et une extrémité), le potentiomètre se comporte comme une simple résistance variable, appelée **rhéostat**, qui sert à limiter un courant. Avec les trois broches, la tension du curseur indique directement la position du bouton : c'est le montage dont on a besoin ici.
+:::
+
+:::info[Attention à la tension]
+Ne jamais dépasser 3,3 V sur une broche de la carte. Comme le potentiomètre est alimenté par la broche 3V3, la tension du curseur reste entre 0 et 3,3 V.
 :::
 
 ### Câbler le potentiomètre
 
-Placer le potentiomètre sur la breadboard de manière à ce que ses trois broches soient sur trois rangées différentes (pas dans la même colonne, sinon court-circuit). Ensuite :
+Placer le potentiomètre sur la plaque d'essai en mettant chaque broche dans une rangée différente : si deux broches sont dans la même rangée, elles sont reliées entre elles. Ensuite :
 
-1. Brancher la **broche gauche** du potentiomètre à la rangée **GND** de la breadboard.
-2. Brancher la **broche droite** à la rangée **3V3**.
-3. Brancher la **broche du milieu** (curseur) à la broche **P3** de la STeaMi (signal `ANALOG01_EDGE`, entrée analogique).
+1. Relier la **broche de gauche** à la broche **GND** de la carte.
+2. Relier la **broche de droite** à la broche **3V3** de la carte.
+3. Relier la **broche du milieu** (le curseur) à la broche **P3** de la carte.
 
-Vérifier que GND et 3V3 de la breadboard sont bien reliés à la STeaMi.
+Si on inverse les deux extrémités, le montage fonctionne aussi, mais le sens de rotation est inversé.
 
 ### Câbler la LED
 
-Sur le même principe que la fiche breadboard :
+1. Planter la **LED** dans deux rangées différentes. La patte la plus longue est l'anode (+), la plus courte est la cathode (-).
+2. Placer la **résistance de 330 Ω** entre la rangée de la cathode et **GND**. Elle limite le courant qui traverse la LED.
+3. Relier l'**anode** à la broche **P10** de la carte.
 
-1. Insérer la **LED** dans deux rangées différentes en respectant la polarité (anode patte longue à gauche, cathode patte courte à droite).
-2. Insérer une **résistance 330 Ω** entre la cathode et la rangée **GND**.
-3. Brancher l'**anode** à la broche **P7** de la STeaMi (signal `GPIO3_EDGE`, compatible PWM).
+La fiche [Construire un premier circuit sur breadboard](/ressources/inovmicro-exao/i02-premier-circuit-breadboard) explique ce montage en détail.
 
-(Si ce câblage LED + résistance vous est totalement étranger, voir la fiche [Construire un premier circuit sur breadboard](/ressources/inovmicro-exao/i02-premier-circuit-breadboard), qui pose ces bases en détail.)
+La correspondance entre les broches du connecteur Edge et les signaux du microcontrôleur se trouve sur [wiki.steami.cc, page Pin Mapping, Signaux](https://wiki.steami.cc/docs/hardware/pin-mapping/signals).
 
-### Connecter la STeaMi à l'ordinateur
+### Brancher la carte
 
-Brancher la STeaMi en USB. La carte apparaît comme disque amovible `STEAMI` et le port série devient disponible dans l'IDE.
+Relier la STeaMi à l'ordinateur avec le câble USB.
 
 ---
 
 ## Étape 2 : Programmer
 
-### Broches utilisées
+Le programme lit la position du potentiomètre toutes les 20 ms et règle aussitôt la luminosité de la LED. D'une butée à l'autre, la LED passe d'éteinte à pleine luminosité. Toutes les 200 ms, la valeur lue s'écrit aussi sur la console.
 
-| Composant         | Signal STeaMi (Edge) | Broche | Variable Python  | Comportement                                |
-| ----------------- | -------------------- | ------ | ---------------- | ------------------------------------------- |
-| Potentiomètre     | `ANALOG01_EDGE`      | `P3`   | `potentiometre`  | Lecture ADC : 0 (bouton à fond à gauche) à 65535 (à fond à droite) |
-| LED               | `GPIO3_EDGE`         | `P7`   | `led`            | Sortie PWM : 0 (éteinte) à 65535 (à fond)   |
+Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer. Pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
 
-:::info[Nom court `P3` / `P7` ou nom de signal complet ?]
-Les broches du connecteur Edge ont deux noms : un **nom court** style micro:bit (`P3`, `P7`...) et un **nom de signal** documenté côté STeaMi (`ANALOG01_EDGE`, `GPIO3_EDGE`, cf. [wiki.steami.cc → Pin Mapping → Signaux](https://wiki.steami.cc/docs/hardware/pin-mapping/signals)). Selon la version du firmware MicroPython STeaMi, l'une ou les deux notations peuvent être acceptées par `Pin(...)` / `ADC(Pin(...))` / `PWM(Pin(...))`.
+| Composant     | Broche | Variable Python | Rôle                                                                  |
+| ------------- | ------ | --------------- | --------------------------------------------------------------------- |
+| Potentiomètre | `P3`   | `potentiometre` | Entrée analogique : de 0 (butée côté GND) à 65535 (butée côté 3V3)     |
+| LED           | `P10`  | `led`           | Sortie PWM : de 0 (éteinte) à 65535 (pleine luminosité)                |
 
-Le code de cette fiche utilise la forme courte `Pin('P3')` / `Pin('P7')`. Si vous obtenez `ValueError: invalid pin name`, essayez `Pin('ANALOG01_EDGE')` et `Pin('GPIO3_EDGE')`.
-:::
+<Tabs groupId="langage" defaultValue="micropython">
+<TabItem value="blocs" label="Blocs">
 
-### Programme
+<Blocs sample="inovmicro/i05-potentiometre" alt="Au démarrage, les blocs règlent la sortie PWM de la broche P10 à 1 kHz. Dans une boucle sans fin, ils lisent la broche P3, en déduisent la luminosité de la LED en pourcentage, écrivent la valeur sur la console un tour sur dix et attendent 20 ms." />
 
-```python
-# Testée avec firmware STeaMi 0.23.1
-#
-# Régler la luminosité d'une LED externe avec un potentiomètre.
-# Le potentiomètre est lu via l'ADC sur P3, la LED est pilotée
-# en PWM sur P7. La même échelle 0-65535 est utilisée des deux
-# côtés, donc pas de conversion à faire.
+</TabItem>
+<TabItem value="micropython" label="MicroPython">
 
-from machine import ADC, PWM, Pin
-from time import sleep_ms
-
-potentiometre = ADC(Pin('P3'))         # ANALOG01_EDGE, entrée analogique
-led = PWM(Pin('P7'))                   # GPIO3_EDGE, sortie PWM
-led.freq(1000)                         # fréquence PWM : 1 kHz, invisible à l'œil
-
-while True:
-    valeur = potentiometre.read_u16()  # 0..65535 (16 bits)
-    led.duty_u16(valeur)               # même échelle, transfert direct
-    sleep_ms(20)                       # ~50 mises à jour par seconde, fluide
+```python file=.external/micropython-steami-sample/examples/inovmicro/i05-potentiometre/main.py
 ```
+
+</TabItem>
+<TabItem value="arduino" label="Arduino">
+
+```cpp file=.external/arduino-steami-sample/examples/inovmicro/i05-potentiometre/i05-potentiometre.ino
+```
+
+<EssayerExemple id="inovmicro/i05-potentiometre" source="sample" />
+
+</TabItem>
+</Tabs>
 
 ### Fonctionnement du programme
 
-1. **Imports** : `ADC` et `PWM` viennent de `machine`. Ces deux classes encapsulent le matériel : on n'a pas à manipuler de registres, juste à appeler des méthodes.
-2. **Initialisation** : `ADC(Pin('P3'))` configure la broche P3 en entrée analogique. `PWM(Pin('P7'))` configure P7 en sortie modulée. `led.freq(1000)` fixe la fréquence à 1 kHz : la LED s'allume et s'éteint 1 000 fois par seconde, ce qui paraît continu à l'œil humain (effet stroboscopique invisible).
-3. **`read_u16()`** : lit la tension sur P3 et la convertit en un entier sur **16 bits**, donc entre `0` (0 V) et `65535` (3,3 V). C'est le travail de l'**ADC** (Analog-to-Digital Converter) du microcontrôleur : il transforme un signal continu en valeur discrète.
-4. **`duty_u16(valeur)`** : règle le rapport cyclique du PWM avec la même résolution. `0` = LED éteinte, `65535` = LED au maximum. Tout ce qui est entre alterne rapidement entre 0 V et 3,3 V dans une proportion qui simule une tension moyenne intermédiaire.
-5. **`sleep_ms(20)`** : pause de 20 ms entre deux lectures. À 50 Hz, le mouvement du bouton est suivi de manière fluide à l'œil.
+1. **Imports** : `sleep_ms` vient du module `time`. `ADC`, `PWM` et `Pin` viennent du module `machine`, qui donne accès aux broches de la carte.
+2. **Réglages** : `PAUSE = 20` est l'attente entre deux lectures, en millisecondes. Avec `TOURS_PAR_AFFICHAGE = 10`, une valeur s'écrit sur la console un tour de boucle sur dix, donc toutes les 200 ms.
+3. **Préparation des broches** : `potentiometre = ADC(Pin('P3'))` fait de P3 une entrée analogique. `led = PWM(Pin('P10'), freq=1000, duty_u16=0)` fait de P10 une sortie PWM de 1 000 Hz, avec la LED éteinte au départ. La LED s'allume et s'éteint alors 1 000 fois par seconde : c'est trop rapide pour que l'œil voie le clignotement.
+4. **Lecture** : dans la boucle `while True`, `valeur = potentiometre.read_u16()` mesure la tension sur P3 et la convertit en un nombre entier entre 0 (pour 0 V) et 65535 (pour 3,3 V).
+5. **Commande de la LED** : `led.duty_u16(valeur)` règle le **rapport cyclique**, c'est-à-dire la part du temps pendant laquelle la broche est à 3,3 V. La LED est toujours éteinte à 0 et toujours allumée à 65535. Entre les deux, plus la broche reste longtemps à 3,3 V, plus la LED paraît lumineuse. Les deux échelles sont les mêmes, donc la valeur lue est transmise sans calcul.
+6. **Affichage** : le compteur `tour` augmente de 1 à chaque passage (`tour += 1`). La condition `tour % TOURS_PAR_AFFICHAGE == 0` est vraie quand le reste de la division de `tour` par 10 vaut 0, donc un tour sur dix. Dans ce cas, `print(valeur)` écrit la valeur sur la console. Ensuite, `sleep_ms(PAUSE)` attend 20 ms.
+7. **Arrêt** : quand on arrête le programme (Ctrl-C dans l'éditeur), la partie `finally` exécute `led.duty_u16(0)`, ce qui éteint la LED.
 
-:::info[Pourquoi cette échelle 0-65535 ?]
-MicroPython utilise par convention une résolution **16 bits** pour les API `read_u16()` / `duty_u16()`, quelle que soit la résolution réelle du matériel sous-jacent. Cela rend le code portable : le même programme tourne identique sur STeaMi (ADC 12 bits réels), Raspberry Pi Pico (ADC 12 bits), ESP32 (ADC 12 bits), Pyboard (ADC 12 bits)... MicroPython remplit les bits manquants par 0 ou par duplication des bits hauts, sans qu'on s'en préoccupe.
+Sans le montage, le programme tourne quand même. Mais une broche P3 qui n'est reliée à rien donne une valeur qui varie au hasard.
+
+En Arduino, `analogReadResolution(16)` et `analogWriteResolution(16)` mettent la lecture et l'écriture sur la même échelle de 0 à 65535, et `analogWriteFrequency(1000)` fixe la fréquence à 1 kHz. Ensuite, `analogRead(P3)` et `analogWrite(P10, valeur)` remplacent `read_u16()` et `duty_u16()`. La console fonctionne à 115200 bauds.
+
+:::info[Pourquoi une échelle de 0 à 65535 ?]
+Par convention, `read_u16()` et `duty_u16()` utilisent toujours des nombres sur 16 bits, de 0 à 65535, quelle que soit la précision réelle du convertisseur. Le même programme peut donc fonctionner sur d'autres cartes MicroPython. La version en blocs lit la broche sur 12 bits (de 0 à 4095) et ramène la valeur sur cette échelle avant de l'écrire sur la console.
 :::
-
-### Exécution
-
-- **Test rapide** : lancer le programme depuis l'IDE (typiquement bouton **Run** ▶ ou `F5`). Tourner le bouton du potentiomètre, la LED change d'intensité en temps réel.
-- **Programme persistant** : enregistrer le fichier sous le nom **`main.py`** sur la carte. Le programme se relance à chaque démarrage.
 
 ---
 
 ## Étape 3 : Améliorer
 
-Quatre défis dans l'esprit progressif. Chacun part du programme principal de l'étape 2, on indique juste ce qui change.
+Chaque défi part du programme de l'étape 2. Seules les lignes à ajouter ou à modifier sont données.
 
-### Défi 1 : Indicateur de niveau dans la console
+### Défi 1 : Barre de niveau dans la console
 
-Afficher en plus dans la console MicroPython un indicateur visuel ASCII du niveau, à raison d'une ligne toutes les 200 ms.
+Remplacer le bloc `if` de la boucle par celui-ci. À côté de la valeur, il trace une barre qui gagne un caractère tous les 5 % de la course, jusqu'à 20 caractères :
 
-```python
-from time import sleep_ms
-
-while True:
-    valeur = potentiometre.read_u16()
-    led.duty_u16(valeur)
-    # Barre visuelle : un caractère par tranche de ~10 %
-    barre = '█' * (valeur * 20 // 65535)
-    print(f"{valeur:5d}  {barre}")
-    sleep_ms(200)
+```python norun
+        if tour % TOURS_PAR_AFFICHAGE == 0:
+            barre = '#' * (valeur * 20 // 65535)
+            print('{:5d} {}'.format(valeur, barre))
 ```
 
-Ce défi sert à voir que `read_u16()` borne toujours la valeur dans `0..65535`, mais que **les deux extrêmes ne sont pas toujours atteints en pratique** : selon la précision du potentiomètre, on observe souvent un minimum réel un peu au-dessus de 0 et un maximum réel un peu en-dessous de 65535. Les composants ne sont jamais parfaits, et l'ADC du microcontrôleur a son propre bruit.
+Tourner lentement le bouton jusqu'aux deux butées et noter les valeurs extrêmes. La valeur reste toujours entre 0 et 65535, mais n'atteint pas forcément ces deux limites. Le potentiomètre n'est pas parfait, et la mesure varie un peu d'une lecture à l'autre : on appelle ces petites variations le **bruit**.
 
-### Défi 2 : Deux LED inversées
+### Défi 2 : Voyant de réserve
 
-Brancher une **deuxième LED** sur la broche **P10** (signal `ANALOG05_EDGE`, qui accepte aussi le PWM). Faire en sorte que cette LED s'**éteigne** quand la première s'**allume**, et vice versa.
+Le potentiomètre joue maintenant le rôle de la jauge d'essence d'une voiture. La LED de la carte s'allume en rouge quand le niveau passe sous 10 % (6554 sur 65535), et en vert dans le cas contraire. Ajouter sous les imports :
 
-Indice : `65535 - valeur` retourne la valeur miroir.
+```python norun
+from steami import Led
 
-:::info[Pourquoi P10 et pas P11 ?]
-La broche **P11** accepte aussi le PWM, mais elle est **partagée avec le bouton B intégré** de la STeaMi (`GPIO6_EDGE_BOUTON_B`). Y câbler une LED externe est tentant techniquement, mais déconseillé pour une fiche élève : si quelqu'un appuie par mégarde sur le bouton B pendant le programme, la broche change d'état et la LED clignote n'importe comment. **P10** (`ANALOG05_EDGE`) est dédiée et sans conflit, c'est le choix prudent.
-:::
+voyant = Led()
+```
 
-### Défi 3 : Buzzer en volume variable
+Dans la boucle, juste après `led.duty_u16(valeur)`, ajouter :
 
-Remplacer la LED par un **buzzer piézo** (ou ajouter un buzzer en plus). Le buzzer fonctionne aussi en PWM : la fréquence définit la hauteur du son, le rapport cyclique définit le volume. Faire varier le volume avec le potentiomètre tout en gardant une fréquence fixe (par exemple 440 Hz, le _la_ standard).
+```python norun
+        if valeur < 6554:
+            voyant.off(Led.GREEN)
+            voyant.on(Led.RED)
+        else:
+            voyant.off(Led.RED)
+            voyant.on(Led.GREEN)
+```
+
+Pour que tout s'éteigne à l'arrêt, ajouter `voyant.off()` dans la partie `finally`, sous `led.duty_u16(0)`.
+
+Indice pour inverser le sens du réglage sans toucher au câblage : `65535 - valeur` donne la valeur symétrique. Remplacer `led.duty_u16(valeur)` par `led.duty_u16(65535 - valeur)`.
+
+### Défi 3 : Régler la hauteur d'un son
+
+Faire jouer une note à la carte : le potentiomètre règle sa hauteur, d'environ 200 Hz (grave) à environ 1 840 Hz (aigu). Ajouter sous les imports :
+
+```python norun
+from steami import tone, no_tone
+```
+
+Dans la boucle, juste après `led.duty_u16(valeur)`, ajouter :
+
+```python norun
+        tone(200 + valeur // 40, PAUSE)
+```
+
+Chaque note dure 20 ms, soit à peu près un tour de boucle. Les notes s'enchaînent et le son suit le mouvement du bouton. Ajouter `no_tone()` dans la partie `finally` pour couper le son à l'arrêt.
 
 ### Défi 4 : Détourner
 
-Imaginer un usage qui sorte du « variateur de lumière ». Pistes :
+Imaginer un autre usage qu'un variateur de lumière. Quelques pistes :
 
-- Un **contrôleur de température cible** d'un thermostat (la position du bouton fixe une consigne, comparée à la température lue sur le HTS221 intégré à la STeaMi).
-- Une **manette analogique** pour un mini-jeu sur l'écran OLED : la position du curseur déplace un sprite horizontalement.
-- Un **prototype de jauge** où le potentiomètre simule le niveau d'essence d'une voiture et la LED s'allume rouge quand on passe en réserve.
-- Un **doseur** virtuel : on tourne le bouton pour fixer une durée (entre 1 et 10 minutes), un buzzer sonne à la fin (en combinaison avec la fiche [Fabriquer un minuteur électronique](/ressources/inovmicro-exao/i14-minuteur-electronique)).
+- Une **consigne de thermostat** : la position du bouton fixe la température souhaitée, et le programme la compare à celle que mesure un capteur.
+- Une **manette** pour un mini-jeu : la position du bouton déplace un personnage de gauche à droite.
+- La commande d'un **servomoteur** : la position du bouton fixe l'angle de son bras.
+- Un **minuteur réglable** : tourner le bouton pour choisir une durée entre 1 et 10 minutes, puis faire sonner la carte à la fin (voir la fiche [Fabriquer un minuteur électronique](/ressources/inovmicro-exao/i14-minuteur-electronique)).
+- Un **capteur** à la place du potentiomètre : une photorésistance placée en diviseur de tension avec une résistance fixe donne elle aussi une tension entre 0 et 3,3 V. La LED suit alors la lumière ambiante, sans changer le programme.
 
 ---
 
@@ -219,17 +250,17 @@ Imaginer un usage qui sorte du « variateur de lumière ». Pistes :
 
 ### Pour comprendre
 
-- **[Potentiomètre (Wikipédia)](https://fr.wikipedia.org/wiki/Potentiom%C3%A8tre)** : composant qu'on trouve dans toutes les tables de mixage audio, les amplificateurs anciens, les manettes de jeux analogiques. La forme rotative qu'on utilise ici est la plus courante, mais il existe aussi des sliders linéaires (mixers DJ) et des trimmers (petites molettes à ajuster avec un tournevis dans les circuits).
-- **[Diviseur de tension (Wikipédia)](https://fr.wikipedia.org/wiki/Pont_diviseur_de_tension)** : le principe physique derrière le potentiomètre. Deux résistances en série partagent une tension d'entrée selon leur rapport. Très utile pour adapter le signal d'un capteur à la plage d'entrée d'un microcontrôleur.
-- **[Convertisseur analogique-numérique (Wikipédia)](https://fr.wikipedia.org/wiki/Convertisseur_analogique-num%C3%A9rique)** : comment un microcontrôleur transforme une tension continue en nombre. Le sujet est riche (résolution, vitesse d'échantillonnage, bruit, théorème de Nyquist) et ouvre sur tout le traitement du signal.
-- **[Modulation de largeur d'impulsion (Wikipédia)](https://fr.wikipedia.org/wiki/Modulation_de_largeur_d%27impulsions)** : pourquoi un signal qui alterne très vite entre 0 V et 3,3 V est perçu comme une tension intermédiaire. Technique utilisée pour piloter des moteurs (vitesse), des LED (luminosité), des servomoteurs (position), des chauffages, et bien d'autres.
+- **[Potentiomètre (Wikipédia)](https://fr.wikipedia.org/wiki/Potentiom%C3%A8tre)** : on en trouve dans les tables de mixage, les amplificateurs et les manettes de jeu. Le modèle rotatif utilisé ici est le plus courant. Il existe aussi des modèles à glissière, comme sur les tables de mixage, et des potentiomètres d'ajustement : de petites molettes qu'on règle au tournevis directement sur le circuit.
+- **[Diviseur de tension (Wikipédia)](https://fr.wikipedia.org/wiki/Pont_diviseur_de_tension)** : le principe physique du potentiomètre. Deux résistances en série se partagent une tension selon le rapport de leurs valeurs. Ce montage sert aussi à ramener le signal d'un capteur dans la plage qu'un microcontrôleur peut mesurer.
+- **[Convertisseur analogique-numérique (Wikipédia)](https://fr.wikipedia.org/wiki/Convertisseur_analogique-num%C3%A9rique)** : comment un microcontrôleur transforme une tension en nombre. La résolution, la fréquence d'échantillonnage, le bruit et le théorème de Nyquist ouvrent la porte au traitement du signal.
+- **[Modulation de largeur d'impulsion (Wikipédia)](https://fr.wikipedia.org/wiki/Modulation_de_largeur_d%27impulsions)** : pourquoi un signal qui bascule très vite entre 0 V et 3,3 V produit le même effet qu'une tension intermédiaire. Cette technique règle la vitesse des moteurs, la luminosité des LED, la position des servomoteurs ou la puissance des chauffages.
 
 ### Pour s'inspirer
 
-- **[Le synthé Moog original (1964)](https://fr.wikipedia.org/wiki/Robert_Moog)** : Robert Moog a démocratisé les synthétiseurs en remplaçant les énormes consoles de studio par des modules pilotés par des potentiomètres rotatifs.
-- **[Les tables de mixage des concerts](https://fr.wikipedia.org/wiki/Console_de_mixage)** : un ingénieur du son devant une grande console pousse des dizaines de sliders et tourne des dizaines de boutons, qui sont tous des potentiomètres reliés à un circuit électronique.
-- **[Le joystick analogique (Wikipédia)](https://fr.wikipedia.org/wiki/Joystick)** : sur les manettes de console depuis la Nintendo 64, les deux mini-sticks comportent chacun deux potentiomètres miniatures (un pour l'axe X, un pour l'axe Y).
-- **[Le radio-réveil de votre grand-mère](https://fr.wikipedia.org/wiki/Radio)** : la mollette qui ajuste la station radio est un potentiomètre relié à un circuit accordé.
+- **[Robert Moog et ses synthétiseurs](https://fr.wikipedia.org/wiki/Robert_Moog)** : dans les années 1960, les synthétiseurs modulaires de Robert Moog se réglaient avec des rangées de boutons rotatifs, c'est-à-dire de potentiomètres.
+- **[Les consoles de mixage](https://fr.wikipedia.org/wiki/Console_de_mixage)** : en concert, l'ingénieur du son règle des dizaines de glissières et de boutons. Beaucoup d'entre eux sont des potentiomètres.
+- **[Le joystick analogique (Wikipédia)](https://fr.wikipedia.org/wiki/Joystick)** : sur beaucoup de manettes de console, chaque mini-stick comporte deux potentiomètres, l'un pour l'axe gauche-droite, l'autre pour l'axe avant-arrière.
+- **[Le radio-réveil](https://fr.wikipedia.org/wiki/Radio)** : le bouton de volume d'un vieux radio-réveil est un potentiomètre. En le tournant, on règle la part du signal envoyée au haut-parleur.
 
 ---
 
