@@ -3,18 +3,20 @@
 //
 // Outil d'observation passive uniquement : aucune émission, aucune interprétation,
 // aucun déchiffrement, et tous les autres appareils Bluetooth sont ignorés.
-// Deux sources possibles :
-// - Web Bluetooth (`requestLEScan`, expérimental dans Chrome) ;
-// - carte sonde branchée en USB via la liaison WebUSB partagée `carte.mjs`
-//   (sonde MicroPython lancée en RAM par le REPL brut, ou sonde Arduino
-//   précompilée installée par DAPLink puis lue sur la liaison série).
+// Un seul bouton « Écouter » : la carte sonde branchée en USB (liaison WebUSB
+// partagée `carte.mjs`) lance d'abord la sonde MicroPython en RAM par le REPL
+// brut ; sans MicroPython ou avec un firmware trop ancien, un encart propose
+// d'installer la sonde Arduino précompilée par DAPLink (choix.mjs). Web
+// Bluetooth (`requestLEScan`, expérimental) reste derrière MODE_NAVIGATEUR_ACTIF.
 
 import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { usePluginData } from '@docusaurus/useGlobalData';
 import { ETAT_INITIAL, carte } from '../EssayerExemple/carte.mjs';
-import { telechargerExemple, urlBin } from '../EssayerExemple/logique.mjs';
+import Encart from '../EssayerExemple/Encart';
+import { EtatCarte } from '../EssayerExemple';
+import { statutCarte, telechargerExemple, urlBin } from '../EssayerExemple/logique.mjs';
 import { creerRepl } from '../EssayerMicroPython/repl.mjs';
 import {
   SESSION_INITIALE,
@@ -43,11 +45,22 @@ import {
   lireFiltreStocke,
   texteLigneMessage,
 } from './logique.mjs';
+import {
+  BOUTONS_CONFIRMATION,
+  RAISONS,
+  issueEchecMicroPython,
+  libellePastille,
+  optionsFiltre,
+  peutReprendreArduino,
+  suiteConfirmation,
+  texteConfirmationArduino,
+} from './choix.mjs';
 import { demarrerEcouteNavigateur } from './webbluetooth.mjs';
 import {
   ID_ECOUTEUR,
   demarrerSondeArduino,
   demarrerSondeMicroPython,
+  reprendreSondeArduino,
   verifierCarteDisponible,
 } from './sonde.mjs';
 import communs from '../EssayerExemple/styles.module.css';
@@ -167,11 +180,11 @@ function EcouteurInterne() {
   // Source active : null | 'navigateur' | 'usb-mpy' | 'usb-arduino'
   const [sourceActive, setSourceActive] = useState(null);
   const [preparation, setPreparation] = useState(false);
-  const [panneauUsbOuvert, setPanneauUsbOuvert] = useState(false);
+  const [confirmationArduino, setConfirmationArduino] = useState(null);
+  const [menuOuvert, setMenuOuvert] = useState(false);
   const [nomSonde, setNomSonde] = useState(null);
   const [statutTexte, setStatutTexte] = useState(null);
   const [erreur, setErreur] = useState(null);
-  const [alerteFirmwareAncien, setAlerteFirmwareAncien] = useState(false);
   const [alerteSansRadio, setAlerteSansRadio] = useState(false);
   const [aideNavigateur, setAideNavigateur] = useState(false);
 
@@ -184,7 +197,6 @@ function EcouteurInterne() {
   const [filtreGroupe, setFiltreGroupe] = useState(() =>
     lireFiltreStocke(typeof window !== 'undefined' ? window.localStorage : null),
   );
-  const [groupeSaisi, setGroupeSaisi] = useState('');
 
   const controleRef = useRef(null);
   const reassembleurRef = useRef(new Reassembleur());
@@ -192,6 +204,15 @@ function EcouteurInterne() {
   const prochainIdRef = useRef(1);
   const enPauseRef = useRef(false);
   enPauseRef.current = enPause;
+  const boutonEcouterRef = useRef(null);
+  const boutonPlusRef = useRef(null);
+  const menuRef = useRef(null);
+  const menuOuvertRef = useRef(false);
+  menuOuvertRef.current = menuOuvert;
+  const arretRef = useRef(null);
+  const derniereSondeRef = useRef(null);
+  const monteRef = useRef(true);
+  const refocaliserRef = useRef(false);
 
   const etatBt = etatWebBluetooth();
   const usbDisponible = sondeUsbDisponible(
@@ -246,20 +267,68 @@ function EcouteurInterne() {
   useEffect(() => {
     if (!grandEcran) return undefined;
     const surTouche = (e) => {
-      if (e.key === 'Escape') setGrandEcran(false);
+      // Échap ferme d'abord le menu « Plus » ouvert, puis le grand écran.
+      if (e.key === 'Escape' && !menuOuvertRef.current) setGrandEcran(false);
     };
     window.addEventListener('keydown', surTouche);
     return () => window.removeEventListener('keydown', surTouche);
   }, [grandEcran]);
 
+  // Menu « Plus » : fermeture par Échap (le focus revient au bouton) et au
+  // clic hors du menu ; le focus passe au premier élément à l'ouverture.
+  useEffect(() => {
+    if (!menuOuvert) return undefined;
+    menuRef.current?.querySelector('button:not([disabled])')?.focus();
+    const surTouche = (e) => {
+      if (e.key === 'Escape') {
+        setMenuOuvert(false);
+        boutonPlusRef.current?.focus();
+      }
+    };
+    const surClic = (e) => {
+      if (!menuRef.current?.contains(e.target) && !boutonPlusRef.current?.contains(e.target)) {
+        setMenuOuvert(false);
+      }
+    };
+    window.addEventListener('keydown', surTouche);
+    document.addEventListener('mousedown', surClic);
+    return () => {
+      window.removeEventListener('keydown', surTouche);
+      document.removeEventListener('mousedown', surClic);
+    };
+  }, [menuOuvert]);
+
+  useEffect(() => {
+    monteRef.current = true;
+  }, []);
+
+  // Après une préparation (les boutons étaient grisés, le focus est tombé sur
+  // la page), le focus revient sur « Écouter » s'il n'est nulle part ailleurs.
+  useEffect(() => {
+    if (preparation) {
+      refocaliserRef.current = true;
+    } else if (refocaliserRef.current) {
+      refocaliserRef.current = false;
+      if (document.activeElement === document.body) {
+        boutonEcouterRef.current?.focus({ preventScroll: true });
+      }
+    }
+  }, [preparation]);
+
   // Arrêt propre à la sortie de la page.
   useEffect(
     () => () => {
+      monteRef.current = false;
       void controleRef.current?.arreter?.();
       controleRef.current = null;
     },
     [],
   );
+
+  // Carte débranchée : la sonde Arduino installée n'est plus reprenable.
+  useEffect(() => {
+    if (!etatCarte.connectee) derniereSondeRef.current = null;
+  }, [etatCarte.connectee]);
 
   // Carte débranchée pendant l'écoute USB.
   useEffect(() => {
@@ -276,22 +345,49 @@ function EcouteurInterne() {
     }
   }, [etatCarte.connectee, sourceActive, preparation]);
 
+  // L'arrêt côté MicroPython dure plusieurs secondes (Ctrl-C, redémarrage du
+  // REPL) : les boutons restent grisés pendant ce temps, et un nouveau
+  // lancement attend la fin de l'arrêt (arretRef).
   async function arreterEcoute() {
     const ctrl = controleRef.current;
     controleRef.current = null;
     setSourceActive(null);
     setNomSonde(null);
     setStatutTexte(null);
-    if (ctrl?.arreter) {
-      await ctrl.arreter();
+    if (!ctrl?.arreter) return;
+    setPreparation(true);
+    setStatutTexte('Arrêt de la sonde...');
+    const arret = Promise.resolve(ctrl.arreter())
+      .catch(() => {})
+      .finally(() => {
+        if (arretRef.current === arret) arretRef.current = null;
+      });
+    arretRef.current = arret;
+    await arret;
+    setStatutTexte(null);
+    setPreparation(false);
+  }
+
+  // Sonde impossible à proposer : l'encart n'a de sens que si le programme
+  // Arduino précompilé existe.
+  function proposerArduino(raison) {
+    if (donneesSonde.arduinoDisponible) {
+      setConfirmationArduino(raison);
+    } else if (raison === RAISONS.FIRMWARE_ANCIEN) {
+      setErreur(
+        `Le firmware MicroPython de cette carte est plus ancien que la version ${VERSION_MIN_FIRMWARE} : le mettre à jour.`,
+      );
+    } else {
+      setErreur(
+        'MicroPython ne répond pas sur cette carte, et le programme précompilé de la sonde Arduino ne fait pas encore partie des exemples épinglés du wiki.',
+      );
     }
   }
 
   async function lancerNavigateur() {
     setErreur(null);
-    setAlerteFirmwareAncien(false);
+    setConfirmationArduino(null);
     setAlerteSansRadio(false);
-    setPanneauUsbOuvert(false);
 
     if (etatBt !== 'disponible') {
       setAideNavigateur(true);
@@ -299,6 +395,7 @@ function EcouteurInterne() {
     }
 
     setAideNavigateur(false);
+    await arretRef.current;
     await arreterEcoute();
     setPreparation(true);
     setStatutTexte('Ouverture du scan Bluetooth du navigateur...');
@@ -307,6 +404,10 @@ function EcouteurInterne() {
       const ctrl = await demarrerEcouteNavigateur({
         surTrame: recevoirTrame,
       });
+      if (!monteRef.current) {
+        await ctrl.arreter?.();
+        return;
+      }
       controleRef.current = ctrl;
       setSourceActive('navigateur');
       setStatutTexte('Écoute active par le navigateur (Web Bluetooth expérimental).');
@@ -328,7 +429,7 @@ function EcouteurInterne() {
 
   async function lancerSondeMicroPython() {
     setErreur(null);
-    setAlerteFirmwareAncien(false);
+    setConfirmationArduino(null);
     setAlerteSansRadio(false);
     setAideNavigateur(false);
 
@@ -342,7 +443,13 @@ function EcouteurInterne() {
       return;
     }
 
+    await arretRef.current;
     await arreterEcoute();
+    if (peutReprendreArduino(carte.etat, derniereSondeRef.current)) {
+      await lancerSondeArduino({ reprise: true });
+      return;
+    }
+    derniereSondeRef.current = 'usb-mpy';
     setPreparation(true);
     setStatutTexte('Connexion à la carte sonde MicroPython...');
     try {
@@ -358,7 +465,8 @@ function EcouteurInterne() {
           setStatutTexte(`Écoute active par la carte sonde MicroPython (${nom}).`);
         },
         surFirmwareAncien: () => {
-          setAlerteFirmwareAncien(true);
+          // sonde.mjs arrête déjà la sonde MicroPython ; l'encart propose la suite.
+          proposerArduino(RAISONS.FIRMWARE_ANCIEN);
           setSourceActive(null);
           setNomSonde(null);
           setStatutTexte(null);
@@ -381,24 +489,30 @@ function EcouteurInterne() {
           setSourceActive((actuel) => (actuel === 'usb-mpy' ? null : actuel));
         },
       });
+      if (!monteRef.current) {
+        await ctrl.arreter();
+        return;
+      }
       controleRef.current = ctrl;
       setSourceActive('usb-mpy');
       setStatutTexte('Sonde MicroPython lancée en mémoire, en attente des trames...');
     } catch (err) {
-      setErreur(err?.message || 'Impossible de démarrer la sonde MicroPython.');
+      const suite = issueEchecMicroPython(err);
+      if (suite.issue === 'proposer-arduino') proposerArduino(suite.raison);
+      else setErreur(suite.message);
       setStatutTexte(null);
     } finally {
       setPreparation(false);
     }
   }
 
-  async function lancerSondeArduino() {
+  async function lancerSondeArduino({ reprise = false } = {}) {
     setErreur(null);
-    setAlerteFirmwareAncien(false);
+    setConfirmationArduino(null);
     setAlerteSansRadio(false);
     setAideNavigateur(false);
 
-    if (!donneesSonde.arduinoDisponible) {
+    if (!reprise && !donneesSonde.arduinoDisponible) {
       setErreur(
         'Le programme précompilé de la sonde Arduino ne fait pas encore partie des exemples épinglés du wiki.',
       );
@@ -415,16 +529,28 @@ function EcouteurInterne() {
       return;
     }
 
+    await arretRef.current;
     await arreterEcoute();
+    derniereSondeRef.current = 'usb-arduino';
     setPreparation(true);
-    setStatutTexte('Installation de la sonde Arduino sur la carte USB...');
+    setStatutTexte(
+      reprise
+        ? 'Reprise de la sonde Arduino déjà installée...'
+        : 'Installation de la sonde Arduino sur la carte USB...',
+    );
     try {
       if (debutEcouteRef.current === null) debutEcouteRef.current = Date.now();
-      const ctrl = await demarrerSondeArduino({
+      const lancer = reprise
+        ? (options) => reprendreSondeArduino(options)
+        : (options) =>
+            demarrerSondeArduino({
+              ...options,
+              urlDapjs,
+              urlBin: urlBinSonde,
+              telecharger: telechargerExemple,
+            });
+      const ctrl = await lancer({
         carte,
-        urlDapjs,
-        urlBin: urlBinSonde,
-        telecharger: telechargerExemple,
         surTrame: recevoirTrame,
         surPrete: (nom) => {
           setNomSonde(nom);
@@ -441,9 +567,13 @@ function EcouteurInterne() {
           setSourceActive((actuel) => (actuel === 'usb-arduino' ? null : actuel));
         },
       });
+      if (!monteRef.current) {
+        await ctrl.arreter();
+        return;
+      }
       controleRef.current = ctrl;
       setSourceActive('usb-arduino');
-      setStatutTexte('Sonde Arduino installée, en attente des trames...');
+      setStatutTexte('Sonde Arduino prête, en attente des trames...');
     } catch (err) {
       setErreur(err?.message || "Impossible d'installer la sonde Arduino.");
       setStatutTexte(null);
@@ -457,14 +587,31 @@ function EcouteurInterne() {
     enregistrerFiltreStocke(typeof window !== 'undefined' ? window.localStorage : null, valeur);
   }
 
-  function appliquerGroupeSaisi(e) {
+  // Réponse de l'encart : « Annuler » laisse la carte connectée, rien n'est
+  // installé et l'écouteur revient à l'état prêt.
+  function repondreConfirmation(reponse) {
+    setConfirmationArduino(null);
+    if (suiteConfirmation(reponse) === 'installer-arduino') {
+      void lancerSondeArduino();
+    } else {
+      boutonEcouterRef.current?.focus({ preventScroll: true });
+    }
+  }
+
+  function dansMenu(action) {
+    setMenuOuvert(false);
+    boutonPlusRef.current?.focus();
+    action();
+  }
+
+  function surToucheMenu(e) {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     e.preventDefault();
-    const propre = groupeSaisi.trim();
-    if (!/^\d+$/.test(propre)) return;
-    const n = Number(propre);
-    if (n < 0 || n > 255) return;
-    changerFiltre(String(n));
-    setGroupeSaisi('');
+    const items = [...menuRef.current.querySelectorAll('button:not([disabled])')];
+    if (items.length === 0) return;
+    const i = items.indexOf(document.activeElement);
+    const pas = e.key === 'ArrowDown' ? 1 : -1;
+    items[(i + pas + items.length) % items.length].focus();
   }
 
   function basculerPause() {
@@ -500,20 +647,24 @@ function EcouteurInterne() {
   const listeAffichee = enPause ? affichageFige : messages;
   const enAttentePause = enPause ? Math.max(0, messages.length - affichageFige.length) : 0;
 
-  const { visibles, masques, groupesPresents } = useMemo(
+  const { visibles, masques } = useMemo(
     () => filtrerMessages(listeAffichee, filtreGroupe),
     [listeAffichee, filtreGroupe],
   );
 
   const lignesRendues = grandEcran ? visibles.slice(-LIGNES_GRAND_ECRAN) : visibles;
 
-  const optionsGroupes = useMemo(() => {
-    const ensemble = new Set(groupesPresents);
-    if (filtreGroupe !== 'tous' && /^\d+$/.test(filtreGroupe)) {
-      ensemble.add(Number(filtreGroupe));
-    }
-    return Array.from(ensemble).sort((a, b) => a - b);
-  }, [groupesPresents, filtreGroupe]);
+  const optionsGroupes = useMemo(
+    () => optionsFiltre(messages, /^\d+$/.test(filtreGroupe) ? Number(filtreGroupe) : filtreGroupe),
+    [messages, filtreGroupe],
+  );
+
+  // Hors écoute, la carte garde le programme de la sonde (carte.mjs) : la
+  // pastille dit « connectée », pas « programme en cours ».
+  const statutPastille = statutCarte(
+    sourceActive ? etatCarte : { ...etatCarte, programmeActif: null },
+    ID_ECOUTEUR,
+  );
 
   return (
     <section
@@ -526,8 +677,8 @@ function EcouteurInterne() {
           {MODE_NAVIGATEUR_ACTIF && (
             <button
               type="button"
-              className={sourceActive === 'navigateur' ? communs.bouton : communs.boutonSecondaire}
-              disabled={preparation}
+              className={communs.boutonSecondaire}
+              disabled={preparation || sourceActive !== null}
               onClick={lancerNavigateur}
             >
               Écouter avec le navigateur{' '}
@@ -535,28 +686,14 @@ function EcouteurInterne() {
             </button>
           )}
           <button
+            ref={boutonEcouterRef}
             type="button"
-            className={
-              sourceActive === 'usb-mpy' || sourceActive === 'usb-arduino'
-                ? communs.bouton
-                : communs.boutonSecondaire
-            }
-            disabled={preparation}
-            aria-expanded={panneauUsbOuvert}
-            onClick={() => setPanneauUsbOuvert((v) => !v)}
+            className={communs.bouton}
+            disabled={preparation || (!usbDisponible && sourceActive === null)}
+            onClick={sourceActive ? arreterEcoute : lancerSondeMicroPython}
           >
-            Écouter avec une carte USB
+            {sourceActive ? 'Arrêter' : 'Écouter'}
           </button>
-          {sourceActive && (
-            <button
-              type="button"
-              className={communs.boutonSecondaire}
-              disabled={preparation}
-              onClick={arreterEcoute}
-            >
-              Arrêter
-            </button>
-          )}
           {etatCarte.connectee && !etatCarte.occupee && !sourceActive && (
             <button
               type="button"
@@ -566,6 +703,14 @@ function EcouteurInterne() {
               Déconnecter la carte
             </button>
           )}
+          <EtatCarte
+            statut={statutPastille}
+            libelle={libellePastille({
+              statut: statutPastille,
+              ecoute: sourceActive !== null,
+              nomSonde,
+            })}
+          />
         </div>
 
         <div className={styles.groupeCommandes}>
@@ -584,116 +729,131 @@ function EcouteurInterne() {
               ))}
             </select>
           </label>
-          <form className={styles.formGroupe} onSubmit={appliquerGroupeSaisi}>
-            <input
-              type="number"
-              min={0}
-              max={255}
-              inputMode="numeric"
-              className={styles.champGroupe}
-              placeholder="0-255"
-              aria-label="Filtrer sur un numéro de groupe (0 à 255)"
-              value={groupeSaisi}
-              onChange={(e) => setGroupeSaisi(e.target.value)}
-            />
-            <button type="submit" className={communs.boutonSecondaire}>
-              OK
+          {grandEcran && (
+            <button type="button" className={communs.bouton} onClick={() => setGrandEcran(false)}>
+              Quitter le grand écran
             </button>
-          </form>
-          <button
-            type="button"
-            className={enPause ? communs.bouton : communs.boutonSecondaire}
-            disabled={messages.length === 0 && !sourceActive}
-            onClick={basculerPause}
+          )}
+          <div
+            className={styles.menuPlus}
+            onBlur={(e) => {
+              // Sortie du menu par Tab : relatedTarget est le nouvel élément focalisé.
+              if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) {
+                setMenuOuvert(false);
+              }
+            }}
           >
-            {enPause ? `Reprendre${enAttentePause ? ` (+${enAttentePause})` : ''}` : 'Pause'}
-          </button>
-          <button
-            type="button"
-            className={communs.boutonSecondaire}
-            disabled={messages.length === 0}
-            onClick={effacerHistorique}
-          >
-            Effacer
-          </button>
-          <button
-            type="button"
-            className={communs.boutonSecondaire}
-            disabled={messages.length === 0}
-            onClick={() =>
-              declencherTelechargement(
-                construireCsv(messages, debutEcouteRef.current),
-                'ecouteur-radio.csv',
-                'text/csv;charset=utf-8',
-              )
-            }
-          >
-            Télécharger CSV
-          </button>
-          <button
-            type="button"
-            className={communs.boutonSecondaire}
-            disabled={messages.length === 0}
-            onClick={() =>
-              declencherTelechargement(
-                construireJson(messages, debutEcouteRef.current),
-                'ecouteur-radio.json',
-                'application/json;charset=utf-8',
-              )
-            }
-          >
-            Télécharger JSON
-          </button>
-          <button
-            type="button"
-            className={grandEcran ? communs.bouton : communs.boutonSecondaire}
-            onClick={() => setGrandEcran((v) => !v)}
-          >
-            {grandEcran ? 'Quitter le grand écran' : 'Grand écran'}
-          </button>
+            <button
+              ref={boutonPlusRef}
+              type="button"
+              className={communs.boutonSecondaire}
+              aria-haspopup="menu"
+              aria-expanded={menuOuvert}
+              onClick={() => setMenuOuvert((v) => !v)}
+            >
+              Plus
+            </button>
+            {menuOuvert && (
+              <div
+                ref={menuRef}
+                className={styles.menu}
+                role="menu"
+                aria-label="Plus d'actions"
+                onKeyDown={surToucheMenu}
+              >
+                <button
+                  type="button"
+                  role="menuitem"
+                  className={styles.elementMenu}
+                  disabled={messages.length === 0 && !sourceActive}
+                  onClick={() => dansMenu(basculerPause)}
+                >
+                  {enPause ? `Reprendre${enAttentePause ? ` (+${enAttentePause})` : ''}` : 'Pause'}
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  className={styles.elementMenu}
+                  disabled={messages.length === 0}
+                  onClick={() => dansMenu(effacerHistorique)}
+                >
+                  Effacer
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  className={styles.elementMenu}
+                  disabled={messages.length === 0}
+                  onClick={() =>
+                    dansMenu(() =>
+                      declencherTelechargement(
+                        construireCsv(messages, debutEcouteRef.current),
+                        'ecouteur-radio.csv',
+                        'text/csv;charset=utf-8',
+                      ),
+                    )
+                  }
+                >
+                  Télécharger (CSV)
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  className={styles.elementMenu}
+                  disabled={messages.length === 0}
+                  onClick={() =>
+                    dansMenu(() =>
+                      declencherTelechargement(
+                        construireJson(messages, debutEcouteRef.current),
+                        'ecouteur-radio.json',
+                        'application/json;charset=utf-8',
+                      ),
+                    )
+                  }
+                >
+                  Télécharger (JSON)
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  className={styles.elementMenu}
+                  onClick={() => dansMenu(() => setGrandEcran((v) => !v))}
+                >
+                  {grandEcran ? 'Quitter le grand écran' : 'Grand écran'}
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
-      {panneauUsbOuvert && (
-        <div className={styles.panneauSource}>
-          {!usbDisponible ? (
-            <p className={styles.avis}>
-              La liaison WebUSB avec la carte STeaMi demande Chrome ou Edge (Firefox et Safari ne
-              prennent pas en charge WebUSB). Sur un autre navigateur ou sur téléphone, une
-              application comme nRF Connect permet d&apos;observer les annonces brutes.
-            </p>
-          ) : (
+      {!usbDisponible && (
+        <p className={styles.avis}>
+          La liaison WebUSB avec la carte STeaMi demande Chrome ou Edge (Firefox et Safari ne
+          prennent pas en charge WebUSB). Sur un autre navigateur ou sur téléphone, une application
+          comme nRF Connect permet d&apos;observer les annonces brutes.
+        </p>
+      )}
+
+      {confirmationArduino && (
+        <Encart
+          contenu={
             <>
-              <p className={styles.avis}>
-                Brancher une carte STeaMi dédiée à l&apos;écoute (une seule carte à la fois par
-                page). Choisir le mode adapté à cette carte :
-              </p>
-              <div className={styles.boutonsSource}>
-                <button
-                  type="button"
-                  className={communs.bouton}
-                  disabled={preparation}
-                  onClick={lancerSondeMicroPython}
-                >
-                  Sonde MicroPython (en mémoire, sans effacer la carte)
-                </button>
-                <button
-                  type="button"
-                  className={communs.boutonSecondaire}
-                  disabled={preparation}
-                  onClick={lancerSondeArduino}
-                >
-                  Sonde Arduino (programme précompilé installé sur la carte)
-                </button>
-              </div>
-              <p className={styles.noteDiscrete}>
-                La sonde MicroPython demande un firmware STeaMi {VERSION_MIN_FIRMWARE} ou plus
-                récent. La sonde Arduino installe le programme sur la carte et remplace celui qui
-                s&apos;y trouvait.
-              </p>
+              <p>{texteConfirmationArduino(confirmationArduino)}</p>
+              {confirmationArduino === RAISONS.FIRMWARE_ANCIEN && (
+                <p>
+                  <a href={URL_MISE_A_JOUR_FIRMWARE} target="_blank" rel="noopener noreferrer">
+                    Mettre à jour le firmware de la carte
+                  </a>
+                </p>
+              )}
             </>
-          )}
-        </div>
+          }
+          boutons={BOUTONS_CONFIRMATION}
+          surReponse={repondreConfirmation}
+          blocRef={boutonEcouterRef}
+          ouverture={confirmationArduino}
+        />
       )}
 
       {aideNavigateur && (
@@ -712,8 +872,8 @@ function EcouteurInterne() {
                 <li>Revenir sur cette page et cliquer sur « Écouter avec le navigateur ».</li>
               </ol>
               <p>
-                Sans ce réglage, cliquer sur « Écouter avec une carte USB » pour utiliser une carte
-                STeaMi comme sonde.
+                Sans ce réglage, cliquer sur « Écouter » pour utiliser une carte STeaMi branchée en
+                USB comme sonde.
               </p>
             </>
           ) : (
@@ -723,28 +883,6 @@ function EcouteurInterne() {
               nRF Connect.
             </p>
           )}
-        </div>
-      )}
-
-      {alerteFirmwareAncien && (
-        <div className={styles.panneauAlerte} role="alert">
-          <p>
-            <strong>Mettre à jour le firmware de la carte</strong> : cette carte MicroPython ne
-            dispose pas encore de la fonction d&apos;écoute brute (version minimale :{' '}
-            {VERSION_MIN_FIRMWARE}). Suivre la{' '}
-            <a href={URL_MISE_A_JOUR_FIRMWARE} target="_blank" rel="noopener noreferrer">
-              procédure de mise à jour du firmware MicroPython
-            </a>
-            , ou utiliser la sonde Arduino à la place.
-          </p>
-          <button
-            type="button"
-            className={communs.boutonSecondaire}
-            disabled={preparation}
-            onClick={lancerSondeArduino}
-          >
-            Utiliser la sonde Arduino
-          </button>
         </div>
       )}
 
@@ -763,11 +901,6 @@ function EcouteurInterne() {
 
       {statutTexte && (
         <p className={styles.statut} role="status" aria-live="polite">
-          <span
-            className={styles.pastille}
-            data-actif={sourceActive ? 'oui' : 'non'}
-            aria-hidden="true"
-          />
           {statutTexte}
           {nomSonde && sourceActive && !statutTexte.includes(nomSonde) ? ` (${nomSonde})` : ''}
         </p>
@@ -802,9 +935,7 @@ function EcouteurInterne() {
           <p className={styles.vide}>
             {sourceActive
               ? 'En attente de messages radio du kit. Les autres appareils Bluetooth sont ignorés.'
-              : MODE_NAVIGATEUR_ACTIF
-                ? 'Aucun message affiché. Choisir le navigateur ou une carte USB pour commencer à écouter.'
-                : 'Aucun message affiché. Cliquer sur « Écouter avec une carte USB » pour commencer à écouter.'}
+              : 'Aucun message affiché. Cliquer sur Écouter, avec une carte STeaMi branchée en USB.'}
           </p>
         ) : (
           <ul className={styles.listeMessages}>
