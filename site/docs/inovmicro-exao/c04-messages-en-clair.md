@@ -213,13 +213,9 @@ Le serveur n'a pas de bouton : il attend. Pour chaque message reçu :
     <img src="/img/ressources/inovmicro-exao/c04-messages-en-clair/serveur-demarrage.png" alt="Écran rond d'une STeaMi V1c au démarrage : le titre Serveur en haut, le nom radio de la carte en bas" style={{width: '100%', height: 'auto'}} />
     <figcaption style={{margin: 0}}>Le serveur au démarrage.</figcaption>
   </figure>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 220px'}}>
-    <img src="/img/ressources/inovmicro-exao/c04-messages-en-clair/client-demarrage.png" alt="Écran rond d'une STeaMi V1c au démarrage : le titre Client en haut, le nom radio de la carte en bas" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Le client au démarrage.</figcaption>
-  </figure>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 220px'}}>
-    <img src="/img/ressources/inovmicro-exao/c04-messages-en-clair/client-reponse.png" alt="Écran rond du client : le titre Client reste en haut, le texte cent vingt cinq défile au milieu" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Le client reçoit la réponse : « cent vingt cinq » défile.</figcaption>
+  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
+    <video src="/img/ressources/inovmicro-exao/c04-messages-en-clair/client-reponse.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran du client sur la V1c : le titre Client, puis l'icône d'envoi après l'appui sur A, et la réponse cent vingt cinq qui traverse l'écran." style={{width: '100%', height: 'auto'}} />
+    <figcaption style={{margin: 0}}>Le client envoie sa demande, puis « cent vingt cinq » défile.</figcaption>
   </figure>
 </div>
 

@@ -354,13 +354,9 @@ Il n'y a pas de programme de départ en Arduino. Partir du croquis du serveur de
     <img src="/img/ressources/inovmicro-exao/c13-messages-chiffres-rsa/client-cles-demarrage.png" alt="Écran rond du client après le démarrage : le titre Client en haut, le nom radio de la carte en bas, le centre vide" style={{width: '100%', height: 'auto'}} />
     <figcaption style={{margin: 0}}>Le client au démarrage, avant l'arrivée de la clé du serveur.</figcaption>
   </figure>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
-    <img src="/img/ressources/inovmicro-exao/c13-messages-chiffres-rsa/client-sauvegarde.png" alt="Écran rond du client : le titre Client en haut, les mots MDP SAUVEGARDE au milieu, le nom radio de la carte en bas" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Après le bouton A, le serveur a gardé le mot de passe.</figcaption>
-  </figure>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
-    <img src="/img/ressources/inovmicro-exao/c13-messages-chiffres-rsa/client-mdp.png" alt="Écran rond du client : le titre Client en haut, le mot saucisse au milieu, le nom radio de la carte en bas" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Après le bouton B, le mot de passe revient, déchiffré par le client.</figcaption>
+  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
+    <video src="/img/ressources/inovmicro-exao/c13-messages-chiffres-rsa/client.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran du client sur la V1c : le titre Client, l'appui sur A fait défiler MDP SAUVEGARDE, puis l'appui sur B fait défiler le mot de passe relu, saucisse." style={{width: '100%', height: 'auto'}} />
+    <figcaption style={{margin: 0}}>Le client enregistre le mot de passe (A), puis le relit (B) : « saucisse ».</figcaption>
   </figure>
 </div>
 

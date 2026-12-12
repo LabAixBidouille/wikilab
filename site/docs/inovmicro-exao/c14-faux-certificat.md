@@ -330,13 +330,9 @@ L'ordre de démarrage des cartes compte. Pendant qu'une carte envoie, sa radio n
 6. Regarder l'écran de Mallory : `saucisse` défile. Elle a volé le mot de passe, que le vrai serveur ne comprend pas.
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
-    <img src="/img/ressources/inovmicro-exao/c14-faux-certificat/malveillante-demarrage.png" alt="Écran rond de la carte malveillante après le démarrage : le titre Malveillante en haut, le nom radio de la carte en bas, le centre vide" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Mallory au démarrage, avant le mot de passe volé.</figcaption>
-  </figure>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
-    <img src="/img/ressources/inovmicro-exao/c14-faux-certificat/malveillante-vol.png" alt="Écran rond de la carte malveillante : le titre Malveillante en haut, le mot saucisse qui défile au milieu, le nom radio de la carte en bas" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Le mot de passe du client défile sur l'écran de Mallory.</figcaption>
+  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
+    <video src="/img/ressources/inovmicro-exao/c14-faux-certificat/malveillante-vol.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran de Mallory sur la V1c : le titre Malveillante avec l'icône d'envoi pendant la rafale, puis le mot de passe volé, saucisse, qui traverse l'écran." style={{width: '100%', height: 'auto'}} />
+    <figcaption style={{margin: 0}}>Mallory envoie sa rafale, puis fait défiler le mot de passe volé (attente raccourcie).</figcaption>
   </figure>
 </div>
 

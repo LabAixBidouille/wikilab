@@ -207,17 +207,13 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 4. Patienter : l'envoi et la réponse prennent quelques secondes. Le résultat `27` défile sur l'écran du client.
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
-    <img src="/img/ressources/inovmicro-exao/c10-calculatrice-a-distance/client-demarrage.png" alt="Écran rond du client au démarrage : le titre Client en haut, le nom radio de la carte en bas, le centre vide" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Le client au démarrage.</figcaption>
+  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
+    <video src="/img/ressources/inovmicro-exao/c10-calculatrice-a-distance/client-reponse.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran du client sur la V1c : le titre Client, l'icône d'envoi du calcul, puis le résultat 27 qui traverse l'écran." style={{width: '100%', height: 'auto'}} />
+    <figcaption style={{margin: 0}}>Le client envoie son calcul, puis le résultat, 27, défile.</figcaption>
   </figure>
   <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
     <img src="/img/ressources/inovmicro-exao/c10-calculatrice-a-distance/serveur-demarrage.png" alt="Écran rond du serveur au démarrage : le titre Serveur en haut, le nom radio de la carte en bas, le centre vide" style={{width: '100%', height: 'auto'}} />
     <figcaption style={{margin: 0}}>Le serveur au démarrage.</figcaption>
-  </figure>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
-    <img src="/img/ressources/inovmicro-exao/c10-calculatrice-a-distance/client-reponse.png" alt="Écran rond du client : le titre Client reste en haut, le nombre 27 défile au milieu" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Le client affiche la réponse du serveur : 27.</figcaption>
   </figure>
 </div>
 
