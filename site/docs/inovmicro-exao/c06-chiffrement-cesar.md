@@ -250,12 +250,10 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 4. Le client affiche toujours le bon solde : « cent vingt cinq » défile sur son écran.
 5. Observer la carte qui écoute : rien ne défile sur son écran, et sa console n'affiche que des textes chiffrés. Le solde y apparaît sous la forme `fhqw ylqjw flqt`.
 
-<div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
-    <video src="/img/ressources/inovmicro-exao/c06-chiffrement-cesar/client-reponse.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran du client sur la V1c : le titre Client, l'icône d'envoi après l'appui sur A, puis la réponse déchiffrée cent vingt cinq qui traverse l'écran." style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Le client déchiffre la réponse et affiche « cent vingt cinq ».</figcaption>
-  </figure>
-</div>
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <video src="/img/ressources/inovmicro-exao/c06-chiffrement-cesar/trois-cartes.webm" autoPlay loop muted playsInline aria-label="Vidéo de trois V1c côte à côte, le client, le serveur et la carte qui écoute, filmées pendant un même échange chiffré. Le client envoie sa demande, le serveur montre son icône radio en recevant la demande puis en répondant. Le client déchiffre la réponse et fait défiler cent vingt cinq. La carte qui écoute montre son icône radio à chaque message capté, mais son écran reste vide." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le même échange, chiffré : le client affiche le solde, la carte qui écoute capte les messages mais n'affiche plus rien.</figcaption>
+</figure>
 
 Le message que la carte qui écoute voit passer, `fhqw ylqjw flqt`, est le solde « cent vingt cinq » avec un décalage de 3 : `c` devient `f`, `e` devient `h`, `n` devient `q`, `t` devient `w`. Elle voit aussi les noms des messages chiffrés, comme `ghpdqgh_vrogh` à la place de `demande_solde`. Elle ne peut plus afficher « identifiant : solde », car elle ne reconnaît plus les noms qu'elle attendait.
 
