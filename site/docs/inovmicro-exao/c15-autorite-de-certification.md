@@ -102,12 +102,22 @@ La paire de clés de l'autorité est écrite dans les programmes, et non tirée 
 
 Le certificat signé est un texte plat : l'identité `SRV`, la clé publique en deux nombres, puis la signature, qui est une suite de nombres séparés par des espaces. Le client le sépare au point-virgule en trois morceaux.
 
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c15-autorite-de-certification/signature-autorite.svg" alt="Le serveur, à gauche, envoie à l'autorité, à droite, CVALIDER = SRV;20413 65537;saucisse : son certificat et le mot de passe partagé. L'autorité chiffre SRV avec sa clé privée (50429, 46793), ce qui donne la signature 27530 41047 14252, et répond SVALIDER = SRV;20413 65537;27530 41047 14252. Le serveur n'envoie plus aux clients que ce certificat signé. Si le mot de passe est faux, la réponse est SVALIDER = validation echouee." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le serveur présente son certificat et le mot de passe, l'autorité renvoie le certificat avec sa signature.</figcaption>
+</figure>
+
 ### Ce que fait le client
 
 1. Il sépare le certificat en trois morceaux.
 2. Il déchiffre la signature (le dernier morceau) avec la clé publique de l'autorité.
 3. Si le résultat est `SRV`, il accepte : il garde la clé du serveur et le certificat.
 4. Sinon, il refuse : le motif s'écrit dans la console, l'écran affiche seulement `Refuse`, et la carte attend un autre certificat.
+
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c15-autorite-de-certification/verification-client.svg" alt="Deux certificats coupés au point-virgule. Celui du vrai serveur a trois morceaux : l'identité SRV, la clé publique 20413 65537 et la signature 27530 41047 14252. Le client déchiffre la signature avec la clé publique de l'autorité, 50429 65537, et obtient SRV : le certificat est accepté. Celui de Mallory n'a que deux morceaux, SRV et 28199 65537, sans signature : il est refusé, l'écran affiche Refuse et le client attend un autre certificat. La clé publique de l'autorité est écrite dans le client : elle ne vient pas de la radio." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le client déchiffre la signature avec la clé de l'autorité : SRV est accepté, un certificat sans signature est refusé.</figcaption>
+</figure>
 
 ### Les blocs de cette fiche
 
