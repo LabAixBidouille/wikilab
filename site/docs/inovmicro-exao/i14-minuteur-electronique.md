@@ -1,7 +1,7 @@
 ---
 id: i14-minuteur-electronique
 title: Fabriquer un minuteur électronique
-sidebar_label: "Fabriquer un minuteur électronique"
+sidebar_label: "14. Minuteur électronique"
 sidebar_position: 14
 ---
 

@@ -12,7 +12,7 @@ sidebar_label: "Dépanner la STeaMi"
 <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem'}}>
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
-  <span className="badge badge--info">SteaMi</span>
+  <span className="badge badge--info">STeaMi</span>
   <span className="badge badge--warning">MicroPython</span>
 </div>
 

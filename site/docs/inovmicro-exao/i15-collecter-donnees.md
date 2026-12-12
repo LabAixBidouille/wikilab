@@ -1,7 +1,7 @@
 ---
 id: i15-collecter-donnees
 title: Collecter des données avec la STeaMi
-sidebar_label: "Collecter des données avec la STeaMi"
+sidebar_label: "15. Collecter des données"
 sidebar_position: 15
 ---
 

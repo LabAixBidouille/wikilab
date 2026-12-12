@@ -1,7 +1,7 @@
 ---
 id: i02-premier-circuit-breadboard
 title: Construire un premier circuit sur breadboard
-sidebar_label: "Construire un premier circuit sur breadboard"
+sidebar_label: "2. Premier circuit sur breadboard"
 sidebar_position: 2
 ---
 

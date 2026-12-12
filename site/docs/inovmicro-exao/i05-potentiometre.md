@@ -1,7 +1,7 @@
 ---
 id: i05-potentiometre
 title: Contrôler avec un potentiomètre
-sidebar_label: "Contrôler avec un potentiomètre"
+sidebar_label: "5. Utiliser un potentiomètre"
 sidebar_position: 5
 ---
 

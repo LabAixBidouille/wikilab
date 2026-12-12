@@ -1,7 +1,7 @@
 ---
 id: i08-theremine
 title: Fabriquer un thérémine
-sidebar_label: "Fabriquer un thérémine"
+sidebar_label: "8. Fabriquer un thérémine"
 sidebar_position: 8
 ---
 

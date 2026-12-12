@@ -1,7 +1,7 @@
 ---
 id: i11-thermometre-lisible
 title: Afficher un thermomètre très lisible
-sidebar_label: "Afficher un thermomètre très lisible"
+sidebar_label: "11. Thermomètre lisible"
 sidebar_position: 11
 ---
 

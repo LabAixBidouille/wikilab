@@ -1,7 +1,7 @@
 ---
 id: i07-musique
 title: Composer une mélodie
-sidebar_label: 'Composer une mélodie'
+sidebar_label: "7. Composer une mélodie"
 sidebar_position: 7
 ---
 

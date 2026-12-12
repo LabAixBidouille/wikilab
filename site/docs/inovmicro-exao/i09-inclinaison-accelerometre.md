@@ -1,7 +1,7 @@
 ---
 id: i09-inclinaison-accelerometre
 title: Mesurer l'inclinaison avec l'accéléromètre
-sidebar_label: "Mesurer l'inclinaison avec l'accéléromètre"
+sidebar_label: "9. Mesurer l'inclinaison"
 sidebar_position: 9
 ---
 

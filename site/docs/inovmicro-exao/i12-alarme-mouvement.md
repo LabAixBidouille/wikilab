@@ -1,7 +1,7 @@
 ---
 id: i12-alarme-mouvement
 title: Créer une alarme de mouvement
-sidebar_label: 'Créer une alarme de mouvement'
+sidebar_label: "12. Alarme de mouvement"
 sidebar_position: 12
 ---
 
