@@ -91,6 +91,11 @@ Le client envoie sa clé publique au serveur dans une requête `CLE`. Le serveur
 
 La radio n'envoie que du texte et des nombres. La clé, qui est une paire de nombres, est donc écrite en texte avant l'envoi, puis relue à l'arrivée.
 
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c13-messages-chiffres-rsa/echange-cles.svg" alt="Le client à gauche envoie au serveur à droite la requête CLE = (20567, 65537), sa clé publique ; le serveur répond CLE = (20413, 65537), la sienne. Chaque carte garde sa clé privée : (20567, 19913) pour le client, (20413, 6945) pour le serveur. Les clés publiques voyagent par radio, les clés privées ne quittent jamais leur carte. Exemple calculé avec p = 131 et q = 157 pour le client, p = 137 et q = 149 pour le serveur, e vaut 65537." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Chaque carte annonce sa clé publique et garde sa clé privée (nombres d'un exemple : n change à chaque démarrage).</figcaption>
+</figure>
+
 ### Une taille réduite pour la radio
 
 Dans le bloc qui génère les clés, le nombre de bits est la taille de chaque nombre premier à partir duquel la clé est construite. Le kit prend 8 bits : chaque lettre chiffrée s'écrit alors avec au plus 5 chiffres, et tout message du kit tient dans 128 octets. Un mot de passe du kit a 10 caractères au plus.
@@ -202,6 +207,11 @@ Le nom de la requête et son contenu sont chiffrés tous les deux : on ne voit p
 | `MDP_GET` | le client, bouton B     | Le serveur renvoie le mot de passe gardé dans une requête `MDP_GET`.                 |
 
 À la réponse `MDP_SET`, le client fait défiler `MDP SAUVEGARDE`. À la réponse `MDP_GET`, il fait défiler le mot de passe reçu.
+
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <img src="/img/ressources/inovmicro-exao/c13-messages-chiffres-rsa/chiffrement-mdp.svg" alt="Le client envoie au serveur, après un appui sur le bouton A, un message chiffré avec la clé publique du serveur (20413, 65537) : le nom 13251 1345 15228 1495 13792 2354 13695, qui est MDP_SET, et la valeur 13636 12353 301 8694 6363 13636 13636 19730, qui est saucisse. Le serveur déchiffre avec sa clé privée (20413, 6945) et garde saucisse. Il répond avec la clé publique du client (20567, 65537) : le nom 10702 5291 4684 8087 19934 2429 10935, qui est MDP_SET, et la valeur 5736, qui est a. Le client déchiffre avec sa clé privée (20567, 19913) et affiche MDP SAUVEGARDE. Une carte qui écoute ne voit passer que des nombres." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Un message de bout en bout : chiffré avec la clé publique du destinataire, déchiffré avec sa clé privée (nombres d'un exemple).</figcaption>
+</figure>
 
 Le programme de départ de chaque carte est celui de l'étape 2 à peu de chose près (il ne fait pas défiler la clé reçue) : il échange déjà les clés. Il reste à écrire le reste.
 
