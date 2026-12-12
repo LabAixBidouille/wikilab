@@ -62,7 +62,7 @@
   "controls_forEach": {
     "interfaces": "a9b6830698324117726df3661718854114ee9775",
     "texte": "pour chaque élément i dans la liste",
-    "page": "inovmicro-exao/c12-filtrage-des-entrees.md"
+    "page": "inovmicro-exao/c08-attaque-dictionnaire.md"
   },
   "controls_repeat": {
     "interfaces": "a9b6830698324117726df3661718854114ee9775",
@@ -147,12 +147,12 @@
   "procedures_defreturn": {
     "interfaces": "a9b6830698324117726df3661718854114ee9775",
     "texte": "définir retour",
-    "page": "inovmicro-exao/c12-filtrage-des-entrees.md"
+    "page": "inovmicro-exao/c09-hachage-mots-de-passe.md"
   },
   "procedures_simple_return": {
     "interfaces": "a9b6830698324117726df3661718854114ee9775",
     "texte": "retour",
-    "page": "inovmicro-exao/c12-filtrage-des-entrees.md"
+    "page": "inovmicro-exao/c09-hachage-mots-de-passe.md"
   },
   "text_caesar_cipher": {
     "interfaces": "a9b6830698324117726df3661718854114ee9775",
