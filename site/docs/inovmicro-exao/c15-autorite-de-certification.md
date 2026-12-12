@@ -113,11 +113,11 @@ Le certificat signé est un texte plat : l'identité `SRV`, la clé publique en 
 
 | Bloc                                            | Ce qu'il fait                                                                    |
 | ----------------------------------------------- | -------------------------------------------------------------------------------- |
-| séparer le texte ... avec ...                   | Coupe un texte en morceaux, ici au point-virgule.                                |
-| convertir le texte ... en clé                   | Relit un texte pour refaire la clé. Refuse tout ce qui n'est pas une clé.        |
-| Chiffrer le message ... avec la clé ...         | Pour signer : chiffre l'identité avec la clé privée de l'autorité.               |
-| Déchiffrer le message ... avec la clé ...       | Pour vérifier : déchiffre la signature avec la clé publique de l'autorité.       |
-| faire défiler le texte                          | Fait défiler un texte sur l'écran de la carte.                                   |
+| <Bloc type="text_split" /> | Coupe un texte en morceaux, ici au point-virgule.                                |
+| <Bloc type="communication_steami_keyFromText" /> | Relit un texte pour refaire la clé. Refuse tout ce qui n'est pas une clé.        |
+| <Bloc type="math_RSA_cipher_message" /> | Pour signer : chiffre l'identité avec la clé privée de l'autorité.               |
+| <Bloc type="math_RSA_decipher_message" /> | Pour vérifier : déchiffre la signature avec la clé publique de l'autorité.       |
+| <Bloc type="display_steami_scroll" /> | Fait défiler un texte sur l'écran de la carte.                                   |
 
 ---
 

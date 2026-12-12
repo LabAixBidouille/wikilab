@@ -99,10 +99,10 @@ Tout le reste est refusé : les lettres, les espaces, les points, les guillemets
 
 | Bloc                                                              | Ce qu'il fait                                                                  |
 | ----------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| définir est_valide avec : chaine ... retour                       | Crée la fonction `est_valide`, qui reçoit un texte et rend une réponse.         |
-| pour chaque élément i dans la liste chaine                        | Parcourt le texte caractère par caractère.                                      |
-| dans le texte ... trouver la première occurrence de la chaîne ... | Donne la place d'un caractère dans un texte, ou -1 s'il n'y est pas.            |
-| retour faux, retour vrai                                          | Termine la fonction et donne sa réponse.                                        |
+| <Bloc type="procedures_defreturn" /> | Crée la fonction `est_valide`, qui reçoit un texte et rend une réponse.         |
+| <Bloc type="controls_forEach" /> | Parcourt le texte caractère par caractère.                                      |
+| <Bloc type="text_indexOf" /> | Donne la place d'un caractère dans un texte, ou -1 s'il n'y est pas.            |
+| <Bloc type="procedures_simple_return" /> | Termine la fonction et donne sa réponse.                                        |
 
 ---
 

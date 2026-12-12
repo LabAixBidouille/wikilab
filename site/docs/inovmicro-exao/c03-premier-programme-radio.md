@@ -83,28 +83,28 @@ Dans l'éditeur, les blocs de radio se trouvent dans la catégorie **Communicati
 
 | Bloc                                           | Ce qu'il fait                                                                                  |
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| [Radio] configurer Groupe                      | Choisit le groupe radio de la carte, de 0 à 255.                                               |
-| [Radio] envoyer la chaîne                      | Envoie un texte, de 128 octets au plus, à toutes les cartes du groupe.                         |
-| [Radio] envoyer le nombre                      | Envoie un nombre.                                                                              |
-| [Radio] envoyer la valeur ... = ...                | Envoie un nom et sa valeur, par exemple « température = 21 ».                                  |
-| [Radio] si une chaîne est reçue dans ... alors   | Exécute ses instructions quand un texte arrive. Le texte est rangé dans la variable indiquée.  |
-| [Radio] si un nombre est reçu dans ... alors     | Même chose pour un nombre.                                                                     |
-| [Radio] si une valeur est reçue dans ... ... alors | Même chose pour un nom et sa valeur, rangés dans deux variables.                               |
-| [Radio] afficher l'activité radio              | Montre en haut de l'écran une petite icône quand la carte envoie ou reçoit.                    |
+| <Bloc type="communication_steami_radio_config" /> | Choisit le groupe radio de la carte, de 0 à 255.                                               |
+| <Bloc type="communication_steami_radio_sendString" /> | Envoie un texte, de 128 octets au plus, à toutes les cartes du groupe.                         |
+| <Bloc type="communication_steami_radio_sendNumber" /> | Envoie un nombre.                                                                              |
+| <Bloc type="communication_steami_radio_sendValue" /> | Envoie un nom et sa valeur, par exemple « température = 21 ».                                  |
+| <Bloc type="communication_steami_radio_onStringReceived" /> | Exécute ses instructions quand un texte arrive. Le texte est rangé dans la variable indiquée.  |
+| <Bloc type="communication_steami_radio_onNumberReceived" /> | Même chose pour un nombre.                                                                     |
+| <Bloc type="communication_steami_radio_onValueReceived" /> | Même chose pour un nom et sa valeur, rangés dans deux variables.                               |
+| <Bloc type="communication_steami_radio_showActivity" /> | Montre en haut de l'écran une petite icône quand la carte envoie ou reçoit.                    |
 
 Le bloc « configurer » ne règle qu'une chose, le groupe. Le livret d'origine, écrit pour la micro:bit, demandait aussi un canal, une puissance et une taille de données : la STeaMi ne propose que le groupe.
 
 ### Les blocs de base du programme
 
 - **Au démarrage** exécute ses instructions une seule fois, quand la carte s'allume. **Répéter indéfiniment** les exécute en boucle, sans s'arrêter.
-- **Bouton A a été appuyé ?** est vrai si le bouton a été appuyé depuis le dernier test, même brièvement. Son voisin **bouton A appuyé ?** n'est vrai que si le bouton est enfoncé à l'instant précis du test. Pendant qu'une carte envoie, elle ne regarde plus ses boutons : seul « a été appuyé » garde la trace de l'appui.
+- <Bloc type="io_steami_buttonWasPressed" /> est vrai si le bouton a été appuyé depuis le dernier test, même brièvement. Son voisin <Bloc type="io_steami_buttonPressed" /> n'est vrai que si le bouton est enfoncé à l'instant précis du test. Pendant qu'une carte envoie, elle ne regarde plus ses boutons : seul « a été appuyé » garde la trace de l'appui.
 
 <figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
   <img src="/img/ressources/inovmicro-exao/c03-premier-programme-radio/appui-pendant-envoi.svg" alt="Chronogramme. En haut, la carte est occupée par un envoi pendant lequel elle ne lit pas ses boutons. En dessous, le bouton A est appuyé puis relâché pendant cet envoi. Quand le programme teste le bouton, après l'envoi, « est appuyé » répond non car le bouton est déjà relâché, et « a été appuyé » répond oui car l'appui a été retenu." style={{width: '100%', height: 'auto'}} />
   <figcaption>Un appui fait pendant un envoi : seul « a été appuyé » s'en souvient.</figcaption>
 </figure>
-- **Faire défiler le texte** fait passer un texte de droite à gauche au milieu de l'écran, jusqu'au bout.
-- **Écrire dans la console** (non utilisé ici) envoie un texte à l'ordinateur plutôt qu'à l'écran de la carte, utile pour surveiller un programme.
+- <Bloc type="display_steami_scroll" /> fait passer un texte de droite à gauche au milieu de l'écran, jusqu'au bout.
+- <Bloc type="communication_serialWrite" /> (non utilisé ici) envoie un texte à l'ordinateur plutôt qu'à l'écran de la carte, utile pour surveiller un programme.
 
 ### Pourquoi un groupe par équipe ?
 
