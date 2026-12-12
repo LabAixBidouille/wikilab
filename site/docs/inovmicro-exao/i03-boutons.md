@@ -5,6 +5,10 @@ sidebar_label: 'Utiliser des boutons-poussoirs'
 sidebar_position: 10
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
 <div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
 <div style={{flex: 1}}>
 # Utiliser des boutons-poussoirs
@@ -12,20 +16,24 @@ sidebar_position: 10
 <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem'}}>
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
-  <span className="badge badge--info">SteaMi</span>
+  <span className="badge badge--info">STeaMi</span>
   <span className="badge badge--warning">MicroPython</span>
+  <span className="badge badge--secondary">Vittascience</span>
+  <span className="badge badge--secondary">Arduino</span>
+  <span className="badge badge--info">Boutons</span>
+  <span className="badge badge--info">LED</span>
 </div>
 
 | Projet        | Durée  | Difficulté    | Âge       | Logiciel STeaMi testé |
 | ------------- | ------ | ------------- | --------- | --------------------- |
-| I-Novmicro #2 | 25 min | Intermédiaire | 11-99 ans | 0.23.1                |
+| I-Novmicro #2 | 25 min | Intermédiaire | 11-99 ans | 0.70.0                |
 
-## Matériel et montage
+## Matériel
 
 - 1 carte STeaMi
-- 1 câble USB de données (micro-USB pour la STeaMi V1, USB-C pour la STeaMi V2).
-- 1 ordinateur sous Windows, macOS ou Linux
-- Un IDE compatible MicroPython : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou tout autre éditeur compatible (Mu, VS Code, Vittascience, `mpremote`...).
+- 1 câble USB de données (micro-USB pour une STeaMi V1a ou V1b, USB-C pour une V1c). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
+- 1 ordinateur avec le navigateur Chrome, Edge ou un autre navigateur basé sur Chromium, pour le bouton « Essayer sur la carte »
+- Un éditeur : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou tout autre éditeur MicroPython, Vittascience pour les blocs (voir la fiche [Prendre en main la STeaMi sur l'éditeur Vittascience](/ressources/inovmicro-exao/t05-vittascience)), ou l'Arduino IDE avec la [bibliothèque STeaMi](https://wiki.steami.cc/docs/software/arduino/installation)
 
 <PdfLink href="/pdf/inovmicro-exao/STeaMi_Boutons.pdf">Télécharger en PDF</PdfLink>
 
@@ -37,31 +45,31 @@ sidebar_position: 10
 
 ## De quoi parle-t-on ?
 
-Le **bouton-poussoir** est un composant simple pour faire le lien entre une **action physique** (un doigt qui appuie dessus) et une **action numérique** (un programme qui réagit). On en trouve partout : clavier d'ordinateur, interrupteur de chevet, manette de console, bouton d'arrêt d'urgence... Tous fonctionnent sur le même principe : un appui ferme un circuit (laisse le courant électrique passer), un relâchement le rouvre (empêche le courant de passer).
+Appeler l'ascenseur, sonner à une porte, demander l'arrêt du bus, sauter dans un jeu vidéo : chaque fois, un doigt appuie sur un petit bouton et quelque chose se produit. Ce bouton revient à sa place dès qu'on le lâche. On l'appelle un **bouton-poussoir**.
 
-La STeaMi intègre trois boutons-poussoirs simples directement utilisables sans câblage : les boutons **A**, **B** et **Menu**. La carte possède aussi un bouton multidirectionnel que cette fiche n'utilise pas.
+Il fait le lien entre un geste et un programme. Quand on appuie, deux contacts métalliques se touchent et le courant électrique passe : on dit que le bouton **ferme** le circuit. Quand on lâche, un ressort sépare les contacts et le courant ne passe plus. Le programme surveille ce changement et réagit.
 
-Dans cette fiche, on apprend à lire leur état en MicroPython et à déclencher des actions selon qu'ils sont appuyés ou relâchés. C'est la brique de base pour construire de l'interaction utilisateur sur des objets électroniques : sonnette, jeux, télécommandes... Concrètement, on construit un **mini-jeu de réflexes pour deux joueurs** : chacun choisit un bouton (A ou B), un arbitre donne le signal de départ, et le premier qui appuie sur son bouton allume sa LED.
+La STeaMi porte trois boutons-poussoirs prêts à l'emploi, sans aucun câblage : **A**, **B** et **MENU**. Dans cette activité, on lit leur état en MicroPython pour construire un **duel de réflexes à deux joueurs** : un arbitre donne le signal, et le premier joueur qui appuie sur son bouton allume sa LED.
 
 ---
 
 ## Objectifs d'apprentissage
 
-- Lire l'état d'un bouton intégré à la STeaMi en MicroPython
-- Comprendre la **logique inverse** des boutons (1 au repos, 0 quand on appuie) et le principe de la résistance de tirage
-- Détecter une **transition** d'état (relâché → appuyé) plutôt qu'un simple état, pour ne déclencher qu'une fois par appui
-- Combiner lecture de bouton et pilotage de LED
-- Découvrir ce qu'est une « machine à états » avec un mini-jeu à deux joueurs
+À la fin de cette activité, l'élève sera capable de :
+
+- **Repérer** les boutons A, B et MENU sur la carte et les désigner dans un programme.
+- **Lire** l'état d'un bouton et allumer une LED en fonction de cet état.
+- **Expliquer** la différence entre « le bouton est appuyé » (`is_pressed`) et « le bouton a été appuyé » (`was_pressed`).
+- **Modifier** le programme pour compter les points ou faire clignoter la LED du gagnant.
+- **Transposer** le principe du « premier qui appuie prend la main » à un autre objet : buzzer de quiz, bouton d'appel, sonnette.
 
 ---
 
 ## Étape 1 : Construire
 
-Ici, « construire » est rapide : les trois boutons-poussoirs sont déjà soudés sur la face avant de la STeaMi. Pas de breadboard, pas de câblage.
+Il n'y a rien à câbler : les trois boutons-poussoirs sont déjà soudés sur la carte.
 
 ### 1. Localiser les boutons
-
-Sur la STeaMi, trois boutons-poussoirs sont accessibles dans le code via des **noms parlants** :
 
 <figure style={{textAlign: 'center', margin: '1rem auto'}}>
   <img
@@ -74,118 +82,120 @@ Sur la STeaMi, trois boutons-poussoirs sont accessibles dans le code via des **n
   </figcaption>
 </figure>
 
-| Bouton      | Nom de broche  |
-| ----------- | -------------- |
-| Bouton A    | `A_BUTTON`     |
-| Bouton B    | `B_BUTTON`     |
-| Bouton Menu | `MENU_BUTTON`  |
+Dans le programme, chaque bouton est désigné par un nom court :
 
-:::info[Logique inverse : `value()` renvoie `0` quand on APPUIE]
+| Bouton      | Nom dans le programme |
+| ----------- | --------------------- |
+| Bouton A    | `'A'`                 |
+| Bouton B    | `'B'`                 |
+| Bouton Menu | `'MENU'`              |
 
-Spontanément, on pourrait penser que « bouton appuyé = `1` » et « bouton relâché = `0` ». Sur la STeaMi (comme sur la plupart des cartes microcontrôleurs), c'est l'**inverse** :
+:::info[Pour les curieux : ce qui se passe dans le fil]
 
-| État du bouton  | Tension sur la broche | Ce que renvoie `value()` |
-| --------------- | --------------------- | ------------------------ |
-| Relâché (repos) | 3,3 V                 | `1`                      |
-| Appuyé          | 0 V                   | `0`                      |
+Chaque bouton est relié à une broche du **microcontrôleur**, la puce qui exécute le programme. Bouton relâché, une résistance de 4,7 kΩ relie cette broche à l'alimentation de 3,3 V : elle « tire » la broche vers le haut, d'où son nom de **résistance de tirage** (*pull-up* en anglais). Sans elle, la broche ne serait reliée à rien et lirait des valeurs au hasard. Bouton appuyé, la broche est reliée directement à la masse, 0 V.
 
-**Pourquoi cette inversion ?** Un bouton-poussoir, ce n'est rien d'autre qu'un interrupteur qui ferme un fil quand on appuie. Sans précaution, quand le bouton est relâché, la broche du microcontrôleur n'est connectée à rien : elle « flotte » et lit n'importe quoi (du bruit électrique). Pour éviter ça, il faut **forcer une valeur par défaut**, et c'est précisément le rôle d'une **résistance de tirage**.
+| État du bouton | Tension sur la broche | `is_pressed` rend |
+| -------------- | --------------------- | ----------------- |
+| Relâché        | 3,3 V                 | `False`           |
+| Appuyé         | 0 V                   | `True`            |
 
-Sur la STeaMi, cette résistance (4,7 kΩ) relie chaque broche de bouton à l'alimentation (3,3 V). Tant que personne n'appuie, elle « tire » doucement la broche vers le haut : on lit `1`. Appuyer sur le bouton crée un chemin direct vers la masse (0 V), beaucoup plus « fort » que la résistance : la broche tombe à `0`. Ce câblage « tirage vers le haut » (*pull-up* en anglais) est la convention la plus courante en électronique embarquée. C'est pour cela que la quasi-totalité des cartes éducatives (STeaMi, micro:bit, Arduino, Raspberry Pi Pico...) renvoient `0` quand on appuie.
-
-**Conséquence pratique** : dans le code, on teste `btn_a.value() == 0` pour savoir si A est appuyé, pas `== 1`.
+L'électronique lit donc 0 V quand on appuie : c'est une **logique inverse**. La couche `steami` s'occupe de la conversion : `is_pressed` rend simplement `True` quand le bouton est appuyé.
 
 :::
 
-### 2. Connecter la carte à l'ordinateur
+### 2. Brancher la carte et tester un bouton
 
-Brancher la STeaMi à l'ordinateur via le câble USB. Si l'IDE est déjà configuré (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny) si vous démarrez), la console MicroPython doit afficher `>>>`. C'est **l'invite** (parfois appelée « prompt » en anglais) : un signe qui apparaît en début de ligne pour vous dire que la console est prête à recevoir une commande.
+Brancher la STeaMi à l'ordinateur avec le câble USB. Le petit programme ci-dessous affiche l'état du bouton A deux fois par seconde, pendant 5 secondes. Le lancer avec le bouton « Essayer sur la carte », puis maintenir A enfoncé pendant quelques lectures : `False` devient `True`.
 
-### 3. Lancer le programme
+```python run
+from time import sleep_ms
+from steami import Buttons
 
-Le premier programme propose un mini-jeu à deux joueurs : la première personne qui appuie sur son bouton allume sa LED. Bouton A allume la LED rouge, bouton B allume la LED bleue. Tant qu'un bouton est maintenu enfoncé, l'autre joueur ne peut plus gagner. Le code complet est donné à l'[Étape 2 : Programmer](#étape-2--programmer) ci-dessous. Copiez-le dans votre IDE.
+boutons = Buttons()
+boutons.begin()
 
-Une fois le code en place, deux manières de le lancer :
+for i in range(10):
+    print('A appuyé :', boutons.is_pressed('A'))
+    sleep_ms(500)
+```
 
-- **Test rapide** : lancer le programme depuis l'IDE (typiquement bouton **Run** ▶ ou `F5`).
-- **Programme persistant** : enregistrer le fichier sous le nom **`main.py`** sur la carte. Il sera relancé à chaque démarrage.
+### 3. Les règles du jeu
 
-### 4. Jouer
+Il faut deux joueurs et un arbitre. Le joueur rouge prend le bouton A, le joueur bleu le bouton B.
 
-Une fois le programme lancé :
+1. L'arbitre donne le signal de départ, par exemple « Top ! ».
+2. Le premier qui appuie allume sa LED, rouge pour A, bleue pour B : il gagne le tour.
+3. Tant qu'il garde le doigt sur son bouton, sa LED reste allumée et le bouton de l'autre joueur est sans effet.
+4. Quand les deux boutons sont relâchés, la LED s'éteint et le tour suivant peut commencer.
 
-- Appuyer sur **A** : la LED rouge s'allume.
-- Appuyer sur **B** : la LED bleue s'allume.
-- Chaque joueur choisit son bouton et l'objectif est de savoir qui sera le plus rapide.
-- Le premier joueur qui fait éclairer sa LED a gagné le tour. C'est l'arbitre qui donnera le signal au joueur pour réagir.
-- Tant qu'un bouton reste enfoncé, l'autre n'a plus aucun effet.
-- Relâcher les deux boutons : les LED s'éteignent, le tour suivant peut commencer.
-
-À deux personnes, c'est un mini-jeu de réflexes. Seul, c'est l'occasion d'observer en temps réel comment chaque appui modifie l'état du programme.
+Seul, on peut observer comment chaque appui et chaque relâchement modifient le comportement du programme. Le programme se trouve à l'[Étape 2 : Programmer](#étape-2--programmer).
 
 ---
 
 ## Étape 2 : Programmer
 
-### Le code
+### Le programme
 
-```python
-# Testée avec firmware STeaMi 0.23.1
-from machine import Pin
-from time import sleep_ms
+Le programme lit les boutons A et B toutes les 20 millisecondes. Le premier bouton appuyé allume sa LED, qui reste allumée tant qu'il est tenu ; l'autre bouton est alors ignoré. Quand les deux boutons sont relâchés, la LED s'éteint et un nouveau tour s'ouvre.
 
-# LED RGB de la STeaMi (sortie push-pull)
-led_r = Pin('LED_RED', Pin.OUT)
-led_b = Pin('LED_BLUE', Pin.OUT)
+Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer. Pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
 
-# Boutons A et B (résistance de tirage externe : 1 au repos, 0 quand on appuie)
-btn_a = Pin('A_BUTTON', Pin.IN)
-btn_b = Pin('B_BUTTON', Pin.IN)
+<Tabs groupId="langage" defaultValue="micropython">
+<TabItem value="blocs" label="Blocs">
 
-# Drapeau : un appui est-il possible pour le tour en cours ?
-# Tant que `tour_libre` est False, plus aucune LED ne réagit
-# avant que les deux boutons soient relâchés.
-tour_libre = True
+<Blocs sample="inovmicro/i03-boutons" alt="Une boucle « répéter indéfiniment » range l'état des boutons A et B dans deux variables, puis un bloc « si / sinon si » éteint les LED quand les deux boutons sont relâchés, ou allume la LED rouge ou bleue du premier bouton appuyé si le tour est libre. Une pause de 20 millisecondes termine chaque tour de boucle." />
 
-while True:
-    a_actif = btn_a.value() == 0
-    b_actif = btn_b.value() == 0
+</TabItem>
+<TabItem value="micropython" label="MicroPython">
 
-    if not a_actif and not b_actif:
-        # Les deux boutons sont relâchés : on éteint les LED et
-        # on rouvre le tour suivant.
-        led_r.off()
-        led_b.off()
-        tour_libre = True
-    elif tour_libre and a_actif:
-        # Premier appui du tour, sur A : LED rouge.
-        led_r.on()
-        tour_libre = False
-    elif tour_libre and b_actif:
-        # Premier appui du tour, sur B : LED bleue.
-        led_b.on()
-        tour_libre = False
-
-    # Petite pause pour ne pas saturer le processeur et atténuer
-    # les rebonds mécaniques du bouton (cf. la fiche concept
-    # "Anti-rebond" en Aller plus loin).
-    sleep_ms(20)
+```python file=.external/micropython-steami-sample/examples/inovmicro/i03-boutons/main.py
 ```
+
+</TabItem>
+<TabItem value="arduino" label="Arduino">
+
+```cpp file=.external/arduino-steami-sample/examples/inovmicro/i03-boutons/i03-boutons.ino
+```
+
+<EssayerExemple id="inovmicro/i03-boutons" source="sample" />
+
+</TabItem>
+</Tabs>
+
+<div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem 0'}}>
+  <figure style={{textAlign: 'center', margin: 0, flex: '1 1 200px', maxWidth: '260px'}}>
+    <img src="/img/ressources/inovmicro-exao/i03-boutons/led-rouge.jpg" alt="STeaMi V1c vue de face, LED de la carte allumée en rouge" style={{width: '100%', height: 'auto'}} />
+    <figcaption>A a été le plus rapide : LED rouge.</figcaption>
+  </figure>
+  <figure style={{textAlign: 'center', margin: 0, flex: '1 1 200px', maxWidth: '260px'}}>
+    <img src="/img/ressources/inovmicro-exao/i03-boutons/led-bleue.jpg" alt="STeaMi V1c vue de face, LED de la carte allumée en bleu" style={{width: '100%', height: 'auto'}} />
+    <figcaption>B a été le plus rapide : LED bleue.</figcaption>
+  </figure>
+</div>
 
 ### Fonctionnement du programme
 
-Le programme s'organise en quatre parties :
+- **Préparation** : `boutons = Buttons()` puis `boutons.begin()` préparent la lecture des boutons, et `leds = Led()` donne accès à la LED de la carte. La variable `tour_libre = True` indique qu'au départ, personne n'a encore gagné le tour.
+- **Lecture des boutons** : à chaque tour de boucle, `a_actif = boutons.is_pressed('A')` et `b_actif = boutons.is_pressed('B')` rangent l'état des deux boutons. Ces variables valent `True` (vrai) si le bouton est appuyé en ce moment, `False` (faux) sinon.
+- **Décision** : le bloc `if / elif / elif` examine trois cas, dans l'ordre :
+  - les deux boutons sont relâchés : `leds.off()` éteint la LED et `tour_libre` repasse à `True` ;
+  - le tour est libre et A est appuyé : `leds.on(Led.RED)` allume le rouge et `tour_libre` passe à `False` ;
+  - le tour est libre et B est appuyé : `leds.on(Led.BLUE)` allume le bleu et `tour_libre` passe à `False`.
+- **Le drapeau** : tant que `tour_libre` vaut `False`, les deux derniers cas ne peuvent plus se produire. L'autre joueur a beau appuyer, rien ne change jusqu'à ce que les deux boutons soient relâchés. Une variable qui sert ainsi de signal s'appelle un **drapeau**.
+- **La pause** : `sleep_ms(20)` espace les lectures. Le processeur n'est pas occupé en permanence, et les petits rebonds du contact au moment de l'appui sont moins gênants.
+- **L'arrêt** : la partie `finally` exécute `leds.off()` quand on arrête le programme (Ctrl-C dans l'éditeur) : la LED ne reste pas allumée.
 
-- **Initialisation** : on déclare les deux LED (`Pin.OUT`) et les deux boutons (`Pin.IN`). Le firmware STeaMi expose les composants sous des noms parlants (`'LED_RED'`, `'A_BUTTON'`...). Pas besoin de mémoriser un numéro de broche.
-- **Lecture des boutons** : `btn_a.value()` renvoie `1` ou `0`. À cause de la logique inverse, on compare à `0` pour savoir si le bouton est appuyé. On stocke le résultat dans `a_actif` (booléen) pour rendre la suite plus lisible.
-- **Détection de transition** : la variable `tour_libre` joue le rôle de **drapeau**. Elle prend la valeur `False` dès qu'on allume une LED, ce qui empêche l'autre bouton de prendre la main. Elle ne reprend la valeur `True` que quand **les deux boutons sont relâchés** : c'est ce qui marque la fin du tour.
-- **Boucle principale** : à chaque tour de boucle, on lit les deux boutons et on choisit la branche `if/elif/elif` appropriée. Les LED restent allumées tant qu'un bouton est appuyé. Le `sleep_ms(20)` final laisse souffler le processeur (sans pause, la boucle tournerait à 100 % CPU) et atténue les rebonds mécaniques du contact (le bouton se ferme plusieurs fois en quelques millisecondes au moment de l'appui).
+**`is_pressed` ou `was_pressed` ?** `is_pressed('A')` répond à la question « A est-il tenu en ce moment ? ». C'est ce qu'il faut ici, puisque la LED doit rester allumée tant que le doigt est sur le bouton. `was_pressed('A')` répond à « A a-t-il été appuyé depuis la dernière fois que je l'ai demandé ? » : chaque appui n'est compté qu'une fois, même si le doigt reste dessus. C'est l'outil adapté pour compter des appuis ou réagir à un clic, comme dans l'amélioration 1.
+
+**Question à poser** : que se passe-t-il si A et B sont appuyés exactement en même temps, c'est-à-dire pendant la même pause de 20 ms ? C'est A qui gagne, parce que le programme le teste avant B. Le jeu est-il vraiment équitable ?
 
 :::info[Machine à états]
 
-Le drapeau `tour_libre` transforme cette boucle en une **machine à états** : on est soit dans l'état « tour libre » (aucune LED allumée, on attend un appui), soit dans l'état « tour gagné » (une LED allumée, on attend que les deux boutons se relâchent). Ce principe revient partout en programmation interactive (distributeurs, menus, jeux vidéo).
+Grâce au drapeau `tour_libre`, le programme est toujours dans l'un de deux états : « tour libre » (LED éteinte, on attend un appui) ou « tour gagné » (une LED allumée, on attend que les deux boutons soient relâchés). Ce principe, appelé **machine à états**, se retrouve partout en programmation interactive : distributeurs, menus, jeux vidéo.
 
 :::
+
+En Arduino, le croquis suit la même logique : `setup()` exécute une seule fois `boutons.begin()`, `loop()` joue le rôle de la boucle `while True`, `boutons.isPressed(SteamiButton::A)` remplace `is_pressed('A')` et `delay(20)` remplace `sleep_ms(20)`.
 
 ---
 
@@ -193,19 +203,49 @@ Le drapeau `tour_libre` transforme cette boucle en une **machine à états** : o
 
 ### 1. Compter les points
 
-Ajouter deux compteurs `score_a` et `score_b` qui s'incrémentent à chaque tour gagné, puis afficher le score dans la console avec `print()`. Variante : remettre les compteurs à zéro avec le bouton Menu.
+Ajouter deux compteurs qui augmentent de 1 à chaque tour gagné et afficher le score dans la console avec `print()`.
+
+```python norun
+# Avant la boucle, à côté de tour_libre = True
+score_a = 0
+score_b = 0
+
+# Dans la branche du bouton A, juste après leds.on(Led.RED)
+score_a = score_a + 1
+print('A :', score_a, ' B :', score_b)
+```
+
+Faire de même dans la branche du bouton B. Variante : remettre les scores à zéro avec le bouton MENU. Ici, `was_pressed` convient mieux que `is_pressed`, car un seul appui doit donner une seule remise à zéro. Placer ces lignes dans la boucle, juste avant `sleep_ms(20)`, au même niveau que le `if` :
+
+```python norun
+if boutons.was_pressed('MENU'):
+    score_a = 0
+    score_b = 0
+    print('Scores remis à zéro')
+```
 
 ### 2. Faire clignoter la LED du gagnant
 
-Plutôt que d'allumer la LED en continu, la faire clignoter quelques fois pour bien marquer la victoire. La technique est dans la fiche [Faire clignoter une LED](/ressources/inovmicro-exao/i01-led).
+Pour marquer la victoire, faire clignoter la LED trois fois avant de la laisser allumée. Dans la branche du bouton A, remplacer `leds.on(Led.RED)` par :
+
+```python norun
+for i in range(3):
+    leds.on(Led.RED)
+    sleep_ms(100)
+    leds.off(Led.RED)
+    sleep_ms(100)
+leds.on(Led.RED)
+```
+
+Faire de même avec `Led.BLUE` dans la branche du bouton B. La fiche [Faire clignoter une LED](/ressources/inovmicro-exao/i01-led) détaille cette technique.
 
 ### 3. Afficher le résultat sur l'écran
 
-Combiner cette fiche avec la fiche [Afficher du texte sur l'écran OLED](/ressources/inovmicro-exao/i10-texte-oled) pour afficher le nom du gagnant en grand sur l'écran intégré. Beaucoup plus parlant qu'une simple LED.
+Combiner cette activité avec la fiche [Afficher du texte sur l'écran OLED](/ressources/inovmicro-exao/i10-texte-oled) pour écrire le nom du gagnant en grand sur l'écran de la carte.
 
 ### 4. Jeu de réaction (bonus)
 
-Au lieu de lancer la partie immédiatement, attendre un délai aléatoire (`random.uniform(1, 5)` secondes), puis allumer brièvement les deux LED simultanément comme signal de départ. Le premier qui appuie après le signal gagne ; celui qui appuie avant a un faux départ. Idée centrale : mesurer le **temps de réaction**, lié à la fiche transverse [Temps de réaction](/ressources/thedexterlab/programmation/programmation-distraction-temps-reaction).
+Remplacer l'arbitre par la carte : attendre un délai tiré au hasard entre 1 et 5 secondes, puis allumer brièvement la LED comme signal de départ. Le premier qui appuie après le signal gagne ; celui qui appuie avant fait un faux départ. Indice : appeler `was_pressed` une première fois avant l'attente, puis de nouveau juste après, permet de savoir si un joueur a appuyé trop tôt. L'idée centrale est de mesurer le **temps de réaction**, comme dans la fiche [Temps de réaction](/ressources/thedexterlab/programmation/programmation-distraction-temps-reaction).
 
 ---
 
@@ -213,16 +253,16 @@ Au lieu de lancer la partie immédiatement, attendre un délai aléatoire (`rand
 
 ### Pour comprendre
 
-- **[Bouton-poussoir (Wikipedia)](https://fr.wikipedia.org/wiki/Bouton-poussoir)** : histoire, types (à fermeture, à ouverture, à accrochage), applications. C'est le composant le plus simple, et on le trouve dans presque toutes les interfaces.
-- **[Anti-rebond (Wikipedia)](https://fr.wikipedia.org/wiki/Anti-rebond)** : un bouton qui se ferme rebondit pendant quelques millisecondes, ce qui peut faire enregistrer plusieurs appuis pour un seul clic. La détection de transition utilisée ici résout en partie ce problème ; les solutions plus poussées sont logicielles (temporisation) ou matérielles (condensateur).
-- **[Automate fini (Wikipedia)](https://fr.wikipedia.org/wiki/Automate_fini)** : le drapeau `tour_libre` est une mini machine à états à deux états. Les automates finis sont une des formalisations les plus utiles en informatique : compilateurs, ascenseurs, distributeurs, expressions régulières...
+- **[Bouton-poussoir (Wikipedia)](https://fr.wikipedia.org/wiki/Bouton-poussoir)** : histoire, types (à fermeture, à ouverture, à accrochage) et usages d'un composant présent dans presque toutes les interfaces.
+- **[Filtrer les rebonds d'un bouton (documentation Arduino, en anglais)](https://docs.arduino.cc/built-in-examples/digital/Debounce/)** : au moment de l'appui, les contacts rebondissent pendant quelques millisecondes, ce qui peut faire compter plusieurs appuis pour un seul. Les solutions sont logicielles (attendre que le contact se stabilise) ou matérielles (un condensateur).
+- **[Automate fini (Wikipedia)](https://fr.wikipedia.org/wiki/Automate_fini)** : le drapeau `tour_libre` forme une petite machine à deux états. Les automates finis décrivent aussi le fonctionnement des ascenseurs, des distributeurs ou des compilateurs.
 
 ### Pour s'inspirer
 
-- **[Le buzzer de jeu télévisé](https://fr.wikipedia.org/wiki/Buzzer_(jeu_t%C3%A9l%C3%A9vis%C3%A9))** : le même principe que ce mini-jeu, sur les plateaux de télévision (*Questions pour un champion*, *Slam*, *Burger Quiz*...), où le premier qui appuie prend la main.
-- **[Borne d'arcade (projet JediTrack)](/ressources/jeditrack/borne-arcade)** : fiche du wiki sur la fabrication d'une borne d'arcade complète. Les boutons d'arcade fonctionnent comme ceux de la STeaMi, en plus gros et en plus colorés.
-- **[Bouton STOP des bus](https://fr.wikipedia.org/wiki/Bus_%C3%A0_arr%C3%AAt_sur_demande)** : un bouton-poussoir qui demande l'arrêt d'un véhicule de quelques tonnes. Présent partout dans les transports en commun depuis les années 1950.
-- **[Manette NES (Nintendo)](https://fr.wikipedia.org/wiki/Manette_de_Nintendo_Entertainment_System)** : 8 boutons-poussoirs sur un circuit imprimé (PCB), dans la manette d'une console de jeu vidéo des années 80. L'occasion de regarder ce qu'il y a *à l'intérieur* d'un objet familier.
+- **[Le buzzer de jeu télévisé](https://fr.wikipedia.org/wiki/Questions_pour_un_champion)** : le principe de ce duel, sur les plateaux de télévision (*Questions pour un champion*, *Slam*, *Burger Quiz*...), où le premier qui appuie prend la main.
+- **[Borne d'arcade (projet JediTrack)](/ressources/jeditrack/borne-arcade)** : fiche du wiki sur la fabrication d'une borne d'arcade complète. Ses boutons fonctionnent comme ceux de la STeaMi, en plus gros et plus colorés.
+- **[Bouton STOP des bus](https://fr.wikipedia.org/wiki/Arr%C3%AAt_de_bus)** : un simple bouton-poussoir qui demande l'arrêt d'un véhicule de transport en commun.
+- **[Manette NES (Nintendo)](https://fr.wikipedia.org/wiki/Nintendo_Entertainment_System)** : une croix directionnelle et quatre boutons sur un circuit imprimé, dans la manette d'une console des années 1980. L'occasion de regarder ce qu'il y a *à l'intérieur* d'un objet familier.
 
 ---
 

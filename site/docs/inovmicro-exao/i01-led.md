@@ -5,6 +5,10 @@ sidebar_label: 'Faire clignoter une LED'
 sidebar_position: 8
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
 <div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
 <div style={{flex: 1}}>
 # Faire clignoter une LED
@@ -12,20 +16,23 @@ sidebar_position: 8
 <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem'}}>
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
-  <span className="badge badge--info">SteaMi</span>
+  <span className="badge badge--info">STeaMi</span>
   <span className="badge badge--warning">MicroPython</span>
+  <span className="badge badge--secondary">Vittascience</span>
+  <span className="badge badge--secondary">Arduino</span>
+  <span className="badge badge--info">LED</span>
 </div>
 
 | Projet        | Durée  | Difficulté | Âge       | Logiciel STeaMi testé |
 | ------------- | ------ | ---------- | --------- | --------------------- |
-| I-Novmicro #2 | 15 min | Débutant   | 11-99 ans | 0.23.1                |
+| I-Novmicro #2 | 15 min | Débutant   | 11-99 ans | 0.70.0                |
 
-## Matériel et montage
+## Matériel
 
 - 1 carte STeaMi
-- 1 câble USB de données (micro-USB pour la STeaMi V1, USB-C pour la STeaMi V2).
-- 1 ordinateur sous Windows, macOS ou Linux
-- Un IDE compatible MicroPython : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou tout autre éditeur compatible (Mu, VS Code, Vittascience, `mpremote`...).
+- 1 câble USB de données (micro-USB pour une STeaMi V1a ou V1b, USB-C pour une V1c). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
+- 1 ordinateur avec le navigateur Chrome, Edge ou un autre navigateur basé sur Chromium, pour le bouton « Essayer sur la carte »
+- Un éditeur : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou tout autre éditeur MicroPython, Vittascience pour les blocs (voir la fiche [Prendre en main la STeaMi sur l'éditeur Vittascience](/ressources/inovmicro-exao/t05-vittascience)), ou l'Arduino IDE avec la [bibliothèque STeaMi](https://wiki.steami.cc/docs/software/arduino/installation)
 
 <PdfLink href="/pdf/inovmicro-exao/STeaMi_LED.pdf">Télécharger en PDF</PdfLink>
 
@@ -37,103 +44,149 @@ sidebar_position: 8
 
 ## De quoi parle-t-on ?
 
-La **LED** (light-emitting diode) est un composant électronique qui produit de la lumière lorsqu'un courant la traverse. On la retrouve partout dans le quotidien : pour éclairer, pour signaler un état (réservoir presque vide, machine allumée, etc.), ou simplement comme indicateur visuel.
+Le petit point rouge d'un téléviseur en veille, le voyant d'un chargeur qui passe du rouge au vert quand la batterie est pleine, le clignotant d'une trottinette : ces signaux lumineux sont le plus souvent produits par des **LED**.
 
-La STeaMi intègre une LED RGB, accessible sans aucun câblage, avec trois couleurs : **rouge**, **verte** et **bleue**. C'est un point de départ pour comprendre comment un programme contrôle un composant physique : **allumer, éteindre, attendre, recommencer**. Le programme que vous allez écrire est le premier programme qu'on écrit quand on découvre l'électronique embarquée (les informaticiens appellent ça un « Hello World »).
+Une LED (de l'anglais *light-emitting diode*, « diode électroluminescente ») est un composant électronique qui produit de la lumière quand un courant électrique la traverse. Elle sert à éclairer ou à signaler un état : appareil allumé, réservoir presque vide, batterie chargée.
 
-Cette fiche reprend l'activité Let's STEAM [Faire clignoter une LED](/ressources/lets-steam/r1as01-led), adaptée du couple STM32 IoT Node + MakeCode vers STeaMi + MicroPython.
+La STeaMi possède une LED **RVB**, c'est-à-dire capable de briller en rouge, en vert et en bleu. Elle est déjà fixée sur la carte, et un programme peut allumer ou éteindre chaque couleur séparément.
+
+Faire clignoter une LED est souvent le tout premier programme écrit sur une carte électronique. C'est l'équivalent du « Hello World », le programme qui affiche « Bonjour le monde » et par lequel on commence l'apprentissage d'un langage. Il contient déjà l'essentiel : commander un composant, attendre, puis recommencer.
 
 ---
 
 ## Objectifs d'apprentissage
 
-- Comprendre la structure d'un programme MicroPython simple (imports, initialisation, boucle infinie)
-- Contrôler une LED connectée à un microcontrôleur
-- Initialiser une LED en MicroPython avec le module `machine` et la nommer par son nom de broche
-- Utiliser `sleep_ms` pour introduire des délais d'attente (parfois qualifié de « pause ») dans un programme
+À la fin de cette activité, l'élève sera capable de :
+
+- **Décrire** la structure d'un programme MicroPython simple : imports, initialisation, boucle sans fin.
+- **Commander** la LED de la STeaMi depuis un programme.
+- **Utiliser** `sleep_ms` pour faire attendre un programme pendant une durée choisie.
+- **Modifier** la couleur et la vitesse du clignotement.
+- **Expliquer** pourquoi la LED s'éteint quand on arrête le programme.
+- **Transposer** le clignotement à un autre usage, comme un feu de circulation.
 
 ---
 
 ## Étape 1 : Construire
 
-Ici, « construire » est rapide : la LED RGB est déjà soudée à la carte, il n'y a rien à câbler.
+Ici, rien à câbler : la LED RVB est déjà soudée sur la carte.
 
-### Localiser les LED sur la carte
+### Repérer la LED sur la carte
 
-La LED RGB de la STeaMi se trouve sur la face avant. Chaque couleur est pilotée individuellement et accessible dans le code via un **nom de broche** :
+La LED se trouve sur la face avant de la STeaMi.
 
 <figure style={{textAlign: 'center', margin: '1rem auto'}}>
   <img
     src="/img/ressources/inovmicro-exao/i01-led/LED.png"
-    alt="Emplacement de la LED RGB sur la carte STeaMi"
+    alt="Emplacement de la LED RVB sur la carte STeaMi"
     style={{maxWidth: '450px', width: '100%', height: 'auto', borderRadius: '8px', border: '1px solid #eee', boxShadow: '0 2px 8px rgba(0,0,0,0.05)'}}
   />
   <figcaption style={{fontStyle: 'italic', marginTop: '0.5rem'}}>
-    La LED RGB intégrée à la face avant de la STeaMi.
+    La LED RVB sur la face avant de la STeaMi.
   </figcaption>
 </figure>
 
-| Couleur | Nom de broche |
-| ------- | ------------- |
-| Rouge   | `LED_RED`     |
-| Verte   | `LED_GREEN`   |
-| Bleue   | `LED_BLUE`    |
+Dans un programme, chaque couleur porte un nom :
 
-### Connecter la carte à l'ordinateur
+| Couleur | Nom dans le programme |
+| ------- | --------------------- |
+| Rouge   | `Led.RED`             |
+| Verte   | `Led.GREEN`           |
+| Bleue   | `Led.BLUE`            |
 
-Brancher la STeaMi à l'ordinateur via le câble USB. Si l'IDE est déjà configuré (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny) pour la mise en place initiale), la console MicroPython doit afficher `>>>`.
+### Brancher la carte
+
+Relier la STeaMi à l'ordinateur avec le câble USB. Pour installer et régler l'éditeur la première fois, suivre la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny).
+
+### Premier essai
+
+Ce court programme allume la LED rouge pendant une seconde, puis l'éteint :
+
+```python run
+from time import sleep_ms
+from steami import Led
+
+led = Led()
+led.on(Led.RED)
+sleep_ms(1000)
+led.off(Led.RED)
+```
+
+Remplacer les deux `Led.RED` par `Led.GREEN`, puis relancer : c'est maintenant la couleur verte qui s'allume.
 
 ---
 
 ## Étape 2 : Programmer
 
-Le programme est court : on importe deux modules, on initialise la LED, et on entre dans une boucle qui continue sans jamais s'arrêter et qui allume et éteint la LED avec une pause (un délai d'attente) entre chaque étape pour qu'on ait le temps de voir les changements se produire.
+Le programme allume la LED bleue pendant une demi-seconde, l'éteint pendant une demi-seconde, puis recommence sans fin. Les pauses laissent le temps à l'œil de voir chaque changement.
 
-### Le code
+:::info[Essayer ou enregistrer le programme]
+Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer. Pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
+:::
 
-```python
-# Testée avec firmware STeaMi 0.23.1
-from machine import Pin
-from time import sleep_ms
+<Tabs groupId="langage" defaultValue="micropython">
+<TabItem value="blocs" label="Blocs">
 
-# Initialisation de la LED bleue
-led_blue = Pin('LED_BLUE', Pin.OUT)
-delay = 500  # durée en millisecondes entre chaque changement d'état
+<Blocs sample="inovmicro/i01-led" alt="La variable delai reçoit la valeur 500. Puis, dans une boucle sans fin, la LED bleue s'allume, le programme attend delai millisecondes, la LED s'éteint et le programme attend encore delai millisecondes." />
 
-# Boucle infinie : la LED clignote indéfiniment
-while True:
-    led_blue.on()
-    sleep_ms(delay)
-    led_blue.off()
-    sleep_ms(delay)
+</TabItem>
+<TabItem value="micropython" label="MicroPython">
+
+```python file=.external/micropython-steami-sample/examples/inovmicro/i01-led/main.py
 ```
 
-### Comment ça marche ?
+</TabItem>
+<TabItem value="arduino" label="Arduino">
 
-- `from machine import Pin` importe l'objet `Pin` du module `machine`, qui permet de piloter les broches du microcontrôleur.
-- `from time import sleep_ms` importe la fonction `sleep_ms`, qui suspend l'exécution du programme pendant un nombre de millisecondes donné.
-- `Pin('LED_BLUE', Pin.OUT)` crée un objet qui représente la LED bleue, configurée en **sortie** (la broche envoie un signal, elle ne le lit pas). Le firmware STeaMi expose les composants intégrés sous des noms parlants. Pas besoin de mémoriser un numéro de broche.
-- La variable `delay` fixe la durée de chaque état (allumée ou éteinte) à 500 millisecondes. Modifier cette valeur change directement la vitesse de clignotement.
-- La boucle `while True:` s'exécute indéfiniment : elle allume la LED, attend `delay` ms, éteint la LED, attend encore `delay` ms, et recommence.
+```cpp file=.external/arduino-steami-sample/examples/inovmicro/i01-led/i01-led.ino
+```
 
-### Exécution
+<EssayerExemple id="inovmicro/i01-led" source="sample" />
 
-- **Test rapide** : lancer le programme depuis l'IDE (typiquement bouton **Run** ▶ ou `F5`). La LED bleue se met immédiatement à clignoter.
-- **Programme persistant** : enregistrer le fichier sous le nom **`main.py`** sur la carte. Il sera relancé automatiquement à chaque démarrage, sans avoir à rouvrir l'éditeur.
+</TabItem>
+</Tabs>
+
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '280px'}}>
+  <img src="/img/ressources/inovmicro-exao/i01-led/led-bleue.jpg" alt="STeaMi V1c vue de face, LED de la carte allumée en bleu" style={{width: '100%', height: 'auto'}} />
+  <figcaption>La LED d'une STeaMi V1c, au moment où elle est allumée.</figcaption>
+</figure>
+
+### Fonctionnement du programme
+
+- **Les imports.** Un import va chercher un outil déjà écrit pour le rendre utilisable dans le programme. `from time import sleep_ms` importe la fonction `sleep_ms`, qui fait attendre le programme pendant un nombre de millisecondes donné. `from steami import Led` importe `Led` depuis la bibliothèque `steami`, qui regroupe les outils de commande des composants de la carte.
+- **Le réglage.** `DELAI = 500` fixe la durée de chaque état, allumé ou éteint, à 500 millisecondes. Le nom est écrit en majuscules parce que cette valeur ne change pas pendant le programme. La modifier change la vitesse du clignotement.
+- **L'initialisation.** `led = Led()` crée l'objet `led`, qui représente la LED de la carte dans le programme.
+- **La boucle.** `while True:` répète sans fin les quatre lignes décalées vers la droite : `led.on(Led.BLUE)` allume la couleur bleue, `sleep_ms(DELAI)` attend, `led.off(Led.BLUE)` l'éteint, et `sleep_ms(DELAI)` attend de nouveau.
+- **L'arrêt.** La boucle est placée dans un bloc `try:`. Quand on arrête le programme (Ctrl-C dans l'éditeur), la partie `finally:` s'exécute : `led.off()` éteint toutes les couleurs, pour que la LED ne reste pas allumée.
+
+En Arduino, la fonction `loop()` est répétée automatiquement, sans `while True`. La pause s'écrit `delay(DELAI)` et la couleur `SteamiLed::BLUE`.
 
 ---
 
 ## Étape 3 : Améliorer
 
-### 1. Faire clignoter les autres couleurs
+### 1. Faire clignoter les trois couleurs
 
-La LED RGB possède trois canaux indépendants. Essayez de les faire clignoter les uns après les autres : il suffit de créer trois objets `Pin` (`LED_RED`, `LED_GREEN`, `LED_BLUE`) et de les allumer/éteindre tour à tour dans la boucle.
+Pour allumer les couleurs l'une après l'autre, remplacer la boucle `while True:` du programme par celle-ci, en gardant le même décalage sous `try:` :
 
-Une fois ce séquencement maîtrisé, vous tenez l'embryon d'un **feu de signalisation** : rouge plusieurs secondes, vert plusieurs secondes, orange (rouge + vert simultanés) en transition.
+```python norun
+    while True:
+        led.on(Led.RED)
+        sleep_ms(DELAI)
+        led.off(Led.RED)
+        led.on(Led.GREEN)
+        sleep_ms(DELAI)
+        led.off(Led.GREEN)
+        led.on(Led.BLUE)
+        sleep_ms(DELAI)
+        led.off(Led.BLUE)
+```
+
+Ce principe d'enchaînement suffit pour programmer un **feu de circulation** : rouge pendant plusieurs secondes, vert pendant plusieurs secondes, et orange pour la transition, en allumant le rouge et le vert en même temps.
 
 ### 2. Le projet « temps de réaction »
 
-Une fois le clignotement maîtrisé, une bonne piste pour aller plus loin est de réaliser le projet [temps de réaction en une demi-seconde](/ressources/thedexterlab/programmation/programmation-distraction-temps-reaction) en MicroPython : la LED s'allume à un moment aléatoire, et le joueur doit appuyer sur un bouton le plus vite possible.
+Pour aller plus loin, réaliser en MicroPython le projet [temps de réaction en une demi-seconde](/ressources/thedexterlab/programmation/programmation-distraction-temps-reaction) : la LED s'allume à un moment imprévisible, et le joueur doit appuyer sur un bouton le plus vite possible. L'objet `Buttons` de la bibliothèque `steami` permet de savoir si le bouton A est enfoncé avec `boutons.is_pressed('A')`.
 
 ---
 
@@ -141,17 +194,17 @@ Une fois le clignotement maîtrisé, une bonne piste pour aller plus loin est de
 
 ### Pour comprendre
 
-- **[Diode électroluminescente (Wikipedia)](https://fr.wikipedia.org/wiki/Diode_%C3%A9lectroluminescente)** : histoire des LED, principes physiques qui les sous-tendent, typologies et couleurs.
-- **[Courant et tension, bases de l'électricité](https://www.codrey.com/dc-circuits/current-and-voltage/)** : tutoriel à destination des débutants en électronique pour explorer le courant, la tension, leur différence et leur fonctionnement (en anglais).
-- **[Shuji Nakamura, l'inventeur de la LED bleue](https://fr.wikipedia.org/wiki/Shuji_Nakamura)** : prix Nobel de physique 2014. Sans sa LED bleue (résultat de 25 ans de recherche), pas d'éclairage LED blanc, pas d'écrans pleine couleur. Il a persévéré malgré des décennies d'échecs annoncés.
+- **[Diode électroluminescente (Wikipédia)](https://fr.wikipedia.org/wiki/Diode_%C3%A9lectroluminescente)** : l'histoire des LED, leur principe physique, leurs différents types et leurs couleurs.
+- **[Courant et tension, bases de l'électricité](https://www.codrey.com/dc-circuits/current-and-voltage/)** : un tutoriel pour débutants qui explique ce que sont le courant et la tension et ce qui les distingue (en anglais).
+- **[Shuji Nakamura, l'inventeur de la LED bleue](https://fr.wikipedia.org/wiki/Shuji_Nakamura)** : prix Nobel de physique 2014. Les ampoules à LED blanches n'existeraient pas sans la LED bleue : elles en contiennent une, recouverte d'une matière qui transforme une partie du bleu en jaune.
 
 ### Pour s'inspirer
 
-- **[Fête des Lumières de Lyon](https://fr.wikipedia.org/wiki/F%C3%AAte_des_lumi%C3%A8res)** : 4 jours par an, la ville devient une scène d'installations lumineuses pilotées par des programmes. On y voit, à grande échelle, ce que peuvent produire un peu de code et beaucoup de LED.
-- **[The Bay Lights de Leo Villareal](https://en.wikipedia.org/wiki/The_Bay_Lights)** : 25 000 LED disposées sur le Bay Bridge de San Francisco, animées par un programme génératif qui ne se répète jamais. Cette œuvre d'art urbain est visible à des kilomètres.
-- **[Faire un cube LED de A à Z](https://www.youtube.com/watch?v=ciaFar8nfHc)** (GreatScott!, en anglais) : le grand classique maker, 64 ou 512 LED soudées en 3D, multiplexage temporel pour les piloter avec quelques broches seulement, animations volumétriques.
-- **[Word Clock, l'horloge à mots](https://www.instructables.com/The-Word-Clock-Arduino-version/)** : une grille de LED qui éclaire des lettres pour écrire l'heure en toutes lettres (« IL EST DIX HEURES VINGT »), dans un petit projet qui mêle programmation et design.
-- **[Adafruit NeoPixel Überguide](https://learn.adafruit.com/adafruit-neopixel-uberguide)** : les LED RGB adressables WS2812, un bus de données, des centaines de LED en chaîne, des effets arc-en-ciel et des bandeaux décoratifs à l'infini. C'est la suite quand une seule LED ne suffit plus.
+- **[Fête des Lumières de Lyon](https://fr.wikipedia.org/wiki/F%C3%AAte_des_lumi%C3%A8res)** : chaque année en décembre, la ville accueille des installations lumineuses dont beaucoup sont commandées par des programmes.
+- **[The Bay Lights de Leo Villareal](https://en.wikipedia.org/wiki/The_Bay_Lights)** : 25 000 LED installées sur le Bay Bridge de San Francisco et animées par un programme. Une œuvre d'art à l'échelle d'un pont.
+- **[Faire un cube LED de A à Z](https://www.youtube.com/watch?v=ciaFar8nfHc)** (GreatScott!, en anglais) : un projet classique de l'électronique amateur. Des dizaines de LED soudées en trois dimensions sont commandées par quelques broches seulement, grâce au multiplexage : on les allume à tour de rôle, très vite.
+- **[Word Clock, l'horloge à mots](https://www.instructables.com/The-Word-Clock-Arduino-version/)** : une grille de LED éclaire des lettres pour écrire l'heure en toutes lettres (« IL EST DIX HEURES VINGT »). Un petit projet qui mêle programmation et design.
+- **[Adafruit NeoPixel Überguide](https://learn.adafruit.com/adafruit-neopixel-uberguide)** : les LED RVB adressables WS2812, que l'on relie en chaîne par centaines pour créer bandeaux décoratifs et effets arc-en-ciel. La suite logique quand une seule LED ne suffit plus.
 
 ---
 

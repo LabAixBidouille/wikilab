@@ -5,6 +5,10 @@ sidebar_label: "Envoyer des messages en code Morse"
 sidebar_position: 13
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import EssayerExemple from '@site/src/components/EssayerExemple';
+
 <div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
 <div style={{flex: 1}}>
 # Envoyer des messages en code Morse
@@ -12,20 +16,24 @@ sidebar_position: 13
 <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem'}}>
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
-  <span className="badge badge--info">SteaMi</span>
+  <span className="badge badge--info">STeaMi</span>
   <span className="badge badge--warning">MicroPython</span>
+  <span className="badge badge--secondary">Vittascience</span>
+  <span className="badge badge--secondary">Arduino</span>
+  <span className="badge badge--info">Buzzer</span>
+  <span className="badge badge--info">Boutons</span>
 </div>
 
 | Projet        | Durée  | Difficulté | Âge       | Logiciel STeaMi testé |
 | ------------- | ------ | ---------- | --------- | --------------------- |
-| I-Novmicro #2 | 30 min | Avancé     | 11-99 ans | 0.23.1                |
+| I-Novmicro #2 | 30 min | Avancé     | 11-99 ans | 0.70.0                |
 
-## Matériel et montage
+## Matériel
 
 - 1 carte STeaMi
-- 1 câble USB de données (micro-USB pour la STeaMi V1, USB-C pour la STeaMi V2).
-- 1 ordinateur sous Windows, macOS ou Linux
-- Un IDE compatible MicroPython : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou tout autre éditeur compatible (Mu, VS Code, Vittascience, `mpremote`...).
+- 1 câble USB de données (micro-USB pour une STeaMi V1a ou V1b, USB-C pour une V1c). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
+- 1 ordinateur avec le navigateur Chrome, Edge ou un autre navigateur basé sur Chromium, pour le bouton « Essayer sur la carte »
+- Un éditeur : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou tout autre éditeur MicroPython, Vittascience pour les blocs (voir la fiche [Prendre en main la STeaMi sur l'éditeur Vittascience](/ressources/inovmicro-exao/t05-vittascience)), ou l'Arduino IDE avec la [bibliothèque STeaMi](https://wiki.steami.cc/docs/software/arduino/installation)
 
 <PdfLink href="/pdf/inovmicro-exao/STeaMi_Morse.pdf">Télécharger en PDF</PdfLink>
 
@@ -37,9 +45,11 @@ sidebar_position: 13
 
 ## De quoi parle-t-on ?
 
-Le **code Morse** est l'une des premières méthodes de télécommunication numérique : il code chaque lettre de l'alphabet par une suite de **points** (signaux courts) et de **tirets** (signaux longs). Inventé dans les années 1830 pour le télégraphe, il a été utilisé pendant plus d'un siècle pour la marine, l'aviation et la radio amateur. Aujourd'hui encore, il reste enseigné comme exemple de **codage à longueur variable** : les lettres les plus fréquentes en anglais (E, T) sont les plus courtes à transmettre. Des techniques de compression modernes s'en inspirent.
+Faire clignoter une lampe de poche pour signaler sa présence la nuit, frapper contre un mur pour se faire entendre dans la pièce voisine, donner des coups de sifflet courts ou longs : dans chacun de ces cas, on transmet un message avec seulement deux sortes de signaux, des courts et des longs.
 
-La STeaMi intègre tout le matériel nécessaire pour transmettre du Morse : un **buzzer piézo** pour le signal sonore, et les **boutons A et B** pour saisir les points et les tirets.
+C'est le principe du **code Morse**. Il représente chaque lettre et chaque chiffre par une suite de **points** (signaux courts) et de **traits** (signaux longs). Inventé dans les années 1830 pour le télégraphe électrique, il a servi pendant plus d'un siècle dans la marine, l'aviation et chez les radioamateurs. On le cite encore comme exemple de **codage à longueur variable** : les lettres les plus fréquentes en anglais, E (`.`) et T (`-`), sont les plus courtes à transmettre.
+
+La STeaMi a tout ce qu'il faut pour émettre du Morse : un **buzzer** pour le son, et les **boutons A et B** pour saisir les points et les traits.
 
 <figure style={{textAlign: 'left', margin: '1rem 0'}}>
   <img
@@ -48,7 +58,7 @@ La STeaMi intègre tout le matériel nécessaire pour transmettre du Morse : un 
     style={{maxWidth: '400px', height: 'auto', marginLeft: 0, marginRight: 0}}
   />
   <figcaption style={{fontStyle: 'italic', marginTop: '0.5rem', textAlign: 'left'}}>
-    Le code Morse international : chaque lettre est une combinaison de points et de tirets.
+    Le code Morse international : chaque lettre est une combinaison de points et de traits.
   </figcaption>
 </figure>
 
@@ -56,236 +66,196 @@ La STeaMi intègre tout le matériel nécessaire pour transmettre du Morse : un 
 
 ## Objectifs d'apprentissage
 
-- Comprendre comment un microcontrôleur génère un son en faisant vibrer un buzzer
-- Découvrir comment générer une fréquence à la main en alternant rapidement un signal numérique
-- Initialiser un buzzer et des boutons en MicroPython avec le module `machine`
-- Programmer un émetteur Morse interactif avec les boutons A et B
-- Identifier la structure temporelle du code Morse (point, tiret, espaces inter-lettres et inter-mots)
-- Lire et coder une séquence de caractères en Morse
+À la fin de cette activité, l'élève sera capable de :
+
+- **Expliquer** comment un buzzer produit un son dont la hauteur dépend de la fréquence du signal reçu.
+- **Décrire** les règles de durée du code Morse : point, trait, silences entre signaux, entre lettres et entre mots.
+- **Programmer** un émetteur Morse qui réagit aux boutons A et B.
+- **Modifier** le programme pour ajouter un signal lumineux ou envoyer un message tout seul.
+- **Traduire** un court message en Morse, et inversement.
+- **Transposer** ce codage par signaux courts et longs à un autre support : lumière, vibration, coups frappés.
 
 ---
 
 ## Étape 1 : Construire
 
-Ici, « construire » est rapide : tout le matériel est déjà sur la carte. Le travail consiste à dire au programme MicroPython **comment accéder à chaque composant**.
+Ici, rien à câbler : le buzzer et les boutons sont déjà sur la carte. Cette étape sert à comprendre comment la carte produit un son.
 
 ### Le buzzer de la STeaMi
 
-La carte est équipée d'un [**transducteur piézoélectrique**](https://fr.wikipedia.org/wiki/Capteur_pi%C3%A9zo%C3%A9lectrique) soudé sur la face arrière. Quand on lui applique une tension qui varie rapidement, une fine plaque de céramique à l'intérieur se déforme à la même vitesse, ces vibrations produisent une onde sonore. La fréquence de la tension détermine la **hauteur** du son : 440 Hz donne la note La, 880 Hz donne la note La de l'octave au-dessus, et ainsi de suite. Les fréquences audibles vont d'environ 20 Hz à 20 000 Hz.
+La carte est équipée d'un petit **transducteur électromagnétique**, qu'on appelle ici buzzer. Il fonctionne comme un haut-parleur miniature : le courant qui traverse une bobine attire puis relâche une fine membrane. Quand le courant change très vite, la membrane vibre au même rythme et produit un son. Le nombre de vibrations par seconde s'appelle la **fréquence** et se mesure en **hertz** (Hz). Elle fixe la **hauteur** du son : 440 Hz donne la note La, 880 Hz le La de l'octave au-dessus. L'oreille humaine entend à peu près de 20 Hz à 20 000 Hz.
 
-:::info[Buzzer actif vs buzzer passif]
+:::info[Buzzer actif ou buzzer passif]
 
-Il existe deux familles de buzzers. Un **buzzer actif** contient déjà l'électronique pour générer une fréquence fixe : il suffit de l'alimenter et il sonne (toujours à la même note). Un **buzzer passif**, comme celui de la STeaMi, ne sonne que si on lui envoie un signal qui varie. C'est plus complexe à piloter, mais ça permet de jouer **n'importe quelle note**.
+Il existe deux familles de buzzers. Un **buzzer actif** contient l'électronique qui produit une fréquence fixe : il suffit de l'alimenter pour qu'il sonne, toujours sur la même note. Un **buzzer passif**, comme celui de la STeaMi, ne sonne que si on lui envoie un signal qui varie. Il est moins simple à piloter, mais il peut jouer n'importe quelle note.
 
 :::
 
-### Générer une fréquence à la main
+### Tester le buzzer
 
-Le buzzer de la STeaMi se pilote en alternant très rapidement la broche entre **allumé** (3,3 V) et **éteint** (0 V). Si on alterne 440 fois par seconde, le buzzer vibre à 440 Hz et on entend la note La. C'est le programme lui-même qui se charge de ce va-et-vient, d'où l'utilité d'une **fonction `tone()`** qu'on écrit une fois pour toutes et qui gère l'alternance.
+Brancher la carte à l'ordinateur avec le câble USB, puis lancer cet exemple. La fonction `tone(frequence, duree_ms)` joue une note pendant la durée indiquée en millisecondes.
 
-### 1. Initialiser les composants
+```python run
+from time import sleep_ms
 
-Le firmware STeaMi expose les composants de la carte avec des **noms parlants** qu'on peut utiliser directement dans `Pin(...)`. Pour le programme, il faudra trois composants :
+from steami import tone
 
-```python
+tone(440, 500)  # un La pendant une demi-seconde
+sleep_ms(600)
+tone(880, 500)  # le La de l'octave au-dessus
+sleep_ms(600)
+```
+
+`tone()` lance la note puis rend la main aussitôt : le `sleep_ms(600)` laisse la première note se terminer avant de jouer la suivante.
+
+:::info[Ce que fait `tone()`]
+
+Pour faire sonner un buzzer passif, il faut faire passer sa broche de 0 V à 3,3 V et inversement, des centaines de fois par seconde. À 440 Hz, une période dure 1/440 de seconde, soit environ 2 272 µs (microsecondes) : la broche reste donc 1 136 µs à 3,3 V, puis 1 136 µs à 0 V. Cet exemple fait ce va-et-vient à la main pendant une demi-seconde (220 périodes) :
+
+```python run
+from time import sleep_us
+
 from machine import Pin
 
-SPEAKER = Pin("SPEAKER", Pin.OUT_PP)   # buzzer en sortie push-pull
-A_BUTTON = Pin("A_BUTTON", Pin.IN)     # bouton A en entrée
-B_BUTTON = Pin("B_BUTTON", Pin.IN)     # bouton B en entrée
+buzzer = Pin('SPEAKER', Pin.OUT_PP)
+for _ in range(220):  # 220 périodes à 440 Hz : environ une demi-seconde
+    buzzer.on()
+    sleep_us(1136)  # demi-période de 440 Hz
+    buzzer.off()
+    sleep_us(1136)
+buzzer.value(0)  # la broche reste à 0 : la carte se tait
 ```
 
-Deux remarques sur cet extrait :
+Quand le programme fabrique lui-même le signal ainsi, on parle de **bit-banging**. Pendant toute la note, il ne peut rien faire d'autre. La carte, elle, confie ce va-et-vient à un compteur matériel, appelé **timer** : c'est pour cela que `tone()` rend la main tout de suite et que le programme peut faire autre chose pendant la note.
 
-- **`Pin.OUT_PP`** signifie *output push-pull* : la broche peut activement imposer 0 V ou 3,3 V. C'est ce qu'il faut pour piloter un buzzer.
-- **`Pin.IN`** signifie *input* : on lit l'état du bouton sans rien lui imposer. Les boutons A et B de la STeaMi sont câblés avec une résistance externe (4,7 kΩ) qui maintient la broche à 3,3 V quand le bouton est relâché. Quand on appuie, le bouton tire la broche à 0 V. C'est pour cela qu'un bouton appuyé renvoie `0` et un bouton relâché `1` (logique inverse).
+:::
 
-### 2. Connecter la carte à l'ordinateur
+### Les règles de durée du Morse
 
-Brancher la STeaMi à l'ordinateur via le câble USB. Si l'IDE est déjà configuré, la console MicroPython doit afficher `>>>`. C'est **l'invite** (parfois appelée « prompt » en anglais) : un signe qui apparaît en début de ligne pour vous dire que la console est prête à recevoir une commande.
+Pour qu'un message Morse soit lisible, les durées suivent des règles précises, comptées en **unités** :
 
-### 3. Tester le buzzer dans le REPL
+1. Un **point** dure **1 unité**.
+2. Un **trait** dure **3 unités**.
+3. Le silence **entre deux signaux d'une même lettre** dure **1 unité**.
+4. Le silence **entre deux lettres** dure **3 unités**.
+5. Le silence **entre deux mots** dure **7 unités**.
 
-Avant d'écrire le programme principal, on peut vérifier que le buzzer répond en tapant directement dans la console MicroPython, en mode interactif (appelé **REPL** pour _Read-Eval-Print Loop_ : on tape une commande, elle s'exécute, on voit le résultat, et la console attend la suivante). Les `>>>` ci-dessous sont l'invite affichée par la console pour signaler qu'elle attend votre commande : ne les tapez pas, écrivez seulement ce qui suit.
-
-```python
->>> from machine import Pin
->>> import time
->>> buzzer = Pin("SPEAKER", Pin.OUT_PP)
->>> # Faire vibrer le buzzer à 440 Hz pendant 500 ms
->>> for _ in range(440 * 500 // 1000):
-...     buzzer.on()
-...     time.sleep_us(1136)   # demi-période de 440 Hz
-...     buzzer.off()
-...     time.sleep_us(1136)
-```
-
-Le buzzer émet la note La pendant une demi-seconde. Ce code marche, mais il est laborieux : on va l'emballer dans une fonction `tone()` réutilisable dans le programme de l'[Étape 2 : Programmer](#étape-2--programmer) ci-dessous.
-
-### 4. Lancer le programme
-
-Le premier programme émet des points et des tirets selon le bouton appuyé : le bouton A produit un signal court (point, 100 ms), le bouton B produit un signal long (tiret, 300 ms). Le code complet est donné à l'[Étape 2 : Programmer](#étape-2--programmer) ci-dessous. Copiez-le dans votre IDE.
-
-Une fois le code en place, deux manières de le lancer :
-
-- **Test rapide** : lancer le programme depuis l'IDE (typiquement bouton **Run** ▶ ou `F5`). Appuyer sur A fait un bip court, sur B un bip long.
-- **Programme persistant** : enregistrer le fichier sous le nom **`main.py`** sur la carte. Il sera relancé à chaque démarrage.
-
-### 5. Envoyer un message en Morse
-
-Voici les règles standard pour transmettre un message en Morse :
-
-1. La durée d'un **point** est **1 unité**.
-2. La durée d'un **tiret** est **3 unités**.
-3. L'**espace entre deux signaux d'une même lettre** est **1 unité**.
-4. L'**espace entre deux lettres** est **3 unités**.
-5. L'**espace entre deux mots** est **7 unités**.
-
-Avec une unité de 100 ms (comme dans le programme), essayer d'envoyer **SOS** : trois points (S), pause, trois tirets (O), pause, trois points (S). Soit, sur les boutons : `A A A` (pause) `B B B` (pause) `A A A`.
+Dans le programme de l'étape suivante, une unité vaut 100 ms : un point dure 100 ms et un trait 300 ms.
 
 ---
 
 ## Étape 2 : Programmer
 
-### Composants utilisés
+Le programme transforme la carte en émetteur Morse. Chaque appui sur le bouton A joue un point (un La de 440 Hz pendant 100 ms), chaque appui sur B un trait (300 ms), et la console affiche « . » ou « - » à chaque signal.
 
-| Composant | Nom dans le programme | Rôle                                                   |
-| --------- | --------------------- | ------------------------------------------------------ |
-| Buzzer    | `SPEAKER`             | Sortie numérique pilotée à la main pour générer un son |
-| Bouton A  | `A_BUTTON`            | 0 = appuyé, 1 = relâché                                |
-| Bouton B  | `B_BUTTON`            | 0 = appuyé, 1 = relâché                                |
+Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer. Pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
 
-### Programme
+| Composant | Dans le programme          | Rôle                     |
+| --------- | -------------------------- | ------------------------ |
+| Buzzer    | `tone()`, `no_tone()`      | Joue le son de chaque signal |
+| Bouton A  | `boutons.was_pressed('A')` | Envoie un point          |
+| Bouton B  | `boutons.was_pressed('B')` | Envoie un trait          |
 
-```python
-# Testée avec firmware STeaMi 0.23.1
-#
-# Émetteur Morse : bouton A = point, bouton B = tiret
-# Le buzzer joue un La (440 Hz) pendant 100 ms (point) ou 300 ms (tiret).
+<Tabs groupId="langage" defaultValue="micropython">
+<TabItem value="blocs" label="Blocs">
 
-from machine import Pin
-import time
+<Blocs sample="inovmicro/i06-code-morse" alt="Après l'affichage d'un message d'accueil, une boucle répétée indéfiniment teste les boutons : si A a été appuyé, afficher « . », jouer 440 Hz pendant 100 ms et attendre 100 ms ; si B a été appuyé, afficher « - », jouer 440 Hz pendant 300 ms et attendre 300 ms. À l'arrêt du programme, le son est coupé." />
 
-# Initialisation des composants
-SPEAKER = Pin("SPEAKER", Pin.OUT_PP)
-A_BUTTON = Pin("A_BUTTON", Pin.IN)
-B_BUTTON = Pin("B_BUTTON", Pin.IN)
+</TabItem>
+<TabItem value="micropython" label="MicroPython">
 
-# Durées en millisecondes (codage Morse standard)
-DUREE_POINT = 100
-DUREE_TIRET = 300
-
-
-def tone(pin, freq, duration_ms):
-    """Fait sonner le buzzer à la fréquence demandée pendant duration_ms."""
-    if freq == 0:
-        time.sleep_ms(duration_ms)
-        return
-    period_us = int(1_000_000 / freq)
-    half_period = period_us // 2
-    end_time = time.ticks_add(time.ticks_us(), duration_ms * 1000)
-    while time.ticks_diff(end_time, time.ticks_us()) > 0:
-        pin.on()
-        time.sleep_us(half_period)
-        pin.off()
-        time.sleep_us(half_period)
-
-
-def beep(duree_ms):
-    """Joue un La pendant la durée demandée."""
-    tone(SPEAKER, 440, duree_ms)
-
-
-print("Émetteur Morse prêt. A = point, B = tiret. Ctrl+C pour arrêter.")
-
-# Mémorise l'état précédent pour ne déclencher qu'une fois par appui
-a_precedent = 1
-b_precedent = 1
-
-while True:
-    a_actuel = A_BUTTON.value()
-    b_actuel = B_BUTTON.value()
-
-    # Détection de transition relâché -> appuyé sur A
-    if a_actuel == 0 and a_precedent == 1:
-        print(".", end="")
-        beep(DUREE_POINT)
-
-    # Détection de transition relâché -> appuyé sur B
-    if b_actuel == 0 and b_precedent == 1:
-        print("-", end="")
-        beep(DUREE_TIRET)
-
-    a_precedent = a_actuel
-    b_precedent = b_actuel
-
-    time.sleep_ms(20)
+```python file=.external/micropython-steami-sample/examples/inovmicro/i06-code-morse/main.py
 ```
+
+</TabItem>
+<TabItem value="arduino" label="Arduino">
+
+```cpp file=.external/arduino-steami-sample/examples/inovmicro/i06-code-morse/i06-code-morse.ino
+```
+
+<EssayerExemple id="inovmicro/i06-code-morse" source="sample" />
+
+</TabItem>
+</Tabs>
 
 ### Fonctionnement du programme
 
-Le programme s'organise en quatre parties :
+- **Les réglages** : `FREQUENCE = 440`, `DUREE_POINT = 100` et `DUREE_TIRET = 300` (la durée du trait) sont écrits en tête du programme. Pour changer la note ou la vitesse du message, il suffit de modifier ces valeurs.
+- **Les boutons** : `boutons = Buttons()` puis `boutons.begin()` préparent les boutons de la carte.
+- **La fonction `beep(duree_ms)`** : `tone(FREQUENCE, duree_ms)` lance la note et rend la main aussitôt ; `sleep_ms(duree_ms)` attend ensuite qu'elle se termine, pour que le signal suivant ne commence pas avant la fin de celui-ci.
+- **La boucle `while True`** : toutes les 20 ms, `boutons.was_pressed('A')` demande si A a été appuyé depuis la dernière fois. Un appui n'est compté qu'une fois : garder le doigt sur le bouton ne déclenche pas de rafale de sons, et un appui fait pendant un signal est joué juste après. `print('.', end='')` écrit le point sans passer à la ligne, ce qui aligne les signaux dans la console.
+- **`try: ... finally: no_tone()`** : quand on arrête le programme (Ctrl-C dans l'éditeur), la partie `finally` coupe le son.
 
-- **Initialisation** : on déclare les trois composants en haut du programme. `Pin("SPEAKER", Pin.OUT_PP)` configure la broche du buzzer en sortie ; `Pin("A_BUTTON", Pin.IN)` configure les boutons en entrée (la résistance qui maintient la valeur à `1` au repos est câblée sur la carte, rien à activer côté code).
-- **Fonction `tone(pin, freq, duration_ms)`** : c'est elle qui fait vibrer le buzzer. Elle calcule la **demi-période** correspondant à la fréquence demandée (à 440 Hz, une période complète dure 1/440 seconde ≈ 2272 µs, donc la demi-période est 1136 µs), puis elle alterne `pin.on()` / `pin.off()` pendant la durée totale. C'est ce qu'on appelle du **bit-banging** : le programme génère lui-même le signal, sans module matériel dédié.
-- **Détection de transition** : on ne veut pas qu'un appui maintenu déclenche une rafale de sons. La technique consiste à mémoriser l'état précédent du bouton et à ne déclencher que quand on passe de **relâché** (`1`) à **appuyé** (`0`).
-- **Boucle principale** : elle scrute les deux boutons toutes les 20 ms et déclenche le bip approprié.
+Le croquis Arduino suit la même logique : `beep()` appelle `tone(SPEAKER, FREQUENCE, dureeMs)` puis `delay(dureeMs)`, et `loop()`, que la carte répète sans fin, teste `boutons.wasPressed(SteamiButton::A)`. Sa console série doit être réglée sur 115200 bauds (la vitesse de la liaison).
+
+### Envoyer SOS
+
+Avec une unité de 100 ms, envoyer **SOS** : trois points (S), une pause d'environ 300 ms, trois traits (O), une pause, trois points (S). Sur les boutons : `A A A` (pause) `B B B` (pause) `A A A`. La console doit afficher `...---...`.
 
 ---
 
 ## Étape 3 : Améliorer
 
-Trois pistes pour aller plus loin.
+Les améliorations suivantes s'ajoutent au programme de l'[Étape 2 : Programmer](#étape-2--programmer).
 
-### 1. Un retour visuel pour les malentendants
+### 1. Un retour visuel pour les personnes malentendantes
 
-Le buzzer émet un son, mais on peut aussi **allumer la LED RGB rouge** en même temps. Comme ça, le message est visible et audible. Les LEDs RGB de la STeaMi s'utilisent comme n'importe quelle broche, avec les noms parlants `LED_RED`, `LED_GREEN`, `LED_BLUE` (`1` allume, `0` éteint) :
+On peut allumer la LED rouge pendant chaque signal : le message devient visible autant qu'audible. Ajouter ces lignes après `boutons.begin()`, puis remplacer la fonction `beep()` par celle-ci :
 
-```python
-from machine import Pin
+```python norun
+from steami import Led
 
-LED_RED = Pin("LED_RED", Pin.OUT)
+led = Led()
+
 
 def beep(duree_ms):
-    LED_RED.on()                # LED rouge allumée pendant le son
-    tone(SPEAKER, 440, duree_ms)
-    LED_RED.off()
+    """Joue un La et allume la LED rouge pendant la durée demandée."""
+    led.on(Led.RED)
+    tone(FREQUENCE, duree_ms)
+    sleep_ms(duree_ms)
+    led.off(Led.RED)
 ```
 
-Pour changer de couleur, il suffit de remplacer le nom : `LED_GREEN` pour le vert, `LED_BLUE` pour le bleu.
+Pour que la LED s'éteigne à l'arrêt, ajouter `led.off()` sous `no_tone()` dans la partie `finally`. Pour changer de couleur, remplacer `Led.RED` par `Led.GREEN` ou `Led.BLUE`.
 
-### 2. Émetteur automatique de SOS
+### 2. Un émetteur automatique de SOS
 
-Plutôt que d'appuyer manuellement, on peut faire en sorte que la carte envoie **SOS à la demande** dès qu'on appuie sur le bouton A. Pratique pour un signal de détresse maritime ou un test prolongé.
+Au lieu de taper chaque signal, on peut demander à la carte d'envoyer SOS toute seule quand on appuie sur le bouton MENU (A et B restent réservés aux points et aux traits). Ajouter ces fonctions après `beep()` :
 
-```python
+```python norun
 def point():
     beep(DUREE_POINT)
-    time.sleep_ms(100)   # 1 unité de silence inter-signal
+    sleep_ms(DUREE_POINT)  # 1 unité de silence entre deux signaux
 
-def tiret():
+
+def trait():
     beep(DUREE_TIRET)
-    time.sleep_ms(100)
+    sleep_ms(DUREE_POINT)
+
 
 def envoyer_sos():
-    # S : trois points
-    point(); point(); point()
-    time.sleep_ms(300)   # espace inter-lettre (3 unités)
-    # O : trois tirets
-    tiret(); tiret(); tiret()
-    time.sleep_ms(300)
-    # S : trois points
-    point(); point(); point()
-    time.sleep_ms(700)   # espace inter-mot (7 unités)
-
-# Dans la boucle principale, déclencher envoyer_sos() sur appui A
+    for _ in range(3):  # S : trois points
+        point()
+    sleep_ms(2 * DUREE_POINT)  # avec l'unité déjà écoulée : 3 unités entre deux lettres
+    for _ in range(3):  # O : trois traits
+        trait()
+    sleep_ms(2 * DUREE_POINT)
+    for _ in range(3):  # S : trois points
+        point()
 ```
 
-### 3. Encoder un message dans le programme
+Puis, dans la boucle `while True`, avant `sleep_ms(20)` :
 
-L'extension la plus riche : créer un **dictionnaire** qui associe chaque lettre à sa séquence Morse, puis écrire une fonction qui transforme une chaîne de caractères en sons.
+```python norun
+        if boutons.was_pressed('MENU'):
+            envoyer_sos()
+```
 
-```python
+### 3. Envoyer un message écrit dans le programme
+
+On peut aussi écrire un texte et laisser la carte le traduire. Pour cela, on utilise un **dictionnaire** : une table qui associe à chaque lettre (la clé) sa suite de points et de traits (la valeur). Ajouter ce dictionnaire et cette fonction après `beep()` :
+
+```python norun
 MORSE = {
     'A': '.-',   'B': '-...', 'C': '-.-.', 'D': '-..',
     'E': '.',    'F': '..-.', 'G': '--.',  'H': '....',
@@ -294,29 +264,30 @@ MORSE = {
     'Q': '--.-', 'R': '.-.',  'S': '...',  'T': '-',
     'U': '..-',  'V': '...-', 'W': '.--',  'X': '-..-',
     'Y': '-.--', 'Z': '--..',
-    '0': '-----','1': '.----','2': '..---','3': '...--',
-    '4': '....-','5': '.....','6': '-....','7': '--...',
-    '8': '---..','9': '----.',
+    '0': '-----', '1': '.----', '2': '..---', '3': '...--',
+    '4': '....-', '5': '.....', '6': '-....', '7': '--...',
+    '8': '---..', '9': '----.',
 }
+
 
 def envoyer_message(texte):
     for caractere in texte.upper():
         if caractere == ' ':
-            time.sleep_ms(700)   # espace inter-mot
+            sleep_ms(4 * DUREE_POINT)  # avec les 3 unités après la lettre : 7 unités entre deux mots
             continue
-        sequence = MORSE.get(caractere, '')
-        for signal in sequence:
+        for signal in MORSE.get(caractere, ''):  # un caractère inconnu est ignoré
             if signal == '.':
                 beep(DUREE_POINT)
             else:
                 beep(DUREE_TIRET)
-            time.sleep_ms(100)   # silence inter-signal
-        time.sleep_ms(300)       # silence inter-lettre
+            sleep_ms(DUREE_POINT)  # 1 unité entre deux signaux
+        sleep_ms(2 * DUREE_POINT)  # 3 unités en tout entre deux lettres
 
-envoyer_message("SOS HELLO WORLD")
+
+envoyer_message('SOS SALUT')
 ```
 
-Cet exercice fait découvrir les **structures de données** (dictionnaires) et les **boucles imbriquées** : la boucle externe parcourt les lettres, la boucle interne parcourt les points et tirets de chaque lettre.
+Placé ainsi, avant la boucle, l'appel `envoyer_message('SOS SALUT')` fait jouer le message au démarrage ; la carte redevient ensuite un émetteur manuel. Cet exercice fait découvrir les dictionnaires et les **boucles imbriquées** : la boucle extérieure parcourt les lettres, la boucle intérieure parcourt les points et les traits de chaque lettre.
 
 ---
 
@@ -324,19 +295,18 @@ Cet exercice fait découvrir les **structures de données** (dictionnaires) et l
 
 ### Pour comprendre
 
-- **[Code Morse international (Wikipedia)](https://fr.wikipedia.org/wiki/Code_Morse_international)** : histoire, table complète, règles de timing détaillées.
-- **[Effet piézoélectrique (Wikipedia)](https://fr.wikipedia.org/wiki/Effet_pi%C3%A9zo%C3%A9lectrique)** : pourquoi un cristal de céramique se déforme quand on lui applique une tension. Le principe derrière les buzzers, les briquets électriques, les microphones de guitare et les capteurs de pression.
-- **[Samuel Morse (Wikipedia)](https://fr.wikipedia.org/wiki/Samuel_Morse)** : peintre américain reconnu, il invente le télégraphe après avoir appris trop tard la mort de sa femme.
-- **[Théorie de l'information (Wikipedia)](https://fr.wikipedia.org/wiki/Th%C3%A9orie_de_l%27information)** : le code Morse est le premier exemple historique de **codage à longueur variable** (les lettres fréquentes sont les plus courtes). Cette intuition a inspiré le codage de Huffman et la compression de données moderne (zip, JPEG, MP3...).
+- **[Code Morse international (Wikipédia)](https://fr.wikipedia.org/wiki/Code_Morse_international)** : histoire, table complète et règles de durée détaillées.
+- **[Électroaimant (Wikipédia)](https://fr.wikipedia.org/wiki/%C3%89lectroaimant)** : pourquoi une bobine parcourue par un courant attire le métal. Ce principe fait vibrer la membrane du buzzer ; on le retrouve dans les haut-parleurs, les sonnettes et les relais.
+- **[Samuel Morse (Wikipédia)](https://fr.wikipedia.org/wiki/Samuel_Morse)** : la vie du peintre américain qui a mis au point le télégraphe électrique et le code qui porte son nom.
+- **[Théorie de l'information (Wikipédia)](https://fr.wikipedia.org/wiki/Th%C3%A9orie_de_l%27information)** : le code Morse est un exemple ancien de codage à longueur variable, où les lettres fréquentes sont les plus courtes. On retrouve cette idée dans le codage de Huffman, utilisé pour compresser des données (zip, JPEG, MP3...).
 
 ### Pour s'inspirer
 
-- **[Les « messages personnels » de Radio Londres](https://fr.wikipedia.org/wiki/Messages_personnels)** : pendant la Seconde Guerre mondiale, la BBC ouvrait ses émissions vers la France par les premières notes de la 5ᵉ symphonie de Beethoven, qui sont exactement la lettre **V** en code Morse (`. . . -`), pour _Victoire_. Suivaient des phrases codées destinées à la Résistance.
-- **[SOS, le signal de détresse universel](https://fr.wikipedia.org/wiki/SOS)** : adopté en 1908 pour sa simplicité en Morse (`. . . - - - . . .`), c'est l'un des premiers signaux radio à avoir traversé les océans. Le Titanic l'a utilisé en 1912, ce qui a aidé à en imposer l'usage international.
-- **[Radioamateurisme](https://fr.wikipedia.org/wiki/Radioamateur)** : un hobby mondial qui continue d'organiser des concours de transmission en Morse à très longue distance, parfois avec très peu d'énergie.
-- **[Chiptune (Wikipedia)](https://fr.wikipedia.org/wiki/Chiptune)** : style musical né dans les années 80 qui exploite les puces audio limitées des consoles 8 bits. La STeaMi fait ce qu'une Game Boy faisait pour produire ses musiques.
+- **[Les « messages personnels » de Radio Londres](https://fr.wikipedia.org/wiki/Radio_Londres)** : pendant la Seconde Guerre mondiale, la BBC ouvrait ses émissions vers la France par les premières notes de la 5ᵉ symphonie de Beethoven. Leur rythme, ta-ta-ta-taa, est celui de la lettre **V** en Morse (`...-`), pour _Victoire_. Suivaient des phrases codées destinées à la Résistance.
+- **[SOS, le signal de détresse universel](https://fr.wikipedia.org/wiki/SOS)** : signal de détresse international depuis 1908, choisi pour sa simplicité en Morse (`...---...`). Le Titanic l'a utilisé lors de son naufrage en 1912.
+- **[Radioamateurisme](https://fr.wikipedia.org/wiki/Radioamateur)** : un loisir pratiqué dans le monde entier, avec des concours de transmission en Morse à très longue distance, parfois avec très peu d'énergie.
+- **[Chiptune (Wikipédia)](https://fr.wikipedia.org/wiki/Chiptune)** : un style musical né dans les années 1980, qui tire parti des puces sonores très simples des consoles 8 bits. Un buzzer et quelques notes bien choisies suffisent pour composer dans cet esprit.
 
 ---
 
 _Cette fiche fait partie du projet [I-Novmicro #2 : Action EXAO](/projets/inovmicro-exao). Adaptée du projet [Let's STEAM](/projets/lets-steam) (fiche [`r1as06-morse`](/ressources/lets-steam/r1as06-morse)) sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
-

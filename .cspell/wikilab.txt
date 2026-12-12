@@ -57,6 +57,7 @@ photorésistance
 servomoteur
 servomoteurs
 potentiomètre
+potentiometre
 accéléromètre
 buzzer
 booléen
