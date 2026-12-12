@@ -197,16 +197,10 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 3. Démarrer le serveur, puis le client. Le client affiche toujours `27` : le filtre laisse passer un calcul ordinaire.
 4. Remplacer le programme du client par celui de la carte malveillante de la fiche [Comprendre l'injection de code](/ressources/inovmicro-exao/c11-injection-de-code), sans toucher au serveur. Patienter quelques secondes : l'écran du serveur ne change pas, aucune tête de mort ne s'affiche, et `erreur` défile sur l'écran de la carte malveillante.
 
-<div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 280px'}}>
-    <img src="/img/ressources/inovmicro-exao/c12-filtrage-des-entrees/serveur-demarrage.png" alt="Écran rond du serveur filtré après le démarrage : le titre Serveur en haut, le nom radio de la carte en bas, le centre vide" style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Le serveur filtré. Après l'injection, son écran ne change pas.</figcaption>
-  </figure>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
-    <video src="/img/ressources/inovmicro-exao/c12-filtrage-des-entrees/malveillante-erreur.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran de la carte malveillante sur la V1c : le titre Malveillante, l'icône d'envoi de l'injection, puis la réponse erreur du serveur qui traverse l'écran." style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>Le serveur filtré refuse l'injection : « erreur » défile chez Mallory.</figcaption>
-  </figure>
-</div>
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '640px'}}>
+  <video src="/img/ressources/inovmicro-exao/c12-filtrage-des-entrees/deux-cartes.webm" autoPlay loop muted playsInline aria-label="Vidéo de deux V1c côte à côte, la carte malveillante et le serveur filtré. Le serveur reçoit l'injection, la refuse et répond erreur, qui défile sur la carte malveillante ; l'écran du serveur ne change pas." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le filtre refuse l'injection : « erreur » défile chez Mallory, le serveur reste intact.</figcaption>
+</figure>
 
 :::info[Un filtre trop strict]
 Dans le programme du client, remplacer le calcul par `3 + 4`, avec des espaces. Le filtre refuse le texte : un espace n'est pas dans la liste. Ajouter l'espace aux caractères autorisés change ce comportement.
