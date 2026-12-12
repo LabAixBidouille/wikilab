@@ -122,12 +122,12 @@ else:
 
 ## Étape 2 : Programmer
 
-Le programme répète en permanence la même **boucle de mesure** : toutes les 200 ms, il lit l'accéléromètre, affiche l'orientation en titre et les valeurs X, Y et Z sur l'écran, puis déclenche un bip de 80 ms à 880 Hz si la secousse dépasse 1,5 g.
+Le programme répète en permanence la même **boucle de mesure** : toutes les 200 ms, il lit l'accéléromètre, affiche l'orientation au centre de l'écran et les valeurs X, Y et Z en dessous, puis déclenche un bip de 80 ms à 880 Hz si la secousse dépasse 1,5 g.
 
 Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
 
 :::info[Première fois avec l'écran ?]
-La STeaMi dispose d'un écran intégré (rond et en couleur sur la V1c, en niveaux de gris sur les V1a et V1b). Si vous n'avez encore jamais piloté cet écran, la fiche [Afficher du texte sur l'écran](/ressources/inovmicro-exao/i10-texte-oled) explique le fonctionnement de `Screen` (`title()`, `text()`, `show()` et le positionnement par points cardinaux).
+La STeaMi dispose d'un écran intégré (rond et en couleur sur la V1c, en niveaux de gris sur les V1a et V1b). Si vous n'avez encore jamais piloté cet écran, la fiche [Afficher du texte sur l'écran](/ressources/inovmicro-exao/i10-texte-oled) explique le fonctionnement de `Screen` (`title()`, `text()`, `subtitle()`, `show()` et le placement des textes).
 :::
 
 ### Composants utilisés
@@ -167,7 +167,7 @@ La STeaMi dispose d'un écran intégré (rond et en couleur sur la V1c, en nivea
 Le programme MicroPython s'organise en trois parties :
 
 - **Réglages et initialisation** : on importe `sleep_ms` ainsi que `Accelerometer`, `Screen`, `tone` et `no_tone` depuis `steami`. Les constantes `SEUIL_CHOC` (1,5 g), `FREQUENCE_BIP` (880 Hz), `DUREE_BIP_MS` (80 ms) et `PAUSE_MS` (200 ms) regroupent les paramètres au début du fichier. Les appels `ecran.begin()` et `accelerometre.begin()` démarrent les deux composants.
-- **Boucle principale** (`while True`) : à chaque tour, `accelerometre.read()` récupère `x`, `y` et `z`. L'écran est effacé avec `ecran.clear()`, puis préparé en mémoire avec `ecran.title(accelerometre.orientation())` et trois appels à `ecran.text()` placés aux repères `'NW'`, `'W'` et `'SW'` (le format `:+.2f` affiche toujours le signe et deux chiffres après la virgule). Rien n'apparaît avant `ecran.show()`, qui met à jour l'affichage d'un seul coup. Ensuite, si `accelerometre.strength()` dépasse `SEUIL_CHOC`, `tone(FREQUENCE_BIP, DUREE_BIP_MS)` lance un bip sans bloquer le programme. Enfin, `sleep_ms(PAUSE_MS)` marque une pause de 200 ms (environ 5 mesures par seconde).
+- **Boucle principale** (`while True`) : à chaque tour, `accelerometre.read()` récupère `x`, `y` et `z`. L'écran est effacé avec `ecran.clear()`, puis l'image est préparée en mémoire : un titre, l'orientation au centre avec `ecran.text(accelerometre.orientation(), at='CENTER')`, et les trois mesures en bas avec `ecran.subtitle()`, qui accepte jusqu'à trois lignes (le format `:+.2f` affiche toujours le signe et deux chiffres après la virgule). Rien n'apparaît avant `ecran.show()`, qui met à jour l'affichage d'un seul coup. Ensuite, si `accelerometre.strength()` dépasse `SEUIL_CHOC`, `tone(FREQUENCE_BIP, DUREE_BIP_MS)` lance un bip sans bloquer le programme. Enfin, `sleep_ms(PAUSE_MS)` marque une pause de 200 ms (environ 5 mesures par seconde).
 - **Arrêt propre** (`try: ... finally: no_tone()`) : si le programme est interrompu (par exemple avec Ctrl-C dans l'éditeur), le bloc `finally` coupe le buzzer pour éviter qu'une note reste bloquée.
 
 En **Blocs**, les valeurs positives s'affichent sans signe `+` devant le nombre. En **Arduino**, le programme utilise `SteamiScreen` et `SteamiAccelerometer`, récupère les trois axes dans une structure `SteamiVector`, formate chaque ligne avec `formaterAxe()`, puis appelle `tone(SPEAKER, FREQUENCE_BIP, DUREE_BIP_MS)` et `delay(PAUSE_MS)` dans `loop()`.
