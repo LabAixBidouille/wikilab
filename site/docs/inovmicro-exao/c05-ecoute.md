@@ -158,12 +158,10 @@ En Arduino, la console est le moniteur série de l'Arduino IDE, réglé sur 1152
 4. Appuyer une fois sur le bouton A du client, puis patienter.
 5. Observer la carte qui écoute : le texte composé `abcdef : cent vingt cinq` défile sur son écran, et la console affiche chaque message de l'échange en clair. Pour lire la console, la carte qui écoute doit rester branchée à l'ordinateur.
 
-<div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>
-  <figure style={{margin: 0, textAlign: 'center', flex: '0 1 300px'}}>
-    <video src="/img/ressources/inovmicro-exao/c05-ecoute/ecoute.webm" autoPlay loop muted playsInline aria-label="Vidéo de l'écran de la carte qui écoute sur la V1c : le titre Malveillante, l'icône de réception à chaque message capté, puis le texte abcdef : cent vingt cinq qui traverse l'écran." style={{width: '100%', height: 'auto'}} />
-    <figcaption style={{margin: 0}}>La carte qui écoute capte l'échange et fait défiler « abcdef : cent vingt cinq ».</figcaption>
-  </figure>
-</div>
+<figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
+  <video src="/img/ressources/inovmicro-exao/c05-ecoute/trois-cartes.webm" autoPlay loop muted playsInline aria-label="Vidéo de trois V1c côte à côte, le client, le serveur et la carte qui écoute, filmées pendant un même échange. Le client envoie sa demande, le serveur montre son icône radio en recevant la demande puis en répondant, et son écran ne change pas autrement. Le client fait défiler la réponse cent vingt cinq ; au même moment, la carte qui écoute fait défiler abcdef : cent vingt cinq." style={{width: '100%', height: 'auto'}} />
+  <figcaption>Le client, le serveur et la carte qui écoute pendant le même échange : l'écoute ne change rien chez les deux autres.</figcaption>
+</figure>
 
 Le client n'a rien fait de différent et le serveur non plus : ils ne savent pas qu'une carte les écoute. Comme à la fiche précédente, le client et le serveur sont bloqués de 1,6 à 3 s pendant qu'ils envoient ; la carte qui écoute, elle, n'émet jamais.
 
