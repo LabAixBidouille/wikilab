@@ -51,6 +51,8 @@ Tout se joue par radio entre des cartes STeaMi. Une équipe reçoit **trois cart
 
 Pour que les équipes d'une même salle ne se parlent pas par erreur, **chaque équipe choisit son propre groupe radio**, un numéro de 0 à 255 réglé de la même façon sur ses trois cartes. Les cartes d'un même groupe s'entendent, celles de deux groupes différents s'ignorent.
 
+Le support radio de la STeaMi est issu du projet [Magnetics](/projets/magnetics), financé par le ministère de l'Éducation nationale dans le cadre du dispositif Edu-up.
+
 Chaque programme existe dans trois langages, au choix de l'élève ou de l'enseignant·e :
 
 - **les blocs** de l'éditeur Vittascience, pour commencer sans écrire de code ;
