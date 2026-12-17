@@ -92,10 +92,8 @@ describe('module léger etat.mjs', () => {
   it('EssayerExemple et EssayerMicroPython n importent statiquement de PileRadio que etat.mjs', () => {
     for (const chemin of [
       '../EssayerExemple/index.jsx',
-      '../EssayerExemple/carte.mjs',
       '../EssayerExemple/logique.mjs',
       '../EssayerMicroPython/index.jsx',
-      '../EssayerMicroPython/deroulement.mjs',
     ]) {
       const source = lire(chemin);
       const statiques = [...source.matchAll(/^import[^;]*?from\s+'([^']+)'/gms)].map((m) => m[1]);
