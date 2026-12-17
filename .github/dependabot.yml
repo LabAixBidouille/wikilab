@@ -1,0 +1,21 @@
+# Dependabot : une PR à chaque nouvelle version des paquets @steamicc/*
+# épinglés dans site/package.json (aujourd'hui @steamicc/board-connection,
+# le code de connexion à la carte partagé avec le wiki STeaMi). Les autres
+# dépendances ne sont pas suivies ici. Chaque PR est relue et fusionnée à la
+# main, comme toute PR du dépôt.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /site
+    schedule:
+      interval: daily
+    allow:
+      - dependency-name: '@steamicc/*'
+    versioning-strategy: increase
+    commit-message:
+      prefix: chore
+      include: scope
+    labels:
+      - outillage
+      - steami
+    open-pull-requests-limit: 2
