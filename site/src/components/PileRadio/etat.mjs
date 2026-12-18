@@ -3,9 +3,9 @@
 // étapes occupées, règles des boutons partagés, et le relais qui les branche
 // sur le parcours de la page.
 //
-// Module léger, sans import ni effet de bord : PileRadio (index.js et son
+// Module léger, sans import ni effet de bord : PileRadio (index.jsx et son
 // déroulement) n'est chargé, par un import dynamique, que sous les exemples
-// Bluetooth (EssayerExemple/index.js). Tant qu'il ne l'est pas, le relais rend
+// Bluetooth (EssayerExemple/index.jsx). Tant qu'il ne l'est pas, le relais rend
 // l'état initial : aucune vérification ne peut tourner sur la page.
 //
 // ETAT_INITIAL_PILE et estOccupee sont ceux du paquet
@@ -90,7 +90,7 @@ export function operateurSurCarte(etatCarte, id) {
 }
 
 // Relais vers le parcours de la page (parcoursPile) et le suivi de
-// l'operator (suiviOperateur), branchés par PileRadio/index.js à son
+// l'operator (suiviOperateur), branchés par PileRadio/index.jsx à son
 // chargement. Observable, pour useSyncExternalStore : etat et idOperateur
 // gardent la même valeur tant que rien ne change.
 export function creerRelaisPile() {

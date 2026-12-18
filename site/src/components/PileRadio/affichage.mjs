@@ -1,4 +1,4 @@
-// Ce qu'affiche le bouton « Vérifier la pile radio » (PileRadio/index.js) :
+// Ce qu'affiche le bouton « Vérifier la pile radio » (PileRadio/index.jsx) :
 // fonctions pures et petits suivis du parcours, sans DOM ni WebUSB, testés
 // par affichage.test.mjs. Le déroulement lui-même vient du paquet
 // @steamicc/board-connection ; ses textes, construits avec les libellés du
@@ -152,7 +152,7 @@ export function texteDecompte(secondes) {
 
 // --- État du bouton ---------------------------------------------------------
 
-// Actif quand la carte n'est pas occupée, hors parcours: même carte
+// Actif quand la carte n'est pas occupée, hors parcours : même carte
 // déconnectée (elle se connecte à la volée après la première confirmation).
 // Pendant la première question, rien n'est envoyé mais une autre vérification
 // serait refusée. microPythonOccupe : un essai MicroPython se prépare dans un

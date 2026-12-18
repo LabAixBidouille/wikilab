@@ -2,9 +2,10 @@
 // parcours lui-même (lectures par l'operator d'EasyFlash, décisions, règles
 // de sûreté, installation) vient du paquet @steamicc/board-connection
 // (pile-radio, pile-radio-logique, pile-radio-operateur), testé là-bas. Ce
-// module ne garde que ce qui est propre au wiki :
+// module ne garde que ce qui est propre au site (libellés repris du wiki
+// STeaMi) :
 // - LIBELLES_WIKI, les mots du wiki insérés dans les textes du paquet
-//   (deps.libelles de verifier, passé par PileRadio/index.js) : avec eux,
+//   (deps.libelles de verifier, passé par PileRadio/index.jsx) : avec eux,
 //   chaque texte est celui que le wiki affichait avant le paquet, octet pour
 //   octet (deroulement.test.mjs) ;
 // - TEXTES_WIKI, les textes construits avec ces libellés, pour affichage.mjs
