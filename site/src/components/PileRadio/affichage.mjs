@@ -1,7 +1,9 @@
 // Ce qu'affiche le bouton « Vérifier la pile radio » (PileRadio/index.js) :
 // fonctions pures et petits suivis du parcours, sans DOM ni WebUSB, testés
-// par affichage.test.mjs. Le déroulement lui-même est dans deroulement.mjs.
-import { LIBELLE_RENVOI, TEXTE_PLUS_TARD } from './deroulement.mjs';
+// par affichage.test.mjs. Le déroulement lui-même vient du paquet
+// @steamicc/board-connection ; ses textes, construits avec les libellés du
+// wiki, sont dans deroulement.mjs.
+import { LIBELLE_RENVOI, TEXTES_WIKI } from './deroulement.mjs';
 import {
   controlesOccupes,
   erreurCarteVisible,
@@ -122,7 +124,7 @@ export function contenuEncart({ type, donnees }) {
 // (« Suivre les étapes ci-dessous... ») laisse place à l'invitation à
 // téléverser l'exemple.
 export function messageEtape(etat, daplinkReporte = false) {
-  if (daplinkReporte) return TEXTE_PLUS_TARD;
+  if (daplinkReporte) return TEXTES_WIKI.TEXTE_PLUS_TARD;
   return MESSAGES_ETAPES[etat.etape] ?? etat.message ?? null;
 }
 
@@ -150,7 +152,7 @@ export function texteDecompte(secondes) {
 
 // --- État du bouton ---------------------------------------------------------
 
-// Actif quand la carte n'est pas occupée, hors parcours : même carte
+// Actif quand la carte n'est pas occupée, hors parcours: même carte
 // déconnectée (elle se connecte à la volée après la première confirmation).
 // Pendant la première question, rien n'est envoyé mais une autre vérification
 // serait refusée. microPythonOccupe : un essai MicroPython se prépare dans un
