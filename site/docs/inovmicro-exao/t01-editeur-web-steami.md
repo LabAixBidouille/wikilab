@@ -78,15 +78,15 @@ Ouvrir https://python.steami.cc dans Chrome, Edge ou un autre navigateur basé s
 
 Les numéros de la capture repèrent les parties de l'écran.
 
-![L'éditeur STeaMi Python avec 13 pastilles numérotées : dans la barre du haut, le nom du projet, quatre icônes pour les projets, les boutons Essayer, Arrêter et Envoyer, l'état de la carte, l'aide et les panneaux ; à gauche les fichiers et les exemples ; au centre le code ; en bas la console, les courbes et l'analyseur logique](/img/ressources/inovmicro-exao/t01-editeur-web-steami/interface.webp)
+![L'éditeur STeaMi Python avec 13 pastilles numérotées : dans la barre du haut, le nom du projet, quatre icônes pour les projets, les boutons Essayer, Arrêter et Envoyer, l'état de la carte, l'aide et les panneaux ; à gauche les fichiers, les exemples et la référence ; au centre le code ; en bas la console, les courbes et l'analyseur logique](/img/ressources/inovmicro-exao/t01-editeur-web-steami/interface.webp)
 
 _Capture : [wiki STeaMi](https://wiki.steami.cc/docs/software/micropython/outils/steami-python/), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
 
-Cinq parties suffisent pour commencer :
+Ces parties suffisent pour commencer :
 
 | N°  | Partie                                | À quoi elle sert                                                                                 |
 | --- | ------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 7   | **Exemples**                          | Trouver un programme prêt à essayer (étape 2).                                                   |
+| 7   | **Exemples**, **Référence**           | Trouver un programme prêt à essayer (étape 2), ou une fonction de la carte (étape 3).            |
 | 10  | Le code                               | Lire et modifier le programme (étape 3).                                                         |
 | 3   | **Essayer**, **Arrêter**, **Envoyer** | Lancer le programme, l'arrêter (le carré), l'enregistrer sur la carte.                           |
 | 11  | **Console**                           | Lire ce que la carte écrit, dont les erreurs (étape 4).                                          |
@@ -113,6 +113,7 @@ Aucune carte dans la liste ? Le câble ne transporte peut-être pas les données
 ### Comprendre le programme
 
 ```python file=.external/micropython-steami-sample/examples/inovmicro/premier-programme/main.py
+
 ```
 
 - Les lignes `from ... import ...` vont chercher de quoi piloter la LED et les boutons.
@@ -139,6 +140,16 @@ Pour voir ce que lit la carte, ajouter cette ligne juste après celle qui lit le
 ```
 
 Relancer avec **Essayer** : la console affiche `A: 0 B: 0`, et le 0 devient 1 quand un bouton est appuyé. L'onglet **Courbes**, à côté de la console, trace ces nombres au fil du temps. Chaque appui y dessine un créneau.
+
+### Se faire aider par l'éditeur
+
+Pendant la frappe, l'éditeur propose des noms : les flèches du clavier en choisissent un, Entrée l'écrit, Échap ferme la liste. Laisser la souris sur un nom du programme, comme `is_pressed`, affiche ce qu'il fait.
+
+Pour trouver une fonction sans connaître son nom :
+
+1. Ouvrir l'onglet **Référence**, à gauche, et chercher un mot, par exemple « allumer » ou « distance ».
+2. Placer le curseur dans le code, à l'endroit voulu, puis cliquer sur **Insérer** : l'éditeur ajoute la ligne et, s'il manque, l'import.
+3. Lire le message affiché au-dessus du code : il dit ce qui a été ajouté. **Annuler** retire le tout.
 
 ---
 
@@ -187,6 +198,7 @@ Le projet est écrit dans le lien lui-même. Toute personne qui reçoit ce lien 
 
 - Faire clignoter la LED en bleu tant que A et B sont appuyés ensemble.
 - Transformer le programme en jeu de réaction : la LED s'allume après une attente, et il faut appuyer le plus vite possible.
+- Afficher la distance d'un objet dans la console : chercher « distance » dans l'onglet **Référence**, insérer `read()` dans la boucle, puis ajouter un `print`.
 - Ouvrir un autre exemple, prévoir ce qu'il fait en lisant son code, puis l'essayer pour vérifier.
 
 :::info[Notes pour l'enseignant·e]
@@ -222,6 +234,7 @@ Le wiki STeaMi décrit chaque partie de l'éditeur :
 
 - **[Utiliser STeaMi Python](https://wiki.steami.cc/docs/software/micropython/outils/steami-python/)** : le tour complet de l'écran et les raccourcis clavier.
 - **[Projets et fichiers](https://wiki.steami.cc/docs/software/micropython/outils/steami-python/projets)** : plusieurs fichiers dans un projet, limites du partage par lien.
+- **[Aide et référence](https://wiki.steami.cc/docs/software/micropython/outils/steami-python/aide)** : les noms proposés pendant la frappe et l'onglet Référence.
 - **[Console et erreurs](https://wiki.steami.cc/docs/software/micropython/outils/steami-python/console)** : taper des commandes et reconnaître les erreurs les plus courantes.
 - **[Les courbes](https://wiki.steami.cc/docs/software/micropython/outils/steami-python/courbes)** : tracer plusieurs mesures et les ouvrir dans un tableur.
 - **[L'analyseur logique](https://wiki.steami.cc/docs/software/micropython/outils/steami-python/analyseur)** : observer un signal rapide sur les broches de la carte.
