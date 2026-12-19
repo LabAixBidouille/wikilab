@@ -24,7 +24,13 @@ import {
   texteInstallation,
   texteMiseAJourDaplink,
 } from '@steamicc/board-connection/micropython-logique';
-import { annexesPourVittascience, lienVittascience, modeVittascience } from './logique.mjs';
+import {
+  annexesPourVittascience,
+  lienEditeur,
+  lienProjet,
+  lienVittascience,
+  modeVittascience,
+} from './logique.mjs';
 import { creerRepl } from '@steamicc/board-connection/repl';
 import {
   ETAT_INITIAL_PILE,
@@ -89,7 +95,7 @@ function SansWebUSB() {
 // simulateur : utilisable sans carte et sans WebUSB. Les fichiers annexes
 // l'accompagnent s'ils sont des modules Python ; sinon, pas de bouton. En mode
 // blocs (<Blocs>), le lien ouvre l'éditeur de blocs.
-function TesterVittascience({ code, fichiers, vittascience }) {
+function OuvrirVittascience({ code, fichiers, vittascience }) {
   if (!annexesPourVittascience(fichiers)) return null;
   const { mode, libelle } = modeVittascience(vittascience);
   return (
@@ -101,6 +107,24 @@ function TesterVittascience({ code, fichiers, vittascience }) {
       aria-label={`${libelle} (nouvel onglet)`}
     >
       {libelle}
+    </a>
+  );
+}
+
+// Ouvre le programme dans l'éditeur en ligne (nouvel onglet), à côté des autres boutons :
+// l'aperçu de l'exemple pour un programme du sample, un nouveau projet pour les autres.
+// Présent sans WebUSB et au rendu serveur aussi.
+function OuvrirEditeur({ exemple, projet }) {
+  if (!exemple && !projet) return null;
+  return (
+    <a
+      className={`${communs.boutonSecondaire} ${styles.lien}`}
+      href={exemple ? lienEditeur(exemple) : lienProjet(projet)}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Ouvrir dans STeaMi Python (nouvel onglet)"
+    >
+      Ouvrir dans STeaMi Python
     </a>
   );
 }
@@ -177,7 +201,17 @@ function Console({ sortie, traceback, consoleRef, avecCode }) {
   );
 }
 
-function Controles({ id, code, fichiers, confirmation, urls, vittascience, children }) {
+function Controles({
+  id,
+  code,
+  fichiers,
+  confirmation,
+  urls,
+  vittascience,
+  exemple,
+  projet,
+  children,
+}) {
   const etatCarte = useSyncExternalStore(
     carte.abonner,
     () => carte.etat,
@@ -298,8 +332,9 @@ function Controles({ id, code, fichiers, confirmation, urls, vittascience, child
           >
             Essayer sur la carte
           </button>
+          <OuvrirEditeur exemple={exemple} projet={projet} />
           {vittascience && (
-            <TesterVittascience code={code} fichiers={fichiers} vittascience={vittascience} />
+            <OuvrirVittascience code={code} fichiers={fichiers} vittascience={vittascience} />
           )}
           {actif && peutArreter(etat) && (
             <button
@@ -380,12 +415,13 @@ function Controles({ id, code, fichiers, confirmation, urls, vittascience, child
   );
 }
 
-function Secours({ code, fichiers, vittascience, children }) {
+function Secours({ code, fichiers, vittascience, exemple, projet, children }) {
   return (
     <>
       <div className={communs.controles}>
+        <OuvrirEditeur exemple={exemple} projet={projet} />
         {vittascience && (
-          <TesterVittascience code={code} fichiers={fichiers} vittascience={vittascience} />
+          <OuvrirVittascience code={code} fichiers={fichiers} vittascience={vittascience} />
         )}
         <SansWebUSB />
       </div>
@@ -397,7 +433,13 @@ function Secours({ code, fichiers, vittascience, children }) {
 function ControlesOuRenvoi(props) {
   if (etatWebUSB(navigator, window.top === window.self) !== 'ok') {
     return (
-      <Secours code={props.code} fichiers={props.fichiers} vittascience={props.vittascience}>
+      <Secours
+        code={props.code}
+        fichiers={props.fichiers}
+        vittascience={props.vittascience}
+        exemple={props.exemple}
+        projet={props.projet}
+      >
         {props.children}
       </Secours>
     );
@@ -408,8 +450,11 @@ function ControlesOuRenvoi(props) {
 // id : identifiant du bloc dans la page ; code : le programme ; fichiers :
 // JSON des fichiers annexes (facultatif) ; confirmation : ce que le programme
 // modifie durablement (facultatif, demande « Lancer quand même ») ;
-// vittascience : false retire le lien « Tester sur Vittascience » ; 'blocs' le
-// remplace par « Ouvrir dans Vittascience », vers l'éditeur de blocs (<Blocs>) ;
+// vittascience : false retire le lien « Ouvrir dans Vittascience » ; 'blocs'
+// l'ouvre dans l'éditeur de blocs (<Blocs>) ;
+// exemple : `<page>/<exemple>` d'un programme du sample, pour le lien
+// « Ouvrir dans STeaMi Python » (facultatif) ;
+// projet : à défaut, le programme encodé pour ce même lien (plugins/projet-editeur.cjs) ;
 // children : corps personnalisé à la place du bloc de code (<Blocs>).
 export default function EssayerMicroPython({
   id,
@@ -417,6 +462,8 @@ export default function EssayerMicroPython({
   fichiers,
   confirmation,
   vittascience = true,
+  exemple,
+  projet,
   children,
 }) {
   const urls = {
@@ -438,7 +485,13 @@ export default function EssayerMicroPython({
     <div className={children ? communs.exempleAvecCode : communs.essayer}>
       <BrowserOnly
         fallback={
-          <Secours code={code} fichiers={liste} vittascience={vittascience}>
+          <Secours
+            code={code}
+            fichiers={liste}
+            vittascience={vittascience}
+            exemple={exemple}
+            projet={projet}
+          >
             {children}
           </Secours>
         }
@@ -450,6 +503,8 @@ export default function EssayerMicroPython({
             fichiers={liste}
             confirmation={confirmation || undefined}
             vittascience={vittascience}
+            exemple={exemple}
+            projet={projet}
             urls={urls}
           >
             {children}

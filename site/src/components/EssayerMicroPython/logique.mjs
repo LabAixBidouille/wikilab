@@ -1,5 +1,6 @@
-// Fonctions pures propres au wiki pour le composant EssayerMicroPython : le lien vers l'interface
-// Vittascience. Les décisions sur la carte viennent du paquet @steamicc/board-connection.
+// Fonctions pures propres au wiki pour le composant EssayerMicroPython : les liens vers
+// l'interface Vittascience et vers l'éditeur STeaMi Python. Les décisions sur la carte
+// viennent du paquet @steamicc/board-connection.
 
 // --- Vittascience -----------------------------------------------------------
 
@@ -42,11 +43,33 @@ export function lienVittascience(code, fichiers = [], mode = 'code') {
   return lien;
 }
 
-// Lien Vittascience de la barre de commandes : par défaut l'éditeur de code
-// (« Tester sur Vittascience »), avec 'blocs' l'éditeur de blocs (« Ouvrir dans
-// Vittascience »).
+// Lien Vittascience de la barre de commandes : par défaut l'éditeur de code, avec
+// 'blocs' l'éditeur de blocs. Même verbe que « Ouvrir dans STeaMi Python ».
 export function modeVittascience(vittascience) {
-  return vittascience === 'blocs'
-    ? { mode: 'blocks', libelle: 'Ouvrir dans Vittascience' }
-    : { mode: 'code', libelle: 'Tester sur Vittascience' };
+  return {
+    mode: vittascience === 'blocs' ? 'blocks' : 'code',
+    libelle: 'Ouvrir dans Vittascience',
+  };
+}
+
+// --- Éditeur en ligne --------------------------------------------------------
+
+// Éditeur MicroPython en ligne : ?exemple=<page>/<exemple> ouvre l'aperçu d'un exemple du
+// sample (« Exemple introuvable » si le catalogue de l'éditeur ne le connaît pas encore).
+const URL_EDITEUR = 'https://python.steami.cc/';
+const ID_EXEMPLE = /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export function lienEditeur(id) {
+  if (typeof id !== 'string' || !ID_EXEMPLE.test(id)) {
+    throw new Error(
+      `lienEditeur : identifiant d'exemple mal formé (${id}), attendu <page>/<exemple>`,
+    );
+  }
+  return `${URL_EDITEUR}?exemple=${id}`;
+}
+
+// Lien qui ouvre un programme de la page dans un nouveau projet de l'éditeur : le projet,
+// encodé au build par plugins/projet-editeur.cjs, reste dans le fragment de l'adresse.
+export function lienProjet(projet) {
+  return `${URL_EDITEUR}#projet=${projet}`;
 }
