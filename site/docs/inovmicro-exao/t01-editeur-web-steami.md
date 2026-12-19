@@ -78,19 +78,21 @@ Ouvrir https://python.steami.cc dans Chrome, Edge ou un autre navigateur basé s
 
 Les numéros de la capture repèrent les parties de l'écran.
 
-![L'éditeur STeaMi Python avec 12 pastilles numérotées : en haut le nom du projet, les boutons Nouveau, Ouvrir, Enregistrer et Partager le lien, l'état de la carte et les boutons des panneaux ; à gauche les fichiers et les exemples ; au centre les boutons Essayer, Arrêter et Envoyer sur la carte, le code puis la console ; à droite la connexion de la carte](/img/ressources/inovmicro-exao/t01-editeur-web-steami/interface.webp)
+![L'éditeur STeaMi Python avec 13 pastilles numérotées : dans la barre du haut, le nom du projet, quatre icônes pour les projets, les boutons Essayer, Arrêter et Envoyer, l'état de la carte, l'aide et les panneaux ; à gauche les fichiers et les exemples ; au centre le code ; en bas la console, les courbes et l'analyseur logique](/img/ressources/inovmicro-exao/t01-editeur-web-steami/interface.webp)
 
 _Capture : [wiki STeaMi](https://wiki.steami.cc/docs/software/micropython/outils/steami-python/), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
 
 Cinq parties suffisent pour commencer :
 
-| N°  | Partie                                             | À quoi elle sert                                        |
-| --- | -------------------------------------------------- | ------------------------------------------------------- |
-| 5   | **Exemples**                                       | Trouver un programme prêt à essayer (étape 2).          |
-| 9   | Le code                                            | Lire et modifier le programme (étape 3).                |
-| 8   | **Essayer**, **Arrêter**, **Envoyer sur la carte** | Lancer le programme, l'arrêter, l'enregistrer.          |
-| 10  | **Console**                                        | Lire ce que la carte écrit, dont les erreurs (étape 4). |
-| 2   | **Enregistrer**, **Partager le lien**              | Garder son travail (étape 6).                           |
+| N°  | Partie                                | À quoi elle sert                                                                                 |
+| --- | ------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 7   | **Exemples**                          | Trouver un programme prêt à essayer (étape 2).                                                   |
+| 10  | Le code                               | Lire et modifier le programme (étape 3).                                                         |
+| 3   | **Essayer**, **Arrêter**, **Envoyer** | Lancer le programme, l'arrêter (le carré), l'enregistrer sur la carte.                           |
+| 11  | **Console**                           | Lire ce que la carte écrit, dont les erreurs (étape 4).                                          |
+| 2   | Les quatre icônes                     | **Nouveau**, **Ouvrir**, **Enregistrer** et **Partager le lien** : garder son travail (étape 6). |
+
+Passer la souris sur une icône affiche son nom.
 
 ---
 
@@ -160,7 +162,7 @@ Pourquoi l'erreur n'apparaît-elle qu'en appuyant sur A ? MicroPython ne découv
 
 Jusqu'ici, le programme n'a fait que passer dans la mémoire de la carte. Appuyer sur le bouton **Reset** de la carte : les boutons A et B ne commandent plus la LED, car le programme essayé a disparu.
 
-1. Cliquer sur **Envoyer sur la carte**. Le programme est enregistré dans la carte, puis démarre.
+1. Cliquer sur **Envoyer**. Le programme est enregistré dans la carte, puis démarre.
 2. Si la carte contient déjà un autre programme, une fenêtre le signale. **Télécharger d'abord** en garde une copie sur l'ordinateur ; **Remplacer et envoyer** l'efface de la carte.
 3. Appuyer de nouveau sur **Reset** : cette fois, le programme repart.
 
@@ -194,7 +196,7 @@ Le projet est écrit dans le lien lui-même. Toute personne qui reçoit ce lien 
 - Pour distribuer un programme de départ, coller dans l'espace numérique de travail le lien obtenu avec **Partager le lien**. Chaque élève travaille alors sur sa copie. Une correction faite après coup demande un nouveau lien.
 - L'éditeur ne demande ni compte ni nom, et n'envoie pas les projets sur un serveur. Prévoir en fin de séance le temps d'enregistrer les fichiers.
 - Faire prévoir le résultat avant chaque essai (étape 3) : l'écart entre ce qui était prévu et ce qui est observé nourrit la discussion.
-- Si plusieurs groupes partagent une carte, rappeler que **Envoyer sur la carte** peut remplacer le programme du groupe précédent. **Essayer** ne modifie pas le programme enregistré.
+- Si plusieurs groupes partagent une carte, rappeler que **Envoyer** peut remplacer le programme du groupe précédent. **Essayer** ne modifie pas le programme enregistré.
 - Les élèves qui préfèrent les blocs peuvent construire le même programme avec la fiche [Prendre en main la STeaMi sur l'éditeur Vittascience](/ressources/inovmicro-exao/t05-vittascience).
 
 :::
