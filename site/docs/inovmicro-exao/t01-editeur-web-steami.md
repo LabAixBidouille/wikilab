@@ -190,9 +190,11 @@ La carte n'a plus besoin de l'ordinateur : elle lance le programme à chaque all
 L'éditeur enregistre le projet tout seul, mais seulement dans le navigateur de cet ordinateur. Sur un ordinateur partagé, il peut disparaître. Avant de partir, choisir au moins une de ces solutions :
 
 - **Enregistrer** télécharge le projet dans un fichier, à ranger dans son espace personnel. **Ouvrir** permet de le reprendre plus tard.
-- **Partager le lien** copie un lien qui contient tout le projet. La personne qui l'ouvre reçoit sa propre copie : ses changements ne modifient pas l'original.
+- **Partager le lien**, puis **Créer le lien**, donne un lien court à copier et à garder ailleurs que sur cet ordinateur. La personne qui l'ouvre reçoit sa propre copie : ses changements ne modifient pas l'original.
 
-Le projet est écrit dans le lien lui-même. Toute personne qui reçoit ce lien peut donc le lire : ne pas y laisser de mot de passe ni de nom de famille.
+![La fenêtre Partager « Station météo » : le lien de la copie et le bouton Copier, puis les boutons Supprimer cette copie et Fermer](/img/ressources/inovmicro-exao/t01-editeur-web-steami/partager.webp)
+
+Le lien ouvre le projet tel qu'il était au moment du partage. Toute personne qui reçoit ce lien peut le lire : ne pas y laisser de mot de passe ni de nom de famille.
 
 ### Pour aller plus loin
 
@@ -205,8 +207,9 @@ Le projet est écrit dans le lien lui-même. Toute personne qui reçoit ce lien 
 
 - Avant la séance, ouvrir l'éditeur sur un ordinateur de la salle et essayer l'exemple avec une carte. Sous Linux, une règle d'accès au port USB est nécessaire : voir [Linux : accès à la carte](https://wiki.steami.cc/docs/software/preparer/linux-udev).
 - Pour mettre à niveau toutes les cartes d'une classe, suivre [Préparer une série de cartes](https://wiki.steami.cc/docs/software/preparer/preparer-cartes) sur le wiki STeaMi.
-- Pour distribuer un programme de départ, coller dans l'espace numérique de travail le lien obtenu avec **Partager le lien**. Chaque élève travaille alors sur sa copie. Une correction faite après coup demande un nouveau lien.
-- L'éditeur ne demande ni compte ni nom, et n'envoie pas les projets sur un serveur. Prévoir en fin de séance le temps d'enregistrer les fichiers.
+- Pour distribuer un programme de départ, coller dans l'espace numérique de travail le lien obtenu avec **Partager le lien**. Chaque élève travaille alors sur sa copie. Une correction faite après coup demande un nouveau lien. Essayer un lien depuis le réseau de l'établissement avant la séance : s'il est bloqué, distribuer le fichier obtenu avec **Enregistrer**.
+- L'éditeur ne demande ni compte ni nom. Un projet ne quitte l'ordinateur que si un lien est créé : il est alors chiffré avant l'envoi, et le service qui garde la copie ne peut pas la lire. La copie est gardée au moins un an après sa dernière ouverture, et se supprime depuis le navigateur qui a créé le lien. La page [Partage et données](https://python.steami.cc/partage-et-donnees.html) donne les détails.
+- Prévoir en fin de séance le temps d'enregistrer les fichiers ou de créer les liens.
 - Faire prévoir le résultat avant chaque essai (étape 3) : l'écart entre ce qui était prévu et ce qui est observé nourrit la discussion.
 - Si plusieurs groupes partagent une carte, rappeler que **Envoyer** peut remplacer le programme du groupe précédent. **Essayer** ne modifie pas le programme enregistré.
 - Les élèves qui préfèrent les blocs peuvent construire le même programme avec la fiche [Prendre en main la STeaMi sur l'éditeur Vittascience](/ressources/inovmicro-exao/t05-vittascience).
@@ -233,7 +236,7 @@ Le projet est écrit dans le lien lui-même. Toute personne qui reçoit ce lien 
 Le wiki STeaMi décrit chaque partie de l'éditeur :
 
 - **[Utiliser STeaMi Python](https://wiki.steami.cc/docs/software/micropython/outils/steami-python/)** : le tour complet de l'écran et les raccourcis clavier.
-- **[Projets et fichiers](https://wiki.steami.cc/docs/software/micropython/outils/steami-python/projets)** : plusieurs fichiers dans un projet, limites du partage par lien.
+- **[Projets et fichiers](https://wiki.steami.cc/docs/software/micropython/outils/steami-python/projets)** : plusieurs fichiers dans un projet, liens de partage à retrouver ou à supprimer.
 - **[Aide et référence](https://wiki.steami.cc/docs/software/micropython/outils/steami-python/aide)** : les noms proposés pendant la frappe et l'onglet Référence.
 - **[Console et erreurs](https://wiki.steami.cc/docs/software/micropython/outils/steami-python/console)** : taper des commandes et reconnaître les erreurs les plus courantes.
 - **[Les courbes](https://wiki.steami.cc/docs/software/micropython/outils/steami-python/courbes)** : tracer plusieurs mesures et les ouvrir dans un tableur.
