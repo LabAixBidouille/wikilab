@@ -141,7 +141,7 @@ Il existe trois révisions de la carte : V1a, V1b et V1c. Par rapport à la V1c 
 La STeaMi se programme dans trois environnements, selon le niveau et les objectifs :
 
 - **Blocs avec Vittascience** : programmation visuelle dans le navigateur, sans rien installer, adaptée pour débuter (voir la fiche [Prendre en main la STeaMi sur l'éditeur Vittascience](/ressources/inovmicro-exao/t05-vittascience))
-- **MicroPython** : version du langage Python pour microcontrôleurs, recommandée au lycée, avec Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou VS Code (voir la fiche [VS Code avec la STeaMi](/ressources/inovmicro-exao/t04-vscode))
+- **MicroPython** : version du langage Python pour microcontrôleurs, recommandée au lycée, dans le navigateur avec STeaMi Python (voir la fiche [Prendre en main la STeaMi sur l'éditeur STeaMi Python](/ressources/inovmicro-exao/t01-editeur-web-steami)), ou avec un logiciel à installer : Thonny (voir la fiche [Thonny : Prise en main de MicroPython](/ressources/inovmicro-exao/t03-decouverte-thonny)) ou VS Code (voir la fiche [VS Code avec la STeaMi](/ressources/inovmicro-exao/t04-vscode))
 - **Arduino (C++)** : programmation en C++ avec l'Arduino IDE et la [bibliothèque STeaMi](https://wiki.steami.cc/docs/software/arduino/installation)
 
 ### Étape 3 : Écrire un premier programme
