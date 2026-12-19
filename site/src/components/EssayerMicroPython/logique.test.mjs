@@ -1,4 +1,4 @@
-// Tests du lien Vittascience du composant EssayerMicroPython (les décisions sur la carte sont
+// Tests des liens Vittascience et STeaMi Python du composant EssayerMicroPython (les décisions sur la carte sont
 // testées dans le paquet @steamicc/board-connection).
 // Lancer : npm run test:js
 import test from 'node:test';
@@ -7,6 +7,8 @@ import assert from 'node:assert/strict';
 import {
   URL_VITTASCIENCE,
   annexesPourVittascience,
+  lienEditeur,
+  lienProjet,
   lienVittascience,
   modeVittascience,
 } from './logique.mjs';
@@ -87,9 +89,28 @@ test('annexesPourVittascience : modules Python à plat seulement', () => {
 });
 
 test('modeVittascience : éditeur de code par défaut, éditeur de blocs avec « blocs »', () => {
-  assert.deepEqual(modeVittascience(true), { mode: 'code', libelle: 'Tester sur Vittascience' });
+  assert.deepEqual(modeVittascience(true), { mode: 'code', libelle: 'Ouvrir dans Vittascience' });
   assert.deepEqual(modeVittascience('blocs'), {
     mode: 'blocks',
     libelle: 'Ouvrir dans Vittascience',
   });
+});
+
+// --- Éditeur en ligne --------------------------------------------------------
+
+test('lienEditeur : ouvre l’aperçu de l’exemple dans python.steami.cc', () => {
+  assert.equal(lienEditeur('ecran/montre'), 'https://python.steami.cc/?exemple=ecran/montre');
+  const url = new URL(lienEditeur('capteurs/pression-hpa'));
+  assert.equal(url.origin, 'https://python.steami.cc');
+  assert.equal(url.searchParams.get('exemple'), 'capteurs/pression-hpa');
+});
+
+test('lienProjet : le projet reste dans le fragment de l’adresse', () => {
+  assert.equal(lienProjet('q1YqU7Iy'), 'https://python.steami.cc/#projet=q1YqU7Iy');
+});
+
+test('lienEditeur : un identifiant mal formé lève une erreur', () => {
+  for (const id of ['', 'ecran', 'Ecran/montre', 'ecran/a/b', 'ecran/x&y', '../x/y']) {
+    assert.throws(() => lienEditeur(id), /identifiant/, id);
+  }
 });

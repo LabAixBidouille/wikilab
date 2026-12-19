@@ -17,7 +17,7 @@
   color: var(--ifm-color-danger-lighter);
 }
 
-/* Lien « Tester sur Vittascience » présenté comme un bouton secondaire. */
+/* Liens « Ouvrir dans… » (STeaMi Python, Vittascience) présentés comme un bouton secondaire. */
 .lien,
 .lien:hover {
   display: inline-block;

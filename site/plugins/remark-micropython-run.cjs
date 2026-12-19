@@ -18,6 +18,14 @@
  *                                                 du dossier sont les annexes (files=
  *                                                 interdit) ; refus au-delà de
  *                                                 SEUIL_RAM_OCTETS sur /ram
+ *                                               → attribut exemple="<page>/<exemple>" : lien
+ *                                                 « Ouvrir dans STeaMi Python » (pas avec `norun`,
+ *                                                 qui n'a pas de composant)
+ *
+ * Les autres blocs qui ont le bouton reçoivent l'attribut projet= : le même lien ouvre
+ * le programme et ses annexes dans un nouveau projet, nommé d'après la section de la page
+ * (plugins/projet-editeur.cjs) ; pas de lien si le programme est trop long.
+ *
  *   ```python run confirm="Efface la flash"    → demande « Lancer quand même »
  *   ```python run files=.external/a.py,.external/b/c.py
  *                                               → fichiers déposés avant le lancement
@@ -30,6 +38,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { resolveAllowedPath, PROGRAMME_SAMPLE } = require('./remark-code-file.cjs');
+const { encoderProjet } = require('./projet-editeur.cjs');
 
 const NOM = 'remark-micropython-run';
 const DOSSIER_LIB = '.external/micropython-steami-lib/lib';
@@ -42,6 +51,23 @@ const EXEMPLE_LIB = /^\.external\/micropython-steami-lib\/lib\/[^/]+\/examples\/
  */
 const SEUIL_RAM_OCTETS = 24576;
 const BLOC_RAM = 512;
+
+// Identifiant d'un exemple du sample (`<page>/<exemple>`), tel que l'éditeur en
+// ligne le connaît : minuscules, chiffres et tirets.
+const ID_EXEMPLE = /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** `<page>/<exemple>` d'un programme du sample ; erreur si l'identifiant est mal formé. */
+function idExemple(source) {
+  const id = source.split('/').slice(-3, -1).join('/');
+  if (!ID_EXEMPLE.test(id)) {
+    throw new Error(
+      `[${NOM}] Identifiant d'exemple mal formé : ${id} (${source}). ` +
+        'Attendu <page>/<exemple> en minuscules, chiffres et tirets : ' +
+        "c'est l'identifiant de l'éditeur en ligne (?exemple=).",
+    );
+  }
+  return id;
+}
 
 // Jetons du meta : clé=valeur (valeur entre guillemets possible) ou mot seul.
 const JETON = /([A-Za-z_][\w-]*)=(?:"([^"]*)"|'([^']*)'|(\S+))|\S+/g;
@@ -211,6 +237,15 @@ function cheminPage(file, racine) {
   return base.split(path.sep).join('/');
 }
 
+/** Texte d'un titre, sans son identifiant `{#...}`. */
+function texteTitre(noeud) {
+  const texte = (n) => n.value ?? (n.children ?? []).map(texte).join('');
+  return texte(noeud)
+    .replace(/\{#[^}]*\}\s*$/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function attribut(name, value) {
   return { type: 'mdxJsxAttribute', name, value };
 }
@@ -221,6 +256,7 @@ function remarkMicropythonRun() {
     const page = cheminPage(file, racine);
     let rang = 0;
     let nonGeles;
+    let section = '';
 
     const traiter = (noeud) => {
       rang += 1;
@@ -261,6 +297,13 @@ function remarkMicropythonRun() {
       } else if (meta.files && meta.files.length > 0) {
         fichiers = lireFichiersAnnexes(meta.files, racine);
       }
+      if (programmeSample) {
+        attributs.push(attribut('exemple', idExemple(source)));
+      } else {
+        const nom = section || path.basename(page, path.extname(page));
+        const projet = encoderProjet(nom, noeud.value, fichiers);
+        if (projet) attributs.push(attribut('projet', projet));
+      }
       if (fichiers.length > 0) attributs.push(attribut('fichiers', JSON.stringify(fichiers)));
       if (meta.confirm) attributs.push(attribut('confirmation', meta.confirm));
       return {
@@ -275,6 +318,7 @@ function remarkMicropythonRun() {
       if (!parent.children) return;
       for (let i = 0; i < parent.children.length; i += 1) {
         const enfant = parent.children[i];
+        if (enfant.type === 'heading') section = texteTitre(enfant);
         if (enfant.type === 'code') {
           const composant = traiter(enfant);
           if (composant) {
