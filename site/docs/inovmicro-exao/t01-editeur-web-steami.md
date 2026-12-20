@@ -103,11 +103,11 @@ Passer la souris sur une icône affiche son nom.
 
 1. Brancher la carte à l'ordinateur avec le câble USB.
 2. Ouvrir l'exemple de cette fiche : https://python.steami.cc/?exemple=inovmicro/premier-programme. Il se trouve aussi dans l'onglet **Exemples**, en cherchant « premier programme ».
-3. Cliquer sur **Essayer sur la carte** (1). La première fois, le navigateur demande quelle carte utiliser : la choisir dans la liste, puis cliquer sur **Connexion**.
+3. Choisir **Carte** (1), puis cliquer sur **Essayer** (2). La première fois, le navigateur demande quelle carte utiliser : la choisir dans la liste, puis cliquer sur **Connexion**.
 4. Maintenir le bouton A de la carte, puis le bouton B, puis les deux ensemble. La LED devient rouge, verte, puis bleue.
 5. Cliquer sur **Arrêter** : la LED s'éteint et les boutons n'ont plus d'effet.
 
-![L'aperçu de l'exemple « Premier programme, des LED et des boutons » : (1) Essayer sur la carte, (2) Ouvrir dans un nouveau projet, (3) Fermer l'aperçu ; en dessous, le code en lecture seule](/img/ressources/inovmicro-exao/t01-editeur-web-steami/exemple.webp)
+![L'aperçu de l'exemple « Premier programme, des LED et des boutons » : (1) le choix Simulateur ou Carte, (2) Essayer, (3) Ouvrir dans un nouveau projet, (4) Fermer l'aperçu ; en dessous, le code en lecture seule](/img/ressources/inovmicro-exao/t01-editeur-web-steami/exemple.webp)
 
 Si l'éditeur propose d'installer MicroPython, accepter et ne pas débrancher la carte pendant l'installation, qui dure moins d'une minute. Elle efface les fichiers déjà enregistrés sur la carte.
 
@@ -117,9 +117,8 @@ Aucune carte dans la liste ? Le câble ne transporte peut-être pas les données
 
 Le même programme se lance sur la carte dessinée à l'écran :
 
-1. Cliquer sur **Ouvrir dans un nouveau projet** (2).
-2. Vérifier que **Simulateur** est choisi, à gauche d'**Essayer**, puis cliquer sur **Essayer**.
-3. Maintenir les boutons A et B de la carte dessinée avec la souris. La souris n'en tient qu'un à la fois : pour appuyer sur les deux ensemble, il faut deux doigts sur un écran tactile, ou la vraie carte.
+1. Dans l'aperçu de l'exemple, choisir **Simulateur** (1), puis cliquer sur **Essayer** (2).
+2. Maintenir les boutons A et B de la carte dessinée avec la souris. La souris n'en tient qu'un à la fois : pour appuyer sur les deux ensemble, il faut deux doigts sur un écran tactile, ou la vraie carte.
 
 Le simulateur ne remplace pas la carte partout : il ne sait pas encore mesurer une distance ni jouer un son, et l'étape 5 demande une vraie carte.
 
@@ -139,7 +138,7 @@ Le simulateur ne remplace pas la carte partout : il ne sait pas encore mesurer u
 
 ## Étape 3 : Modifier le programme
 
-L'aperçu d'un exemple ne se modifie pas. Cliquer sur **Ouvrir dans un nouveau projet** (2) pour en faire une copie à soi.
+L'aperçu d'un exemple ne se modifie pas. Cliquer sur **Ouvrir dans un nouveau projet** (3) pour en faire une copie à soi.
 
 1. Cliquer sur le nom du projet, en haut à gauche, et lui donner un nom facile à retrouver.
 2. Dans le code, échanger `Led.RED` et `Led.GREEN`.
