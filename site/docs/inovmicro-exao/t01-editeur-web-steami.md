@@ -143,7 +143,7 @@ Relancer avec **Essayer** : la console affiche `A: 0 B: 0`, et le 0 devient 1 qu
 
 ### Se faire aider par l'éditeur
 
-Pendant la frappe, l'éditeur propose des noms : les flèches du clavier en choisissent un, Entrée l'écrit, Échap ferme la liste. Laisser la souris sur un nom du programme, comme `is_pressed`, affiche ce qu'il fait.
+Pendant la frappe, l'éditeur propose des noms : les flèches du clavier en choisissent un, Entrée l'écrit, Échap ferme la liste. Il propose aussi les valeurs possibles : après `leds.on(`, les couleurs de la LED. Laisser la souris sur un nom du programme, comme `is_pressed`, affiche ce qu'il fait.
 
 Pour trouver une fonction sans connaître son nom :
 
