@@ -52,10 +52,11 @@ La LED RGB et les boutons A et B sont déjà soudés sur la STeaMi. Aucun montag
 
 ### Glossaire
 
-- **Essayer** : lancer le programme sur la carte sans l'y enregistrer.
+- **Essayer** : lancer le programme sans l'enregistrer sur la carte.
 - **Envoyer** : enregistrer le programme dans la carte, qui le relance à chaque allumage.
 - **Console** : la zone de texte où s'affiche ce que la carte écrit pour l'ordinateur.
 - **Projet** : le programme et les fichiers qui l'accompagnent.
+- **Simulateur** : une carte dessinée à l'écran, qui exécute le programme sans vraie carte.
 
 ---
 
@@ -78,19 +79,21 @@ Ouvrir https://python.steami.cc dans Chrome, Edge ou un autre navigateur basé s
 
 Les numéros de la capture repèrent les parties de l'écran.
 
-![L'éditeur STeaMi Python avec 13 pastilles numérotées : dans la barre du haut, le nom du projet, quatre icônes pour les projets, les boutons Essayer, Arrêter et Envoyer, l'état de la carte, l'aide et les panneaux ; à gauche les fichiers, les exemples et la référence ; au centre le code ; en bas la console, les courbes et l'analyseur logique](/img/ressources/inovmicro-exao/t01-editeur-web-steami/interface.webp)
+![L'éditeur STeaMi Python avec 16 pastilles numérotées : dans la barre du haut, le nom du projet, quatre icônes pour les projets, le choix Simulateur ou Carte, les boutons Essayer, Arrêter et Envoyer, l'état de la carte, l'aide et les panneaux ; à gauche les fichiers, les exemples et la référence ; au centre le code ; en bas la console, les courbes et l'analyseur logique ; à droite le simulateur](/img/ressources/inovmicro-exao/t01-editeur-web-steami/interface.webp)
 
 _Capture : [wiki STeaMi](https://wiki.steami.cc/docs/software/micropython/outils/steami-python/), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
 
 Ces parties suffisent pour commencer :
 
-| N°  | Partie                                | À quoi elle sert                                                                                 |
-| --- | ------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 7   | **Exemples**, **Référence**           | Trouver un programme prêt à essayer (étape 2), ou une fonction de la carte (étape 3).            |
-| 10  | Le code                               | Lire et modifier le programme (étape 3).                                                         |
-| 3   | **Essayer**, **Arrêter**, **Envoyer** | Lancer le programme, l'arrêter (le carré), l'enregistrer sur la carte.                           |
-| 11  | **Console**                           | Lire ce que la carte écrit, dont les erreurs (étape 4).                                          |
-| 2   | Les quatre icônes                     | **Nouveau**, **Ouvrir**, **Enregistrer** et **Partager le lien** : garder son travail (étape 6). |
+| N° | Partie | À quoi elle sert |
+| --- | --- | --- |
+| 9 | **Exemples**, **Référence** | Trouver un programme prêt à essayer (étape 2), ou une fonction de la carte (étape 3). |
+| 12 | Le code | Lire et modifier le programme (étape 3). |
+| 3 | **Simulateur / Carte** | Choisir où **Essayer** lance le programme. **Carte** est choisi dès que la carte est connectée. |
+| 4 | **Essayer**, **Arrêter** | Lancer le programme, l'arrêter (le carré). |
+| 5 | **Envoyer** | Enregistrer le programme sur la carte (étape 5). |
+| 13 | **Console** | Lire ce que la carte écrit, dont les erreurs (étape 4). |
+| 2 | Les quatre icônes | **Nouveau**, **Ouvrir**, **Enregistrer** et **Partager le lien** : garder son travail (étape 6). |
 
 Passer la souris sur une icône affiche son nom.
 
@@ -109,6 +112,16 @@ Passer la souris sur une icône affiche son nom.
 Si l'éditeur propose d'installer MicroPython, accepter et ne pas débrancher la carte pendant l'installation, qui dure moins d'une minute. Elle efface les fichiers déjà enregistrés sur la carte.
 
 Aucune carte dans la liste ? Le câble ne transporte peut-être pas les données, ou un autre logiciel tient déjà la carte : voir [Dépanner la STeaMi](/ressources/inovmicro-exao/depannage).
+
+### Sans carte : le simulateur
+
+Le même programme se lance sur la carte dessinée à l'écran :
+
+1. Cliquer sur **Ouvrir dans un nouveau projet** (2).
+2. Vérifier que **Simulateur** est choisi, à gauche d'**Essayer**, puis cliquer sur **Essayer**.
+3. Maintenir les boutons A et B de la carte dessinée avec la souris. La souris n'en tient qu'un à la fois : pour appuyer sur les deux ensemble, il faut deux doigts sur un écran tactile, ou la vraie carte.
+
+Le simulateur ne remplace pas la carte partout : il ne sait pas encore mesurer une distance ni jouer un son, et l'étape 5 demande une vraie carte.
 
 ### Comprendre le programme
 
@@ -205,6 +218,7 @@ Le lien ouvre le projet tel qu'il était au moment du partage. Toute personne qu
 
 :::info[Notes pour l'enseignant·e]
 
+- S'il manque des cartes, une partie des groupes peut commencer avec le simulateur (étapes 2 à 4), puis passer sur la carte. Il fonctionne aussi dans Firefox.
 - Avant la séance, ouvrir l'éditeur sur un ordinateur de la salle et essayer l'exemple avec une carte. Sous Linux, une règle d'accès au port USB est nécessaire : voir [Linux : accès à la carte](https://wiki.steami.cc/docs/software/preparer/linux-udev).
 - Pour mettre à niveau toutes les cartes d'une classe, suivre [Préparer une série de cartes](https://wiki.steami.cc/docs/software/preparer/preparer-cartes) sur le wiki STeaMi.
 - Pour distribuer un programme de départ, coller dans l'espace numérique de travail le lien obtenu avec **Partager le lien**. Chaque élève travaille alors sur sa copie. Une correction faite après coup demande un nouveau lien. Essayer un lien depuis le réseau de l'établissement avant la séance : s'il est bloqué, distribuer le fichier obtenu avec **Enregistrer**.
@@ -236,6 +250,7 @@ Le lien ouvre le projet tel qu'il était au moment du partage. Toute personne qu
 Le wiki STeaMi décrit chaque partie de l'éditeur :
 
 - **[Utiliser STeaMi Python](https://wiki.steami.cc/docs/software/micropython/outils/steami-python/)** : le tour complet de l'écran et les raccourcis clavier.
+- **[Le simulateur](https://wiki.steami.cc/docs/software/micropython/outils/steami-python/simulateur)** : les réglages des capteurs et ce qui n'est pas simulé.
 - **[Projets et fichiers](https://wiki.steami.cc/docs/software/micropython/outils/steami-python/projets)** : plusieurs fichiers dans un projet, liens de partage à retrouver ou à supprimer.
 - **[Aide et référence](https://wiki.steami.cc/docs/software/micropython/outils/steami-python/aide)** : les noms proposés pendant la frappe et l'onglet Référence.
 - **[Console et erreurs](https://wiki.steami.cc/docs/software/micropython/outils/steami-python/console)** : taper des commandes et reconnaître les erreurs les plus courantes.
