@@ -74,7 +74,7 @@ Tous les composants utilisés (accéléromètre, écran et buzzer) étant déjà
 
 ### Comment un accéléromètre « voit » le monde
 
-Un accéléromètre mesure les accélérations selon **trois directions** appelées **axes** : X (gauche-droite), Y (haut-bas dans le plan de la carte) et Z (perpendiculaire à la carte, entre l'écran et le dos). Quand la carte est immobile, seule la **pesanteur** agit sur le capteur. Selon la position de la carte, elle se répartit différemment sur les trois axes : c'est ce qui permet d'en déduire l'orientation.
+Un accéléromètre mesure les accélérations selon **trois directions** appelées **axes** : X (haut-bas, dans la longueur de la carte), Y (gauche-droite, dans sa largeur) et Z (perpendiculaire à la carte, entre l'écran et le dos). Quand la carte est immobile, seule la **pesanteur** agit sur le capteur. Selon la position de la carte, elle se répartit différemment sur les trois axes : c'est ce qui permet d'en déduire l'orientation.
 
 L'unité utilisée est le **g**, qui correspond à l'accélération de la pesanteur terrestre. Au repos, le capteur mesure une accélération totale d'environ 1 g (à plat, écran vers le haut, Z vaut environ -1 g). En chute libre ou en apesanteur, il indique près de 0 g. Un choc brusque peut dépasser 2 ou 3 g.
 
@@ -101,7 +101,7 @@ print('Orientation :', accelerometre.orientation())
 
 ### Valeur absolue : ignorer la direction
 
-Pour savoir si la carte penche sans se soucier du côté (gauche ou droite), le signe pose un problème : une inclinaison à gauche peut donner `x = -0.7`, et la même inclinaison à droite `x = +0.7`.
+Pour savoir si la carte penche sans se soucier du côté (gauche ou droite), le signe pose un problème : une inclinaison à gauche peut donner `y = -0.7`, et la même inclinaison à droite `y = +0.7`.
 
 La fonction `abs()` (valeur absolue) supprime le signe : `abs(-0.7)` et `abs(0.7)` valent tous les deux `0.7`. On peut ainsi tester l'inclinaison quel que soit le sens :
 
@@ -112,10 +112,10 @@ accelerometre = Accelerometer()
 accelerometre.begin()
 
 x, y, z = accelerometre.read()
-if abs(x) > 0.5:
+if abs(y) > 0.5:
     print('La carte penche fortement sur le côté !')
 else:
-    print('La carte est presque horizontale sur X.')
+    print('La carte est presque horizontale sur Y.')
 ```
 
 ---
@@ -182,7 +182,7 @@ Pour détecter un choc quelle que soit sa direction, on combine les trois axes a
 
 $$\text{norme} = \sqrt{x^2 + y^2 + z^2}$$
 
-Si la carte est posée à plat (`z` vaut environ -1 g) et qu'on la heurte sur le côté, c'est `x` qui varie ; si le choc vient de devant, c'est `y`. En calculant la racine carrée de la somme des carrés, on obtient l'intensité totale de l'accélération dans l'espace : le détecteur réagit aux chocs venus de n'importe quelle direction.
+Si la carte est posée à plat (`z` vaut environ -1 g) et qu'on la heurte sur le côté, c'est `y` qui varie ; si le choc vient du haut ou du bas de la carte, c'est `x`. En calculant la racine carrée de la somme des carrés, on obtient l'intensité totale de l'accélération dans l'espace : le détecteur réagit aux chocs venus de n'importe quelle direction.
 
 Au repos, cette norme vaut toujours environ **1 g**, dans toutes les positions : c'est la pesanteur. Dès qu'on secoue la carte, elle dépasse 1,5 g ou 2 g. La méthode `accelerometre.strength()` effectue directement ce calcul, que l'on peut vérifier à la main :
 
@@ -242,7 +242,7 @@ Pour tester cette détection sans abîmer la carte, la lâcher de faible hauteur
 
 ### 3. Transformer la carte en niveau à bulle
 
-Plutôt que trois nombres, l'écran peut afficher une jauge horizontale comme un **niveau à bulle** de menuisier grâce à `ecran.bar()`. On convertit la valeur de l'axe X (bornée entre `-1` g et `+1` g) en pourcentage entre `0` et `100` : à plat (`0` g), la barre se place au centre (`50`).
+Plutôt que trois nombres, l'écran peut afficher une jauge horizontale comme un **niveau à bulle** de menuisier grâce à `ecran.bar()`. On convertit la valeur de l'axe Y (bornée entre `-1` g et `+1` g) en pourcentage entre `0` et `100` : à plat (`0` g), la barre se place au centre (`50`) ; elle se remplit quand la carte penche à droite.
 
 Ajouter la fonction `axe_vers_pourcent()` avant le bloc `try:` du programme principal, puis remplacer la boucle `while True:` :
 
@@ -255,12 +255,12 @@ def axe_vers_pourcent(valeur_g):
 ```python norun
     while True:
         x, y, z = accelerometre.read()
-        pourcent_x = axe_vers_pourcent(x)
+        pourcent_y = axe_vers_pourcent(y)
 
         ecran.clear()
-        ecran.title('Inclinaison X')
-        ecran.value(round(x, 2), unit='g')
-        ecran.bar(pourcent_x, 100)
+        ecran.title('Inclinaison Y')
+        ecran.value(round(y, 2), unit='g')
+        ecran.bar(pourcent_y, 100)
         ecran.show()
 
         sleep_ms(100)
