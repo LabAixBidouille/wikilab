@@ -140,7 +140,7 @@ sleep_ms(500)
 
 Ce programme joue en boucle sur le buzzer le thème principal de *Tetris* (« Korobeïniki », air traditionnel russe de 1861, popularisé par le jeu Nintendo en 1989). La mélodie se répète jusqu'à l'arrêt du programme, moment auquel le buzzer est coupé proprement.
 
-Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, enregistrez-le sur la carte sous le nom `main.py` depuis l'éditeur.
+Dans l'onglet MicroPython, le bouton « Simuler » lance le programme sur une carte affichée dans la page, sans rien brancher. Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, enregistrez-le sur la carte sous le nom `main.py` depuis l'éditeur.
 
 <Tabs groupId="langage" defaultValue="micropython">
 <TabItem value="blocs" label="Blocs">
@@ -150,7 +150,7 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 </TabItem>
 <TabItem value="micropython" label="MicroPython">
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/i07-musique/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/i07-musique/main.py simuler consigne="Activer le son pour entendre la mélodie. Elle recommence sans fin."
 ```
 
 </TabItem>

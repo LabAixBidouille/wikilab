@@ -130,7 +130,7 @@ Le programme attend un appui sur le bouton **MENU** pour armer ou désarmer l'al
 
 ### Programme
 
-Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, enregistrez-le sur la carte sous le nom `main.py` depuis votre éditeur.
+Dans l'onglet MicroPython, le bouton « Simuler » lance le programme sur une carte affichée dans la page, sans rien brancher. Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, enregistrez-le sur la carte sous le nom `main.py` depuis votre éditeur.
 
 <Tabs groupId="langage" defaultValue="micropython">
 <TabItem value="blocs" label="Blocs">
@@ -140,7 +140,7 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 </TabItem>
 <TabItem value="micropython" label="MicroPython">
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/i12-alarme-mouvement/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/i12-alarme-mouvement/main.py simuler consigne="Appuyer sur MENU pour armer l'alarme, attendre une seconde, puis baisser Distance sous 200 mm."
 ```
 
 </TabItem>

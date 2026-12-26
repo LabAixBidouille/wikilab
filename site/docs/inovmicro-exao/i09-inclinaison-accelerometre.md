@@ -124,7 +124,7 @@ else:
 
 Le programme répète en permanence la même **boucle de mesure** : toutes les 200 ms, il lit l'accéléromètre, affiche l'orientation au centre de l'écran et les valeurs X, Y et Z en dessous, puis déclenche un bip de 80 ms à 880 Hz si la secousse dépasse 1,5 g.
 
-Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
+Dans l'onglet MicroPython, le bouton « Simuler » lance le programme sur une carte affichée dans la page, sans rien brancher. Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
 
 :::info[Première fois avec l'écran ?]
 La STeaMi dispose d'un écran intégré (rond et en couleur sur la V1c, en niveaux de gris sur les V1a et V1b). Si vous n'avez encore jamais piloté cet écran, la fiche [Afficher du texte sur l'écran](/ressources/inovmicro-exao/i10-texte-oled) explique le fonctionnement de `Screen` (`title()`, `text()`, `subtitle()`, `show()` et le placement des textes).
@@ -148,7 +148,7 @@ La STeaMi dispose d'un écran intégré (rond et en couleur sur la V1c, en nivea
 </TabItem>
 <TabItem value="micropython" label="MicroPython">
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/i09-inclinaison/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/i09-inclinaison/main.py simuler consigne="Faire glisser les deux inclinaisons, puis essayer Retourner et Secouer : l'orientation et les mesures changent."
 ```
 
 </TabItem>

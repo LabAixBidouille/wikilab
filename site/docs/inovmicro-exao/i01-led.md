@@ -121,7 +121,7 @@ Remplacer les deux `Led.RED` par `Led.GREEN`, puis relancer : c'est maintenant l
 Le programme allume la LED bleue pendant une demi-seconde, l'éteint pendant une demi-seconde, puis recommence sans fin. Les pauses laissent le temps à l'œil de voir chaque changement.
 
 :::info[Essayer ou enregistrer le programme]
-Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer. Pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
+Dans l'onglet MicroPython, le bouton « Simuler » lance le programme sur une carte affichée dans la page, sans rien brancher. Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer. Pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
 :::
 
 <Tabs groupId="langage" defaultValue="micropython">
@@ -132,7 +132,7 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 </TabItem>
 <TabItem value="micropython" label="MicroPython">
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/i01-led/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/i01-led/main.py simuler consigne="Regarder la LED : elle s'allume en bleu, puis s'éteint, une demi-seconde à chaque fois."
 ```
 
 </TabItem>

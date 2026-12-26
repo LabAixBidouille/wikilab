@@ -114,7 +114,7 @@ for _ in range(5):
 
 Le programme lit la température toutes les 500 ms et met à jour l'écran. Il dessine d'abord une jauge en arc de cercle graduée de 0 à 50 °C, affiche la valeur arrondie au dixième au centre, puis écrit un message de confort en bas.
 
-Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, enregistrez-le sur la carte sous le nom `main.py` depuis l'éditeur.
+Dans l'onglet MicroPython, le bouton « Simuler » lance le programme sur une carte affichée dans la page, sans rien brancher. Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, enregistrez-le sur la carte sous le nom `main.py` depuis l'éditeur.
 
 ### Composants utilisés
 
@@ -133,7 +133,7 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 </TabItem>
 <TabItem value="micropython" label="MicroPython">
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/i11-thermometre/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/i11-thermometre/main.py simuler consigne="Faire glisser Température : la jauge et le message changent."
 ```
 
 </TabItem>
