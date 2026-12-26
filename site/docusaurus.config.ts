@@ -72,7 +72,7 @@ const config: Config = {
     // Liste des croquis Bluetooth du sample (bouton « Vérifier la pile radio »).
     './plugins/croquis-ble.cjs',
     // Sondes MicroPython et Arduino de l'écouteur radio (<EcouteurRadio>).
-    './plugins/sonde-ecouteur.cjs',
+    '@steamicc/docusaurus-steami/greffon/sonde-ecouteur',
     // Blocs Vittascience des programmes (composant <Blocs>), lus dans static/blocs/.
     './plugins/blocs.cjs',
     // Bibliothèques et pilotes MicroPython que le bouton « Essayer » installe sur la carte.
