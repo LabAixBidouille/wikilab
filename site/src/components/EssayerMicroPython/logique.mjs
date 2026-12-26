@@ -73,3 +73,68 @@ export function lienEditeur(id) {
 export function lienProjet(projet) {
   return `${URL_EDITEUR}#projet=${projet}`;
 }
+
+// --- Bibliothèques ------------------------------------------------------------
+
+// Noms de l'attribut dependances (JSON, '["jacdac"]') posé par le plugin remark ;
+// [] sans attribut, null s'il est mal formé.
+export function lireDependances(valeur) {
+  if (valeur === undefined) return [];
+  let noms;
+  try {
+    noms = JSON.parse(valeur);
+  } catch {
+    return null;
+  }
+  return Array.isArray(noms) && noms.every((nom) => typeof nom === 'string') ? noms : null;
+}
+
+// Durée maximale d'un téléchargement (ms), contenu compris : au-delà, un réseau
+// qui ne répond rien compte comme une panne.
+const DELAI_MS = 10_000;
+
+// Octets d'un fichier du site, revalidé auprès du serveur : après un déploiement,
+// recharger la page ne doit pas redonner l'ancien fichier du cache.
+async function telecharger(url, recuperer) {
+  const reponse = await recuperer(url, {
+    cache: 'no-cache',
+    signal: AbortSignal.timeout(DELAI_MS),
+  });
+  // Fichier retiré par un déploiement : aucun octet, donc une empreinte fausse, et
+  // le paquet demande de recharger la page. Une erreur accuserait la connexion.
+  if (reponse.status === 404) return new Uint8Array();
+  if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
+  return new Uint8Array(await reponse.arrayBuffer());
+}
+
+// `dependances` d'essayer() (@steamicc/board-connection) pour ces noms, suivies des
+// pilotes V1a/V1b servis : ceux-ci vont avec chaque envoi, et le paquet ne les
+// installe que sur ces cartes (condition 'v1ab'). index : { bibliotheques, pilotes },
+// chacun { "<nom>": [{ nom, sha256 }] } (données de plugins/bibliotheques.cjs) ;
+// base : adresse de /micropython/lib/. Rien n'est téléchargé avant lire(), et le
+// paquet vérifie les empreintes. Une bibliothèque absente de l'index lève une
+// erreur, qui fait échouer le build.
+export function dependancesPour(noms, index, base, recuperer = (...a) => globalThis.fetch(...a)) {
+  const fichiersDe = (nom, fichiers) =>
+    fichiers.map((f) => ({
+      nom: f.nom,
+      sha256: f.sha256,
+      lire: () => telecharger(`${base}${nom}/${f.nom}`, recuperer),
+    }));
+  const bibliotheques = index?.bibliotheques ?? {};
+  const importees = noms.map((nom) => {
+    if (!Object.hasOwn(bibliotheques, nom)) {
+      throw new Error(
+        `EssayerMicroPython : bibliothèque ${nom} absente de static/micropython/lib, ` +
+          'lancer "npm run prebuild"',
+      );
+    }
+    return { nom, fichiers: fichiersDe(nom, bibliotheques[nom]) };
+  });
+  const pilotes = Object.entries(index?.pilotes ?? {}).map(([nom, fichiers]) => ({
+    nom,
+    condition: 'v1ab',
+    fichiers: fichiersDe(nom, fichiers),
+  }));
+  return [...importees, ...pilotes];
+}

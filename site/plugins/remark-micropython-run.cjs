@@ -12,7 +12,8 @@
  *   ```python norun                             → jamais de bouton (l'emporte)
  *   ```python file=.external/micropython-steami-lib/lib/<driver>/examples/<nom>.py
  *                                               → bouton si aucun import ne vise
- *                                                 un driver marqué .not-frozen
+ *                                                 un driver marqué .not-frozen (sauf les
+ *                                                 pilotes V1a/V1b, que le bouton installe)
  *   ```python file=.external/micropython-steami-sample/examples/<page>/<exemple>/main.py
  *                                               → bouton sauf `norun` ; les autres .py
  *                                                 du dossier sont les annexes (files=
@@ -21,6 +22,11 @@
  *                                               → attribut exemple="<page>/<exemple>" : lien
  *                                                 « Ouvrir dans STeaMi Python » (pas avec `norun`,
  *                                                 qui n'a pas de composant)
+ *                                               → attribut dependances='["jacdac"]' : les
+ *                                                 bibliothèques déclarées par le package.json
+ *                                                 du dossier (plugins/bibliotheques.cjs), que
+ *                                                 le bouton installe ; refus si ce ne sont pas
+ *                                                 celles que le programme importe
  *
  * Les autres blocs qui ont le bouton reçoivent l'attribut projet= : le même lien ouvre
  * le programme et ses annexes dans un nouveau projet, nommé d'après la section de la page
@@ -39,6 +45,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { resolveAllowedPath, PROGRAMME_SAMPLE } = require('./remark-code-file.cjs');
 const { encoderProjet } = require('./projet-editeur.cjs');
+const { BIBLIOTHEQUES, dependancesDeclarees, PILOTES_V1AB } = require('./bibliotheques.cjs');
 
 const NOM = 'remark-micropython-run';
 const DOSSIER_LIB = '.external/micropython-steami-lib/lib';
@@ -149,27 +156,36 @@ function modulesImportes(code) {
 }
 
 /**
- * Noms importables des drivers de la bibliothèque marqués .not-frozen : paquets
- * (dossier avec __init__.py) et modules (.py hors manifest.py) de lib/<driver>/ ;
- * à défaut (dossier vide), le nom du dossier.
+ * Noms importables du driver lib/<driver>/ : paquets (dossier avec __init__.py)
+ * et modules (.py hors manifest.py) ; à défaut (dossier vide ou absent), le nom
+ * du dossier.
+ */
+function modulesDuDriver(racine, driver) {
+  const dossier = path.join(racine, DOSSIER_LIB, driver);
+  const noms = [];
+  const entrees = fs.existsSync(dossier) ? fs.readdirSync(dossier, { withFileTypes: true }) : [];
+  for (const entree of entrees) {
+    if (entree.isDirectory() && fs.existsSync(path.join(dossier, entree.name, '__init__.py'))) {
+      noms.push(entree.name);
+    } else if (entree.isFile() && entree.name.endsWith('.py') && entree.name !== 'manifest.py') {
+      noms.push(entree.name.slice(0, -3));
+    }
+  }
+  return noms.length > 0 ? noms : [driver.replaceAll('-', '_')];
+}
+
+/**
+ * Noms importables des drivers de la bibliothèque marqués .not-frozen, hors pilotes
+ * V1a/V1b : le bouton les installe sur ces cartes (PILOTES_V1AB).
  */
 function modulesNonGeles(racine) {
   const lib = path.join(racine, DOSSIER_LIB);
   const modules = new Set();
   for (const driver of fs.readdirSync(lib, { withFileTypes: true })) {
     if (!driver.isDirectory()) continue;
-    const dossier = path.join(lib, driver.name);
-    if (!fs.existsSync(path.join(dossier, '.not-frozen'))) continue;
-    const noms = [];
-    for (const entree of fs.readdirSync(dossier, { withFileTypes: true })) {
-      if (entree.isDirectory() && fs.existsSync(path.join(dossier, entree.name, '__init__.py'))) {
-        noms.push(entree.name);
-      } else if (entree.isFile() && entree.name.endsWith('.py') && entree.name !== 'manifest.py') {
-        noms.push(entree.name.slice(0, -3));
-      }
-    }
-    if (noms.length === 0) noms.push(driver.name.replaceAll('-', '_'));
-    noms.forEach((nom) => modules.add(nom));
+    if (!fs.existsSync(path.join(lib, driver.name, '.not-frozen'))) continue;
+    if (PILOTES_V1AB.some((p) => p.dossier === driver.name)) continue;
+    modulesDuDriver(racine, driver.name).forEach((nom) => modules.add(nom));
   }
   return modules;
 }
@@ -219,6 +235,43 @@ function annexesDuSample(source, racine) {
     .map((e) => e.name)
     .sort()
     .map((nom) => ({ nom, contenu: fs.readFileSync(path.join(dossier, nom), 'utf-8') }));
+}
+
+/**
+ * Bibliothèques à installer pour un programme du sample : celles que déclare le
+ * package.json de son dossier. Erreur si ce ne sont pas celles que le programme
+ * ou ses annexes importent (un module fourni par une annexe ne compte pas).
+ */
+function dependancesDuSample(source, code, annexes, racine) {
+  const paquet = path.posix.join(path.posix.dirname(source), 'package.json');
+  const absolu = resolveAllowedPath(paquet, racine, NOM);
+  const declarees = fs.existsSync(absolu)
+    ? dependancesDeclarees(fs.readFileSync(absolu, 'utf-8'), `[${NOM}] ${paquet}`)
+    : [];
+  const importes = new Set(
+    [code, ...annexes.map((a) => a.contenu)].flatMap((c) => [...modulesImportes(c)]),
+  );
+  annexes.forEach((a) => importes.delete(a.nom.slice(0, -3)));
+  for (const nom of BIBLIOTHEQUES) {
+    // Le prebuild de ce site ne récupère pas micropython-steami-lib : les modules de
+    // la bibliothèque (jacdac_slider…) se reconnaissent aussi à leur préfixe.
+    const importee =
+      modulesDuDriver(racine, nom).some((m) => importes.has(m)) ||
+      [...importes].some((m) => m.startsWith(`${nom}_`));
+    if (importee && !declarees.includes(nom)) {
+      throw new Error(
+        `[${NOM}] ${source} importe la bibliothèque ${nom} sans la déclarer dans ${paquet} : ` +
+          'corriger le programme dans micropython-steami-sample, ou ajouter `norun` au bloc.',
+      );
+    }
+    if (!importee && declarees.includes(nom)) {
+      throw new Error(
+        `[${NOM}] ${paquet} déclare la bibliothèque ${nom}, que le programme n'importe pas : ` +
+          'corriger le programme dans micropython-steami-sample, ou ajouter `norun` au bloc.',
+      );
+    }
+  }
+  return declarees;
 }
 
 /** Place prise sur /ram : chaque fichier occupe un nombre entier de blocs de 512 octets. */
@@ -284,6 +337,7 @@ function remarkMicropythonRun() {
 
       const attributs = [attribut('id', `${page}#${rang}`), attribut('code', noeud.value)];
       let fichiers = [];
+      let dependances = [];
       if (programmeSample) {
         fichiers = annexesDuSample(source, racine);
         const place = placeSurRam(noeud.value, fichiers);
@@ -294,6 +348,7 @@ function remarkMicropythonRun() {
               'ajouter `norun` au bloc (pas de bouton « Essayer »).',
           );
         }
+        dependances = dependancesDuSample(source, noeud.value, fichiers, racine);
       } else if (meta.files && meta.files.length > 0) {
         fichiers = lireFichiersAnnexes(meta.files, racine);
       }
@@ -305,6 +360,9 @@ function remarkMicropythonRun() {
         if (projet) attributs.push(attribut('projet', projet));
       }
       if (fichiers.length > 0) attributs.push(attribut('fichiers', JSON.stringify(fichiers)));
+      if (dependances.length > 0) {
+        attributs.push(attribut('dependances', JSON.stringify(dependances)));
+      }
       if (meta.confirm) attributs.push(attribut('confirmation', meta.confirm));
       return {
         type: 'mdxJsxFlowElement',
