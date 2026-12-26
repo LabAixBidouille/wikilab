@@ -328,7 +328,7 @@ Les classes `Led` et `Buttons` pilotent pour nous les broches `LED_RED`, `LED_GR
 
 ### Programme
 
-Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, enregistrez-le sur la carte sous le nom `main.py` depuis votre éditeur.
+Dans l'onglet MicroPython, le bouton « Simuler » lance le programme sur une carte affichée dans la page, sans rien brancher. Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, enregistrez-le sur la carte sous le nom `main.py` depuis votre éditeur.
 
 <Tabs groupId="langage" defaultValue="micropython">
 <TabItem value="blocs" label="Blocs">
@@ -338,7 +338,7 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 </TabItem>
 <TabItem value="micropython" label="MicroPython">
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/t06-bases-micropython/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/t06-bases-micropython/main.py simuler consigne="Appuyer sur A pour parier sur le rouge, sur B pour parier sur le bleu. Lire ensuite le texte affiché : gagné ou perdu ?"
 ```
 
 </TabItem>

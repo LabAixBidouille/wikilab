@@ -117,7 +117,7 @@ Avec `at='N'`, le texte est centré en haut ; avec `at='E'`, il est aligné à d
 
 Ce programme prépare une image unique en mémoire : le titre « Hello World » en haut, un cœur `<3` au centre et une ligne de tirets en bas. Il l'envoie ensuite d'un seul coup vers l'écran. Sans boucle, l'affichage reste fixe jusqu'au programme suivant.
 
-Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
+Dans l'onglet MicroPython, le bouton « Simuler » lance le programme sur une carte affichée dans la page, sans rien brancher. Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
 
 <Tabs groupId="langage" defaultValue="micropython">
 <TabItem value="blocs" label="Blocs">
@@ -127,7 +127,7 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 </TabItem>
 <TabItem value="micropython" label="MicroPython">
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/i10-texte-ecran/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/i10-texte-ecran/main.py simuler consigne="Regarder l'écran : un titre, un cœur et une ligne de tirets."
 ```
 
 </TabItem>

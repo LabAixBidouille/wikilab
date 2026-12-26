@@ -164,7 +164,7 @@ ecran.show()
 
 Au démarrage, le programme affiche un menu qui propose trois durées : le bouton **A** lance 3 minutes (œuf à la coque), **B** lance 6 minutes (œuf mollet) et **MENU** lance 9 minutes (œuf dur) ; les autres boutons sont ignorés. Pendant le décompte, l'écran affiche le temps restant au format `MM:SS` et une barre de progression qui se vide peu à peu. Lorsque le compteur atteint zéro, le message « Temps écoulé ! » apparaît, le buzzer joue l'alarme, puis le menu revient.
 
-Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
+Dans l'onglet MicroPython, le bouton « Simuler » lance le programme sur une carte affichée dans la page, sans rien brancher. Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer ; pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
 
 <Tabs groupId="langage" defaultValue="micropython">
 <TabItem value="blocs" label="Blocs">
@@ -174,7 +174,7 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 </TabItem>
 <TabItem value="micropython" label="MicroPython">
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/i14-minuteur/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/i14-minuteur/main.py simuler consigne="Choisir la durée : A pour 3 minutes, B pour 6, MENU pour 9."
 ```
 
 </TabItem>

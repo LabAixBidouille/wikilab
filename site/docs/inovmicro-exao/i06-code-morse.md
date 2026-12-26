@@ -148,7 +148,7 @@ Dans le programme de l'étape suivante, une unité vaut 100 ms : un point dure 1
 
 Le programme transforme la carte en émetteur Morse. Chaque appui sur le bouton A joue un point (un La de 440 Hz pendant 100 ms), chaque appui sur B un trait (300 ms), et la console affiche « . » ou « - » à chaque signal.
 
-Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer. Pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
+Dans l'onglet MicroPython, le bouton « Simuler » lance le programme sur une carte affichée dans la page, sans rien brancher. Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer. Pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
 
 | Composant | Dans le programme          | Rôle                     |
 | --------- | -------------------------- | ------------------------ |
@@ -164,7 +164,7 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 </TabItem>
 <TabItem value="micropython" label="MicroPython">
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/i06-code-morse/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/i06-code-morse/main.py simuler consigne="Activer le son. A joue un point, B un tiret. Pour SOS : trois A, trois B, trois A."
 ```
 
 </TabItem>

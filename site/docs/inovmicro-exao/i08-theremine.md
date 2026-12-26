@@ -225,9 +225,9 @@ tone(frequence)
 
 ### 3. Afficher la distance sur l'écran
 
-Ce programme complet utilise la classe `Screen` pour afficher la distance mesurée en millimètres (ou `--` hors plage) ainsi qu'une barre de progression. Comme le rafraîchissement de l'écran prend du temps, le programme ne redessine l'affichage que toutes les 100 ms au plus (`AFFICHAGE_MS = 100`, vérifié avec `ticks_ms()` et `ticks_diff()`). Malgré cette précaution, la note suit la main un peu moins vite que dans la version sans écran.
+Ce programme complet utilise la classe `Screen` pour afficher la distance mesurée en millimètres (ou `--` hors plage) ainsi qu'une barre de progression. Comme le rafraîchissement de l'écran prend du temps, le programme ne redessine l'affichage que toutes les 100 ms au plus (`AFFICHAGE_MS = 100`, vérifié avec `ticks_ms()` et `ticks_diff()`). Malgré cette précaution, la note suit la main un peu moins vite que dans la version sans écran. Le bouton « Simuler » permet de l'essayer sur une carte affichée dans la page, sans rien brancher.
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/i08-theremine-ecran/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/i08-theremine-ecran/main.py simuler consigne="Activer le son, puis bouger le curseur Distance entre 50 et 500 mm : la note change."
 ```
 
 <figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '320px'}}>
