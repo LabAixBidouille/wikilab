@@ -54,6 +54,10 @@ sidebar_position: 16
 Le temps qu'il fait ou fera intéresse vivement la population. La météo influe beaucoup sur notre humeur et parfois sur nos comportements. Il y a parfois une confusion entre climat et météo, qui se différencient notamment par l'échelle de temps à laquelle elles s'appliquent. Le climat désigne l'ensemble des facteurs météorologiques qui caractérisent un endroit donné sur une longue période (30 ans en principe). La météo est l'évaluation du temps qu'il fait ou qu'il va faire à très court terme.
 :::
 
+:::info[Une version avec la carte STeaMi]
+Les pages [Station météo](https://wiki.steami.cc/docs/software/pour-la-classe/exao/station-meteo) et [Vitesse d'une éolienne](https://wiki.steami.cc/docs/software/pour-la-classe/exao/eolienne-tours) du wiki STeaMi reprennent cette idée avec la carte STeaMi : montage, programme prêt à lancer et exploitation des mesures. Les mesures données en exemple y sont simulées.
+:::
+
 ## Déroulé de l'activité
 
 Dans cette activité, il ne s'agit pas de faire des prévisions météorologiques, mais plutôt de mieux comprendre les concepts sous-jacents qui permettent de faire de telles prévisions. Une manière efficace de se les approprier est de mesurer les variables qui influent sur la météo. L'activité propose donc de construire une mini-station météo autour d'un microcontrôleur.

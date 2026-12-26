@@ -56,6 +56,10 @@ Le temps peut être défini comme la mesure de la durée entre deux événements
 Avant l'invention des horloges et des montres, comment pensez-vous que les humains mesuraient le temps ? Un des moyens les plus anciens est le pendule, utilisé pendant des siècles pour étudier le temps et la gravité.
 :::
 
+:::info[Une version avec la carte STeaMi]
+La page [Période d'un pendule](https://wiki.steami.cc/docs/software/pour-la-classe/exao/pendule) du wiki STeaMi reprend cette idée avec la carte STeaMi : montage, programme prêt à lancer et exploitation des mesures. Les mesures données en exemple y sont simulées.
+:::
+
 ## Déroulé de l'activité
 
 Les élèves étudient les pendules pour comprendre comment ceux-ci peuvent mesurer le temps. Divisée en plusieurs sous-protocoles, l'expérience commence par l'identification des principes de base d'un pendule, puis étudie comment la longueur du fil et le poids affectent son mouvement. Ensuite, les élèves calibrent un pendule pour mesurer des intervalles de temps précis et comparent leur fiabilité avec un chronomètre. L'activité se conclut par une réflexion sur les résultats et les applications historiques des pendules.

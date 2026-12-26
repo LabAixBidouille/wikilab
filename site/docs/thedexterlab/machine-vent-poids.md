@@ -56,6 +56,10 @@ sidebar_position: 15
 Depuis l'Antiquité, l'humanité se sert du vent : les voiliers des Phéniciens pour explorer le monde, plus tard les moulins à vent néerlandais pour moudre le grain et pomper l'eau. Plus récemment, l'énergie éolienne est devenue une source d'énergie renouvelable importante. Aujourd'hui, en passant par l'histoire et par la science, vous allez chercher comment le vent peut servir à soulever un poids de 50 g. L'énergie cinétique du vent peut être captée et convertie en énergie électrique grâce à des technologies telles que les éoliennes.
 :::
 
+:::info[Une version avec la carte STeaMi]
+Les pages [Vitesse d'une éolienne](https://wiki.steami.cc/docs/software/pour-la-classe/exao/eolienne-tours) et [Puissance d'une éolienne](https://wiki.steami.cc/docs/software/pour-la-classe/exao/eolienne-levage) du wiki STeaMi reprennent cette idée avec la carte STeaMi : montage, programme prêt à lancer et exploitation des mesures. Les mesures données en exemple y sont simulées.
+:::
+
 ## Déroulé de l'activité
 
 L'objectif est de construire une machine utilisant le vent (simulé par un ventilateur) pour soulever un poids de 50 g, donc à transformer l'énergie cinétique du vent en énergie mécanique. Cela amène à explorer de petites difficultés d'ingénierie : frottements, rigidité des matériaux, forces de torsion sur un axe, etc.

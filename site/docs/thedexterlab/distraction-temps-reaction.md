@@ -53,6 +53,10 @@ sidebar_position: 14
 Le temps de réaction est la durée entre le moment où un stimulus est présenté à un individu et le moment où il produit une réponse. Cette mesure est utilisée pour évaluer les performances de la réaction humaine à des stimuli visuels, auditifs ou tactiles. Le temps de réaction peut varier en fonction de plusieurs facteurs, tels que l'âge, l'état de veille, l'attention et la motivation. Il est important pour la sécurité dans les situations qui nécessitent une réponse rapide, telles que la conduite de véhicules, les sports de haut niveau et les activités professionnelles.
 :::
 
+:::info[Une version avec la carte STeaMi]
+La page [Temps de réaction](https://wiki.steami.cc/docs/software/pour-la-classe/exao/temps-reaction) du wiki STeaMi reprend cette idée avec la carte STeaMi : montage, programme prêt à lancer et exploitation des mesures. Les mesures données en exemple y sont simulées.
+:::
+
 ## Déroulé de l'activité
 
 Ce projet prolonge le projet "Votre temps de réaction est-il inférieur à une demi-seconde ?". L'objectif est de mener une expérience scientifique pour mesurer son temps de réaction à un signal audio ou visuel dans un environnement avec distraction, par exemple le bruit d'une musique forte ou une personne qui détourne l'attention.

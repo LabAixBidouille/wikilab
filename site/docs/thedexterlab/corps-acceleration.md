@@ -50,6 +50,10 @@ En physique, l'accélération désigne le taux de changement de la vitesse d'un 
 L'accélération est souvent considérée en relation avec la force, puisque la force appliquée à un objet peut entraîner une accélération. Par exemple, un objet soumis à une force constante subit une accélération constante. La deuxième loi de Newton relie la force F et l'accélération a : F = ma, où m est la masse de l'objet. Dans la vie quotidienne, l'accélération peut avoir des effets importants, par exemple lors d'une accélération brutale en voiture ou dans les manèges d'attractions. On peut aussi la mesurer pour comprendre les mouvements du corps pendant une activité physique comme la danse, le sport ou la course.
 :::
 
+:::info[Une version avec la carte STeaMi]
+La page [Accélération du corps](https://wiki.steami.cc/docs/software/pour-la-classe/exao/acceleration-corps) du wiki STeaMi reprend cette idée avec la carte STeaMi : montage, programme prêt à lancer et exploitation des mesures. Les mesures données en exemple y sont simulées.
+:::
+
 ## Déroulé de l'activité
 
 Ce projet propose une enquête scientifique pour mesurer l'accélération ou la décélération que subit le corps, ou ses différentes parties, quand on bouge, que ce soit en courant, en dansant ou pendant toute autre activité physique. La question de recherche proposée aux élèves est de savoir si le corps ou ses différentes parties sont accélérés de plus d'un g quand on danse avec enthousiasme et passion.
