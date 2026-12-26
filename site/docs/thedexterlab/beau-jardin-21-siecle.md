@@ -54,6 +54,10 @@ sidebar_position: 1
 Le changement climatique provoque des vagues de chaleur qui assèchent le sol et épuisent les nappes souterraines. L'eau devient une denrée rare et fait l'objet de mesures de restriction de plus en plus régulières, lorsque les épisodes de canicule s'intensifient. En période de restriction d'eau, l'arrosage du jardin ou des plantes d'intérieur doit donc se faire de manière rationnelle, pour ne pas gaspiller une ressource déjà sous forte tension.
 :::
 
+:::info[Une version avec la carte STeaMi]
+Les pages [Arrosage automatique](https://wiki.steami.cc/docs/software/pour-la-classe/exao/arrosage) et [Assèchement d'un sol](https://wiki.steami.cc/docs/software/pour-la-classe/exao/assechement-sol) du wiki STeaMi reprennent cette idée avec la carte STeaMi : montage, programme prêt à lancer et exploitation des mesures. Les mesures données en exemple y sont simulées.
+:::
+
 ## Déroulé de l'activité
 
 Le projet consiste à construire un système d'arrosage autonome pour les plantes d'intérieur. La donnée décisive pour choisir d'arroser une plante est l'humidité du sol, qui est liée à une quantité physique facile à mesurer : la **conductivité électrique** du sol. Le dispositif à construire mesure donc la conductivité du sol et met en fonction un système d'arrosage qui distribue la juste quantité d'eau à chaque plante.

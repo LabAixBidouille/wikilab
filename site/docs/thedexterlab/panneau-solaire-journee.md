@@ -52,6 +52,10 @@ sidebar_position: 6
 Un panneau solaire fonctionne en convertissant l'énergie solaire en électricité. Il est composé de cellules photovoltaïques qui capturent la lumière du soleil et la convertissent en électricité à l'aide d'un processus appelé effet photovoltaïque. L'électricité produite par les cellules est ensuite envoyée à un onduleur, qui la convertit en tension alternative utilisable pour alimenter les appareils électriques. Les panneaux solaires sont durables et produisent une énergie propre : c'est pourquoi on les considère comme une forme importante d'énergie renouvelable.
 :::
 
+:::info[Une version avec la carte STeaMi]
+La page [Ensoleillement](https://wiki.steami.cc/docs/software/pour-la-classe/exao/ensoleillement) du wiki STeaMi reprend cette idée avec la carte STeaMi : montage, programme prêt à lancer et exploitation des mesures. Les mesures données en exemple y sont simulées.
+:::
+
 ## Déroulé de l'activité
 
 Au travers de cette activité, l'objectif est de comprendre et calculer le rendement maximal d'un panneau solaire durant la journée, car l'ensoleillement du panneau varie en fonction de la position et de l'intensité du soleil. Les élèves devront :

@@ -51,6 +51,10 @@ sidebar_position: 5
 Réduire la consommation d'énergie est un enjeu croissant, notamment dans l'Union européenne. Une utilisation plus efficiente de l'énergie peut contribuer à réduire les émissions de gaz à effet de serre, et ainsi à lutter contre le changement climatique. Une demande énergétique plus faible aide à préserver les ressources naturelles limitées. Cela peut aussi stimuler la croissance économique en encourageant le développement de technologies plus durables et en créant de nouveaux emplois dans les secteurs de l'efficacité énergétique et des énergies renouvelables. Le bâtiment est le premier consommateur d'énergie : il faut donc désormais construire des édifices efficaces sur le plan énergétique et rénover les bâtiments existants qui sont beaucoup trop énergivores et ne répondent plus du tout aux exigences des nouvelles réglementations.
 :::
 
+:::info[Une version avec la carte STeaMi]
+La page [Isolation d'une maison](https://wiki.steami.cc/docs/software/pour-la-classe/exao/isolation-maquette) du wiki STeaMi reprend cette idée avec la carte STeaMi : montage, programme prêt à lancer et exploitation des mesures. Les mesures données en exemple y sont simulées.
+:::
+
 ## Déroulé de l'activité
 
 L'enjeu technologique de ce protocole est de détecter et mesurer les économies d'énergie que l'isolation apporte à une maquette de maison, de relever des températures et de réfléchir à la manière de réguler efficacement la température selon différents scénarios. Le dispositif proposé pourra comprendre une carte programmable, un capteur de température, la création d'une maquette utilisant un servomoteur. Les grandes étapes de l'activité :

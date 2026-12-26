@@ -46,6 +46,10 @@ L'univers est composé de deux éléments distincts : la matière et la lumière
 Dans ce protocole, on va montrer avec des panneaux solaires que la lumière possède une énergie et qu'elle peut être transformée sous d'autres formes pour être réutilisée par l'homme.
 :::
 
+:::info[Une version avec la carte STeaMi]
+Les pages [Ensoleillement](https://wiki.steami.cc/docs/software/pour-la-classe/exao/ensoleillement) et [Lumière et distance](https://wiki.steami.cc/docs/software/pour-la-classe/exao/inverse-carre) du wiki STeaMi reprennent cette idée avec la carte STeaMi : montage, programme prêt à lancer et exploitation des mesures. Les mesures données en exemple y sont simulées.
+:::
+
 ## Déroulé de l'activité
 
 Dans ce protocole, l'objectif est de comprendre le concept physique de l'énergie, ses formes et ses transformations. On pourrait fabriquer de nombreux dispositifs simples en connectant différents composants pour explorer et comprendre comment l'énergie peut se transformer d'une forme à une autre. Ce protocole étudie la question de recherche « la lumière a-t-elle de l'énergie ? ».

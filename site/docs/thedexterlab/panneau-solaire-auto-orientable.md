@@ -50,6 +50,10 @@ sidebar_position: 7
 Un panneau solaire fonctionne en convertissant l'énergie solaire en électricité. Il est composé de cellules photovoltaïques qui capturent la lumière du soleil et la convertissent en électricité à l'aide d'un processus appelé effet photovoltaïque. L'électricité produite par les cellules est ensuite envoyée à un onduleur, qui la convertit en courant alternatif utilisable pour alimenter les appareils. Les panneaux solaires sont durables et produisent une énergie propre : on les considère comme une forme importante d'énergie renouvelable.
 :::
 
+:::info[Une version avec la carte STeaMi]
+La page [Panneau orienté](https://wiki.steami.cc/docs/software/pour-la-classe/exao/panneau-oriente) du wiki STeaMi reprend cette idée avec la carte STeaMi : montage, programme prêt à lancer et exploitation des mesures. Les mesures données en exemple y sont simulées.
+:::
+
 ## Déroulé de l'activité
 
 L'objectif principal de ce protocole est de maximiser la production d'énergie solaire en suivant la trajectoire du soleil tout au long de la journée. Pour y parvenir, on propose aux élèves de développer un système à servomoteur qui garde un panneau photovoltaïque toujours orienté face au soleil. On peut ainsi exploiter au mieux l'énergie solaire disponible.
