@@ -36,6 +36,12 @@
  *   ```python run files=.external/a.py,.external/b/c.py
  *                                               → fichiers déposés avant le lancement
  *
+ *   ```python file=… simuler consigne="Tenir A."  → bouton « Simuler » : le programme dans la carte
+ *                                               simulée (@steamicc/docusaurus-steami), avec cette
+ *                                               consigne. Attribut simulation=, fait avec l'archive
+ *                                               épinglée dans demo.json (prebuild). Demande un
+ *                                               scénario dans e2e/scenarios.mjs
+ *
  * id du composant : `<chemin de la page sous docs/>#<rang du bloc de code dans
  * la page, à partir de 1>`.
  *
@@ -46,6 +52,12 @@ const path = require('node:path');
 const { resolveAllowedPath, PROGRAMME_SAMPLE } = require('./remark-code-file.cjs');
 const { encoderProjet } = require('./projet-editeur.cjs');
 const { BIBLIOTHEQUES, dependancesDeclarees, PILOTES_V1AB } = require('./bibliotheques.cjs');
+const {
+  pourSimuler,
+  refusSimuler,
+  chargerLecture,
+  direSimulation,
+} = require('@steamicc/docusaurus-steami/greffon/simuler');
 
 const NOM = 'remark-micropython-run';
 const DOSSIER_LIB = '.external/micropython-steami-lib/lib';
@@ -81,13 +93,23 @@ const JETON = /([A-Za-z_][\w-]*)=(?:"([^"]*)"|'([^']*)'|(\S+))|\S+/g;
 
 /** Lit les marques du plugin dans le meta d'un bloc ; `reste` : les autres jetons. */
 function lireMeta(meta) {
-  const resultat = { run: false, norun: false, confirm: undefined, files: undefined, reste: [] };
+  const resultat = {
+    run: false,
+    norun: false,
+    simuler: false,
+    confirm: undefined,
+    consigne: undefined,
+    files: undefined,
+    reste: [],
+  };
   for (const m of (meta || '').matchAll(JETON)) {
     const [jeton, cle] = m;
     const valeur = m[2] ?? m[3] ?? m[4];
     if (jeton === 'run') resultat.run = true;
     else if (jeton === 'norun') resultat.norun = true;
+    else if (jeton === 'simuler') resultat.simuler = true;
     else if (cle === 'confirm') resultat.confirm = valeur;
+    else if (cle === 'consigne') resultat.consigne = valeur.trim();
     else if (cle === 'files') resultat.files = valeur.split(',').filter(Boolean);
     else resultat.reste.push(jeton);
   }
@@ -299,6 +321,12 @@ function texteTitre(noeud) {
     .trim();
 }
 
+/** Un bloc du sous-arbre porte `simuler` ou sa consigne. */
+function aSimuler(noeud) {
+  if (noeud.type === 'code') return noeud.lang === 'python' && pourSimuler(lireMeta(noeud.meta));
+  return (noeud.children ?? []).some(aSimuler);
+}
+
 function attribut(name, value) {
   return { type: 'mdxJsxAttribute', name, value };
 }
@@ -310,6 +338,7 @@ function remarkMicropythonRun() {
     let rang = 0;
     let nonGeles;
     let section = '';
+    let lireProgramme;
 
     const traiter = (noeud) => {
       rang += 1;
@@ -327,6 +356,8 @@ function remarkMicropythonRun() {
             'les autres .py de son dossier sont joints automatiquement.',
         );
       }
+      const refus = refusSimuler(meta, { avecBarre: programmeSample });
+      if (refus) throw new Error(`[${NOM}] ${page}, bloc de code ${rang} : ${refus}`);
       if (meta.norun) return null;
       if (!meta.run && !programmeSample) {
         if (!exempleLib) return null;
@@ -364,6 +395,11 @@ function remarkMicropythonRun() {
         attributs.push(attribut('dependances', JSON.stringify(dependances)));
       }
       if (meta.confirm) attributs.push(attribut('confirmation', meta.confirm));
+      if (meta.simuler) {
+        const { consigne } = meta;
+        const texte = direSimulation({ consigne, code: noeud.value, fichiers, lireProgramme });
+        attributs.push(attribut('simulation', texte));
+      }
       return {
         type: 'mdxJsxFlowElement',
         name: 'EssayerMicroPython',
@@ -388,7 +424,11 @@ function remarkMicropythonRun() {
         }
       }
     };
-    parcourir(tree);
+    if (!aSimuler(tree)) return parcourir(tree);
+    return chargerLecture(racine).then((outil) => {
+      lireProgramme = outil;
+      parcourir(tree);
+    });
   };
 }
 

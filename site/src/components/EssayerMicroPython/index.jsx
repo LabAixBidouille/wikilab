@@ -59,6 +59,8 @@ import {
   statutPastille,
   texteConsole,
 } from '@steamicc/board-connection/deroulement';
+import useSimuler, { fermerSimulation } from '@steamicc/docusaurus-steami/simuler';
+import demo from '@site/demo.json';
 import communs from '../EssayerExemple/styles.module.css';
 import styles from './styles.module.css';
 
@@ -94,41 +96,43 @@ function SansWebUSB() {
   );
 }
 
-// Ouvre le programme dans l'éditeur de Vittascience (nouvel onglet), avec son
-// simulateur : utilisable sans carte et sans WebUSB. Les fichiers annexes
-// l'accompagnent s'ils sont des modules Python ; sinon, pas de bouton. En mode
-// blocs (<Blocs>), le lien ouvre l'éditeur de blocs.
-function OuvrirVittascience({ code, fichiers, vittascience }) {
-  if (!annexesPourVittascience(fichiers)) return null;
-  const { mode, libelle } = modeVittascience(vittascience);
+// « Ouvrir dans STeaMi Python · Vittascience » : deux liens discrets, à côté des boutons qui
+// lancent le programme ici. Présents sans WebUSB et au rendu serveur aussi. Rien si le programme ne
+// s'ouvre dans aucun des deux.
+// - STeaMi Python : l'aperçu de l'exemple pour un programme du sample, un nouveau projet pour les
+//   autres ;
+// - Vittascience : avec son simulateur, utilisable sans carte. Les fichiers annexes accompagnent le
+//   programme s'ils sont des modules Python ; sinon, pas de lien. En mode blocs (<Blocs>), le lien
+//   ouvre l'éditeur de blocs.
+function OuvrirDans({ code, fichiers, vittascience, exemple, projet }) {
+  const editeurs = [];
+  if (exemple || projet) {
+    editeurs.push(['STeaMi Python', exemple ? lienEditeur(exemple) : lienProjet(projet)]);
+  }
+  if (vittascience && annexesPourVittascience(fichiers)) {
+    editeurs.push([
+      'Vittascience',
+      lienVittascience(code, fichiers, modeVittascience(vittascience)),
+    ]);
+  }
+  if (editeurs.length === 0) return null;
   return (
-    <a
-      className={`${communs.boutonSecondaire} ${styles.lien}`}
-      href={lienVittascience(code, fichiers, mode)}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${libelle} (nouvel onglet)`}
-    >
-      {libelle}
-    </a>
-  );
-}
-
-// Ouvre le programme dans l'éditeur en ligne (nouvel onglet), à côté des autres boutons :
-// l'aperçu de l'exemple pour un programme du sample, un nouveau projet pour les autres.
-// Présent sans WebUSB et au rendu serveur aussi.
-function OuvrirEditeur({ exemple, projet }) {
-  if (!exemple && !projet) return null;
-  return (
-    <a
-      className={`${communs.boutonSecondaire} ${styles.lien}`}
-      href={exemple ? lienEditeur(exemple) : lienProjet(projet)}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Ouvrir dans STeaMi Python (nouvel onglet)"
-    >
-      Ouvrir dans STeaMi Python
-    </a>
+    <p className={styles.ouvrirDans}>
+      Ouvrir dans{' '}
+      {editeurs.map(([nom, href], i) => (
+        <React.Fragment key={nom}>
+          {i > 0 && ' · '}
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Ouvrir dans ${nom} (nouvel onglet)`}
+          >
+            {nom}
+          </a>
+        </React.Fragment>
+      ))}
+    </p>
   );
 }
 
@@ -214,6 +218,7 @@ function Controles({
   vittascience,
   exemple,
   projet,
+  simulation,
   children,
 }) {
   const etatCarte = useSyncExternalStore(
@@ -275,6 +280,8 @@ function Controles({
   }, [installation]);
 
   function lancer() {
+    // Un seul programme à la fois : la carte simulée laisse la place à la vraie.
+    fermerSimulation();
     focaliserApres();
     void essayer(
       { id, code, fichiers, confirmation, dependances },
@@ -318,6 +325,18 @@ function Controles({
   const montrerConsole =
     actif && (etat.sortie !== '' || etat.traceback !== null || etat.etape === 'programme');
 
+  // Le simulateur recharge la page, ce qui couperait la carte.
+  const simuler = useSimuler({
+    ...{ id, code, fichiers, simulation, occupee },
+    ...{ version: demo.version, classes: communs },
+    connectee: etatCarte.connectee,
+    blocage() {
+      if (estOccupee(session.etat) || controlesOccupes(carte.etat, relaisPile.etat)) {
+        return 'occupee';
+      }
+      return carte.etat.connectee ? 'carte' : null;
+    },
+  });
   const afficherProgression = installation && etatCarte.occupee;
   const aDesDetails = Boolean(
     encart || etapesDaplink || afficherProgression || message || erreur || erreurCarte,
@@ -325,21 +344,19 @@ function Controles({
 
   return (
     <>
-      <div className={communs.barreCommandes}>
+      <div className={`${communs.barreCommandes} ${simuler.ouverte ? styles.barreLibre : ''}`}>
         <div className={communs.boutons}>
+          {simuler.bouton}
           <button
             ref={essayerRef}
             type="button"
-            className={communs.bouton}
+            // Un seul bouton plein par bloc : « Simuler », quand il est là.
+            className={simuler.bouton ? communs.boutonSecondaire : communs.bouton}
             disabled={occupee}
             onClick={lancer}
           >
             Essayer sur la carte
           </button>
-          <OuvrirEditeur exemple={exemple} projet={projet} />
-          {vittascience && (
-            <OuvrirVittascience code={code} fichiers={fichiers} vittascience={vittascience} />
-          )}
           {actif && peutArreter(etat) && (
             <button
               type="button"
@@ -368,12 +385,15 @@ function Controles({
           )}
           {children && montrerConsole && <AccesConsole consoleRef={consoleRef} />}
         </div>
-        <div className={communs.indicateurs}>
-          <EtatCarte
-            statut={statut}
-            libelle={statut === 'televersement' ? 'installation' : undefined}
-          />
-        </div>
+        {statut !== 'deconnectee' && (
+          <div className={communs.indicateurs}>
+            <EtatCarte
+              statut={statut}
+              libelle={statut === 'televersement' ? 'installation' : undefined}
+            />
+          </div>
+        )}
+        <OuvrirDans {...{ code, fichiers, vittascience, exemple, projet }} />
       </div>
       <div className={aDesDetails ? communs.details : communs.detailsVide}>
         {encart && (
@@ -406,6 +426,7 @@ function Controles({
           )}
         </div>
       </div>
+      {simuler.panneau}
       <BlocCode>{children}</BlocCode>
       {montrerConsole && (
         <Console
@@ -419,16 +440,21 @@ function Controles({
   );
 }
 
-function Secours({ code, fichiers, vittascience, exemple, projet, children }) {
+// simulation : seulement une fois la page prête. Le rendu serveur (repli de BrowserOnly) n'a pas de
+// bouton « Simuler », qui n'y ferait rien.
+function Secours({ id, code, fichiers, vittascience, exemple, projet, simulation, children }) {
+  const simuler = useSimuler({
+    ...{ id, code, fichiers, simulation },
+    ...{ version: demo.version, classes: communs },
+  });
   return (
     <>
       <div className={communs.controles}>
-        <OuvrirEditeur exemple={exemple} projet={projet} />
-        {vittascience && (
-          <OuvrirVittascience code={code} fichiers={fichiers} vittascience={vittascience} />
-        )}
+        {simuler.bouton && <div className={communs.boutons}>{simuler.bouton}</div>}
+        <OuvrirDans {...{ code, fichiers, vittascience, exemple, projet }} />
         <SansWebUSB />
       </div>
+      {simuler.panneau}
       <BlocCode>{children}</BlocCode>
     </>
   );
@@ -438,11 +464,13 @@ function ControlesOuRenvoi(props) {
   if (etatWebUSB(navigator, window.top === window.self) !== 'ok') {
     return (
       <Secours
+        id={props.id}
         code={props.code}
         fichiers={props.fichiers}
         vittascience={props.vittascience}
         exemple={props.exemple}
         projet={props.projet}
+        simulation={props.simulation}
       >
         {props.children}
       </Secours>
@@ -462,6 +490,8 @@ function ControlesOuRenvoi(props) {
 // dependances : JSON des noms des bibliothèques à installer sur la carte avant le
 // programme (facultatif, voir plugins/bibliotheques.cjs) ; l'interface de
 // Vittascience ne les connaît pas : pas de lien vers elle dans ce cas ;
+// simulation : JSON { consigne, lecture } d'un bloc marqué `simuler`, pour le bouton « Simuler »
+// (facultatif, voir @steamicc/docusaurus-steami) ;
 // children : corps personnalisé à la place du bloc de code (<Blocs>).
 export default function EssayerMicroPython({
   id,
@@ -472,6 +502,7 @@ export default function EssayerMicroPython({
   vittascience: lienVoulu = true,
   exemple,
   projet,
+  simulation,
   children,
 }) {
   const urls = {
@@ -501,10 +532,14 @@ export default function EssayerMicroPython({
   const bibliotheques = dependancesPour(noms, index, baseBibliotheques);
   const vittascience = noms.length === 0 && lienVoulu;
   return (
-    <div className={children ? communs.exempleAvecCode : communs.essayer}>
+    <div
+      className={children ? communs.exempleAvecCode : communs.essayer}
+      data-simuler={simulation ? id : undefined}
+    >
       <BrowserOnly
         fallback={
           <Secours
+            id={id}
             code={code}
             fichiers={liste}
             vittascience={vittascience}
@@ -525,6 +560,7 @@ export default function EssayerMicroPython({
             vittascience={vittascience}
             exemple={exemple}
             projet={projet}
+            simulation={simulation}
             urls={urls}
           >
             {children}
