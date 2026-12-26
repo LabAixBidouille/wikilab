@@ -169,9 +169,7 @@ Après les présentations, prenez quelques minutes pour discuter :
 Rangez ensuite le matériel : éteignez les robots, fermez les logiciels et rangez les ordinateurs.
 
 <figure style={{margin: '1rem 0'}}>
-  <div style={{position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden'}}>
-    <iframe src="https://www.youtube.com/embed/OlpvenEeGn4" title="Exemple de création - Ballet robotique" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen style={{position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0}}></iframe>
-  </div>
+  <VideoYouTube id="OlpvenEeGn4" titre="Ballet robotique, exemple de création" />
   <figcaption style={{margin: 0, textAlign: 'center'}}>Exemple de création</figcaption>
 </figure>
 
