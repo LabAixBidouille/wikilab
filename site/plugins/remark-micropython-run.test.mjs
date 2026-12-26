@@ -486,6 +486,13 @@ test('sample : la bibliothèque déclarée et importée est posée en attribut d
   }
 });
 
+test('sample : un module jacdac_… est reconnu sans le clone de la bibliothèque', () => {
+  const racine = racineBus({ 'main.py': 'import jacdac_slider\n', 'package.json': DECLARATION });
+  fs.rmSync(path.join(racine, LIB), { recursive: true });
+  const enfants = transformer(pageSample(racine, 'activites/bus'));
+  assert.equal(attributs(enfants[1]).dependances, '["jacdac"]');
+});
+
 test('sample : sans bibliothèque, pas d’attribut dependances=', () => {
   assert.equal('dependances' in attributs(bus({ 'main.py': 'import led\n' })[1]), false);
 });

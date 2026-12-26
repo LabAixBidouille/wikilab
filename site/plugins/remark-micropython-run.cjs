@@ -253,7 +253,11 @@ function dependancesDuSample(source, code, annexes, racine) {
   );
   annexes.forEach((a) => importes.delete(a.nom.slice(0, -3)));
   for (const nom of BIBLIOTHEQUES) {
-    const importee = modulesDuDriver(racine, nom).some((m) => importes.has(m));
+    // Le prebuild de ce site ne récupère pas micropython-steami-lib : les modules de
+    // la bibliothèque (jacdac_slider…) se reconnaissent aussi à leur préfixe.
+    const importee =
+      modulesDuDriver(racine, nom).some((m) => importes.has(m)) ||
+      [...importes].some((m) => m.startsWith(`${nom}_`));
     if (importee && !declarees.includes(nom)) {
       throw new Error(
         `[${NOM}] ${source} importe la bibliothèque ${nom} sans la déclarer dans ${paquet} : ` +
