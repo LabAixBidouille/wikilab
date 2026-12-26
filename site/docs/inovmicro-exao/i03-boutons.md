@@ -138,7 +138,7 @@ Seul, on peut observer comment chaque appui et chaque relâchement modifient le 
 
 Le programme lit les boutons A et B toutes les 20 millisecondes. Le premier bouton appuyé allume sa LED et l'autre bouton est alors ignoré. La LED ne s'éteint que lorsque les deux boutons sont relâchés : un nouveau tour commence.
 
-Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer. Pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
+Dans l'onglet MicroPython, le bouton « Simuler » lance le programme sur une carte affichée dans la page, sans rien brancher : c'est pratique pour découvrir le jeu avant d'avoir une STeaMi en main. Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la mémoire de la carte, sans l'enregistrer. Pour qu'il démarre à chaque allumage, l'enregistrer sur la carte sous le nom `main.py` depuis l'éditeur.
 
 <Tabs groupId="langage" defaultValue="micropython">
 <TabItem value="blocs" label="Blocs">
@@ -148,7 +148,7 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 </TabItem>
 <TabItem value="micropython" label="MicroPython">
 
-```python file=.external/micropython-steami-sample/examples/inovmicro/i03-boutons/main.py
+```python file=.external/micropython-steami-sample/examples/inovmicro/i03-boutons/main.py simuler consigne="Garder le doigt sur A (LED rouge) ou sur B (LED bleue), puis relâcher."
 ```
 
 </TabItem>

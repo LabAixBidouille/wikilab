@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
-    "prebuild": "bash scripts/fetch-micropython-sample.sh && bash scripts/fetch-arduino-examples.sh sample && bash scripts/fetch-firmwares.sh && node scripts/croquis-ble.mjs",
+    "prebuild": "bash scripts/fetch-micropython-sample.sh && bash scripts/fetch-arduino-examples.sh sample && bash scripts/fetch-firmwares.sh && steami-recuperer-demo && node scripts/croquis-ble.mjs",
     "start": "npm run prebuild && docusaurus start",
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
@@ -17,6 +17,7 @@
     "test": "npm run test:js && npm run test:scripts",
     "test:js": "node --test --test-timeout=10000 \"src/**/*.test.mjs\" \"plugins/**/*.test.mjs\" \"scripts/**/*.test.mjs\"",
     "test:scripts": "python3 -m unittest discover -s scripts/tests",
+    "test:simuler": "playwright test",
     "lint:blocs": "node scripts/blocs/verifier.mjs"
   },
   "dependencies": {
@@ -26,6 +27,7 @@
     "@easyops-cn/docusaurus-search-local": "^0.55.1",
     "@mdx-js/react": "^3.0.0",
     "@steamicc/board-connection": "0.12.1",
+    "@steamicc/docusaurus-steami": "0.1.0",
     "abcjs": "^6.6.3",
     "clsx": "^2.0.0",
     "fuse.js": "^7.3.0",
@@ -40,6 +42,7 @@
     "@docusaurus/module-type-aliases": "3.10.1",
     "@docusaurus/tsconfig": "3.10.1",
     "@docusaurus/types": "3.10.1",
+    "@playwright/test": "1.66.0",
     "@types/react": "^19.0.0",
     "typescript": "~6.0.2"
   },

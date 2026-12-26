@@ -92,10 +92,46 @@ Sans fichier `*.test.mjs` correspondant, `node --test` ne lance rien et réussit
 | `exemples-arduino-sample.json`     | croquis et `.bin` Arduino (arduino-steami-sample)  | `.external/arduino-steami-sample/`, `static/exemples-arduino-sample/` |
 | `micropython.json`, `daplink.json` | MicroPython et DAPLink pour la carte               | `static/micropython/`, `static/daplink/`                              |
 | `pile-radio.json`                  | pile radio (fichiers `.hex`)                       | `static/pile-radio/`                                                  |
+| `demo.json`                        | carte simulée (micropython-steami-editor)          | `static/demo/`, `.external/steami-demo/`                              |
 
 Les destinations sont ignorées par git. Le `prebuild` a besoin d'un accès à `github.com` et à `raw.githubusercontent.com`, et ne retélécharge rien quand la version épinglée est déjà présente (`FORCER_PROGRAMMES_MICROPYTHON=1`, `FORCER_EXEMPLES_ARDUINO=1`, `FORCER_FIRMWARES=1` pour forcer). En cas d'échec de téléchargement, le message invite à vérifier le réseau (github.com) et la version épinglée dans le fichier d'épinglage concerné. Le `prebuild` échoue aussi si un croquis des sources Arduino (`examples/<page>/<exemple>/<exemple>.ino`) n'a pas d'entrée dans l'`index.json` de la release, en listant les identifiants manquants. Pour travailler hors ligne, lancer d'abord `npm run prebuild` une fois, puis `npx docusaurus start`.
 
 Avec le firmware, le `prebuild` récupère dans `static/micropython/lib/` ce qui n'est pas dans le firmware : la bibliothèque `jacdac` et les pilotes des capteurs des cartes V1a et V1b. Leur liste est dans `site/plugins/bibliotheques.cjs` ; ils viennent de la même release que le firmware et leurs empreintes sont vérifiées. Le bouton « Essayer sur la carte » les copie dans `/flash/lib` quand ils manquent : les pilotes sur une V1a ou une V1b seulement, `jacdac` seulement pour un programme qui la déclare. Cette déclaration est le `package.json` du dossier du programme, dans micropython-steami-sample. Un programme qui importe `jacdac` sans la déclarer, ou l'inverse, fait échouer le build : corriger le programme dans ce dépôt, ou ajouter `norun` au bloc.
+
+### Simuler un programme
+
+Le mot `simuler` et une consigne, sur un bloc de code MicroPython qui a déjà le bouton « Essayer sur la carte », ajoutent le bouton « Simuler » : le programme tourne dans une carte simulée, dans la page.
+
+````markdown
+```python file=.external/micropython-steami-sample/examples/inovmicro/i03-boutons/main.py simuler consigne="Garder le doigt sur A."
+
+```
+````
+
+- La consigne, une ou deux phrases courtes, dit quoi faire et quoi observer.
+- La carte est seule : ni montage, ni seconde carte. Sinon, ne pas mettre le bouton.
+- Ajouter ce que fait le lecteur, et l'effet attendu, dans `site/e2e/scenarios.mjs`. La CI essaie chaque programme dans Chromium :
+
+```bash
+cd site
+npm run build
+npx playwright install chromium   # la première fois
+npm run test:simuler              # NAVIGATEUR=firefox ou webkit pour les autres
+node e2e/servir.mjs 4610          # pour voir le bouton : `npm run serve` ne charge pas la carte
+```
+
+Le bouton, la carte simulée et le déroulé de l'essai viennent du paquet [`@steamicc/docusaurus-steami`](https://github.com/steamicc/micropython-steami-editor/tree/main/packages/docusaurus-steami), partagé avec le wiki STeaMi. `demo.json` épingle la version de la carte.
+
+### Isolation des pages
+
+Le simulateur demande une page isolée, donc deux en-têtes que GitHub Pages ne peut pas envoyer. Au premier clic sur « Simuler », un service worker (`site/static/isolation.js`, copie de celui du paquet) est installé pour les ajouter, et la page se recharge une fois. Toutes les pages du site sont ensuite isolées pour ce lecteur : un contenu incorporé d'un autre site (cadre, image) n'y apparaît plus. Pour une vidéo, utiliser `<VideoYouTube>`. `scripts/contenu-isolable.test.mjs` le vérifie.
+
+**Ne jamais supprimer ni déplacer `site/static/isolation.js`** : les navigateurs qui l'ont reçu le garderaient, et tout le site y resterait isolé.
+
+#### Retirer l'isolation
+
+1. Remplacer `site/static/isolation.js` par `isolation-retrait-1.js` (dossier `src/service-worker` du paquet) et retirer les mots `simuler`.
+2. Quelques semaines plus tard, le remplacer par `isolation-retrait-2.js`, et le laisser en ligne pour toujours : il se désinstalle tout seul.
 
 ### Build complet (`npm run site:build`)
 

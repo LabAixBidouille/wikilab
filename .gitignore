@@ -10,15 +10,19 @@ site/.cache-loader/
 site/**/*.js
 # Seule exception : la bibliothèque dapjs fournie telle quelle (tâche 4)
 !site/static/vendor/dapjs-2.3.0/dap.umd.js
+# et le service worker du simulateur, qui ne doit jamais disparaître (voir TESTING.md)
+!site/static/isolation.js
 
 # Téléchargés au prebuild (voir TESTING.md, « Tests du site »)
 site/.external/
 site/static/micropython/
 site/static/daplink/
 site/static/pile-radio/
+site/static/demo/
 site/static/exemples-arduino-sample/
 site/src/data/croquis-ble.json
 site/blocs-echecs.md
+site/test-results/
 
 # Caches outillage racine
 .cache/

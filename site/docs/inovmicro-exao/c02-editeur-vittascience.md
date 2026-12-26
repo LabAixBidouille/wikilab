@@ -75,7 +75,7 @@ Ouvrir https://vittascience.steami.cc/steami/ dans Chrome, Edge ou un autre navi
 
 Rien n'est à installer sur l'ordinateur. La page s'ouvre sur l'espace de travail, prêt à recevoir des blocs.
 
-Chaque programme du kit, dans les fiches suivantes, a aussi un bouton **Ouvrir dans Vittascience** : il ouvre le programme dans cet éditeur. C'est le moyen le plus simple de partir d'un programme prêt à l'emploi.
+Chaque programme du kit, dans les fiches suivantes, a aussi un lien **Vittascience**, après « Ouvrir dans » : il ouvre le programme dans cet éditeur. C'est le moyen le plus simple de partir d'un programme prêt à l'emploi.
 
 ---
 
@@ -219,7 +219,7 @@ Le premier programme radio du kit commence par le même écran. Sa partie **Au d
 
 <Blocs sample="kit-cyber/ch03-premier-programme" alt="Programme en blocs. Au démarrage : le message prend la valeur Bonjour !, la radio est configurée sur le groupe 0, puis l'écran est effacé, le titre Premier programme et le nom Bluetooth de la carte sont dessinés, l'écran est actualisé et l'activité radio est affichée. En boucle : si le bouton A a été appuyé, la carte envoie le message par radio ; si une chaîne est reçue, elle défile sur l'écran ; une courte attente termine chaque tour." />
 
-Le bouton « Ouvrir dans Vittascience » ouvre ces blocs dans l'éditeur, pour les comparer à ceux de votre programme.
+Le lien « Ouvrir dans Vittascience » ouvre ces blocs dans l'éditeur, pour les comparer à ceux de votre programme.
 
 </details>
 
