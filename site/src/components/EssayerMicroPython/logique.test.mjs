@@ -4,11 +4,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
+import { installerDependances } from '@steamicc/board-connection/dependances';
 import {
   URL_VITTASCIENCE,
   annexesPourVittascience,
+  dependancesPour,
   lienEditeur,
   lienProjet,
+  lireDependances,
   lienVittascience,
   modeVittascience,
 } from './logique.mjs';
@@ -112,5 +115,93 @@ test('lienProjet : le projet reste dans le fragment de l’adresse', () => {
 test('lienEditeur : un identifiant mal formé lève une erreur', () => {
   for (const id of ['', 'ecran', 'Ecran/montre', 'ecran/a/b', 'ecran/x&y', '../x/y']) {
     assert.throws(() => lienEditeur(id), /identifiant/, id);
+  }
+});
+
+// --- Bibliothèques -------------------------------------------------------------
+
+test('lireDependances : attribut du plugin, absent ou mal formé', () => {
+  assert.deepEqual(lireDependances(undefined), []);
+  assert.deepEqual(lireDependances('["jacdac"]'), ['jacdac']);
+  for (const valeur of ['', 'jacdac', '{}', '[1]', 'null']) {
+    assert.equal(lireDependances(valeur), null, valeur);
+  }
+});
+
+const INDEX = {
+  bibliotheques: { jacdac: [{ nom: 'jacdac.mpy', sha256: 'a'.repeat(64) }] },
+  pilotes: {},
+};
+
+test('dependancesPour : le tableau attendu par le paquet, sans requête avant lire()', async () => {
+  const appels = [];
+  const recuperer = async (url, options) => {
+    appels.push([url, options.cache]);
+    return new Response(new Uint8Array([1, 2, 3]));
+  };
+  const liste = dependancesPour(['jacdac'], INDEX, '/micropython/lib/', recuperer);
+  assert.equal(appels.length, 0);
+  assert.equal(liste[0].nom, 'jacdac');
+  const [fichier] = liste[0].fichiers;
+  assert.equal(fichier.nom, 'jacdac.mpy');
+  assert.equal(fichier.sha256, 'a'.repeat(64));
+  assert.deepEqual(await fichier.lire(), new Uint8Array([1, 2, 3]));
+  assert.deepEqual(appels, [['/micropython/lib/jacdac/jacdac.mpy', 'no-cache']]);
+});
+
+test('dependancesPour : aucune bibliothèque, ou absente de l’index', () => {
+  assert.deepEqual(dependancesPour([], undefined, '/'), []);
+  assert.throws(
+    () => dependancesPour(['jacdac'], { bibliotheques: {}, pilotes: {} }, '/'),
+    /prebuild/,
+  );
+  assert.throws(() => dependancesPour(['toString'], INDEX, '/'), /absente/);
+});
+
+test('dependancesPour : les pilotes V1a/V1b vont avec chaque envoi, avec leur condition', async () => {
+  const appels = [];
+  const recuperer = async (url) => {
+    appels.push(url);
+    return new Response(new Uint8Array([4]));
+  };
+  const avec = {
+    ...INDEX,
+    pilotes: { wsen_pads: [{ nom: 'wsen_pads/device.mpy', sha256: 'b'.repeat(64) }] },
+  };
+  for (const noms of [[], ['jacdac']]) {
+    const liste = dependancesPour(noms, avec, '/micropython/lib/', recuperer);
+    assert.deepEqual(
+      liste.map((d) => [d.nom, d.condition]),
+      [...noms.map((n) => [n, undefined]), ['wsen_pads', 'v1ab']],
+    );
+    await liste.at(-1).fichiers[0].lire();
+    assert.equal(appels.at(-1), '/micropython/lib/wsen_pads/wsen_pads/device.mpy');
+  }
+  assert.deepEqual(dependancesPour([], undefined, '/'), []);
+});
+
+// Messages du paquet pour une carte sans la bibliothèque.
+async function messageInstallation(recuperer) {
+  const repl = { empreintesLib: async () => ({ 'jacdac.mpy': null }) };
+  const liste = dependancesPour(['jacdac'], INDEX, '/', recuperer);
+  return installerDependances(repl, liste).then(
+    () => null,
+    (err) => err.message,
+  );
+}
+
+test('fichier changé ou retiré par un déploiement : recharger la page ; panne : la connexion', async () => {
+  assert.match(await messageInstallation(async () => new Response('autre')), /recharger la page/);
+  assert.match(
+    await messageInstallation(async () => new Response('absent', { status: 404 })),
+    /recharger la page/,
+  );
+  for (const panne of [
+    async () => new Response('', { status: 503 }),
+    async () => {
+      throw new TypeError('Failed to fetch');
+    },
+  ]) {
+    assert.match(await messageInstallation(panne), /vérifier la connexion/);
   }
 });

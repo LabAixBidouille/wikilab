@@ -75,6 +75,8 @@ const config: Config = {
     './plugins/sonde-ecouteur.cjs',
     // Blocs Vittascience des programmes (composant <Blocs>), lus dans static/blocs/.
     './plugins/blocs.cjs',
+    // Bibliothèques et pilotes MicroPython que le bouton « Essayer » installe sur la carte.
+    './plugins/bibliotheques.cjs',
     [
       '@docusaurus/plugin-content-docs',
       {

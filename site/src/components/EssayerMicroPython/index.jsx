@@ -6,11 +6,12 @@
 // Inséré par le plugin remark des blocs exécutables (enregistré dans
 // src/theme/MDXComponents.ts, sans import dans les pages) :
 // <EssayerMicroPython id="..." code="..." fichiers='[{"nom":"pins.py","contenu":"..."}]'
-//   confirmation="..." />
+//   confirmation="..." dependances='["jacdac"]' />
 import React, { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import { usePluginData } from '@docusaurus/useGlobalData';
 import { ETAT_INITIAL, carte } from '@steamicc/board-connection/carte';
 import { EtatCarte, Progression } from '../EssayerExemple';
 import BlocCode, { AccesConsole } from '../EssayerExemple/BlocCode';
@@ -26,9 +27,11 @@ import {
 } from '@steamicc/board-connection/micropython-logique';
 import {
   annexesPourVittascience,
+  dependancesPour,
   lienEditeur,
   lienProjet,
   lienVittascience,
+  lireDependances,
   modeVittascience,
 } from './logique.mjs';
 import { creerRepl } from '@steamicc/board-connection/repl';
@@ -206,6 +209,7 @@ function Controles({
   code,
   fichiers,
   confirmation,
+  dependances,
   urls,
   vittascience,
   exemple,
@@ -273,7 +277,7 @@ function Controles({
   function lancer() {
     focaliserApres();
     void essayer(
-      { id, code, fichiers, confirmation },
+      { id, code, fichiers, confirmation, dependances },
       {
         carte,
         creerRepl: nouveauRepl,
@@ -455,13 +459,17 @@ function ControlesOuRenvoi(props) {
 // exemple : `<page>/<exemple>` d'un programme du sample, pour le lien
 // « Ouvrir dans STeaMi Python » (facultatif) ;
 // projet : à défaut, le programme encodé pour ce même lien (plugins/projet-editeur.cjs) ;
+// dependances : JSON des noms des bibliothèques à installer sur la carte avant le
+// programme (facultatif, voir plugins/bibliotheques.cjs) ; l'interface de
+// Vittascience ne les connaît pas : pas de lien vers elle dans ce cas ;
 // children : corps personnalisé à la place du bloc de code (<Blocs>).
 export default function EssayerMicroPython({
   id,
   code,
   fichiers,
   confirmation,
-  vittascience = true,
+  dependances,
+  vittascience: lienVoulu = true,
   exemple,
   projet,
   children,
@@ -473,14 +481,25 @@ export default function EssayerMicroPython({
     daplink: useBaseUrl('/daplink/firmware.json'),
     daplinkBin: useBaseUrl('/daplink/firmware.bin'),
   };
+  const index = usePluginData('wiki-bibliotheques');
+  const baseBibliotheques = useBaseUrl('/micropython/lib/');
   const liste = lireFichiers(fichiers);
-  if (typeof id !== 'string' || !id || typeof code !== 'string' || liste === null) {
+  const noms = lireDependances(dependances);
+  if (
+    typeof id !== 'string' ||
+    !id ||
+    typeof code !== 'string' ||
+    liste === null ||
+    noms === null
+  ) {
     return (
       <p className={communs.erreur}>
         Bloc MicroPython mal déclaré ({String(id)}) : signaler le problème sur le dépôt du wiki.
       </p>
     );
   }
+  const bibliotheques = dependancesPour(noms, index, baseBibliotheques);
+  const vittascience = noms.length === 0 && lienVoulu;
   return (
     <div className={children ? communs.exempleAvecCode : communs.essayer}>
       <BrowserOnly
@@ -502,6 +521,7 @@ export default function EssayerMicroPython({
             code={code}
             fichiers={liste}
             confirmation={confirmation || undefined}
+            dependances={bibliotheques}
             vittascience={vittascience}
             exemple={exemple}
             projet={projet}
