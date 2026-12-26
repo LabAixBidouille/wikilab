@@ -90,6 +90,10 @@ Les rythmes circadiens sont notre horloge biologique interne qui contrôle les c
 
 ---
 
+:::info[Une version avec la carte STeaMi]
+La page [Chambre la nuit](https://wiki.steami.cc/docs/software/pour-la-classe/exao/chambre-nuit) du wiki STeaMi reprend cette idée avec la carte STeaMi : montage, programme prêt à installer et exploitation des mesures. Les mesures données en exemple y sont simulées, sauf un relevé fait dans un bureau vide.
+:::
+
 ## Phase 1 : Compréhension de la problématique et définition des indicateurs
 
 ### Contexte de la séquence

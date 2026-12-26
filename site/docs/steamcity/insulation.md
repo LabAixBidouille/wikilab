@@ -91,6 +91,10 @@ L'expérimentation se déroule en quatre étapes progressives, de la théorie de
 - **Imagerie thermique aérienne** : Une technique utilisant des drones ou des avions pour capturer des données thermiques de grandes zones, telles que des quartiers ou des villes, afin d'identifier les tendances en matière de perte de chaleur.
 
 
+:::info[Une version avec la carte STeaMi]
+La page [Confort des pièces](https://wiki.steami.cc/docs/software/pour-la-classe/exao/confort-pieces) du wiki STeaMi reprend la phase 1 avec la carte STeaMi : montage, programme prêt à installer et exploitation des mesures. Les mesures données en exemple y sont simulées.
+:::
+
 ## Phase 1 : Étude du climat intérieur, introduction à l'isolation et formulation d'hypothèses
 
 ### Contexte

@@ -101,6 +101,10 @@ Une fois la semaine de collecte terminée, les élèves compileront et analysero
 
 ---
 
+:::info[Une version avec la carte STeaMi]
+La page [Niveau sonore](https://wiki.steami.cc/docs/software/pour-la-classe/exao/niveau-sonore) du wiki STeaMi reprend cette idée avec la carte STeaMi : montage, programme prêt à installer et exploitation des mesures. Les mesures données en exemple y sont simulées.
+:::
+
 ## Phase 1 : Compréhension de la problématique et préparation de l'étude
 
 ### Contexte de la séquence
