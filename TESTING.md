@@ -75,12 +75,11 @@ En cas d'erreur, c'est presque toujours :
 ```bash
 cd site
 npm ci
-npm test            # = npm run test:js && npm run test:scripts
-npm run test:js     # node --test sur src/, plugins/ et scripts/ (*.test.mjs)
-npm run test:scripts # python3 -m unittest sur scripts/tests/
+npm test            # = npm run test:js
+npm run test:js     # node --test sur src/ et scripts/ (*.test.mjs), puis les contrôles du paquet commun
 ```
 
-Sans fichier `*.test.mjs` correspondant, `node --test` ne lance rien et réussit (Node 24). Les tests Python des scripts de téléchargement utilisent un faux `curl` et un faux `git` : ils ne touchent pas au réseau. Ils demandent `bash`, `git`, `flock` et `unzip`.
+Sans fichier `*.test.mjs` correspondant, `node --test` ne lance rien et réussit (Node 24). Les scripts de téléchargement du `prebuild` viennent du paquet `@steamicc/docusaurus-steami`, partagé avec le wiki STeaMi : leurs tests (faux `curl`, faux `git`, sans réseau) sont dans le dépôt de ce paquet, `steamicc/micropython-steami-editor`.
 
 ### Téléchargements du `prebuild` (exemples et firmwares STeaMi)
 
@@ -192,7 +191,7 @@ Sur chaque push `main` et chaque pull request :
 4. `npm run lint:spell` (cspell)
 5. `npm run lint:crosslinks` (réciprocité Let's STEAM ↔ I-NOVMICRO)
 6. `npm run lint:assets` (images référencées présentes, extension conforme au contenu)
-7. `npm test` dans `site/` (tests du site : `node --test` et `unittest`)
+7. `npm test` dans `site/` (tests du site : `node --test`)
 8. `npm run site:typecheck` (TypeScript)
 9. `npm run site:build` (Docusaurus, qui lance d'abord le `prebuild`)
 
