@@ -76,7 +76,7 @@ const config: Config = {
     // Blocs Vittascience des programmes (composant <Blocs>), lus dans static/blocs/.
     './plugins/blocs.cjs',
     // Bibliothèques et pilotes MicroPython que le bouton « Essayer » installe sur la carte.
-    './plugins/bibliotheques.cjs',
+    '@steamicc/docusaurus-steami/greffon/bibliotheques',
     [
       '@docusaurus/plugin-content-docs',
       {
