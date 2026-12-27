@@ -8,6 +8,7 @@ import rehypeKatex from 'rehype-katex';
 const remarkCodeFile = require('@steamicc/docusaurus-steami/remark/code-file');
 const remarkMicropythonRun = require('@steamicc/docusaurus-steami/remark/micropython-run');
 const remarkExempleEncadre = require('@steamicc/docusaurus-steami/remark/exemple-encadre');
+const remarkTexteImages = require('@steamicc/docusaurus-steami/remark/texte-images');
 
 const config: Config = {
   title: 'Wiki@LAB',
@@ -108,6 +109,8 @@ const config: Config = {
             [remarkCodeFile, { ligneVersion: true }],
             [remarkMicropythonRun, { modulesParPrefixe: true }],
             remarkExempleEncadre,
+            // Rend au texte de remplacement des images les signes que Docusaurus échappe deux fois.
+            remarkTexteImages,
           ],
           rehypePlugins: [rehypeKatex],
         },
