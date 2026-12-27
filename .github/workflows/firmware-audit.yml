@@ -60,7 +60,7 @@ jobs:
             | sed 's/Testée avec firmware STeaMi //' \
             | sort -u || true)
           # Programmes inclus depuis le sample : leur ligne de version est ajoutée
-          # au build (remark-code-file) avec la version épinglée du site.
+          # au build (remark/code-file du paquet commun) avec la version épinglée du site.
           if grep -rqE 'file=\.external/micropython-steami-sample/' \
             site/docs/inovmicro-exao/ --include='*.md' --include='*.mdx' --exclude-dir='_template'; then
             pinned=$(jq -r '.version' site/micropython.json | sed 's/^v//')
