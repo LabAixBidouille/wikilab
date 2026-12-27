@@ -83,7 +83,7 @@ jobs:
       - name: Test de l'isolation
         env:
           EXIGER_BUILD: '1'
-        run: node --test scripts/isolation-build.test.mjs
+        run: node node_modules/@steamicc/docusaurus-steami/src/controles/site.mjs
 
       # Bouton « Simuler » : chaque programme est lancé dans Chromium, sur le site
       # construit. Un échec nomme la page (TESTING.md, « Simuler un programme »).
