@@ -124,14 +124,14 @@ Le bouton, la carte simulée et le déroulé de l'essai viennent du paquet [`@st
 
 ### Isolation des pages
 
-Le simulateur demande une page isolée, donc deux en-têtes que GitHub Pages ne peut pas envoyer. Au premier clic sur « Simuler », un service worker (`site/static/isolation.js`, copie de celui du paquet) est installé pour les ajouter, et la page se recharge une fois. Toutes les pages du site sont ensuite isolées pour ce lecteur : un contenu incorporé d'un autre site (cadre, image) n'y apparaît plus. Pour une vidéo, utiliser `<VideoYouTube>`. `scripts/contenu-isolable.test.mjs` le vérifie.
+Le simulateur demande une page isolée, donc deux en-têtes que GitHub Pages ne peut pas envoyer. Au premier clic sur « Simuler », un service worker (`site/static/isolation.js`, copie de celui du paquet) est installé pour les ajouter, et la page se recharge une fois. Toutes les pages du site sont ensuite isolées pour ce lecteur : un contenu incorporé d'un autre site (cadre, image) n'y apparaît plus. Pour une vidéo, utiliser `<VideoYouTube>`. Le contrôle `site.mjs` du paquet le vérifie (`npm test` dans `site/`) ; les deux sites dont l'affichage reste permis (polices de Google, vignettes de YouTube, essayés dans Chromium, Firefox et WebKit le 2026-12-26) sont notés dans `site/package.json`, champ `steami.isolation`.
 
 **Ne jamais supprimer ni déplacer `site/static/isolation.js`** : les navigateurs qui l'ont reçu le garderaient, et tout le site y resterait isolé.
 
 #### Retirer l'isolation
 
-1. Remplacer `site/static/isolation.js` par `isolation-retrait-1.js` (dossier `src/service-worker` du paquet) et retirer les mots `simuler`.
-2. Quelques semaines plus tard, le remplacer par `isolation-retrait-2.js`, et le laisser en ligne pour toujours : il se désinstalle tout seul.
+1. Remplacer `site/static/isolation.js` par `isolation-retrait-1.js` (dossier `src/service-worker` du paquet), retirer les mots `simuler`, et noter `"fichier": "isolation-retrait-1"` dans `steami.isolation` (`site/package.json`) : le contrôle compare alors à cette version.
+2. Quelques semaines plus tard, le remplacer par `isolation-retrait-2.js` (et `"fichier": "isolation-retrait-2"`), et le laisser en ligne pour toujours : il se désinstalle tout seul.
 
 ### Build complet (`npm run site:build`)
 
@@ -278,7 +278,7 @@ Lancé en CI via [`build.yml`](.github/workflows/build.yml) sur chaque PR. Sort 
 
 ### Images locales (`npm run lint:assets`)
 
-Le script [`site/scripts/check-local-assets.mjs`](site/scripts/check-local-assets.mjs) fait deux vérifications :
+Le script `check-local-assets.mjs` du paquet `@steamicc/docusaurus-steami`, partagé avec le wiki STeaMi, fait deux vérifications :
 
 - **références** : chaque image citée dans `site/docs` ou `site/src` (`<img src>`, `![](...)`, champs `image`, `thumbnail`, `icon` du catalogue) existe sous `site/static`. Le build Docusaurus ne vérifie pas les `<img src>` : sans ce script, une image renommée donne un 404 silencieux en production. Les cas connus et suivis dans une issue vont dans `KNOWN_MISSING` ;
 - **signatures** : chaque image du dépôt, suivie ou nouvelle (`git ls-files`, fichiers ignorés exclus), porte l'extension de son contenu (PNG, JPEG, GIF, WebP, AVIF, ICO, PDF, SVG). Un SVG doit avoir `svg` pour élément racine ; il peut être en UTF-8 ou en UTF-16. Un PNG enregistré en `.svg` est traité comme du texte par `.gitattributes` : git convertit le CRLF de sa signature et l'image se corrompt au prochain `git add` (#279).

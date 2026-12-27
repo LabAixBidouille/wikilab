@@ -47,6 +47,11 @@ jobs:
       - name: Lint crosslinks Let's STEAM <-> I-NOVMICRO
         run: npm run lint:crosslinks
 
+      # Le contrôle des images vient du paquet commun aux deux wikis, installé avec le site.
+      - name: Installe les dépendances du site
+        run: npm ci --ignore-scripts
+        working-directory: site
+
       - name: Check local image and media assets (<img>, <video>, <audio> non couverts par le build)
         run: npm run lint:assets
 
@@ -83,7 +88,7 @@ jobs:
       - name: Test de l'isolation
         env:
           EXIGER_BUILD: '1'
-        run: node --test scripts/isolation-build.test.mjs
+        run: node node_modules/@steamicc/docusaurus-steami/src/controles/site.mjs
 
       # Bouton « Simuler » : chaque programme est lancé dans Chromium, sur le site
       # construit. Un échec nomme la page (TESTING.md, « Simuler un programme »).
