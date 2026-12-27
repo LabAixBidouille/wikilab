@@ -176,6 +176,13 @@
   margin-bottom: 1.5rem;
 }
 
+/* Un bloc de l'éditeur (composant Bloc du paquet commun) reste dans sa phrase ou sa cellule de
+   tableau. Un petit écart vertical sépare deux blocs qui passent à la ligne. */
+.markdown img.steami-bloc {
+  display: inline-block;
+  margin: 0.15em 0;
+}
+
 .markdown figure {
   margin-left: 0;
   margin-right: 0;

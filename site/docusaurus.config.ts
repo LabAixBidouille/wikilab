@@ -74,7 +74,7 @@ const config: Config = {
     // Sondes MicroPython et Arduino de l'écouteur radio (<EcouteurRadio>).
     '@steamicc/docusaurus-steami/greffon/sonde-ecouteur',
     // Blocs Vittascience des programmes (composant <Blocs>), lus dans static/blocs/.
-    './plugins/blocs.cjs',
+    '@steamicc/docusaurus-steami/greffon/blocs',
     // Bibliothèques et pilotes MicroPython que le bouton « Essayer » installe sur la carte.
     '@steamicc/docusaurus-steami/greffon/bibliotheques',
     [
