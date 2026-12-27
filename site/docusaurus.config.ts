@@ -5,9 +5,9 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 // Plugins CommonJS (voir plugins/) : inclusion de fichiers `file=`, bouton « Essayer »
 // et encadré « Essayer ».
-const remarkCodeFile = require('./plugins/remark-code-file.cjs');
-const remarkMicropythonRun = require('./plugins/remark-micropython-run.cjs');
-const remarkExempleEncadre = require('./plugins/remark-exemple-encadre.cjs');
+const remarkCodeFile = require('@steamicc/docusaurus-steami/remark/code-file');
+const remarkMicropythonRun = require('@steamicc/docusaurus-steami/remark/micropython-run');
+const remarkExempleEncadre = require('@steamicc/docusaurus-steami/remark/exemple-encadre');
 
 const config: Config = {
   title: 'Wiki@LAB',
@@ -70,7 +70,7 @@ const config: Config = {
 
   plugins: [
     // Liste des croquis Bluetooth du sample (bouton « Vérifier la pile radio »).
-    './plugins/croquis-ble.cjs',
+    '@steamicc/docusaurus-steami/greffon/croquis-ble',
     // Sondes MicroPython et Arduino de l'écouteur radio (<EcouteurRadio>).
     '@steamicc/docusaurus-steami/greffon/sonde-ecouteur',
     // Blocs Vittascience des programmes (composant <Blocs>), lus dans static/blocs/.
@@ -100,7 +100,15 @@ const config: Config = {
             keywords: ['question', 'hypothese'],
             extendDefaults: true,
           },
-          remarkPlugins: [remarkMath, remarkCodeFile, remarkMicropythonRun, remarkExempleEncadre],
+          // Greffons du paquet commun, avec ce que ce site a de propre : la ligne « Testée avec
+          // firmware » en tête des programmes du sample, et les bibliothèques reconnues au préfixe de
+          // leurs modules (le prebuild ne récupère pas micropython-steami-lib).
+          remarkPlugins: [
+            remarkMath,
+            [remarkCodeFile, { ligneVersion: true }],
+            [remarkMicropythonRun, { modulesParPrefixe: true }],
+            remarkExempleEncadre,
+          ],
           rehypePlugins: [rehypeKatex],
         },
         blog: false,
