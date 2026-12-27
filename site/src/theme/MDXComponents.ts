@@ -3,7 +3,7 @@ import PdfLink from '@site/src/components/PdfLink';
 import EssayerMicroPython from '@steamicc/docusaurus-steami/essayer-micropython';
 import Blocs from '@steamicc/docusaurus-steami/blocs';
 import Bloc from '@site/src/components/Bloc';
-import EcouteurRadio from '@site/src/components/EcouteurRadio';
+import EcouteurRadio from '@steamicc/docusaurus-steami/ecouteur-radio';
 import VideoYouTube from '@site/src/components/VideoYouTube';
 
 // Rend <PdfLink>, <Blocs>, <Bloc> (un bloc seul de l'éditeur, en ligne), <EcouteurRadio>, <VideoYouTube> et <EssayerMicroPython> (inséré par remark-micropython-run) disponibles dans toutes les fiches MDX sans import explicite.
