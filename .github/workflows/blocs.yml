@@ -75,7 +75,7 @@ jobs:
         working-directory: wiki/site
         run: |
           set -euo pipefail
-          bash scripts/fetch-micropython-sample.sh
+          bash node_modules/@steamicc/docusaurus-steami/src/outils/fetch-micropython-sample.sh
           commit=$(node -p "require('./.external/micropython-steami-sample/interfaces.json').commit")
           if ! [[ "$commit" =~ ^[0-9a-f]{40}$ ]]; then
             echo "::error::interfaces.json du sample : commit « $commit » invalide"
