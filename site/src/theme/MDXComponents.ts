@@ -2,7 +2,7 @@ import MDXComponents from '@theme-original/MDXComponents';
 import PdfLink from '@site/src/components/PdfLink';
 import EssayerMicroPython from '@steamicc/docusaurus-steami/essayer-micropython';
 import Blocs from '@steamicc/docusaurus-steami/blocs';
-import Bloc from '@site/src/components/Bloc';
+import Bloc from '@steamicc/docusaurus-steami/bloc';
 import EcouteurRadio from '@steamicc/docusaurus-steami/ecouteur-radio';
 import VideoYouTube from '@site/src/components/VideoYouTube';
 
