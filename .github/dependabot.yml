@@ -1,8 +1,8 @@
 # Dependabot : une PR à chaque nouvelle version des paquets @steamicc/*
 # épinglés dans site/package.json (aujourd'hui @steamicc/board-connection,
 # le code de connexion à la carte partagé avec le wiki STeaMi). Les autres
-# dépendances ne sont pas suivies ici. Chaque PR est relue et fusionnée à la
-# main, comme toute PR du dépôt.
+# dépendances ne sont pas suivies ici. Chaque PR est fusionnée dès que la CI est
+# verte par fusionner-paquets-steamicc.yml, sauf une version majeure.
 version: 2
 updates:
   - package-ecosystem: npm
