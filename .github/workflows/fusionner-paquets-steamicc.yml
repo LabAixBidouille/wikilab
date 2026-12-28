@@ -1,0 +1,68 @@
+# Fusionne les PR de Dependabot qui montent un paquet @steamicc/* (dependabot.yml), dès que
+# build.yml est vert, puis met le site en ligne. Les contrôles sont dans
+# .github/scripts/fusionner-paquet-steamicc.sh ; une PR qu'il refuse attend un humain, comme une
+# version majeure. Pour garder une PR ouverte : la passer en brouillon.
+#
+# Une PR par exécution : deux montées changent des lignes voisines de package.json. Dependabot
+# refait alors l'autre PR, et son build relance ce workflow.
+name: Fusionner les paquets @steamicc
+
+on:
+  # Exécuté depuis main, avec le script de main : le code de la PR n'est jamais lancé ici.
+  workflow_run:
+    workflows: ['Build & lint']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fusionner-paquets-steamicc
+  cancel-in-progress: false
+
+jobs:
+  fusionner:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'pull_request' &&
+       startsWith(github.event.workflow_run.head_branch, 'dependabot/npm_and_yarn/site/steamicc/'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+      actions: write # lance deploy.yml
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Fusionne la première PR en ordre
+        id: fusion
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prs=$(gh pr list -R "$GITHUB_REPOSITORY" --app dependabot --base main --json number,headRefName \
+            --jq '.[] | select(.headRefName | startswith("dependabot/npm_and_yarn/site/steamicc/")) | .number')
+          for pr in $prs; do
+            code=0
+            .github/scripts/fusionner-paquet-steamicc.sh "$GITHUB_REPOSITORY" "$pr" || code=$?
+            case $code in
+              0) echo "fusionnee=true" >> "$GITHUB_OUTPUT"; exit 0 ;;
+              3) ;;
+              *) exit "$code" ;;
+            esac
+          done
+          echo "Aucune PR à fusionner."
+
+      # Une fusion faite avec GITHUB_TOKEN ne déclenche pas les workflows « push ».
+      - name: Met le site en ligne
+        if: steps.fusion.outputs.fusionnee == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml -R "$GITHUB_REPOSITORY" --ref main

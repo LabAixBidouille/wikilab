@@ -53,7 +53,7 @@ Refuser et expliquer la règle. Proposer le flux PR. Si l'humain insiste explici
 
 - **`package.json` racine** : Prettier, markdownlint, cspell, husky, commitlint, lint-staged, validate-branch-name, lychee
 - **Hooks Git** : `.husky/pre-commit` (validate-branch-name + git-precommit-checks + lint-staged), `.husky/commit-msg` (commitlint)
-- **CI** : `.github/workflows/build.yml` (lint + typecheck + build sur PR), `deploy.yml` (Pages), `links.yml` (cron Lychee), `auto-assign.yml`
+- **CI** : `.github/workflows/build.yml` (lint + typecheck + build sur PR), `deploy.yml` (Pages), `links.yml` (cron Lychee), `auto-assign.yml`, `fusionner-paquets-steamicc.yml` (fusionne les PR Dependabot des paquets `@steamicc/*` quand la CI est verte)
 
 ## Projets intégrés
 
