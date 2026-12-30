@@ -103,7 +103,7 @@ La carte **émettrice** n'a qu'un rôle : le bouton A envoie le bon mot de passe
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | <Bloc type="actuators_steami_setJacdacServoAngle" /> | Place le servomoteur branché sur la sortie 1 ou 2 du module Servo à un angle donné, de 0° à 180°. |
 
-Il se trouve dans la catégorie **Actionneurs**, sous-catégorie **Moteurs**. Ne pas le confondre avec le bloc « [Servomoteur] », qui commande un servomoteur relié directement à une broche. Les autres blocs de la fiche sont ceux des fiches précédentes : radio, écran, boutons et variables.
+Il se trouve dans la catégorie **Actionneurs**, sous-catégorie **Moteurs**. Ne pas le confondre avec le bloc « [Servomoteur] », qui commande un servomoteur relié directement à une broche. Le coffre-fort utilise aussi une fonction, `afficher` : elle efface le bas de l'écran avec un rectangle noir, puis écrit l'état du verrou au centre. Les autres blocs de la fiche sont ceux des fiches précédentes : radio, écran, boutons et variables.
 
 ---
 
@@ -264,7 +264,7 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 
 ### Pour s'inspirer
 
-- **[Animer avec un servomoteur](/ressources/inovmicro-exao/i13-servomoteur)** : le servomoteur seul, sans radio, relié directement à une broche.
+- **[Animer avec un servomoteur](/ressources/inovmicro-exao/i13-servomoteur)** : le servomoteur seul, sans radio, avec les mêmes modules Jacdac.
 - **[Les servomoteurs avec Jacdac](https://wiki.steami.cc/docs/software/micropython/parcours/jacdac/servo)** : le module Servo en détail.
 - **[Écouter une conversation radio](/ressources/inovmicro-exao/c05-ecoute)** : la carte qui écoute, qui entendrait aussi le mot de passe.
 - **[Casser un mot de passe par dictionnaire](/ressources/inovmicro-exao/c08-attaque-dictionnaire)** : la suite, où une carte essaie des mots de passe courants.

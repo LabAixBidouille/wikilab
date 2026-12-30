@@ -167,6 +167,8 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 6. **Affichage** : le compteur `tour` augmente de 1 à chaque passage (`tour += 1`). La condition `tour % TOURS_PAR_AFFICHAGE == 0` est vraie quand le reste de la division de `tour` par 10 vaut 0, donc un tour sur dix. Dans ce cas, `print(valeur)` écrit la valeur sur la console. Ensuite, `sleep_ms(PAUSE)` attend 20 ms.
 7. **Arrêt** : quand on arrête le programme (Ctrl-C dans l'éditeur), la partie `finally` exécute `led.duty_u16(0)`, ce qui éteint la LED.
 
+En **Blocs**, les réglages 20 ms et 10 tours s'écrivent directement dans les blocs, sans `PAUSE` ni `TOURS_PAR_AFFICHAGE`. La lecture va de 0 à 4095 et la commande de la LED attend un pourcentage : le programme calcule donc la part de la course du potentiomètre, puis la multiplie par 100.
+
 Sans le montage, le programme tourne quand même. Mais une broche P3 qui n'est reliée à rien donne une valeur qui varie au hasard.
 
 En Arduino, `analogReadResolution(16)` et `analogWriteResolution(16)` mettent la lecture et l'écriture sur la même échelle de 0 à 65535, et `analogWriteFrequency(1000)` fixe la fréquence à 1 kHz. Ensuite, `analogRead(P3)` et `analogWrite(P10, valeur)` remplacent `read_u16()` et `duty_u16()`. La console fonctionne à 115200 bauds.

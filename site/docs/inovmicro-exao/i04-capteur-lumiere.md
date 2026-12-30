@@ -163,6 +163,8 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 - La condition `if lumiere > SEUIL_CLAIR:` commence par éteindre la LED avec `leds.off()`, puis allume le vert (`Led.GREEN`) s'il fait clair ou le rouge (`Led.RED`) s'il fait sombre. `sleep_ms(PAUSE_MS)` marque une pause d'une demi-seconde avant la mesure suivante.
 - La structure `try: ... finally:` garantit que `leds.off()` s'exécute quand vous interrompez le programme (Ctrl-C dans l'éditeur).
 
+En **Blocs**, la durée de 500 ms s'écrit directement dans le bloc d'attente, sans `PAUSE_MS`. Le bloc de lecture donne une valeur entre 0 et 4095 ; le programme la ramène à l'échelle de 0 à 65535, pour garder le même seuil `SEUIL_CLAIR`.
+
 En Arduino, `analogReadResolution(16)` règle également la lecture de `analogRead(BROCHE_CAPTEUR)` entre 0 et 65535, et la mesure s'affiche dans le moniteur série à 115200 bauds avec `Serial.println(lumiere)`.
 
 :::info[Plage de valeurs]

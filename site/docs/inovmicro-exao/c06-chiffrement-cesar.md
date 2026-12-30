@@ -233,7 +233,7 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 ### Fonctionnement des programmes
 
 - Le client et le serveur chiffrent et déchiffrent **le nom et la valeur** de chaque message, pas seulement la valeur : sinon la carte qui écoute verrait passer `demande_solde` et `reponse_solde` en clair.
-- Le décalage est écrit une seule fois dans chaque programme (`DECALAGE` en MicroPython et en Arduino) et vaut 3 des deux côtés.
+- Le décalage vaut 3 des deux côtés. En MicroPython et en Arduino, il est écrit une seule fois dans chaque programme (`DECALAGE`). En **Blocs**, il est écrit dans chaque bloc de César : quatre dans le client, six dans le serveur.
 - Quand l'identifiant est inconnu, le serveur répond `erreur`, chiffré comme le reste. Le `-999` de la fiche précédente serait resté lisible puisque César ne change pas les chiffres.
 - En Arduino, `steamiCaesar` donne le même texte que le bloc de César et que la fonction MicroPython : une carte Arduino et une carte MicroPython se comprennent.
 
@@ -251,7 +251,7 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 5. Observer la carte qui écoute : rien ne défile sur son écran, et sa console n'affiche que des textes chiffrés. Le solde y apparaît sous la forme `fhqw ylqjw flqt`.
 
 <figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
-  <video src="/img/ressources/inovmicro-exao/c06-chiffrement-cesar/trois-cartes.webm" autoPlay loop muted playsInline aria-label="Vidéo de trois V1c côte à côte, le client, le serveur et la carte qui écoute, filmées pendant un même échange chiffré. Le client envoie sa demande, le serveur montre son icône radio en recevant la demande puis en répondant. Le client déchiffre la réponse et fait défiler cent vingt cinq. La carte qui écoute montre son icône radio à chaque message capté, mais son écran reste vide." style={{width: '100%', height: 'auto'}} />
+  <video src="/img/ressources/inovmicro-exao/c06-chiffrement-cesar/trois-cartes.webm" autoPlay loop muted playsInline aria-label="Vidéo de trois V1c côte à côte, le client, le serveur et la carte qui écoute, filmées pendant un même échange chiffré. Le client envoie sa demande, le serveur montre son icône radio en recevant la demande puis en répondant. Le client déchiffre la réponse et fait défiler cent vingt cinq. La carte qui écoute montre son icône radio à chaque message capté, mais aucun texte ne défile sur son écran." style={{width: '100%', height: 'auto'}} />
   <figcaption>Le même échange, chiffré : le client affiche le solde, la carte qui écoute capte les messages mais n'affiche plus rien.</figcaption>
 </figure>
 
@@ -278,7 +278,7 @@ Pour voir ce qui circule entre les cartes : [Écouteur radio](/ressources/inovmi
 
 ### À essayer
 
-- Changer le décalage sur le client et sur le serveur (de 3 à 5, par exemple) et vérifier que l'échange fonctionne toujours.
+- Changer le décalage sur le client et sur le serveur (de 3 à 5, par exemple) et vérifier que l'échange fonctionne toujours. En **Blocs**, le changer dans tous les blocs de César des deux programmes.
 - Déchiffrer à la main, sans connaître le décalage, le texte `iyhcv cvbz hclg ayvbcl`.
 - Mettre le client sur un décalage et le serveur sur un autre, puis observer ce qui arrive.
 - Ajouter au serveur un compte avec un solde en lettres de votre choix, et l'interroger depuis le client.

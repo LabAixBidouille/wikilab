@@ -116,7 +116,7 @@ Le message doit rester court : une valeur radio ne dépasse pas 128 octets.
 
 ## Étape 2 : Écrire le programme de la carte malveillante
 
-Le programme de départ est le client de la fiche [Faire calculer un serveur à distance](/ressources/inovmicro-exao/c10-calculatrice-a-distance), avec le titre `Malveillante`. Le travail consiste à remplacer le calcul `3*(2+7)` par un texte en trois morceaux :
+Le programme de départ est le client de la fiche [Faire calculer un serveur à distance](/ressources/inovmicro-exao/c10-calculatrice-a-distance), avec le titre `Malveillante`. Le travail consiste à remplacer le calcul `3*(2+7)` par un texte en trois morceaux. En **Blocs**, ce calcul est écrit à deux endroits, au démarrage et sous le bouton A : ranger le texte dans une variable `calcul` évite de l'écrire deux fois. Les trois morceaux :
 
 1. le calcul `1+1` ;
 2. un saut de ligne, puis l'instruction `steami_screen.face('skull')` ;

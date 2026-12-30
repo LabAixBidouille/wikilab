@@ -346,7 +346,7 @@ Il n'y a pas de programme de départ en Arduino. Partir du croquis du serveur de
 3. Démarrer le serveur, puis le client. Patienter quelques secondes, le temps que les deux clés soient échangées : l'envoi d'une clé bloque la carte environ 0,8 s.
 4. Appuyer une seule fois sur le bouton A du client, puis patienter : le client fait défiler `MDP SAUVEGARDE`.
 5. Appuyer une seule fois sur le bouton B du client, puis patienter : le client fait défiler `saucisse`.
-6. Lire la console de la carte serveur : elle montre chaque message reçu en nombres (`chiffre : ...`), puis en clair (`clair : MDP_SET`, `clair : MDP_GET`). Pour lire la console, la carte serveur doit rester branchée à l'ordinateur.
+6. Lire la console de la carte serveur : elle montre le nom de chaque requête reçue en nombres (`chiffre : ...`), puis en clair (`clair : MDP_SET`, `clair : MDP_GET`). Pour lire la console, la carte serveur doit rester branchée à l'ordinateur.
 7. Facultatif : régler une troisième carte sur le même groupe avec le programme d'écoute de la fiche [Écouter une conversation radio](/ressources/inovmicro-exao/c05-ecoute), puis refaire l'échange. Elle n'affiche que des nombres : ni la requête ni le mot de passe ne se lisent.
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', margin: '1rem auto'}}>

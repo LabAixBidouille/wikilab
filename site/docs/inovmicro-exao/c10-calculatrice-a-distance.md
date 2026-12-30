@@ -212,7 +212,7 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 </figure>
 
 :::info[Changer le calcul]
-Dans le programme du client, remplacer `3*(2+7)` par `5+4` (le client affiche 9) ou par un calcul de votre choix, puis renvoyer le programme sur la carte. Le serveur calcule ce qu'on lui envoie, quel qu'il soit.
+Dans le programme du client, remplacer `3*(2+7)` par `5+4` (le client affiche 9) ou par un calcul de votre choix. En **Blocs**, il est écrit à deux endroits : au démarrage et sous le bouton A. Ensuite, renvoyer le programme sur la carte. Le serveur calcule ce qu'on lui envoie, quel qu'il soit.
 :::
 
 Pour voir ce qui circule entre les cartes : [Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio).

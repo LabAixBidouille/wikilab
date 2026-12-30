@@ -179,7 +179,7 @@ Les programmes de départ sont ceux de la fiche précédente.
 
 Pour le serveur : au démarrage, envoyer à l'autorité une requête `CVALIDER` avec son certificat, un point-virgule et le mot de passe `saucisse`. Quand la réponse `SVALIDER` arrive, si ce n'est pas `validation echouee`, remplacer le certificat par la valeur reçue : c'est ce certificat signé qu'il enverra désormais aux clients.
 
-Pour le client : écrire en dur la clé publique de l'autorité. À la réception de `SCERTIFICAT`, séparer le certificat au point-virgule, déchiffrer le dernier morceau avec la clé de l'autorité, et n'accepter le certificat que si le résultat est `SRV`. Sinon, écrire le motif dans la console et afficher le titre `Refuse`.
+Pour le client : la clé publique de l'autorité est déjà écrite en dur, dans `cle_CA`. À la réception de `SCERTIFICAT`, séparer le certificat au point-virgule, déchiffrer le dernier morceau avec la clé de l'autorité, et n'accepter le certificat que si le résultat est `SRV`. Sinon, écrire le motif dans la console et afficher le titre `Refuse`.
 
 Pour se débloquer : le client déchiffre la signature avec la clé **publique** de l'autorité ; un certificat sans signature n'a pas de troisième morceau, donc il est refusé ; entourer la vérification d'un bloc « essayer » pour qu'un certificat mal formé soit refusé aussi.
 
