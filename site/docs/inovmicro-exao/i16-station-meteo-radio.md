@@ -141,7 +141,7 @@ Les deux autres équipes changent le bloc de mesure et le nom, à l'écran comme
 </figure>
 
 - **L'arrondi** enlève les chiffres après la virgule : le message est plus court et l'affichage plus lisible.
-- **La pause au hasard** évite les embouteillages. Un envoi dure environ une demi-seconde. Si deux cartes parlent en même temps, un message peut se perdre. Avec des pauses toutes identiques, elles se gêneraient à chaque fois : le hasard les décale.
+- **La pause au hasard** évite les embouteillages. Un envoi dure moins d'une seconde. Si deux cartes parlent en même temps, un message peut se perdre. Avec des pauses toutes identiques, elles se gêneraient à chaque fois : le hasard les décale.
 
 <figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '640px'}}>
   <img src="/img/ressources/inovmicro-exao/i16-station-meteo-radio/pauses.webp" alt="Sur une ligne du temps, les envois de température, d'humidité et de pression tombent à des moments différents" style={{width: '100%', height: 'auto'}} />
