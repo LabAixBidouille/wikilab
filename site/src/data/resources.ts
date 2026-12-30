@@ -4757,7 +4757,7 @@ export const resources: Resource[] = [
     project: 'inovmicro-exao',
     section: 'Entrées et sorties',
     summary:
-      "Transformer la STeaMi en émetteur Morse : le bouton A joue un point et le bouton B un trait sur le buzzer. Introduit le codage d'un message.",
+      'Transformer la STeaMi en émetteur Morse : le bouton A joue un point et le bouton B un trait sur le buzzer. Une deuxième carte peut écouter et traduire le message.',
     disciplines: ['informatique', 'technologie'],
     tools: ['steami'],
     software: ['python', 'vittascience'],
@@ -4767,7 +4767,17 @@ export const resources: Resource[] = [
     difficulty: 'avance',
     formats: ['programmation', 'experimentation'],
     categories: ['programmation'],
-    keywords: ['STeaMi', 'MicroPython', 'Arduino', 'blocs', 'Morse', 'buzzer', 'boutons', 'codage'],
+    keywords: [
+      'STeaMi',
+      'MicroPython',
+      'Arduino',
+      'blocs',
+      'Morse',
+      'buzzer',
+      'boutons',
+      'microphone',
+      'codage',
+    ],
     thumbnail: '/img/ressources/inovmicro-exao/i06-code-morse/icone.png',
   },
   {

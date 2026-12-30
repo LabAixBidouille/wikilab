@@ -334,5 +334,11 @@
     "source": "main-vittascience.py",
     "empreinte": "bbf28c13b40582bd71a8a752de910bd4fb2a7654ac96b12e5738246676320cf6",
     "interfaces": "804ddf88646b36546e9dc58fb0122414fd80230d"
+  },
+  "projets/morse-micro": {
+    "page": "inovmicro-exao/i06-code-morse.md",
+    "source": "main-vittascience.py",
+    "empreinte": "dce0f84badbb949446492b75f7d1bdecca000e99bb4deb2d7b2b623d3a9cce1f",
+    "interfaces": "804ddf88646b36546e9dc58fb0122414fd80230d"
   }
 }
