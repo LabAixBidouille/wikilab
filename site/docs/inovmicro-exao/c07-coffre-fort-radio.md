@@ -129,7 +129,7 @@ Le module **Servo** commande le servomoteur. Un servomoteur demande plus de cour
 <Tabs groupId="langage" defaultValue="blocs">
 <TabItem value="blocs" label="Blocs">
 
-<Blocs sample="kit-cyber/ch07-coffre-fort" alt="Programme en blocs de la carte coffre-fort. Au démarrage : la radio est configurée sur le groupe 0, les variables FERME et OUVERT prennent les valeurs 0 et 90, la variable mdp prend la valeur password, puis le servomoteur de la sortie 1 du module Jacdac Servo est placé à l'angle FERME, la fonction afficher écrit fermé sur l'écran et l'icône d'activité radio est activée. La fonction afficher efface l'écran, écrit le titre Coffre-fort, le nom Bluetooth de la carte en sous-titre et l'état au centre. En boucle : si une chaîne est reçue et qu'elle est égale à mdp, le servomoteur est placé à l'angle OUVERT et l'écran affiche ouvert ; une courte attente termine chaque tour." />
+<Blocs sample="kit-cyber/ch07-coffre-fort" alt="Programme en blocs de la carte coffre-fort. Au démarrage : la radio est configurée sur le groupe 0, les variables FERME et OUVERT prennent les valeurs 0 et 90, la variable mdp prend la valeur password, puis le servomoteur de la sortie 1 du module Jacdac Servo est placé à l'angle FERME, la fonction afficher écrit fermé sur l'écran et l'icône d'activité radio est activée. La fonction afficher efface l'écran sous l'icône de la radio, écrit le titre Coffre-fort, le nom Bluetooth de la carte en sous-titre et l'état au centre. En boucle : si une chaîne est reçue et qu'elle est égale à mdp, le servomoteur est placé à l'angle OUVERT et l'écran affiche ouvert ; une courte attente termine chaque tour." />
 
 </TabItem>
 <TabItem value="micropython" label="MicroPython">
