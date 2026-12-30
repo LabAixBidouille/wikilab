@@ -50,7 +50,7 @@ Photos des montages sur la STeaMi V1c (écran rond), à déposer dans `site/stat
 
 - `i02-premier-circuit-breadboard` : trois LED et leurs résistances de 330 Ω sur P6, P7 et P8
 - `i05-potentiometre` : potentiomètre sur P3, LED et résistance de 330 Ω sur P10
-- `i13-servomoteur` : servomoteur sur P10, alimentation externe et masse commune
+- `i13-servomoteur` : servomoteur sur la sortie 1 du module Jacdac Servo, module Power et son chargeur
 
 ### jeditrack
 

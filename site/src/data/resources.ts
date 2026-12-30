@@ -4965,7 +4965,7 @@ export const resources: Resource[] = [
     project: 'inovmicro-exao',
     section: 'Entrées et sorties',
     summary:
-      'Câbler un mini-servomoteur avec une alimentation 5 V externe et le faire tourner de -90° à +90° avec la STeaMi. Introduit la commande par impulsions.',
+      'Brancher un mini-servomoteur sur le module Jacdac Servo et le faire tourner de 0° à 180° avec la STeaMi. Introduit la commande par impulsions.',
     disciplines: ['informatique', 'technologie', 'sciences'],
     tools: ['steami'],
     software: ['python', 'vittascience'],
@@ -4982,6 +4982,7 @@ export const resources: Resource[] = [
       'blocs',
       'servomoteur',
       'SG-90',
+      'Jacdac',
       'PWM',
       'angle',
       'robotique',

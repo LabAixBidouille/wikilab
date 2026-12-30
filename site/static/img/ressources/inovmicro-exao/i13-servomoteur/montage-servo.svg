@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 402" width="800" height="402"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Un servomoteur sur le module Jacdac Servo : 0°, 90°, 180°</title>
+  <desc id="desc">La carte STeaMi, le module Servo et le module Power sont sur un même câble. Le servomoteur est sur la sortie 1 du module Servo, le chargeur sur le module Power. En bas, le bras du servomoteur dans trois positions : à 0 degré, d'un côté ; à 90 degrés, au centre ; à 180 degrés, de l'autre côté.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="401" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Un servomoteur sur le module Jacdac Servo : 0°, 90°, 180°</text>
+  <path class="cable" d="M276 100 H524"/>
+  <rect class="carte" x="221" y="58" width="110" height="92" rx="12"/><circle cx="276" cy="95" r="24" fill="#1f2328"/>
+  <text class="detail" x="276" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="345" y="58" width="110" height="92" rx="8"/>
+  <rect x="383" y="81" width="34" height="20" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/><circle cx="393" cy="81" r="6" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><path d="M393 81 L410 71" fill="none" stroke="#1f2328" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="400" y="123" text-anchor="middle">module</text>
+  <text class="detail" x="400" y="139" text-anchor="middle">Servo</text>
+  <path class="fil" d="M400 150 V166"/>
+  <text class="detail" x="400" y="181" text-anchor="middle" style="fill:#1f2328">servomoteur</text>
+  <text class="detail" x="400" y="197" text-anchor="middle" style="fill:#1f2328">sur la sortie 1</text>
+  <rect class="gris" x="469" y="58" width="110" height="92" rx="8"/>
+  <path d="M528 69 L514 89 H524 L520 103 L534 82 H524 Z" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="524" y="123" text-anchor="middle">module</text>
+  <text class="detail" x="524" y="139" text-anchor="middle">Power</text>
+  <path class="fil" d="M524 150 V166"/>
+  <text class="detail" x="524" y="181" text-anchor="middle" style="fill:#1f2328">chargeur</text>
+  <line class="sep" x1="24" y1="212" x2="776" y2="212"/>
+  <path d="M224 306 A54 54 0 0 0 116 306" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M219.0 306.0 L229.0 306.0" stroke="#57606a" stroke-width="2"/>
+  <path d="M170.0 257.0 L170.0 247.0" stroke="#57606a" stroke-width="2"/>
+  <path d="M121.0 306.0 L111.0 306.0" stroke="#57606a" stroke-width="2"/>
+  <rect x="155" y="294" width="30" height="40" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M170 306 L212.0 306.0" stroke="#1a7f37" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="170" cy="306" r="7" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <text class="nom" x="170" y="358" text-anchor="middle">0° : un bout</text>
+  <path d="M454 306 A54 54 0 0 0 346 306" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M449.0 306.0 L459.0 306.0" stroke="#57606a" stroke-width="2"/>
+  <path d="M400.0 257.0 L400.0 247.0" stroke="#57606a" stroke-width="2"/>
+  <path d="M351.0 306.0 L341.0 306.0" stroke="#57606a" stroke-width="2"/>
+  <rect x="385" y="294" width="30" height="40" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M400 306 L400.0 264.0" stroke="#1a7f37" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="400" cy="306" r="7" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <text class="nom" x="400" y="358" text-anchor="middle">90° : le centre</text>
+  <path d="M684 306 A54 54 0 0 0 576 306" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M679.0 306.0 L689.0 306.0" stroke="#57606a" stroke-width="2"/>
+  <path d="M630.0 257.0 L630.0 247.0" stroke="#57606a" stroke-width="2"/>
+  <path d="M581.0 306.0 L571.0 306.0" stroke="#57606a" stroke-width="2"/>
+  <rect x="615" y="294" width="30" height="40" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M630 306 L588.0 306.0" stroke="#1a7f37" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="630" cy="306" r="7" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <text class="nom" x="630" y="358" text-anchor="middle">180° : l'autre bout</text>
+</svg>
