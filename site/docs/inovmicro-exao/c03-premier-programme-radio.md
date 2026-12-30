@@ -168,7 +168,7 @@ Ce programme, écrit à la main, fait la même chose que les blocs. Le bouton «
 
 - Le programme commence par régler le groupe radio sur 0. C'est la seule chose à changer pour qu'une équipe ait son propre groupe : le bloc « [Radio] choisir le groupe » en blocs, la constante `GROUPE` en MicroPython et en Arduino.
 - Le titre « Premier programme » et le nom radio de la carte (le bloc « [Bluetooth] nom par défaut de la carte ») s'affichent. Ce nom, de la forme `STeaMi-XXXX`, est propre à chaque carte et permet de les reconnaître sur la table.
-- Pour l'envoi, le test porte sur le bouton A « a été appuyé ». Il retient un appui même si la carte était occupée à ce moment-là, ce qui compte puisqu'un envoi la bloque environ 0,6 s.
+- Pour l'envoi, le test porte sur le bouton A « a été appuyé ». Il retient un appui même si la carte était occupée à ce moment-là, ce qui compte puisqu'un envoi la bloque environ 0,8 s.
 - Chaque chaîne reçue défile sur l'écran. Les nombres et les valeurs, qui existent aussi, ne servent pas ici.
 
 ---
@@ -189,7 +189,7 @@ Ce programme, écrit à la main, fait la même chose que les blocs. Le bouton «
   <figcaption>L'émettrice envoie « Bonjour ! », la réceptrice le fait défiler.</figcaption>
 </figure>
 
-« Bonjour ! » tient dans une seule trame : pendant l'envoi, la carte ne répond plus à ses boutons pendant environ 0,6 s, et jusqu'à 3 s de plus si d'autres cartes émettent. C'est normal : elle émet, et elle ne peut pas écouter en même temps.
+« Bonjour ! » tient dans une seule trame : pendant l'envoi, la carte ne répond plus à ses boutons pendant environ 0,8 s, et jusqu'à 3 s de plus si d'autres cartes émettent. C'est normal : elle émet, et elle ne peut pas écouter en même temps.
 
 :::info[Rejouer avec trois cartes]
 Avec une troisième carte, un appui sur A d'une carte fait défiler « Bonjour ! » sur les deux autres. Le groupe radio ne change rien tant que toutes les cartes ont le même numéro.
@@ -218,7 +218,7 @@ Le programme Arduino de la page est déjà compilé et fixé sur le groupe 0 : p
 :::info[Notes pour l'enseignant·e]
 
 - Tous les programmes du kit utilisent le groupe 0 dans leur version de correction. Pour plusieurs équipes dans la même salle, attribuer un numéro par équipe avant la séance, à régler sur les trois cartes (bloc « [Radio] choisir le groupe » ou constante `GROUPE` en MicroPython ; en Arduino, voir la note suivante). Deux équipes sur le même numéro se perturbent, ce qui illustre aussi l'écoute.
-- Un envoi bloque la carte environ 0,6 s par trame (un des petits paquets radio dans lesquels un message est découpé) : « Bonjour ! » en fait une seule. Il bloque jusqu'à 3 s de plus si d'autres cartes émettent en même temps. Un appui sur A reste donc sans effet visible pendant ce temps : inviter à appuyer une seule fois et à patienter.
+- Un envoi bloque la carte environ 0,8 s pour une trame (un des petits paquets radio, de 22 octets au plus, dans lesquels un message est découpé), puis 0,6 s par trame en plus : « Bonjour ! » en fait une seule. Il bloque jusqu'à 3 s de plus si d'autres cartes émettent en même temps. Un appui sur A reste donc sans effet visible pendant ce temps : inviter à appuyer une seule fois et à patienter.
 - « Est appuyé » ne regarde que l'état du bouton à l'instant du test, alors que « a été appuyé » retient tout appui depuis le test précédent. La carte étant bloquée pendant un envoi, le premier raterait des appuis, d'où le second dans tous les programmes du kit.
 - Le simulateur ne simule pas plusieurs cartes. Une séance de radio demande de vraies cartes, au moins deux.
 - Réponses à « Pour réfléchir » : une carte du même groupe, même d'une autre équipe, reçoit le message, donc la table voisine voit « Bonjour ! » défiler. Une carte réglée sur un autre groupe ne reçoit rien.

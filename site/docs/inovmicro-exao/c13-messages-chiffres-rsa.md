@@ -343,7 +343,7 @@ Il n'y a pas de programme de départ en Arduino. Partir du croquis du serveur de
    - En MicroPython, « Essayer sur la carte » exécute le programme dans la mémoire de la carte, sans l'enregistrer : la carte doit rester branchée.
    - En Arduino, « Essayer sur la carte » installe sur la carte le programme déjà compilé, qui reste après le débranchement.
 2. Vérifier que les deux cartes sont dans le même groupe radio.
-3. Démarrer le serveur, puis le client. Patienter quelques secondes, le temps que les deux clés soient échangées : un envoi bloque la carte de 1,6 à 3 s.
+3. Démarrer le serveur, puis le client. Patienter quelques secondes, le temps que les deux clés soient échangées : l'envoi d'une clé bloque la carte environ 0,8 s.
 4. Appuyer une seule fois sur le bouton A du client, puis patienter : le client fait défiler `MDP SAUVEGARDE`.
 5. Appuyer une seule fois sur le bouton B du client, puis patienter : le client fait défiler `saucisse`.
 6. Lire la console de la carte serveur : elle montre chaque message reçu en nombres (`chiffre : ...`), puis en clair (`clair : MDP_SET`, `clair : MDP_GET`). Pour lire la console, la carte serveur doit rester branchée à l'ordinateur.
@@ -408,7 +408,7 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
   - Les mêmes nombres reviennent à l'identique : celui qui écoute reconnaît une répétition sans lire le mot de passe.
   - Cadenas ouvert, boîte aux lettres, cadenas du navigateur pour les sites en `https`.
 - Réponses à « À essayer » : le nouveau mot de passe revient avec le bouton B ; les deux suites de nombres sont identiques ; pour le code de casier ou la phrase, remplacer la valeur du mot de passe, de 10 caractères au plus.
-- Un envoi bloque la carte de 1,6 à 3 s, et jusqu'à 3 s de plus si d'autres cartes émettent. Les programmes testent « a été appuyé » : inviter à appuyer une seule fois et à patienter.
+- Un envoi bloque la carte environ 0,8 s pour une clé et environ 3 s pour un mot de passe chiffré (quatre ou cinq trames), et jusqu'à 3 s de plus si d'autres cartes émettent. Les programmes testent « a été appuyé » : inviter à appuyer une seule fois et à patienter.
 - Pour recompiler en Arduino, la bibliothèque STeaMi doit être en version 0.75.0 ou plus récente (fonction de défilement du texte).
 - Le simulateur ne simule pas plusieurs cartes. Cette séance demande deux vraies cartes.
 - Les cartes dont la puce n'a que 256 Kio de mémoire flash ne peuvent pas recevoir MicroPython, donc ni les programmes en blocs ni ceux en MicroPython.

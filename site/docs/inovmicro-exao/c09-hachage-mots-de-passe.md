@@ -269,7 +269,7 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 7. Remplacer le programme de l'émettrice par celui de la fiche précédente, qui envoie `password` en clair, et appuyer sur le bouton A : le coffre-fort reste fermé. Le mot de passe en clair n'est plus accepté.
 
 :::info[Partir des programmes de départ]
-Avec les programmes de départ, le coffre-fort reste fermé tant que son empreinte est vide. Écrire `simple_hash`, faire afficher l'empreinte de `password` par l'émettrice, la copier dans le coffre-fort à la place du texte vide, puis relancer l'essai.
+Avec les programmes de départ, le coffre-fort reste fermé tant que son empreinte est vide (seul un texte vide reçu par radio l'ouvrirait). Écrire `simple_hash`, faire afficher l'empreinte de `password` par l'émettrice, la copier dans le coffre-fort à la place du texte vide, puis relancer l'essai.
 :::
 
 Pour voir ce qui circule entre les cartes : [Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio).
