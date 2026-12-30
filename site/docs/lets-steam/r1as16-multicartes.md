@@ -38,7 +38,12 @@ sidebar_position: 16
 
 - [Collecter des données avec MakeCode](/ressources/lets-steam/r1as15-collecte-donnees)
 
+<div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.5rem'}}>
 <PdfLink href="https://makecode.steami.cc/docs/static/letssteam/LS_R1AS16_Multi_Board_FR_STeaMi.pdf">Télécharger en PDF</PdfLink>
+<PdfLink href="https://www.canva.com/design/DAHfJkEKWHk/ac3NnCR_pZsx3C2c2rZP3Q/view?mode=preview" color="#7d2ae8">Modifier dans Canva</PdfLink>
+</div>
+
+Le bouton Canva ouvre un modèle : chaque enseignant·e modifie sa propre copie, avec un compte Canva.
 
 </div>
 
