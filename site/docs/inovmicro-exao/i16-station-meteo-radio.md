@@ -28,7 +28,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 | Projet        | Durée  | Difficulté | Âge       | Logiciel STeaMi        |
 | ------------- | ------ | ---------- | --------- | ---------------------- |
-| I-Novmicro #2 | 50 min | Avancé     | 11-99 ans | 0.70.0 ou plus récent  |
+| I-Novmicro #2 | 50 min | Avancé     | 11-99 ans | 0.96.1                |
 
 ## Matériel et Montage
 
@@ -201,6 +201,7 @@ Pendant qu'elle envoie un message, une carte n'entend rien. C'est pour cela que 
 - **Rien n'arrive** : vérifiez que le numéro de groupe est le même sur toutes les cartes.
 - **Une seule mesure manque** : comparez son nom, lettre par lettre, dans les deux programmes.
 - **Les valeurs changent sans raison** : une autre station utilise le même groupe.
+- **L'émettrice en MicroPython s'arrête sur une V1a ou une V1b** : il lui manque la bibliothèque de son capteur. Envoyez le programme depuis [python.steami.cc](https://python.steami.cc), qui l'ajoute.
 
 :::
 
