@@ -1,11 +1,11 @@
 ---
 id: r1as07-musique
-title: Composer une mélodie
+title: "Composer une mélodie"
 sidebar_label: "Composer une mélodie"
 sidebar_position: 7
 ---
 
-<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
+<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '2rem', marginBottom: '1.5rem'}}>
 
 <div style={{flex: 1}}>
 
@@ -14,8 +14,11 @@ sidebar_position: 7
 <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem'}}>
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
+  <span className="badge badge--primary">Arts</span>
   <span className="badge badge--primary">Musique</span>
-  <span className="badge badge--info">STM32 IoT Node</span>
+  <span className="badge badge--info">STeaMi</span>
+  <span className="badge badge--info">Buzzer</span>
+  <span className="badge badge--info">Fonction</span>
   <span className="badge badge--warning">MakeCode</span>
 </div>
 
@@ -23,217 +26,254 @@ sidebar_position: 7
 |---|---|---|---|
 | Let's STEAM | 30 minutes | Avancé | 11-15 ans |
 
-:::info[Version STeaMi / MicroPython]
-
-Une version de cette activité portée sur la carte **STeaMi** en **MicroPython** est disponible dans le projet I-Novmicro : [Composer une mélodie](/ressources/inovmicro-exao/i07-musique).
-
-:::
-
 ## Matériel
 
-- 1 carte programmable "STM32 IoT Node Board"
-- 1 câble USB Micro-B
-- 1 set de LED
-- 1 set de résistances
-- 1 breadboard
-- Câbles de connexion
+- 1 carte programmable STeaMi
+- 1 câble USB-C qui transporte les données
+- 1 ordinateur avec Chrome ou Edge
+- Aucun montage : le bouton A et le buzzer sont sur la carte
 
 ## Prérequis
 
-- [Breadboard : premier circuit](/ressources/lets-steam/r1as02-breadboard)
-- [Code Morse](/ressources/lets-steam/r1as06-morse)
+- [Utiliser des boutons-poussoirs](/ressources/lets-steam/r1as03-boutons)
+- [Envoyer des messages en code Morse](/ressources/lets-steam/r1as06-morse)
 
-<PdfLink href="/pdf/lets-steam/LS_R1AS07_Music_FR.pdf">Télécharger en PDF</PdfLink>
+<PdfLink href="https://makecode.steami.cc/docs/static/letssteam/LS_R1AS07_Music_FR_STeaMi.pdf">Télécharger en PDF</PdfLink>
 
 </div>
 
-<img src="/img/ressources/lets-steam/r1as07-musique/icone.svg" alt="Musique" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/lets-steam/r1as07-musique/icone.svg" alt="Une note de musique" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 
 ---
 
+:::info[Fiche mise à jour pour la carte STeaMi]
+
+Cette fiche est la mise à jour, pour la carte **STeaMi**, de la fiche historique du projet Let's STEAM. La première version utilisait la carte STM32 IoT Node, dont l'éditeur MakeCode va être arrêté. Les programmes se créent maintenant sur [makecode.steami.cc](https://makecode.steami.cc/).
+
+:::
+
+:::info[Version STeaMi / MicroPython]
+
+Cette activité existe aussi en **MicroPython**, pour la même carte, dans le projet I-Novmicro : [Composer une mélodie](/ressources/inovmicro-exao/i07-musique).
+
+:::
+
 ## De quoi parle-t-on ?
 
-Créer une mélodie agréable à l'oreille, inspirée des consoles 8 bits.
+Les premières consoles de jeu avaient une petite puce pour jouer de la musique, avec des sons électroniques très simples. Ce style s'appelle aujourd'hui la musique 8 bits, ou *chiptune*. Le buzzer de la carte est encore plus simple : il joue une seule note à la fois.
+
+Vous allez lui faire jouer « Korobeïniki », une chanson russe de 1861 devenue célèbre avec le jeu Tetris.
 
 ## Objectifs d'apprentissage
 
-- Jouer de la musique avec une carte programmable
+À la fin de cette activité, l'élève sera capable de...
+
+- **Jouer** une mélodie avec le buzzer de la carte
+- **Traduire** une partition en programme
+- **Faire le lien** entre une note et sa fréquence, entre le tempo et la durée
+- **Ranger** des blocs dans une fonction pour les réutiliser
+- **Adapter** le programme à un autre air
 
 ---
 
 ## Étape 1 - Construire
 
-:::info[Musique 8 bits et chiptune]
+### 1. Repérer le bouton A et le buzzer
 
-Plusieurs fiches d'activité font beaucoup de bruit avec des buzzers et des haut-parleurs, comme le thérémine fabriqué avec un capteur de distance ou le jeu de questions-réponses avec des boutons et des LED. Ici, il s'agit de créer une mélodie plus agréable pour les oreilles : apprendre à jouer quelques notes et tonalités avec un programme, pour diffuser une mélodie bien connue. Pour rester dans l'ambiance des sons électroniques, la première musique s'inspire des consoles 8 bits. Le **chiptune**, également connu sous le nom de musique chip ou musique 8 bits, est un style de musique électronique synthétisée réalisée à l'aide des puces sonores ou synthétiseurs PSG (*Programmable Sound Generator* ou générateur de son programmable) des machines d'arcade, ordinateurs et consoles de jeux vidéo vintage.
+Pas de montage : tout est déjà sur la carte STeaMi. Le bouton A (1) lance la mélodie. Le buzzer (2) la joue. Il est au dos de la carte : la retourner pour le voir.
 
-**Ressource :** https://en.wikipedia.org/wiki/Chiptune
-:::
-
-<img src="/img/ressources/lets-steam/r1as07-musique/dessin-mico.png" alt="Illustration du micro-contrôleur" style={{maxWidth: '300px', float: 'right', marginLeft: '1rem', marginBottom: '1rem'}} />
-
-### 1. Câbler le buzzer/haut-parleur
-
-En théorie, un buzzer ou un haut-parleur n'est pas polarisé (cela signifie qu'il n'y a pas de "+" ni de "-"), mais il y a souvent une paire de fils noir/rouge ou des signes ("+" et/ou "-") sur l'appareil. Si vous êtes dans cette configuration, attachez le fil du côté "+" du buzzer à la broche **D3** et l'autre à la broche **GND**. S'il n'y a pas de couleur ou d'indication, branchez simplement un fil sur la broche **D3** et l'autre sur la broche **GND**.
+<img src="/img/ressources/lets-steam/r1as07-musique/carte.webp" alt="1 bouton A : jouer la mélodie, 2 buzzer, au dos de la carte" style={{width: '420px', maxWidth: '100%', height: 'auto'}} />
 
 ### 2. Connecter la carte à l'ordinateur
 
-Avec votre câble USB, connectez la carte à votre ordinateur en utilisant le **connecteur micro-USB ST-LINK** (sur le coin en haut à droite de la carte). Si tout se passe bien, vous devriez voir apparaître sur votre ordinateur un nouveau lecteur appelé **DIS_L4IOT**. Ce lecteur est utilisé pour programmer la carte en copiant simplement un fichier binaire.
+Brancher la carte à l'ordinateur avec le câble USB-C (le connecteur est en haut de la carte). Un nouveau lecteur, **STEAMI**, apparaît sur l'ordinateur.
+
+:::info[Attention : sauvegarder ses fichiers]
+
+MakeCode remplace le programme présent sur la carte et efface ses fichiers. Les copier avant s'ils doivent servir.
+
+:::
 
 ### 3. Ouvrir MakeCode
 
-Allez dans l'éditeur MakeCode de Let's STEAM. Sur la page d'accueil, créez un nouveau projet en cliquant sur le bouton "Nouveau projet". Donnez à votre projet un nom plus expressif que "Sans titre" et lancez votre éditeur.
+Avec Chrome ou Edge, aller sur [makecode.steami.cc](https://makecode.steami.cc/). Sur la page d'accueil, cliquer sur **Nouveau projet** et lui donner un nom parlant, par exemple « Mélodie ».
 
-**Ressource :** [makecode.lets-steam.eu](https://makecode.lets-steam.eu)
+### 4. Programmer la carte
 
-### 4. Installer l'extension
+Assembler les blocs de l'étape 2, « Programmer », et les essayer sur la carte simulée, à gauche de l'écran. La première fois, ouvrir le menu `...` à droite de **Télécharger**, choisir **Connecter l'appareil** et suivre les étapes. Cliquer ensuite sur **Télécharger** : le programme est prêt !
 
-Après avoir créé votre nouveau projet, vous obtiendrez l'écran par défaut "prêt à l'emploi" et vous devrez installer une extension.
+Avec un autre navigateur, choisir **Télécharger en tant que fichier**, puis glisser le fichier sur le lecteur STEAMI.
 
-:::info[Les extensions MakeCode]
+### 5. Exécuter, modifier, jouer
 
-Les extensions dans MakeCode sont des groupes de blocs de code qui ne sont pas directement inclus dans les blocs de code de base que l'on trouve dans MakeCode. Les extensions, comme leur nom l'indique, ajoutent des blocs pour des fonctionnalités spécifiques. Il existe des extensions pour les manettes de jeu, le clavier, la souris, les servomoteurs et la robotique, entre autres.
-:::
+Le programme démarre dès qu'il est arrivé sur la carte, puis à chaque mise sous tension. Pour le relancer, appuyer sur le bouton **RESET**, au dos de la carte.
 
-Vous voyez le bouton noir **AVANCÉ** en bas de la colonne des différents groupes de blocs. Si vous cliquez sur **AVANCÉ**, vous verrez apparaître des groupes de blocs supplémentaires. En bas, il y a une boîte grise appelée **EXTENSIONS**. Cliquez sur ce bouton.
-
-Dans la liste des extensions disponibles, vous pouvez facilement trouver l'extension **Music** qui sera utilisée pour cette activité. Si elle n'est pas directement disponible sur votre écran, vous pouvez la rechercher à l'aide de l'outil de recherche. Cliquez sur l'extension que vous souhaitez utiliser et un nouveau groupe de blocs apparaîtra sur l'écran principal.
-
-### 5. Programmer la carte
-
-Dans l'éditeur JavaScript de MakeCode, copiez/collez le code disponible dans la section "Programmer" ci-dessous. Si ce n'est pas déjà fait, pensez à donner un nom à votre projet et cliquez sur le bouton **"Télécharger"**. Copiez le fichier binaire sur le lecteur **DIS_L4IOT** et attendez que la carte finisse de clignoter : votre programme est prêt !
-
-### 6. Exécuter, modifier, jouer
-
-Votre programme s'exécutera automatiquement chaque fois que vous le sauvegarderez ou que vous réinitialiserez votre carte (appuyez sur le bouton intitulé **RESET**). Essayez de comprendre l'exemple et commencez à le modifier en changeant la période entre deux notes.
-
-![MakeCode Musique](/img/ressources/lets-steam/r1as07-musique/makecode-musique.png)
+Appuyer sur A : la mélodie dure environ 7 secondes. Changer ensuite le tempo de 140 à 200. Que devient la mélodie ?
 
 ---
 
 ## Étape 2 - Programmer
 
-<div style={{display: 'flex', gap: '1.5rem', alignItems: 'flex-start', flexWrap: 'wrap'}}>
-<div style={{flex: '2', minWidth: '350px'}}>
+Dans la catégorie **Fonctions**, créer `phrase1` et `phrase2`. Dans la catégorie **Son**, prendre « jouer la note », « silence » et « régler le tempo ». Le bloc « si » est dans **Logique**, « le bouton A est appuyé » dans **Boutons**.
+
+<img src="/img/ressources/lets-steam/r1as07-musique/musique.webp" alt="Le programme : deux fonctions, une par phrase, appelées quand le bouton A est appuyé" style={{width: '860px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le même programme en JavaScript</summary>
 
 ```javascript
-music.playTone(330, music.beat(BeatFraction.Whole))
-music.playTone(247, music.beat(BeatFraction.Half))
-music.playTone(262, music.beat(BeatFraction.Half))
-music.playTone(294, music.beat(BeatFraction.Whole))
-music.playTone(262, music.beat(BeatFraction.Half))
-music.playTone(247, music.beat(BeatFraction.Half))
-music.playTone(220, music.beat(BeatFraction.Whole))
-music.playTone(220, music.beat(BeatFraction.Half))
-music.playTone(262, music.beat(BeatFraction.Half))
-music.playTone(330, music.beat(BeatFraction.Whole))
-music.playTone(294, music.beat(BeatFraction.Half))
-music.playTone(262, music.beat(BeatFraction.Half))
-music.playTone(247, music.beat(BeatFraction.Whole))
-music.playTone(247, music.beat(BeatFraction.Half))
-music.playTone(262, music.beat(BeatFraction.Half))
-music.playTone(294, music.beat(BeatFraction.Whole))
-music.playTone(330, music.beat(BeatFraction.Whole))
-music.playTone(262, music.beat(BeatFraction.Whole))
-music.playTone(220, music.beat(BeatFraction.Whole))
-music.playTone(220, music.beat(BeatFraction.Whole))
-music.playTone(294, music.beat(BeatFraction.Whole))
-music.playTone(349, music.beat(BeatFraction.Half))
-music.playTone(440, music.beat(BeatFraction.Half))
-music.playTone(440, music.beat(BeatFraction.Half))
-music.playTone(392, music.beat(BeatFraction.Half))
-music.playTone(349, music.beat(BeatFraction.Half))
-music.playTone(330, music.beat(BeatFraction.Whole))
-music.playTone(262, music.beat(BeatFraction.Whole))
-music.playTone(330, music.beat(BeatFraction.Whole))
-music.playTone(294, music.beat(BeatFraction.Half))
-music.playTone(262, music.beat(BeatFraction.Half))
-music.playTone(247, music.beat(BeatFraction.Whole))
-music.playTone(247, music.beat(BeatFraction.Half))
+function phrase1() {
+    music.playTone(659, music.beat(BeatFraction.Whole))
+    music.playTone(494, music.beat(BeatFraction.Half))
+    music.playTone(523, music.beat(BeatFraction.Half))
+    music.playTone(587, music.beat(BeatFraction.Whole))
+    music.playTone(523, music.beat(BeatFraction.Half))
+    music.playTone(494, music.beat(BeatFraction.Half))
+    music.playTone(440, music.beat(BeatFraction.Whole))
+    music.playTone(440, music.beat(BeatFraction.Half))
+    music.playTone(523, music.beat(BeatFraction.Half))
+    music.playTone(659, music.beat(BeatFraction.Whole))
+    music.playTone(587, music.beat(BeatFraction.Half))
+    music.playTone(523, music.beat(BeatFraction.Half))
+}
+function phrase2() {
+    music.playTone(494, music.beat(BeatFraction.Whole))
+    music.rest(music.beat(BeatFraction.Half))
+    music.playTone(523, music.beat(BeatFraction.Half))
+    music.playTone(587, music.beat(BeatFraction.Whole))
+    music.playTone(659, music.beat(BeatFraction.Whole))
+    music.playTone(523, music.beat(BeatFraction.Whole))
+    music.playTone(440, music.beat(BeatFraction.Whole))
+    music.playTone(440, music.beat(BeatFraction.Whole))
+    music.rest(music.beat(BeatFraction.Whole))
+}
+music.setTempo(140)
+forever(function () {
+    if (buttons.check(BoardButton.A, ButtonState.IsPressed)) {
+        phrase1()
+        phrase2()
+    }
+})
 ```
 
-</div>
-<div style={{flex: '1', minWidth: '200px'}}>
+</details>
 
-![Capture d'écran MakeCode du programme musique](/img/ressources/lets-steam/r1as07-musique/lets-steam-screenshot-6.png)
+### Comment cela fonctionne-t-il ?
 
-</div>
-</div>
+Une note, c'est une hauteur (mi, si, do...) et une durée, comptée en temps. Le bloc « jouer la note » attend la fin de la note avant de passer au bloc suivant : les notes se jouent donc une par une, de haut en bas.
 
-### Fonctionnement du programme
+La mélodie a deux phrases. Chacune a sa **fonction** : un morceau de programme qui porte un nom. Le bloc « appel phrase1 » joue toute la première phrase. Le programme principal reste court, et une phrase peut se rejouer sans recopier ses notes.
 
-Ce programme représente une séquence de notes avec une durée. Comprendre cette activité relève davantage de la musique que de la programmation.
+La boucle regarde sans arrêt si le bouton A est appuyé. Pendant la mélodie, elle est occupée : un nouvel appui ne compte pas. Et si l'on garde le doigt sur A, la mélodie recommence.
 
-La bibliothèque musicale intégrée à MakeCode permet de jouer de la musique sur la carte. Pour jouer une note, utiliser la commande suivante :
+### Lire une partition
 
-![Commande MakeCode play tone](/img/ressources/lets-steam/r1as07-musique/commandemiddkeC.png)
+Voici la mélodie du programme. Une partition se lit de gauche à droite. Plus une note est placée haut sur les cinq lignes, plus elle est aiguë. Sa forme donne sa durée. Chaque note de la partition devient un bloc « jouer la note ».
 
-```text
-play tone at [Middle C] for [1/2 beat]
-```
+<img src="/img/ressources/lets-steam/r1as07-musique/partition.webp" alt="La partition des deux phrases de Korobeïniki, avec le nom des notes" style={{width: '860px', maxWidth: '100%', height: 'auto'}} />
 
-Où `Middle C` = note et `1 beat` = 1 temps.
+### Choisir la note
 
-### Transcription de chansons à partir de partitions
+Dans le bloc, cliquer sur le nom de la note : un piano s'ouvre. Les notes de la mélodie sont en rose ci-dessous. MakeCode remplace la note par un nombre, sa fréquence en hertz (Hz). Quand la fréquence double, la note garde le même nom, une octave plus haut : 440 Hz pour le la médium, 880 Hz pour le la aigu.
 
-Pour recréer vos chansons préférées, il faut d'abord connaître les bases des partitions. Voici un rappel des notes les plus courantes utilisées dans une partition musicale :
+<img src="/img/ressources/lets-steam/r1as07-musique/clavier.webp" alt="Deux octaves de piano, avec la fréquence de chaque note ; celles de la mélodie sont en rose" style={{width: '860px', maxWidth: '100%', height: 'auto'}} />
 
-```text
-C4  D4  E4  F4  G4  A4  B4  C5  D5  E5  F5  G5  A5
-```
+### Choisir la durée
 
-Pour choisir la bonne note sur MakeCode, vous pouvez cliquer sur le nom de la note et faire apparaître le piano virtuel. Chaque touche correspond à une note spécifique (Low, Middle, High).
+L'unité est le temps, le battement régulier que l'on marque avec le pied. La noire dure un temps, la croche un demi-temps. Une croche seule porte un crochet ; deux croches qui se suivent sont souvent reliées par une barre.
 
-<div style={{display: 'flex', gap: '1rem', alignItems: 'flex-start', flexWrap: 'wrap', margin: '1rem 0'}}>
-<img src="/img/ressources/lets-steam/r1as07-musique/music_notation.png" alt="Notation musicale" style={{flex: '1', maxWidth: '250px'}} />
-<img src="/img/ressources/lets-steam/r1as07-musique/scale_3.png" alt="Piano virtuel" style={{flex: '2', maxWidth: '500px'}} />
-</div>
+<img src="/img/ressources/lets-steam/r1as07-musique/durees.webp" alt="Ronde 4 temps, blanche 2 temps, noire 1 temps, croche 1/2 temps, double croche 1/4 de temps, avec leurs silences" style={{width: '460px', maxWidth: '100%', height: 'auto'}} />
 
-### Durée de la note
+Le **tempo** donne la vitesse, en battements par minute (bpm). À 140 bpm, un temps dure 60 000 ÷ 140, soit environ 429 ms. Augmenter le tempo : toute la mélodie accélère, sans changer une seule note.
 
-Regardez à nouveau les notes d'une partition de musique : elles ont des formes et des couleurs différentes. Ces différentes formes et couleurs indiquent les différentes durées appelées **valeur de note** et exprimées en nombre de temps (beat).
-
-| Symbole | Nom (EN) | Nom (FR) | Valeur | Code MakeCode |
-|---------|----------|----------|--------|---------------|
-| o | Whole note | Ronde | 4 beats | `4 beat` |
-| d | Half note | Blanche | 2 beats | `2 beat` |
-| ♩ | Quarter note | Noire | 1 beat | `1 beat` |
-| ♪ | Eighth note | Croche | 1/2 beat | `1/2 beat` |
-| ♬ | Sixteenth note | Double croche | 1/4 beat | `1/4 beat` |
+Un silence se compte comme une note. Dans `phrase2`, un demi-temps de silence suit le premier si, et un temps de silence termine la phrase.
 
 ---
 
 ## Étape 3 - Améliorer
 
-1. Écrivez un programme qui joue la partition suivante (gamme C majeure) :
-   `C4 D4 E4 F4 G4 A4 B4 C5 D5 E5 F5 G5`
+1. **Jouer un autre air** : l'Hymne à la joie de Beethoven, l'hymne européen. Voici son début. Toutes ses notes sont dans l'octave médium, et le tempo est de 120 bpm. Comparer avec le bloc « jouer l'air Hymne à la joie ».
 
-<img src="/img/ressources/lets-steam/r1as07-musique/gamme-c-majeure.png" alt="Gamme C majeure" style={{maxWidth: '400px', margin: '0.5rem 0 1rem'}} />
+   <img src="/img/ressources/lets-steam/r1as07-musique/partition-hymne.webp" alt="La partition du début de l'Hymne à la joie" style={{width: '800px', maxWidth: '100%', height: 'auto'}} />
 
-2. Essayez de reproduire le thème de Dark Vador avec MakeCode à partir de la partition fournie.
+2. **Accélérer à chaque tour**, comme dans le jeu : après « appel phrase2 », ajouter « changer le tempo de 20 bpm ». En gardant le doigt sur A, la mélodie va de plus en plus vite. Le bouton RESET remet le tempo à 140.
+3. **Lancer la musique sans toucher la carte** : remplacer « le bouton A est appuyé » par « objet à moins de 100 mm ». Le capteur de distance de la carte détecte la main, et la mélodie démarre quand on l'approche.
 
-<img src="/img/ressources/lets-steam/r1as07-musique/darkvador.png" alt="Partition Dark Vador" style={{maxWidth: '500px', margin: '0.5rem 0 1rem'}} />
+---
 
-3. En utilisant un capteur de distance comme détecteur de présence, créez un programme qui joue la musique de votre choix chaque fois qu'il détecte quelque chose.
+:::info[Notes pour l'enseignant·e]
+
+**Une séance possible de 30 minutes**
+
+- 5 min : taper dans les mains le rythme de la mélodie, puis repérer les deux phrases.
+- 15 min : créer les deux fonctions. Un élève lit la partition, l'autre place les blocs, puis on échange.
+- 10 min : écouter sur la carte simulée, corriger, télécharger, puis changer le tempo.
+
+Les améliorations demandent une vingtaine de minutes de plus.
+
+**Si cela ne marche pas**
+
+- **Aucun son** : les fonctions existent, mais les blocs « appel » manquent dans la boucle.
+- **Une note sonne faux** : vérifier l'octave, médium ou aigu, puis la durée.
+- **La mélodie recommence toute seule** : le doigt est resté sur A, ou la main devant le capteur.
+
+:::
+
+<details>
+<summary>Réponses et corrigés</summary>
+
+- À 200 bpm, la mélodie est plus rapide, mais ses notes ne changent pas. Ses 16 temps durent 4,8 secondes, contre 6,9 secondes à 140 bpm.
+- **Pourquoi des fonctions ?** Pour rejouer une phrase, un seul bloc suffit. Et une note fausse se corrige à un seul endroit.
+- **Pourquoi le tempo revient-il à 140 après RESET ?** Le programme repart du début, avec « régler le tempo ».
+
+Le début de l'Hymne à la joie : mi, mi, fa, sol, sol, fa, mi, ré, do, do, ré, mi, puis mi, un demi-temps de silence, ré un demi-temps et ré deux temps. Toutes les autres notes durent un temps.
+
+<img src="/img/ressources/lets-steam/r1as07-musique/02-hymne.webp" alt="Le début de l'Hymne à la joie en blocs" style={{width: '440px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>L'Hymne à la joie en JavaScript</summary>
+
+```javascript
+music.setTempo(120)
+music.playTone(330, music.beat(BeatFraction.Whole))
+music.playTone(330, music.beat(BeatFraction.Whole))
+music.playTone(349, music.beat(BeatFraction.Whole))
+music.playTone(392, music.beat(BeatFraction.Whole))
+music.playTone(392, music.beat(BeatFraction.Whole))
+music.playTone(349, music.beat(BeatFraction.Whole))
+music.playTone(330, music.beat(BeatFraction.Whole))
+music.playTone(294, music.beat(BeatFraction.Whole))
+music.playTone(262, music.beat(BeatFraction.Whole))
+music.playTone(262, music.beat(BeatFraction.Whole))
+music.playTone(294, music.beat(BeatFraction.Whole))
+music.playTone(330, music.beat(BeatFraction.Whole))
+music.playTone(330, music.beat(BeatFraction.Whole))
+music.rest(music.beat(BeatFraction.Half))
+music.playTone(294, music.beat(BeatFraction.Half))
+music.playTone(294, music.beat(BeatFraction.Double))
+```
+
+</details>
+
+</details>
 
 ---
 
 ## Aller plus loin
 
-- **233 projets musicaux** utilisant Arduino.
-  https://create.arduino.cc/projecthub/projects/tags/music
+### Pour comprendre
 
-- **Comment faire de la musique avec des micro:bits** : en utilisant des pinces crocodiles, vous pouvez connecter toutes sortes de choses à votre micro:bit, y compris un haut-parleur.
-  https://www.youtube.com/watch?v=bm7MGKspk0o
+- **Note de musique** : les noms des notes, leur hauteur et leur durée. https://fr.wikipedia.org/wiki/Note_de_musique
+- **Korobeïniki** : la chanson d'origine, un colporteur et sa marchandise. https://fr.wikipedia.org/wiki/Korobeïniki
 
-- **Codage avec micro:bit - Partie 4 - Faire de la musique** : jetez un oeil aux fonctionnalités son et audio de micro:bit et testez différents buzzers et haut-parleurs.
-  https://www.youtube.com/watch?v=6hxvLZSM_pM
+### Pour s'inspirer
 
-- **Faire de la musique avec micro:bit** : utiliser la bibliothèque musicale intégrée à MakeCode pour jouer de la musique sur une micro:bit.
-  https://www.teachwithict.com/microbit-music.html
+- **Chiptune** : l'histoire de la musique des consoles et des ordinateurs 8 bits. https://fr.wikipedia.org/wiki/Chiptune
+- **Du son en blocs** : d'autres idées pour le buzzer, sur le [wiki STeaMi](https://wiki.steami.cc/docs/software/blocs/apprendre/premiers-programmes/son/).
+- **La suite du parcours** : [Fabriquer un thérémine](/ressources/lets-steam/r1as08-theremine), un instrument qui se joue sans le toucher.
 
 ---
 
-*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Elle a été adaptée en 2026 à la carte STeaMi. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*

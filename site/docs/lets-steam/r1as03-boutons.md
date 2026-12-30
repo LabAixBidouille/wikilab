@@ -1,11 +1,11 @@
 ---
 id: r1as03-boutons
-title: Utiliser des boutons-poussoirs
+title: "Utiliser des boutons-poussoirs"
 sidebar_label: "Utiliser des boutons-poussoirs"
 sidebar_position: 3
 ---
 
-<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
+<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '2rem', marginBottom: '1.5rem'}}>
 
 <div style={{flex: 1}}>
 
@@ -14,7 +14,10 @@ sidebar_position: 3
 <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem'}}>
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
-  <span className="badge badge--info">STM32 IoT Node</span>
+  <span className="badge badge--info">STeaMi</span>
+  <span className="badge badge--info">Boutons</span>
+  <span className="badge badge--info">Variable</span>
+  <span className="badge badge--info">Événement</span>
   <span className="badge badge--warning">MakeCode</span>
 </div>
 
@@ -22,176 +25,294 @@ sidebar_position: 3
 |---|---|---|---|
 | Let's STEAM | 25 minutes | Intermédiaire | 11-15 ans |
 
-:::info[Version STeaMi / MicroPython]
-
-Une version de cette activité portée sur la carte **STeaMi** en **MicroPython** est disponible dans le projet I-Novmicro : [Utiliser des boutons-poussoirs](/ressources/inovmicro-exao/i03-boutons).
-
-:::
-
 ## Matériel
 
-- 1 carte programmable « STM32 IoT Node Board »
-- 1 câble USB Micro-B
-- 2 boutons-poussoirs
-- 1 set de LED
-- 1 set de résistances
-- 1 breadboard
-- Câbles de connexion
+- 1 carte programmable STeaMi
+- 1 câble USB-C qui transporte les données
+- 1 ordinateur avec Chrome ou Edge
+- Aucun montage : les boutons et la LED sont sur la carte
+- En option, pour l'étape 3 : 2 boutons Jacdac et leurs câbles
 
 ## Prérequis
 
-- [Faisons clignoter une LED](/ressources/lets-steam/r1as01-led)
-- [Breadboard : premier circuit](/ressources/lets-steam/r1as02-breadboard)
+- [Faire clignoter une LED](/ressources/lets-steam/r1as01-led)
 
-<PdfLink href="/pdf/lets-steam/LS_R1AS03_Buttons_FR.pdf">Télécharger en PDF</PdfLink>
+<PdfLink href="https://makecode.steami.cc/docs/static/letssteam/LS_R1AS03_Buttons_FR_STeaMi.pdf">Télécharger en PDF</PdfLink>
 
 </div>
 
-<img src="/img/ressources/lets-steam/r1as03-boutons/icone.png" alt="Boutons et affichage LED" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/lets-steam/r1as03-boutons/icone.png" alt="Un bouton-poussoir" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 
 ---
+
+:::info[Fiche mise à jour pour la carte STeaMi]
+
+Cette fiche est la mise à jour, pour la carte **STeaMi**, de la fiche historique du projet Let's STEAM. La première version utilisait la carte STM32 IoT Node, dont l'éditeur MakeCode va être arrêté. Les programmes se créent maintenant sur [makecode.steami.cc](https://makecode.steami.cc/).
+
+:::
+
+:::info[Version STeaMi / MicroPython]
+
+Cette activité existe aussi en **MicroPython**, pour la même carte, dans le projet I-Novmicro : [Utiliser des boutons-poussoirs](/ressources/inovmicro-exao/i03-boutons).
+
+:::
 
 ## De quoi parle-t-on ?
 
-On apprend ici à interagir avec la carte à l'aide d'un simple bouton-poussoir. Il en existe de toutes les formes et de toutes les tailles, mais ils nécessitent tous l'interaction la plus simple : appuyer dessus !
+Une sonnette, une manette de jeu, un ascenseur : tous attendent le même geste, appuyer. Un bouton-poussoir est le moyen le plus simple de parler à une machine.
+
+Pour apprendre à s'en servir, jouons à un jeu de questions-réponses : un animateur, deux joueurs, un bouton et une couleur pour chaque joueur. L'animateur pose une question, chacun essaie d'appuyer le premier. La LED de la carte prend la couleur du plus rapide : lui seul a le droit de répondre. L'animateur appuie ensuite sur MENU pour passer à la question suivante.
 
 ## Objectifs d'apprentissage
 
-- Ajouter de l'interactivité
-- Gérer un événement déclenché par un bouton
-- Utiliser une variable pour stocker l'état actuel du programme
-- Câbler un circuit simple sur une breadboard avec des boutons et des LED
-- Utiliser le simulateur MakeCode
+À la fin de cette activité, l'élève sera capable de...
 
----
-
-## Présentation du projet
-
-:::info[Le jeu de questions-réponses]
-
-Pour apprendre à utiliser un bouton, jouons à un jeu de questions-réponses !
-L'idée est assez simple : un animateur, deux joueurs, un bouton, et une LED pour chaque joueur. Lorsque l'animateur pose une question, les joueurs doivent appuyer en premier sur leur bouton pour donner la bonne réponse. Les LED indiquent quel joueur a appuyé sur son bouton en premier et est autorisé à répondre.
-:::
+- **Faire réagir** un programme à l'appui sur un bouton
+- **Expliquer** ce qu'est un événement
+- **Utiliser** une variable pour retenir l'état du jeu
+- **Écrire** une condition qui ignore un appui trop tardif
+- **Adapter** le jeu à d'autres joueurs ou à d'autres règles
 
 ---
 
 ## Étape 1 - Construire
 
-### 1. Câbler les boutons et les LED
+### 1. Repérer les boutons et la LED
 
-Connectez une patte de chaque bouton à la broche **GND** de la carte. Connectez ensuite l'autre patte sur la **broche D0** pour le joueur 1, et sur la **broche D1** pour le joueur 2. Connectez l'anode de la LED du joueur 1 sur la **broche A0** et celle du joueur 2 sur la **broche A1**. Connectez la **cathode** de chaque LED à une résistance (330 ohms). Branchez ensuite les pattes non connectées des résistances sur la broche **GND**.
+Pas de montage : tout est déjà sur la carte STeaMi.
 
-:::info[Orientation de la LED]
+<img src="/img/ressources/lets-steam/r1as03-boutons/carte.webp" alt="Les trois boutons et la LED : 1 bouton A, 2 bouton B, 3 LED, 4 bouton MENU" style={{width: '380px', maxWidth: '100%', height: 'auto'}} />
 
-La LED a une orientation. Pour désigner l'orientation correcte, chaque branche a un nom :
-- **Anode** : C'est le « + » de la LED. La branche anodique est plus longue que la branche cathodique.
-- **Cathode** : C'est le « - » de la LED. La branche de la cathode est plus courte que le fil de l'anode.
+1. **Bouton A** : joueur 1, rouge
+2. **Bouton B** : joueur 2, bleu
+3. **LED** : couleur du gagnant
+4. **Bouton MENU** : animateur
+
+:::info[Trois lumières en une]
+
+Cette LED réunit trois petites lumières : une rouge, une verte et une bleue. En les mélangeant, elle peut aussi donner du jaune, du cyan, du magenta ou du blanc.
+
 :::
-
-<img src="/img/ressources/lets-steam/r1as03-boutons/button-breadboard.png" alt="Schéma de câblage boutons et LED" style={{maxWidth: '300px', float: 'right', marginLeft: '1rem', marginBottom: '1rem'}} />
 
 ### 2. Connecter la carte à l'ordinateur
 
-Avec votre câble USB, connectez la carte à votre ordinateur en utilisant le connecteur **micro-USB ST-LINK** (sur le coin en haut à droite de la carte). Si tout se passe bien, vous devriez voir apparaître sur votre ordinateur un nouveau lecteur appelé **DIS_L4IOT**. Ce lecteur est utilisé pour programmer la carte en copiant simplement un fichier binaire.
+Brancher la carte à l'ordinateur avec le câble USB-C (le connecteur est en haut de la carte). Un nouveau lecteur, **STEAMI**, apparaît sur l'ordinateur.
+
+:::info[Attention : sauvegarder ses fichiers]
+
+MakeCode remplace le programme présent sur la carte et efface ses fichiers. Les copier avant s'ils doivent servir.
+
+:::
 
 ### 3. Ouvrir MakeCode
 
-Allez dans l'éditeur MakeCode de Let's STEAM. Sur la page d'accueil, créez un nouveau projet en cliquant sur le bouton « Nouveau projet ». Donnez à votre projet un nom plus expressif que « Sans titre » et lancez votre éditeur.
-
-**Ressource :** [makecode.lets-steam.eu](https://makecode.lets-steam.eu)
+Avec Chrome ou Edge, aller sur [makecode.steami.cc](https://makecode.steami.cc/). Sur la page d'accueil, cliquer sur **Nouveau projet** et lui donner un nom parlant, par exemple « Questions-réponses ».
 
 ### 4. Programmer la carte
 
-Dans l'éditeur JavaScript de MakeCode, copiez/collez le code disponible dans la section « Programmer » ci-dessous. Si ce n'est pas déjà fait, pensez à donner un nom à votre projet et cliquez sur le bouton **« Télécharger »**. Copiez le fichier binaire sur le lecteur **DIS_L4IOT** et attendez que la carte finisse de clignoter : votre buzzer de quiz est prêt !
+Assembler les blocs de l'étape 2, « Programmer », et les essayer sur la carte simulée, à gauche de l'écran. La première fois, ouvrir le menu `...` à droite de **Télécharger**, choisir **Connecter l'appareil** et suivre les étapes. Cliquer ensuite sur **Télécharger** : le jeu est prêt !
+
+Avec un autre navigateur, choisir **Télécharger en tant que fichier**, puis glisser le fichier sur le lecteur STEAMI.
 
 ### 5. Exécuter, modifier, jouer
 
-Votre programme s'exécutera automatiquement chaque fois que vous le sauvegarderez ou que vous réinitialiserez votre carte (appuyez sur le bouton intitulé **RESET**). Réalisez ensuite d'autres projets, plus ou moins complexes, avec ce que vous avez appris sur cette fiche, et explorez les fiches d'activité suivantes.
+Le programme démarre dès qu'il est arrivé sur la carte, puis à chaque mise sous tension. Pour le relancer, appuyer sur le bouton **RESET**, au dos de la carte.
+
+Poser la carte à plat sur la table. Chaque joueur garde un doigt près de son bouton pendant que l'animateur lit la question. Après la réponse, l'animateur appuie sur MENU et pose la question suivante. Changer ensuite les couleurs, puis recommencer.
 
 ---
 
 ## Étape 2 - Programmer
 
-```javascript
-// Initialisation
-let weCanPushIt = true
-pins.A0.digitalWrite(false)
-pins.A1.digitalWrite(false)
-
-input.buttonD0.onEvent(ButtonEvent.Down, function () {
-    if (weCanPushIt) {
-        weCanPushIt = false
-        pins.A0.digitalWrite(true)
-        pause(3000)
-        pins.A0.digitalWrite(false)
-        weCanPushIt = true
-    }
-})
-
-input.buttonD1.onEvent(ButtonEvent.Down, function () {
-    if (weCanPushIt) {
-        weCanPushIt = false
-        pins.A1.digitalWrite(true)
-        pause(3000)
-        pins.A1.digitalWrite(false)
-        weCanPushIt = true
-    }
-})
-```
+La couleur d'un bloc est celle de sa catégorie : bleu foncé pour **Variables**, jaune pour **Logique**, rose pour **Boutons**, bleu pour **LED**. Commencer par créer la variable `boutonsActifs`.
 
 ### Initialisation
 
-Le programme commence par déclarer une variable appelée `weCanPushIt`, de type booléen (un type de données qui n'a que deux valeurs possibles, généralement `true` et `false`). Cette variable sert à savoir si un appui sur le bouton sera pris en compte, ou si l'autre joueur est déjà en train de le faire. Les deux dernières lignes indiquent que toutes les LED sont éteintes.
+<img src="/img/ressources/lets-steam/r1as03-boutons/demarrage.webp" alt="Au démarrage, définir boutonsActifs à vrai" style={{width: '393px', maxWidth: '100%', height: 'auto'}} />
+
+La variable `boutonsActifs` n'a que deux valeurs possibles, vrai ou faux : c'est une variable **booléenne**. Au démarrage elle vaut vrai, les boutons attendent donc un appui. Dès qu'un joueur appuie, elle passe à faux et l'autre joueur arrive trop tard.
 
 :::info[Qu'est-ce qu'une variable ?]
 
-Une variable est un moyen de nommer et de stocker une valeur pour une utilisation ultérieure par le programme, comme les données d'un capteur ou une valeur intermédiaire utilisée dans un calcul. Une variable a un nom et un type. Le type permet de spécifier le type de données que la variable peut contenir. Dans les langages dynamiques comme Python ou JavaScript, le type n'est pas forcément explicite.
+Une variable est une boîte qui porte un nom et garde une valeur, pour la relire ou la changer plus loin dans le programme : une mesure, un score ou, comme ici, un simple vrai ou faux.
+
 :::
 
 ### Interactions
 
-Le code principal concerne les interactions des boutons réalisées avec les fonctions `input.buttonXX.onEvent`.
+<img src="/img/ressources/lets-steam/r1as03-boutons/joueurs.webp" alt="Un événement par bouton : A allume la LED en rouge, B en bleu, MENU l'éteint et rend les boutons actifs" style={{width: '800px', maxWidth: '100%', height: 'auto'}} />
 
-:::info[Qu'est-ce qu'une fonction ?]
+Le bloc « quand le bouton ... est appuyé » réagit à un événement. Il y en a un par joueur, où seuls le bouton et la couleur changent, et un pour l'animateur.
 
-Une fonction est un bloc de code qui exécute une tâche spécifique. Elle est vraiment utile pour simplifier le code et rendre un bloc de code plus compréhensible.
+:::info[Qu'est-ce qu'un événement ?]
+
+Un événement arrive à un moment que l'on ne connaît pas d'avance, comme un appui. Les blocs placés à l'intérieur s'exécutent à ce moment-là, sans que le programme ait à surveiller le bouton.
+
 :::
 
-La ligne la plus importante ici est la condition `if (weCanPushIt) { ... }` qui teste si les joueurs ont déjà appuyé sur leur bouton ou non. Si c'est le cas (`weCanPushIt` est égal à `true`), le programme :
+La condition « si boutonsActifs alors » vérifie que personne n'a encore appuyé. Si c'est le cas :
 
-1. Affecte `weCanPushIt` à `false`, pour empêcher l'adversaire de répondre,
-2. Allume la LED du joueur pour montrer qui est le gagnant,
-3. Attend 3 secondes (3 000 millisecondes),
-4. Éteint la LED du gagnant,
-5. Affecte `weCanPushIt` à `true`, pour permettre aux joueurs d'appuyer à nouveau sur leurs boutons.
+1. `boutonsActifs` passe à faux : les appuis suivants, même répétés, n'ont plus d'effet ;
+2. la LED prend la couleur du gagnant et la garde.
+
+Quand l'animateur appuie sur MENU, la LED s'éteint et `boutonsActifs` repasse à vrai pour la question suivante.
+
+<details>
+<summary>Le même programme en JavaScript</summary>
+
+```javascript
+let boutonsActifs = true
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    if (boutonsActifs) {
+        boutonsActifs = false
+        leds.setLedRGB(AllColors.Red)
+    }
+})
+buttons.onEvent(BoardButton.B, ButtonEvent.Pressed, function () {
+    if (boutonsActifs) {
+        boutonsActifs = false
+        leds.setLedRGB(AllColors.Blue)
+    }
+})
+buttons.onEvent(BoardButton.Menu, ButtonEvent.Pressed, function () {
+    leds.setLedRGBOff()
+    boutonsActifs = true
+})
+```
+
+</details>
 
 ---
 
 ## Étape 3 - Améliorer
 
-1. Ajoutez d'autres boutons et LED et modifiez votre programme afin de jouer avec plus de participants !
+1. **Ajouter des joueurs** : le haut et le bas de la croix directionnelle servent à deux joueurs de plus. Dupliquer les blocs d'un joueur, puis changer le bouton et la couleur.
+2. **Faire clignoter la LED du gagnant** : après « allumer la LED », ajouter « répéter 5 fois » avec éteindre, pause de 150 ms, allumer, pause de 150 ms. La fiche [Faire clignoter une LED](/ressources/lets-steam/r1as01-led) explique le clignotement.
+3. **Donner un bouton à chacun** : brancher deux boutons Jacdac sur la carte et ajouter l'extension `jacdac-button`. Dans la catégorie **Modules**, « quand le bouton 1 est appuyé » remplace « quand le bouton A est appuyé ». Le second est le bouton 2.
 
-2. Modifiez votre programme pour faire clignoter la LED du gagnant en utilisant la fiche d'activité « Faire clignoter une LED ».
+---
+
+:::info[Notes pour l'enseignant·e]
+
+**Une séance possible de 25 minutes**
+
+- 5 min : jouer une fois sans la carte, en levant la main. Qui a été le premier ? Le doute montre à quoi sert la machine.
+- 12 min : créer la variable, assembler les trois événements et les essayer sur la carte simulée.
+- 8 min : télécharger, puis jouer par groupes de trois. L'animateur prépare ses questions à l'avance.
+
+Les améliorations demandent une quinzaine de minutes de plus.
+
+**Questions à poser**
+
+- Pourquoi une variable vrai ou faux ?
+- Que se passe-t-il si un joueur appuie avant la question ?
+- Et si deux joueurs appuient ensemble ?
+
+**Si cela ne marche pas**
+
+- **Aucun bouton ne répond** : `boutonsActifs` doit passer à vrai dans « au démarrage ».
+- **Le second joueur prend la main** : il manque « définir boutonsActifs à faux », ou le bloc « si ».
+- **Un seul tour est possible** : MENU doit remettre `boutonsActifs` à vrai.
+- **Le bouton Jacdac est introuvable dans les blocs** : ajouter l'extension `jacdac-button`.
+
+:::
+
+<details>
+<summary>Réponses et corrigés</summary>
+
+- **La variable** : sans elle, le second joueur changerait la couleur de la LED, et on ne saurait plus qui a gagné.
+- **Un appui avant la question** : la couleur s'allume tout de suite. L'animateur appuie sur MENU et recommence. À la classe de décider d'une pénalité !
+- **Deux appuis ensemble** : la carte traite un événement après l'autre, il y a toujours un seul gagnant.
+
+La LED du gagnant clignote :
+
+<img src="/img/ressources/lets-steam/r1as03-boutons/03-clignoter.webp" alt="La LED du gagnant clignote cinq fois" style={{width: '800px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le clignotement en JavaScript</summary>
+
+```javascript
+let boutonsActifs = true
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    if (boutonsActifs) {
+        boutonsActifs = false
+        leds.setLedRGB(AllColors.Red)
+        for (let index = 0; index < 5; index++) {
+            leds.setLedRGBOff()
+            pause(150)
+            leds.setLedRGB(AllColors.Red)
+            pause(150)
+        }
+    }
+})
+buttons.onEvent(BoardButton.B, ButtonEvent.Pressed, function () {
+    if (boutonsActifs) {
+        boutonsActifs = false
+        leds.setLedRGB(AllColors.Blue)
+        for (let index = 0; index < 5; index++) {
+            leds.setLedRGBOff()
+            pause(150)
+            leds.setLedRGB(AllColors.Blue)
+            pause(150)
+        }
+    }
+})
+buttons.onEvent(BoardButton.Menu, ButtonEvent.Pressed, function () {
+    leds.setLedRGBOff()
+    boutonsActifs = true
+})
+```
+
+</details>
+
+Avec deux boutons Jacdac :
+
+<img src="/img/ressources/lets-steam/r1as03-boutons/04-jacdac.webp" alt="Les événements des deux boutons Jacdac" style={{width: '800px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Les boutons Jacdac en JavaScript</summary>
+
+```javascript
+let boutonsActifs = true
+modules.button1.onEvent(jacdac.ButtonEvent.Down, function () {
+    if (boutonsActifs) {
+        boutonsActifs = false
+        leds.setLedRGB(AllColors.Red)
+    }
+})
+modules.button2.onEvent(jacdac.ButtonEvent.Down, function () {
+    if (boutonsActifs) {
+        boutonsActifs = false
+        leds.setLedRGB(AllColors.Blue)
+    }
+})
+buttons.onEvent(BoardButton.Menu, ButtonEvent.Pressed, function () {
+    leds.setLedRGBOff()
+    boutonsActifs = true
+})
+```
+
+</details>
+
+</details>
 
 ---
 
 ## Aller plus loin
 
-- **Bouton-poussoir** : en savoir plus sur les utilisations du bouton-poussoir.
-  https://en.wikipedia.org/wiki/Push-button
+### Pour comprendre
 
-- **Derrière le matériel MakeCode - Boutons sur micro:bit** : tout sur les boutons et leur utilisation dans MakeCode avec Shawn Hymel.
-  https://www.youtube.com/watch?v=t_Qujjd_38o
+- **Bouton-poussoir** : comment il fonctionne et où on le rencontre. https://fr.wikipedia.org/wiki/Bouton-poussoir
+- **Variable** : ce qu'est une variable en informatique et à quoi elle sert. https://fr.wikipedia.org/wiki/Variable_(informatique)
 
-- **Jeu de réflexes** : créez un jeu de réflexes avec des interrupteurs que vous pouvez actionner aussi vite que vous le souhaitez !
-  https://microbit.org/projects/make-it-code-it/reaction-game/
+### Pour s'inspirer
 
-- **Découvrez ce qu'est une variable** : apprenez-en plus sur les variables et les fonctions en programmation.
-  - https://www.computerhope.com/jargon/v/variable.htm
-  - https://web.archive.org/web/20230620020907/https://www.makeuseof.com/what-is-a-function-programming/
+- **Les boutons en blocs** : toutes les façons de lire les boutons de la carte, sur le [wiki STeaMi](https://wiki.steami.cc/docs/software/blocs/).
+- **Le temps de réaction** : combien de temps faut-il pour réagir à un signal ? https://fr.wikipedia.org/wiki/Temps_de_réaction
+- **La suite du parcours** : [Mesurer la lumière ambiante avec MakeCode](/ressources/lets-steam/r1as04-capteur-lumiere).
 
 ---
 
-*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Elle a été adaptée en 2026 à la carte STeaMi. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*

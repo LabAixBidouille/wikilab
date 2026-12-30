@@ -1,11 +1,11 @@
 ---
 id: r1as09-accelerometre
-title: Mesurer l'inclinaison avec l'accéléromètre
+title: "Mesurer l'inclinaison avec l'accéléromètre"
 sidebar_label: "Mesurer l'inclinaison avec l'accéléromètre"
 sidebar_position: 9
 ---
 
-<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
+<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '2rem', marginBottom: '1.5rem'}}>
 
 <div style={{flex: 1}}>
 
@@ -15,7 +15,10 @@ sidebar_position: 9
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
   <span className="badge badge--primary">Sciences</span>
-  <span className="badge badge--info">STM32 IoT Node</span>
+  <span className="badge badge--info">STeaMi</span>
+  <span className="badge badge--info">Accéléromètre</span>
+  <span className="badge badge--info">LED</span>
+  <span className="badge badge--info">Écran</span>
   <span className="badge badge--warning">MakeCode</span>
 </div>
 
@@ -25,170 +28,273 @@ sidebar_position: 9
 
 ## Matériel
 
-- 1 carte programmable « STM32 IoT Node Board »
-- 1 câble USB Micro-B
-- 1 set de LED
-- 1 set de résistances
-- 1 breadboard
-- Câbles de connexion
+- 1 carte programmable STeaMi
+- 1 câble USB-C qui transporte les données
+- 1 ordinateur avec Chrome ou Edge
+- Aucun montage : le capteur et la LED sont sur la carte
 
 ## Prérequis
 
-- [Breadboard : premier circuit](/ressources/lets-steam/r1as02-breadboard)
-- [Boutons et affichage LED](/ressources/lets-steam/r1as03-boutons)
+- [Faire clignoter une LED](/ressources/lets-steam/r1as01-led)
+- [Utiliser des boutons-poussoirs](/ressources/lets-steam/r1as03-boutons)
 
-<PdfLink href="/pdf/lets-steam/LS_R1AS09_Accelerometer_FR.pdf">Télécharger en PDF</PdfLink>
+<PdfLink href="https://makecode.steami.cc/docs/static/letssteam/LS_R1AS09_Tilt_FR_STeaMi.pdf">Télécharger en PDF</PdfLink>
 
 </div>
 
-<img src="/img/ressources/lets-steam/r1as09-accelerometre/icone.png" alt="Accéléromètre" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/lets-steam/r1as09-accelerometre/icone.png" alt="Les deux batteurs et la bille d'un flipper" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 
 ---
 
+:::info[Fiche mise à jour pour la carte STeaMi]
+
+Cette fiche est la mise à jour, pour la carte **STeaMi**, de la fiche historique du projet Let's STEAM. La première version utilisait la carte STM32 IoT Node, dont l'éditeur MakeCode va être arrêté. Les programmes se créent maintenant sur [makecode.steami.cc](https://makecode.steami.cc/).
+
+:::
+
 :::info[Version STeaMi / MicroPython]
 
-Une version de cette activité portée sur la carte **STeaMi** en **MicroPython** est disponible dans le projet I-Novmicro : [Mesurer l'inclinaison avec l'accéléromètre](/ressources/inovmicro-exao/i09-inclinaison-accelerometre).
+Cette activité existe aussi en **MicroPython**, pour la même carte, dans le projet I-Novmicro : [Mesurer l'inclinaison avec l'accéléromètre](/ressources/inovmicro-exao/i09-inclinaison-accelerometre).
 
 :::
 
 ## De quoi parle-t-on ?
 
-Les accéléromètres sont de petits capteurs qui peuvent détecter la force de l'accélération. Ils servent à détecter le mouvement et l'orientation.
+Au flipper, certains joueurs poussent la machine pour sauver la bille. Un capteur surveille : au premier coup trop fort, l'écran affiche « TILT » et la partie s'arrête. Un téléphone, lui, sait dans quel sens on le tient et fait tourner l'image.
+
+La carte STeaMi peut jouer ces deux rôles grâce à son **accéléromètre**. Ce capteur mesure les secousses, et aussi la pesanteur qui attire tout vers le sol. La LED montrera d'abord dans quel sens la carte est posée. Vous fabriquerez ensuite l'anti-triche du flipper.
 
 ## Objectifs d'apprentissage
 
-- Utiliser un accéléromètre en lisant la valeur de l'accélération sur chaque axe
-- Réagir aux secousses
-- Détecter une situation de chute libre
+À la fin de cette activité, l'élève sera capable de...
 
----
-
-## Introduction
-
-L'accélération est la force qui provoque le mouvement, comme une voiture qui accélère ou un objet qui tombe sur le sol sous l'effet de la gravité lorsqu'on le lâche.
-
-Pour découvrir ce capteur de mouvement, on programme un capteur d'inclinaison qui allume une LED lorsque l'accélération est trop forte. Ce genre de dispositif est utile si vous voulez éviter la tricherie sur un vieux flipper classique.
-
-**Ressource :** https://en.wikipedia.org/wiki/Pinball
-
-:::info[Accéléromètre intégré]
-
-L'accéléromètre 3 axes est déjà intégré à la carte, vous n'avez donc pas besoin de connecter quoi que ce soit pour l'utiliser !
-:::
+- **Lire** l'accélération sur chacun des trois axes de la carte
+- **Expliquer** pourquoi une carte immobile mesure 1 g
+- **Détecter** une secousse et une chute libre
+- **Régler** un seuil par des essais
+- **Imaginer** un jeu ou un objet qui réagit au mouvement
 
 ---
 
 ## Étape 1 - Construire
 
-<img src="/img/ressources/lets-steam/r1as09-accelerometre/motion_sensor_step1.png" alt="Schéma de câblage du capteur d'inclinaison" style={{maxWidth: '300px', float: 'right', marginLeft: '1rem', marginBottom: '1rem'}} />
+### 1. Repérer le capteur et la LED
 
-### 1. Câbler trois LED sur la carte
+Pas de montage : tout est déjà sur la carte STeaMi. L'accéléromètre (1) est une puce de 3 mm, au dos de la carte. La LED (2) est sur la face avant, sous l'écran. Elle peut prendre plusieurs couleurs.
 
-À l'aide d'une breadboard, connectez trois LED simples aux broches de la carte :
-
-- **LED verte** vers la broche **A0**
-- **LED bleue** vers la broche **A1**
-- **LED rouge** vers la broche **A2**
+<img src="/img/ressources/lets-steam/r1as09-accelerometre/carte.webp" alt="1 accéléromètre, au dos de la carte, 2 LED, face avant" style={{width: '420px', maxWidth: '100%', height: 'auto'}} />
 
 ### 2. Connecter la carte à l'ordinateur
 
-Avec votre câble USB, connectez la carte à votre ordinateur en utilisant le **connecteur micro-USB ST-LINK** (sur le coin en haut à droite de la carte). Si tout se passe bien, vous devriez voir apparaître sur votre ordinateur un nouveau lecteur appelé **DIS_L4IOT**. Ce lecteur est utilisé pour programmer la carte en copiant simplement un fichier binaire.
+Brancher la carte à l'ordinateur avec le câble USB-C (le connecteur est en haut de la carte). Un nouveau lecteur, **STEAMI**, apparaît sur l'ordinateur.
+
+:::info[Attention : sauvegarder ses fichiers]
+
+MakeCode remplace le programme présent sur la carte et efface ses fichiers. Les copier avant s'ils doivent servir.
+
+:::
 
 ### 3. Ouvrir MakeCode
 
-Allez dans l'éditeur MakeCode de Let's STEAM. Sur la page d'accueil, créez un nouveau projet en cliquant sur le bouton « Nouveau projet ». Donnez à votre projet un nom plus expressif que « Sans titre » et lancez votre éditeur.
+Avec Chrome ou Edge, aller sur [makecode.steami.cc](https://makecode.steami.cc/). Sur la page d'accueil, cliquer sur **Nouveau projet** et lui donner un nom parlant, par exemple « Inclinaison ».
 
-**Ressource :** [makecode.lets-steam.eu](https://makecode.lets-steam.eu)
+### 4. Programmer la carte
 
-### 4. Programmer votre carte
+Assembler les blocs de l'étape 2, « Programmer », et les essayer sur la carte simulée, à gauche de l'écran. La première fois, ouvrir le menu `...` à droite de **Télécharger**, choisir **Connecter l'appareil** et suivre les étapes. Cliquer ensuite sur **Télécharger** : le programme est prêt !
 
-Dans l'éditeur JavaScript de MakeCode, copiez/collez le code disponible dans la section « Programmer » ci-dessous. Si ce n'est pas déjà fait, pensez à donner un nom à votre projet et cliquez sur le bouton « Télécharger ». Copiez le fichier binaire sur le lecteur **DIS_L4IOT** et attendez que la carte finisse de clignoter !
+Avec un autre navigateur, choisir **Télécharger en tant que fichier**, puis glisser le fichier sur le lecteur STEAMI.
 
 ### 5. Exécuter, modifier, jouer
 
-Votre programme s'exécutera automatiquement chaque fois que vous le sauvegarderez ou que vous réinitialiserez votre carte (appuyez sur le bouton intitulé **RESET**). Essayez de comprendre l'exemple et commencez à le modifier en changeant les seuils pour calibrer votre capteur d'inclinaison.
+Le programme démarre dès qu'il est arrivé sur la carte, puis à chaque mise sous tension. Pour le relancer, appuyer sur le bouton **RESET**, au dos de la carte.
 
-Pour tester votre capteur d'inclinaison, posez la carte sur une table et donnez un petit coup sur la table. Si votre voyant s'allume, l'accélération de votre coup est assez forte !
+Poser la carte à plat : la LED est rouge. La mettre debout : elle devient verte. La tourner sur le côté : elle devient bleue.
 
 ---
 
 ## Étape 2 - Programmer
 
-```javascript
-function turnOffLEDs() {
-    pins.A0.digitalWrite(false) // Green
-    pins.A1.digitalWrite(false) // Blue
-    pins.A2.digitalWrite(false) // Red
-}
+### Montrer le sens de la carte
 
+Dans la catégorie **Logique**, prendre « si ... sinon » et cliquer deux fois sur **+** pour ajouter « sinon si ». Le bloc « valeur absolue de » est dans **Maths**, « accélération (g) » dans **Capteurs**, « allumer la LED » et « éteindre la LED » dans **LED**.
+
+<img src="/img/ressources/lets-steam/r1as09-accelerometre/01-inclinaison.webp" alt="La couleur de la LED dépend de l'axe dont l'accélération dépasse 0,7 g" style={{width: '700px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le même programme en JavaScript</summary>
+
+```javascript
 forever(function () {
-    turnOffLEDs()
-    // Axe X : LED verte
-    if (Math.abs(input.acceleration(Dimension.X)) > 700)
-        pins.A0.digitalWrite(true)
-    // Axe Y : LED bleue
-    if (Math.abs(input.acceleration(Dimension.Y)) > 700)
-        pins.A1.digitalWrite(true)
-    // Axe Z : LED rouge
-    if (Math.abs(input.acceleration(Dimension.Z)) > 700)
-        pins.A2.digitalWrite(true)
-    pause(500)
+    if (Math.abs(sensors.acceleration(BoardAxis.X)) > 0.7) {
+        leds.setLedRGB(AllColors.Green)
+    } else if (Math.abs(sensors.acceleration(BoardAxis.Y)) > 0.7) {
+        leds.setLedRGB(AllColors.Blue)
+    } else if (Math.abs(sensors.acceleration(BoardAxis.Z)) > 0.7) {
+        leds.setLedRGB(AllColors.Red)
+    } else {
+        leds.setLedRGBOff()
+    }
+    pause(100)
 })
 ```
 
-### Fonctionnement du programme
+</details>
 
-Le programme consiste à allumer une LED sur l'axe sur lequel est détectée l'accélération (-1g) due à la gravité.
+L'accéléromètre mesure selon trois directions, les **axes** : x dans la longueur de la carte, y dans sa largeur, z entre l'écran et le dos. Le programme cherche l'axe tourné vers le sol et donne sa couleur à la LED. Il recommence environ dix fois par seconde. Avec une pause de 2 000 ms, la LED réagirait en retard : essayer !
 
-:::info[La force G]
+<img src="/img/ressources/lets-steam/r1as09-accelerometre/axes.webp" alt="Axe x : carte debout, LED verte. Axe y : carte sur le côté, LED bleue. Axe z : carte à plat, LED rouge" style={{width: '380px', maxWidth: '100%', height: 'auto'}} />
 
-La force G d'un objet est son accélération par rapport à une chute libre. Sur terre, elle est de 1G, soit 9,8 mètres par seconde au carré (m/s²). Les astronautes subissent des forces G exceptionnellement élevées et exceptionnellement faibles. La force G peut également être observée sur les montagnes russes. Lorsque les wagonnets de montagnes russes dévalent la pente, vous êtes repoussé dans votre siège en raison de la force G.
+### Lire l'accélération
+
+L'unité est le **g** : 1 g est l'effet de la pesanteur sur Terre (9,8 m/s²). Une carte immobile mesure donc 1 g, partagé entre les trois axes. À plat, écran vers le haut, x et y sont proches de 0 et z vaut environ -1. Retournée, z vaut environ +1. Le bloc « valeur absolue » enlève le signe : -1 devient 1. Un seul test suffit alors pour les deux sens.
+
+:::info[Pourquoi 0,7 ?]
+
+Quand la carte penche, la pesanteur se partage entre les axes. Penchée à 45°, elle mesure environ 0,7 g sur deux axes à la fois. Ce seuil marque donc le milieu : au-delà, un seul axe l'emporte. Tenir la carte en équilibre sur un coin : aucun axe n'atteint 0,7 g et la LED s'éteint.
+
 :::
 
-Voici la configuration des axes d'accélération / couleurs des LED :
+:::info[Le saviez-vous ?]
 
-| Axe | LED |
-|-----|-----|
-| Axe X | LED verte |
-| Axe Y | LED bleue |
-| Axe Z | LED rouge |
+Dans les montagnes russes, le corps ressent plusieurs g en bas d'une descente : il paraît bien plus lourd. En haut d'une bosse, c'est l'inverse : on se sent presque flotter. L'accéléromètre de la carte mesure ce genre de variations.
 
-#### Lire la valeur de l'accélération
-
-MakeCode fournit la fonction `acceleration()`, qui renvoie la valeur de l'accélération, par défaut en mG. Le programme prend la valeur absolue avec `abs()` pour ignorer la direction de l'accélération, et détecte la condition « tilt » au-delà d'un seuil de 700 mG. Il définit aussi une fonction `turnOffLEDs()`, qui éteint les trois LED en même temps et rend le code plus lisible.
-
-:::info[Les fonctions]
-
-Une fonction est un bloc de code qui exécute une tâche spécifique. Comme une variable, elle a un nom qui permettra de l'utiliser à plusieurs endroits dans votre programme. Donner à un bloc de code un nom qui explique votre intention simplifie le code et le rend plus lisible.
 :::
+
+### Fabriquer l'anti-triche du flipper
+
+Créer un nouveau projet, nommé par exemple « Flipper ». Le bloc « afficher le texte » est dans **Écran** : cliquer sur **+** pour choisir la place (au centre) et la taille 3. Le bloc « jouer ... Hz pendant » est dans **Son**. Pour l'accélération, remplacer x par « intensité ».
+
+<img src="/img/ressources/lets-steam/r1as09-accelerometre/02-flipper.webp" alt="Si l'intensité dépasse 1,3 g, afficher TILT !, jouer un son grave, attendre et effacer l'écran" style={{width: '560px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le même programme en JavaScript</summary>
+
+```javascript
+forever(function () {
+    if (sensors.acceleration(BoardAxis.Strength) > 1.3) {
+        screen.text("TILT !", ScreenPlace.Center, 3)
+        music.tone(220, 500)
+        pause(2000)
+        screen.clear()
+    }
+})
+```
+
+</details>
+
+<img src="/img/ressources/lets-steam/r1as09-accelerometre/tilt.webp" alt="La carte affiche TILT !" style={{width: '230px', maxWidth: '100%', height: 'auto'}} />
+
+L'**intensité** réunit les trois axes en un seul nombre. Elle ne dépend pas de la position : une carte immobile donne toujours environ 1 g. Un coup fait monter ce nombre pendant un court instant. S'il dépasse 1,3 g, la carte affiche « TILT ! », joue un son grave pendant une demi-seconde, puis efface l'écran.
+
+<img src="/img/ressources/lets-steam/r1as09-accelerometre/force.webp" alt="Une carte en chute libre mesure presque 0 g, immobile 1 g, secouée 2 g ou plus ; le seuil est à 1,3 g" style={{width: '760px', maxWidth: '100%', height: 'auto'}} />
+
+**Régler le seuil.** Poser la carte sur une table et pousser la table. Rien ne se passe ? Baisser le seuil, par exemple à 1,1. « TILT ! » s'affiche tout seul ? Le monter. Tous les capteurs d'alarme se règlent ainsi : trop sensible, l'alarme sonne pour rien ; pas assez, elle laisse passer les tricheurs.
+
+**Jouer.** Poser la carte sur un plateau, avec une bille à côté. À tour de rôle, faire rouler la bille jusqu'à un but en inclinant doucement le plateau. Si « TILT ! » s'affiche, le tour est perdu.
 
 ---
 
 ## Étape 3 - Améliorer
 
-1. Que se passe-t-il si vous augmentez le temps de `pause()` dans votre boucle ? Comment améliorer la réactivité de votre capteur d'inclinaison ?
+1. **Trouver le côté** : sans « valeur absolue », le signe dit de quel côté la carte penche. Si y est plus grand que 0,7, le bord droit est en bas ; si y est plus petit que -0,7, c'est le bord gauche. Afficher « droite » ou « gauche » à l'écran.
+2. **Détecter une chute libre** : pendant une chute, la force totale tombe presque à 0 g. Avec le bloc « quand la carte est en chute libre », jouer un son aigu. Lâcher la carte de 30 cm, au-dessus d'un coussin épais.
+3. **Fabriquer un dé** : avec le bloc « quand la carte est secouée », effacer l'écran, puis afficher une valeur au hasard de 1 à 6. Le bloc réagit au-delà de 2 g : il faut secouer franchement.
 
-2. En utilisant la valeur de l'accélération de la gravité (1G d'accélération sur l'axe Z), pouvez-vous déterminer l'orientation de votre carte (sur le côté gauche, sur le côté droit, sur le côté supérieur, sur le côté inférieur) ?
+---
 
-3. Sachant que lorsqu'un solide est en chute libre, la valeur de l'accélération devient très rapidement proche de zéro, pouvez-vous modifier le programme pour détecter cette situation ?
+:::info[Notes pour l'enseignant·e]
 
-4. Comment pouvez-vous détecter si la carte est secouée ?
+**Une séance possible de 30 minutes**
+
+- 5 min : tourner un téléphone, l'image suit. Comment sait-il où est le bas ?
+- 10 min : assembler le premier programme, puis prévoir la couleur de la LED avant chaque position.
+- 15 min : fabriquer l'anti-triche, régler le seuil et jouer avec le plateau et la bille.
+
+Les améliorations demandent une vingtaine de minutes de plus. Pour la chute libre, un seul élève lâche la carte, sans câble, avec une batterie et au-dessus d'un coussin épais.
+
+**Si cela ne marche pas**
+
+- **La LED reste éteinte** : la carte est penchée entre deux positions, ou le seuil n'est pas 0,7 mais 7.
+- **« TILT ! » s'affiche sans arrêt** : le seuil est trop proche de 1 g, la valeur d'une carte immobile.
+- **Le dé ne réagit pas** : secouer plus franchement, au-delà de 2 g.
+
+:::
+
+<details>
+<summary>Réponses et corrigés</summary>
+
+- Avec une pause de 2 000 ms, la LED ne change que toutes les deux secondes : un mouvement rapide passe inaperçu.
+- **Pourquoi 1 g sans bouger ?** Le capteur sent la table qui porte la carte. En chute libre, plus rien ne la porte : la mesure tombe presque à 0.
+- **Quel seuil pour le flipper ?** Souvent entre 1,1 et 1,3 g. Il dépend de la table : chaque groupe cherche le sien.
+- **Pourquoi ne pas mesurer seulement x ?** Un coup peut venir de tous les côtés. L'intensité les voit tous.
+
+Ces blocs vont chacun dans un nouveau projet : les anciens effaceraient l'écran ou changeraient la LED en même temps.
+
+<img src="/img/ressources/lets-steam/r1as09-accelerometre/03-orientation.webp" alt="Afficher droite ou gauche selon le signe de l'accélération sur y" style={{width: '560px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le côté en JavaScript</summary>
+
+```javascript
+forever(function () {
+    screen.clear()
+    if (sensors.acceleration(BoardAxis.Y) > 0.7) {
+        screen.text("droite", ScreenPlace.Center, 2)
+    } else if (sensors.acceleration(BoardAxis.Y) < -0.7) {
+        screen.text("gauche", ScreenPlace.Center, 2)
+    }
+    pause(100)
+})
+```
+
+</details>
+
+<img src="/img/ressources/lets-steam/r1as09-accelerometre/04-chute.webp" alt="Quand la carte est en chute libre, jouer un son aigu" style={{width: '355px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>La chute libre en JavaScript</summary>
+
+```javascript
+sensors.onMove(BoardMove.Falling, function () {
+    music.tone(880, 500)
+})
+```
+
+</details>
+
+<img src="/img/ressources/lets-steam/r1as09-accelerometre/05-secousse.webp" alt="Quand la carte est secouée, afficher un nombre au hasard de 1 à 6" style={{width: '541px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le dé en JavaScript</summary>
+
+```javascript
+sensors.onMove(BoardMove.Shaken, function () {
+    screen.clear()
+    screen.value(Math.randomRange(1, 6))
+})
+```
+
+</details>
+
+</details>
 
 ---
 
 ## Aller plus loin
 
-- **Accéléromètre** : apprenez-en plus sur les principes physiques et les applications de l'accéléromètre.
-  https://en.wikipedia.org/wiki/Accelerometer
+### Pour comprendre
 
-- **Détection de chute libre à l'aide d'un accéléromètre à 3 axes** : méthode facile pour déterminer la détection de chute libre à l'aide d'un simple accéléromètre à 3 axes.
-  https://www.hackster.io/RVLAD/free-fall-detection-using-3-axis-accelerometer-06383e
+- **Accéléromètre** : comment une puce sent les mouvements, et où on la trouve. https://fr.wikipedia.org/wiki/Accéléromètre
+- **Apesanteur** : pourquoi les astronautes flottent, comme la carte pendant sa chute. https://fr.wikipedia.org/wiki/Apesanteur
 
-- **Mettre une plate-forme de niveau en utilisant un accéléromètre** : utilise un accéléromètre pour mettre une plate-forme de niveau.
-  https://www.hackster.io/mtashiro/level-platform-using-accelerometer-80a343
+### Pour s'inspirer
+
+- **Flipper** : l'histoire de la machine et de son système anti-triche. https://fr.wikipedia.org/wiki/Flipper
+- **Mesurer l'inclinaison** : la même activité et d'autres idées, sur le [wiki STeaMi](https://wiki.steami.cc/docs/software/blocs/apprendre/mesurer/inclinaison/).
+- **La suite du parcours** : [Créer une alarme de mouvement](/ressources/lets-steam/r1as12-detecteur-mouvement).
 
 ---
 
-*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Elle a été adaptée en 2026 à la carte STeaMi. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*

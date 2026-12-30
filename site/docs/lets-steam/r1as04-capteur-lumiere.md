@@ -1,21 +1,24 @@
 ---
 id: r1as04-capteur-lumiere
-title: Mesurer la lumière ambiante (STM32)
-sidebar_label: "Mesurer la lumière ambiante (STM32)"
+title: "Mesurer la lumière ambiante avec MakeCode"
+sidebar_label: "Mesurer la lumière ambiante avec MakeCode"
 sidebar_position: 4
 ---
 
-<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
+<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '2rem', marginBottom: '1.5rem'}}>
 
 <div style={{flex: 1}}>
 
-# Mesurer la lumière ambiante (STM32)
+# Mesurer la lumière ambiante avec MakeCode
 
 <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem'}}>
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
   <span className="badge badge--primary">Sciences</span>
-  <span className="badge badge--info">STM32 IoT Node</span>
+  <span className="badge badge--info">STeaMi</span>
+  <span className="badge badge--info">Capteur de lumière</span>
+  <span className="badge badge--info">Jacdac</span>
+  <span className="badge badge--info">Graphique</span>
   <span className="badge badge--warning">MakeCode</span>
 </div>
 
@@ -25,180 +28,256 @@ sidebar_position: 4
 
 ## Matériel
 
-- 1 carte programmable "STM32 IoT Node Board"
-- 1 câble USB Micro-B
-- 1 set de résistances
-- 1 photorésistance (LDR)
-- 1 breadboard
-- Câbles de connexion
+- 1 carte programmable STeaMi
+- 1 câble USB-C qui transporte les données
+- 1 ordinateur avec Chrome ou Edge
+- 1 module lumière Jacdac (« Light Sensor ») et son câble
 
 ## Prérequis
 
-- [Breadboard : premier circuit](/ressources/lets-steam/r1as02-breadboard)
-- [Boutons et affichage LED](/ressources/lets-steam/r1as03-boutons)
+- [Faire clignoter une LED](/ressources/lets-steam/r1as01-led)
+- [Utiliser des boutons-poussoirs](/ressources/lets-steam/r1as03-boutons)
 
-<PdfLink href="/pdf/lets-steam/LS_R1AS04_Light_FR.pdf">Télécharger en PDF</PdfLink>
+<PdfLink href="https://makecode.steami.cc/docs/static/letssteam/LS_R1AS04_Light_FR_STeaMi.pdf">Télécharger en PDF</PdfLink>
 
 </div>
 
-<img src="/img/ressources/lets-steam/r1as04-capteur-lumiere/icone.png" alt="Capteurs de lumière : découverte et première utilisation" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/lets-steam/r1as04-capteur-lumiere/icone.webp" alt="Le module capteur de lumière" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 
 ---
 
+:::info[Fiche mise à jour pour la carte STeaMi]
+
+Cette fiche est la mise à jour, pour la carte **STeaMi**, de la fiche historique du projet Let's STEAM. La première version utilisait la carte STM32 IoT Node, dont l'éditeur MakeCode va être arrêté. Les programmes se créent maintenant sur [makecode.steami.cc](https://makecode.steami.cc/).
+
+:::
+
 :::info[Version STeaMi / MicroPython]
 
-Cette activité existe aussi adaptée pour la carte STeaMi en MicroPython : [Capteur de lumière (I-Novmicro)](/ressources/inovmicro-exao/i04-capteur-lumiere).
+Cette activité existe aussi en **MicroPython**, pour la même carte, dans le projet I-Novmicro : [Capteur de lumière](/ressources/inovmicro-exao/i04-capteur-lumiere).
 
 :::
 
 ## De quoi parle-t-on ?
 
-Cette fiche d'activité aborde les résistances. Une photorésistance (*Light Dependent Resistor* - LDR) est un composant utilisé pour mesurer l'intensité de la lumière.
+Un téléphone éclaircit son écran au soleil. Un lampadaire s'allume à la tombée du jour. Tous deux savent combien de lumière ils reçoivent, grâce à un capteur.
+
+Mesurer une grandeur du monde réel, puis suivre sa variation sur un graphique : c'est le cœur de l'informatique physique (en anglais *physical computing*). Ici, un petit module branché sur la carte dit combien de lumière il reçoit, de 0 % dans l'obscurité à 100 % en pleine lumière.
 
 ## Objectifs d'apprentissage
 
-- Créer un détecteur de lumière basique avec quelques composants électroniques sur une breadboard et le connecter à la carte
-- Créer un programme dans MakeCode qui est capable de mesurer une quantité physique au moyen d'un capteur analogique
-- Produire un graphique qui montre comment une valeur mesurée varie dans le temps
+À la fin de cette activité, l'élève sera capable de...
+
+- **Brancher** un capteur de lumière sur la carte et lire ses mesures
+- **Écrire** un programme qui mesure une grandeur physique
+- **Interpréter** un graphique qui montre comment une mesure varie dans le temps
+- **Choisir** un seuil qui sépare « clair » et « sombre »
+- **Imaginer** un objet qui réagit à la lumière
 
 ---
 
 ## Étape 1 - Construire
 
-Cette activité montre une caractéristique centrale du *Physical Computing* : mesurer une quantité physique à l'aide d'un capteur et représenter graphiquement sa variation dans le temps. On connecte une **photorésistance** (LDR) à la carte pour mesurer l'intensité de lumière.
+### 1. Découvrir le module lumière
 
-**Ressource :** https://www.watelectrical.com/what-are-analog-sensors-types-and-their-characteristics/
+Pas de montage sur breadboard : le capteur est déjà soudé sur un petit module. Au centre, un composant sensible à la lumière (1) laisse passer plus de courant quand il est plus éclairé. Le module mesure ce courant et envoie le résultat à la carte.
 
-### 1. Câbler la cellule photoélectrique
+<img src="/img/ressources/lets-steam/r1as04-capteur-lumiere/module.webp" alt="Le module lumière : 1 le capteur, 2 les connecteurs Jacdac" style={{width: '460px', maxWidth: '100%', height: 'auto'}} />
 
-Le circuit à assembler comporte deux éléments : une **résistance de 4,7 kohms** et une **cellule photoélectrique**.
+:::info[Qu'est-ce que Jacdac ?]
 
-<div style={{display: 'flex', gap: '1.5rem', alignItems: 'flex-start', flexWrap: 'wrap'}}>
-<div style={{flex: '1', minWidth: '280px'}}>
+Jacdac est une famille de modules qui se branchent tous avec le même câble. Chaque module annonce à la carte ce qu'il est : il n'y a aucune broche à choisir.
 
-:::info[Code couleur des résistances]
-
-La couleur des trois premières bandes indique la valeur de résistance du composant, selon un code connu sous le nom de "code couleur des résistances". La quatrième bande indique que la valeur de résistance est sujette à une tolérance (incertitude) qui peut être de 5 % (si la bande est dorée) ou de 10 % (si la bande est argentée) de la valeur de résistance nominale.
 :::
 
-:::info[Photorésistances]
+### 2. Brancher le module à la carte
 
-Les **photorésistances** (alias LDR, cellule photoélectrique, ou cellule photoconductrice) sont des composants dont la résistance électrique varie en fonction de l'intensité de la lumière à laquelle ils sont exposés.
-:::
-
-</div>
-<div style={{flex: '0 0 300px'}}>
-<img src="/img/ressources/lets-steam/r1as04-capteur-lumiere/ldr_step1-1.png" alt="Schéma de câblage" style={{width: '100%', borderRadius: '8px'}} />
-</div>
-</div>
-
-La manière la plus simple de mesurer un capteur résistif est de connecter une extrémité à l'alimentation et l'autre à une résistance de rappel (*pull-down*) à la masse. Ensuite, le point situé entre la résistance de rappel et la cellule photoélectrique est connecté à l'entrée analogique d'un microcontrôleur. Ce montage est un **capteur analogique** : il capte une grandeur physique (l'intensité lumineuse) et la transforme en une grandeur électrique proportionnelle (une tension comprise entre 0 V et 3,3 V). Ces deux composants doivent être assemblés sur une breadboard.
-
-### 2. Câbler la breadboard à la carte STM32 IoT Node Board
-
-Une fois que la breadboard a été assemblée, il faut la connecter à la carte. La carte possède quatre blocs de broches, nommés respectivement **CN1**, **CN2**, **CN3** et **CN4**. Comme les quatre blocs ont des fonctions différentes, utilisez le bouton bleu situé à l'un des quatre coins de la carte comme point de repère pour identifier correctement les quatre blocs.
-
-<img src="/img/ressources/lets-steam/r1as04-capteur-lumiere/3-1.png" alt="Connexion des câbles à la carte" style={{maxWidth: '300px', float: 'right', marginLeft: '1rem', marginBottom: '1rem'}} />
-
-Connectez le fil rouge à la **broche 4** du bloc **CN2**, reliée en interne à un potentiel de 3,3 V, et le fil noir à la **broche 6** du bloc **CN2**, reliée en interne au potentiel de masse (**GND**). Enfin, connectez le fil jaune à la **broche 1** du bloc **CN4**, reliée en interne à la broche d'entrée analogique nommée **A0**.
+Enfoncer une extrémité du câble Jacdac dans le connecteur Jacdac de la carte STeaMi, et l'autre dans l'un des deux connecteurs du module (2). Ces deux connecteurs sont identiques : celui qui reste libre peut recevoir un autre module.
 
 ### 3. Connecter la carte à l'ordinateur
 
-Avec votre câble USB, connectez la carte à votre ordinateur en utilisant le connecteur **micro-USB ST-LINK** (sur le coin en haut à droite de la carte). Si tout se passe bien, vous devriez voir apparaître sur votre ordinateur un nouveau lecteur appelé **DIS_L4IOT**. Ce lecteur est utilisé pour programmer la carte en copiant simplement un fichier binaire.
+Brancher la carte à l'ordinateur avec le câble USB-C (le connecteur est en haut de la carte). Un nouveau lecteur, **STEAMI**, apparaît sur l'ordinateur.
 
-### 4. Ouvrir MakeCode
+:::info[Attention : sauvegarder ses fichiers]
 
-Allez dans l'éditeur MakeCode de Let's STEAM. Sur la page d'accueil, créez un nouveau projet en cliquant sur le bouton "Nouveau projet". Donnez à votre projet un nom plus expressif que "Sans titre" et lancez votre éditeur.
+MakeCode remplace le programme présent sur la carte et efface ses fichiers. Les copier avant s'ils doivent servir.
 
-**Ressource :** [makecode.lets-steam.eu](https://makecode.lets-steam.eu)
+:::
 
-### 5. Programmer la carte
+### 4. Ouvrir MakeCode et ajouter l'extension
 
-Dans l'éditeur JavaScript de MakeCode, copiez/collez le code disponible dans la section "Programmer" ci-dessous. Si ce n'est pas déjà fait, pensez à donner un nom à votre projet et cliquez sur le bouton **"Télécharger"**. Copiez le fichier binaire sur le lecteur **DIS_L4IOT** et attendez que la carte finisse de clignoter : votre programme est prêt.
+Avec Chrome ou Edge, aller sur [makecode.steami.cc](https://makecode.steami.cc/). Sur la page d'accueil, cliquer sur **Nouveau projet** et lui donner un nom parlant, par exemple « Lumière ».
 
-### 6. Connecter la console de la carte
+Dans la liste des catégories, cliquer sur **Extensions**. Chercher `light` et choisir **jacdac-light-level**. Une nouvelle catégorie, **Modules**, contient maintenant les blocs du capteur.
 
-Dans l'éditeur MakeCode, cliquez sur le bouton "Show console Simulator" sur le côté gauche, en dessous de la représentation de la carte. Le terminal montre alors les valeurs de lumière lues périodiquement par le programme. Ces valeurs peuvent être exportées sous forme de fichier CSV en cliquant sur le bouton "Export data" dans le coin supérieur droit de la console.
+<img src="/img/ressources/lets-steam/r1as04-capteur-lumiere/extension.webp" alt="La recherche light dans les extensions, et l'extension jacdac-light-level" style={{width: '600px', maxWidth: '100%', height: 'auto'}} />
 
-![Console MakeCode](/img/ressources/lets-steam/r1as04-capteur-lumiere/lumiere.png)
+:::info[Une extension par projet]
 
-### 7. Exécuter, modifier, jouer
+Une extension ajoute des blocs à MakeCode. Elle ne sert qu'au projet ouvert : il faut l'ajouter de nouveau dans un autre projet.
 
-Votre programme s'exécutera automatiquement chaque fois que vous le sauvegarderez ou que vous réinitialiserez votre carte (appuyez sur le bouton intitulé **RESET**). Essayez de comprendre l'exemple et commencez à le modifier en changeant la période entre deux sessions de mesure. Vous pouvez cacher la cellule photoélectrique avec votre main pour observer directement le changement de valeur.
+:::
+
+### 5. Assembler les blocs
+
+Placer ces blocs dans « répéter indéfiniment », dans l'ordre de l'image :
+
+- **Variables** : créer la variable `lumiere` et prendre « définir lumiere à » ;
+- **Modules** : glisser « lumière du capteur de lumière 1 (%) » à la place du 0 ;
+- **Données** : prendre « envoyer au graphique », taper le nom `lumiere` et glisser la variable `lumiere` après le signe = ;
+- **Boucles** : prendre « pause » et la régler sur 500 ms.
+
+<img src="/img/ressources/lets-steam/r1as04-capteur-lumiere/blocs.webp" alt="Mesurer la lumière, l'envoyer au graphique, attendre 500 ms" style={{width: '606px', maxWidth: '100%', height: 'auto'}} />
+
+Essayer d'abord sans la carte : sous la carte simulée, cliquer sur **ADD SIMULATORS**. Un capteur simulé apparaît, avec un curseur qui fait varier la lumière.
+
+### 6. Programmer la carte
+
+La première fois, ouvrir le menu `...` à droite de **Télécharger**, choisir **Connecter l'appareil** et suivre les étapes. Cliquer ensuite sur **Télécharger** : le programme est prêt !
+
+Avec un autre navigateur, choisir **Télécharger en tant que fichier**, puis glisser le fichier sur le lecteur STEAMI.
+
+### 7. Voir le graphique
+
+Sous la carte simulée, cliquer sur **Afficher données**. Quand la carte est connectée, un second bouton porte son nom : c'est lui qui montre les vraies mesures. La courbe avance tant que le programme tourne.
+
+<img src="/img/ressources/lets-steam/r1as04-capteur-lumiere/graphique.webp" alt="Le graphique : la lumière baisse, puis remonte" style={{width: '565px', maxWidth: '100%', height: 'auto'}} />
+
+En haut du graphique, la flèche vers le bas enregistre les mesures dans un fichier `.csv`, à ouvrir avec un tableur. **Revenir en arrière** ramène aux blocs.
+
+### 8. Exécuter, modifier, jouer
+
+Couvrir le capteur avec la main : la courbe descend. Approcher une lampe : elle remonte.
+
+<img src="/img/ressources/lets-steam/r1as04-capteur-lumiere/exemples.webp" alt="Plus il y a de lumière, plus la valeur est grande : 5 % sous la main, 40 % dans la pièce, 95 % sous une lampe (valeurs données en exemple)" style={{width: '640px', maxWidth: '100%', height: 'auto'}} />
+
+Changer ensuite la durée de la pause. Que devient la courbe avec 100 ms ? avec 2 000 ms ? À chaque essai, cliquer de nouveau sur **Télécharger**.
+
+Le programme démarre dès qu'il est arrivé sur la carte, puis à chaque mise sous tension. Pour le relancer, appuyer sur le bouton **RESET**, au dos de la carte.
 
 ---
 
 ## Étape 2 - Programmer
 
-<div style={{display: 'flex', gap: '1.5rem', alignItems: 'flex-start', flexWrap: 'wrap'}}>
-<div style={{flex: '1', minWidth: '280px'}}>
-
-![Programme en blocs](/img/ressources/lets-steam/r1as04-capteur-lumiere/lets-steam-screenshot-3.png)
-
-</div>
-<div style={{flex: '1', minWidth: '280px'}}>
+Voici le même programme écrit en JavaScript. Pour le voir dans MakeCode, cliquer sur **JavaScript**, en haut de l'écran.
 
 ```javascript
-let lightSensorValue = 0
+let lumiere = 0
 forever(function () {
-    lightSensorValue = pins.A0.analogRead()
-    console.logValue("light", lightSensorValue)
+    lumiere = modules.lightLevel1.lightLevel()
+    console.logValue("lumiere", lumiere)
     pause(500)
 })
 ```
 
-### Fonctionnement du programme
+### Comment cela fonctionne-t-il ?
 
-Le code se compose de :
+La première ligne crée la variable `lumiere`. Ensuite, `forever` correspond à « répéter indéfiniment » : la carte exécute sans fin les trois instructions entre accolades.
 
-- un bloc de boucle infinie (`forever`) ;
-- un bloc d'enregistrement de la console (`console.log`) ;
-- un bloc de `pause`.
+- `lightLevel` demande au module combien de lumière il reçoit. Le résultat est rangé dans la variable `lumiere`.
+- `console.logValue` envoie cette valeur à l'ordinateur, avec son nom. Chaque nom a sa propre courbe sur le graphique.
+- `pause` attend 500 millisecondes, soit une demi-seconde : le programme fait donc environ deux mesures par seconde.
 
-</div>
-</div>
+:::info[Mesure et réalité : ne pas conclure trop vite]
 
-Le bloc `forever` implémente "une boucle", qui continue à exécuter trois instructions de base jusqu'à ce que la carte soit éteinte.
+0 % correspond à l'obscurité et 100 % à la plus forte lumière que le capteur sait mesurer. Ce pourcentage n'est pas une unité de mesure : pour comparer deux lieux, garder le même module, orienté de la même façon.
 
-Le premier bloc lit la valeur de la broche d'entrée analogique **A0** et la stocke dans une variable appelée `lightSensorValue`. Cette valeur est un nombre entier compris entre **0** et **1023**.
-
-:::info[Broche d'entrée analogique]
-
-Une **broche d'entrée analogique** peut être utilisée pour lire une valeur comprise entre 0 et 1023. Cette valeur est proportionnelle à la tension appliquée à la broche, qui DOIT être comprise entre 0 V et 3,3 V (par rapport à GND).
 :::
 
-Le deuxième bloc écrit la valeur lue sur la console de la carte. Dès que cette instruction a été exécutée, la carte suspend son activité (`pause`) pendant 500 millisecondes, c'est-à-dire une demi-seconde.
+### De la lumière au nombre
 
-La console de la carte permet à la carte d'interagir simplement avec le PC qui lui est connecté via le câble USB. Le point 6 de l'étape 1 explique comment lire ce qui y est écrit.
+Quand le jour baisse, la lumière diminue peu à peu, sans saut : c'est une grandeur **analogique**. Un programme, lui, ne travaille qu'avec des nombres. Il faut donc une conversion : le module mesure le courant qui traverse son capteur, le transforme en nombre, puis envoie ce nombre à la carte par le câble Jacdac.
+
+:::info[Qu'est-ce que la console ?]
+
+C'est l'endroit où l'ordinateur affiche ce que la carte lui envoie par le câble USB. Elle sert à suivre une mesure, mais aussi à comprendre ce que fait un programme quand il ne se comporte pas comme prévu.
+
+:::
 
 ---
 
 ## Étape 3 - Améliorer
 
-1. Utilisez votre détecteur dans de nombreuses conditions de lumière (lumière ambiante, nuit au clair de lune, ...). Comment pouvons-nous calibrer notre détecteur pour qu'il soit bien adapté à la condition de détection ? Essayez plusieurs valeurs de la résistance de rappel pour voir l'impact.
+1. **Relever la lumière dans plusieurs lieux** : près d'une fenêtre, sous une table, dans un placard. Noter chaque valeur, puis choisir un **seuil**, c'est-à-dire la valeur qui sépare « clair » et « sombre ».
+2. **Fabriquer une veilleuse** : si `lumiere` est inférieure à 20, la LED de la carte s'allume en blanc, sinon elle s'éteint. Utiliser « si ... alors ... sinon », dans la catégorie **Logique**, et remplacer 20 par le seuil trouvé.
+3. **Afficher la mesure sur l'écran de la carte** : dans la catégorie **Écran**, prendre « effacer l'écran », « afficher le titre », « afficher la valeur » et « afficher la jauge » de 0 à 100.
 
-2. Ajoutez une LED et transformez ce circuit en un variateur de lumière contrôlable à la main.
+---
 
-3. La valeur réelle du capteur est une valeur comprise entre 0 et 1023. Relevez la valeur de la lumière la plus sombre et la valeur de la lumière la plus claire, et transformez la valeur originale en une valeur en pourcentage, plus explicite.
+:::info[Notes pour l'enseignant·e]
+
+**Une séance possible de 25 minutes**
+
+- 5 min : classer à l'œil trois endroits de la salle, du plus sombre au plus clair. Tout le monde est-il d'accord ?
+- 10 min : brancher le module, ajouter l'extension, assembler les blocs et les essayer avec le curseur simulé.
+- 10 min : télécharger, afficher le graphique, puis vérifier le classement avec les mesures.
+
+Les améliorations demandent une vingtaine de minutes de plus.
+
+**Si cela ne marche pas**
+
+- **La catégorie Modules n'apparaît pas** : ajouter l'extension `jacdac-light-level` dans ce projet.
+- **La valeur reste à 0** : enfoncer le câble Jacdac jusqu'au bout, des deux côtés.
+- **Le graphique ne bouge pas quand on couvre le capteur** : il montre les données de la carte simulée. Cliquer sur le second bouton, celui qui porte le nom de la carte.
+
+:::
+
+<details>
+<summary>Réponses et corrigés</summary>
+
+- **La durée de la pause** : avec 100 ms, la courbe suit chaque geste, car la carte fait près de dix mesures par seconde. Avec 2 000 ms, elle avance par à-coups : un geste rapide entre deux mesures n'apparaît pas.
+- **Pourquoi la main ne donne-t-elle pas toujours 0 % ?** Un peu de lumière passe entre les doigts et sur les côtés.
+- **Pourquoi deux groupes trouvent-ils des valeurs différentes ?** Le module n'est pas orienté de la même façon, ou une ombre passe dessus. Fixer une règle commune, puis recommencer.
+- **Le seuil** se choisit entre la valeur du lieu le plus sombre et celle du lieu le plus clair. Il change d'une salle à l'autre : c'est normal.
+
+La veilleuse :
+
+```javascript
+let lumiere = 0
+forever(function () {
+    lumiere = modules.lightLevel1.lightLevel()
+    if (lumiere < 20) {
+        leds.setLedRGB(AllColors.White)
+    } else {
+        leds.setLedRGBOff()
+    }
+    pause(500)
+})
+```
+
+La mesure à l'écran :
+
+```javascript
+let lumiere = 0
+forever(function () {
+    lumiere = modules.lightLevel1.lightLevel()
+    screen.clear()
+    screen.title("LUMIERE")
+    screen.value(lumiere, "%")
+    screen.gauge(lumiere, 0, 100)
+    pause(500)
+})
+```
+
+</details>
 
 ---
 
 ## Aller plus loin
 
-- **Photorésistance** : en savoir plus sur les photorésistances, leurs applications et leur conception.
-  https://en.wikipedia.org/wiki/Photoresistor
+### Pour comprendre
 
-- **Guide de branchement des cellules photoélectriques** : introduction rapide aux cellules photoélectriques résistives, et démonstration de leur branchement et de leur utilisation.
-  https://learn.sparkfun.com/tutorials/photocell-hookup-guide/all
+- **Photorésistance** : un composant qui laisse mieux passer le courant quand il fait clair. https://fr.wikipedia.org/wiki/Photorésistance
+- **Lux** : l'unité qui sert à mesurer l'éclairement d'un bureau, d'une salle de classe ou d'une rue. https://fr.wikipedia.org/wiki/Lux_(unité)
 
-- **Cellules photoélectriques** : découvrez les cellules photoélectriques, une résistance qui change de valeur résistive en fonction de la quantité de lumière qui éclaire la face avec un circuit ondulé.
-  https://learn.adafruit.com/photocells
+### Pour s'inspirer
 
-- **Lecture analogique d'une broche** : choisissez une broche et lisez un signal analogique (0-1023) à partir de celle-ci.
-  https://makecode.microbit.org/reference/pins/analog-read-pin
+- **Sans module Jacdac** : la même mesure avec une photorésistance et une résistance de 10 kΩ sur une breadboard, sur le [wiki STeaMi](https://wiki.steami.cc/docs/software/blocs/apprendre/montages/capteur-lumiere/).
+- **Pollution lumineuse** : trop de lumière la nuit gêne les animaux, les plantes et les astronomes. https://fr.wikipedia.org/wiki/Pollution_lumineuse
+- **La suite du parcours** : [Afficher un thermomètre très lisible](/ressources/lets-steam/r1as11-thermometre), puis [Collecter des données avec MakeCode](/ressources/lets-steam/r1as15-collecte-donnees).
 
 ---
 
-*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Elle a été adaptée en 2026 à la carte STeaMi. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*

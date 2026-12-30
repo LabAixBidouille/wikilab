@@ -1,21 +1,24 @@
 ---
 id: r1as15-collecte-donnees
-title: Collecter des données avec STM32
-sidebar_label: "Collecter des données avec STM32"
+title: "Collecter des données avec MakeCode"
+sidebar_label: "Collecter des données avec MakeCode"
 sidebar_position: 15
 ---
 
-<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
+<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '2rem', marginBottom: '1.5rem'}}>
 
 <div style={{flex: 1}}>
 
-# Collecter des données avec STM32
+# Collecter des données avec MakeCode
 
 <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem'}}>
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
   <span className="badge badge--primary">Sciences</span>
-  <span className="badge badge--info">STM32 IoT Node</span>
+  <span className="badge badge--info">STeaMi</span>
+  <span className="badge badge--info">Capteur de température</span>
+  <span className="badge badge--info">Capteur d'humidité</span>
+  <span className="badge badge--info">Graphique</span>
   <span className="badge badge--warning">MakeCode</span>
 </div>
 
@@ -25,47 +28,53 @@ sidebar_position: 15
 
 ## Matériel
 
-- 1 carte programmable "STM32 IoT Node Board"
-- 1 câble USB Micro-B
+- 1 carte programmable STeaMi
+- 1 câble USB-C qui transporte les données
+- 1 ordinateur avec Chrome ou Edge
+- 1 tableur, comme LibreOffice Calc
+- 1 batterie, pour mesurer loin de l'ordinateur (facultatif)
 
 ## Prérequis
 
-- [Capteurs de lumière](/ressources/lets-steam/r1as04-capteur-lumiere)
+- [Mesurer la lumière ambiante avec MakeCode](/ressources/lets-steam/r1as04-capteur-lumiere)
 
-<PdfLink href="/pdf/lets-steam/LS_R1AS15_Data_FR.pdf">Télécharger en PDF</PdfLink>
+<PdfLink href="https://makecode.steami.cc/docs/static/letssteam/LS_R1AS15_Datalogger_FR_STeaMi.pdf">Télécharger en PDF</PdfLink>
 
 </div>
 
-<img src="/img/ressources/lets-steam/r1as15-collecte-donnees/icone.svg" alt="Collecte de données" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/lets-steam/r1as15-collecte-donnees/icone.svg" alt="Une base de données" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 
 ---
 
+:::info[Fiche mise à jour pour la carte STeaMi]
+
+Cette fiche est la mise à jour, pour la carte **STeaMi**, de la fiche historique du projet Let's STEAM. La première version utilisait la carte STM32 IoT Node, dont l'éditeur MakeCode va être arrêté. Les programmes se créent maintenant sur [makecode.steami.cc](https://makecode.steami.cc/).
+
+:::
+
 :::info[Version STeaMi / MicroPython]
 
-Une version de cette activité portée sur la carte **STeaMi** en **MicroPython** est disponible dans le projet I-Novmicro : [Collecter des données avec la STeaMi](/ressources/inovmicro-exao/i15-collecter-donnees).
+Cette activité existe aussi en **MicroPython**, pour la même carte, dans le projet I-Novmicro : [Collecter des données avec la STeaMi](/ressources/inovmicro-exao/i15-collecter-donnees).
 
 :::
 
 ## De quoi parle-t-on ?
 
-Cette fiche d'activité explique comment collecter les données d'un capteur environnemental et les exporter vers un ordinateur afin d'effectuer une analyse simple à l'aide d'un tableur.
+Un thermomètre donne un nombre : 23 °C. Mais ce nombre monte-t-il ? À quelle vitesse ? Depuis quand ? Pour le savoir, il faut mesurer souvent et tout noter.
+
+Les scientifiques confient ce travail à un **enregistreur de données** : il équipe les ballons météo, les bouées en mer et les ruches connectées. Votre carte va en devenir un. Elle mesurera la température et l'humidité, tracera des courbes, puis écrira un fichier pour le tableur.
 
 ## Objectifs d'apprentissage
 
-- Lire la valeur d'un capteur
-- Stocker la valeur du capteur sur la mémoire flash de la carte
-- Exporter toutes les valeurs collectées dans un fichier CSV (Comma Separated Values)
-- Ajouter une extension à MakeCode
+À la fin de cette activité, l'élève sera capable de...
 
----
-
-## Introduction
-
-Un capteur mesure une grandeur physique et la convertit en un signal, qu'un microcontrôleur peut transformer en valeur numérique. Dans votre programme, vous pouvez utiliser cette valeur pour adapter le comportement de votre algorithme (par exemple, fermer la porte de la maison lorsque la valeur du capteur de lumière devient faible).
-
-Lorsque vous souhaitez mener une expérience scientifique, une seule valeur ne vous donne pas suffisamment d'informations pour émettre des hypothèses. Vous devez observer comment la valeur de votre capteur va évoluer sur une longue période de temps.
+- **Formuler** une hypothèse avant de mesurer
+- **Choisir** un rythme de mesure adapté au phénomène
+- **Interpréter** une courbe
+- **Enregistrer** des mesures dans un fichier et tracer un graphique
+- **Imaginer** une enquête à mener avec les capteurs de la carte
 
 ---
 
@@ -73,175 +82,199 @@ Lorsque vous souhaitez mener une expérience scientifique, une seule valeur ne v
 
 ### 1. Connecter la carte à l'ordinateur
 
-Avec votre câble USB, connectez la carte à votre ordinateur en utilisant le **connecteur micro-USB ST-LINK** (sur le coin en haut à droite de la carte). Si tout se passe bien, vous devriez voir apparaître sur votre ordinateur un nouveau lecteur appelé **DIS_L4IOT**. Ce lecteur est utilisé pour programmer la carte en copiant simplement un fichier binaire.
+Brancher la carte à l'ordinateur avec le câble USB-C (le connecteur est en haut de la carte). Un nouveau lecteur, **STEAMI**, apparaît sur l'ordinateur.
+
+:::info[Attention : sauvegarder ses fichiers]
+
+MakeCode remplace le programme présent sur la carte et efface ses fichiers. Les copier avant s'ils doivent servir.
+
+:::
 
 ### 2. Ouvrir MakeCode
 
-Allez dans l'éditeur MakeCode de Let's STEAM. Sur la page d'accueil, créez un nouveau projet en cliquant sur le bouton "Nouveau projet". Donnez à votre projet un nom plus expressif que "Sans titre" et lancez votre éditeur.
+Avec Chrome ou Edge, aller sur [makecode.steami.cc](https://makecode.steami.cc/). Sur la page d'accueil, cliquer sur **Nouveau projet** et lui donner un nom parlant, par exemple « Collecter ».
 
-**Ressource :** [makecode.lets-steam.eu](https://makecode.lets-steam.eu)
+### 3. Repérer le capteur
 
-![MakeCode Editor](/img/ressources/lets-steam/r1as15-collecte-donnees/MakeCode-Editor.png)
+Il est à droite de l'écran (3). Il n'y a rien à brancher : la carte sait déjà le lire. On peut souffler dessus, mais pas le mouiller.
 
-### 3. Installer l'extension
+<img src="/img/ressources/lets-steam/r1as15-collecte-donnees/capteur-et-courbe.webp" alt="3 le capteur de la carte ; une seule mesure donne un point, beaucoup de mesures donnent une courbe" style={{width: '420px', maxWidth: '100%', height: 'auto'}} />
 
-Après avoir créé votre nouveau projet, vous accéderez à l'éditeur MakeCode par défaut et vous devrez installer une extension.
+### 4. Choisir une question
 
-:::info[Les extensions MakeCode]
+Que devient l'air de la classe quand on ouvre la fenêtre ? Fait-il plus humide après la récréation ?
 
-Les extensions dans MakeCode sont des groupes de blocs de code qui ne sont pas directement inclus dans les blocs de base. Il existe par exemple des extensions pour la manette de jeu, le clavier, la souris, les servomoteurs et la robotique.
+:::hypothese
+
+Écrire votre réponse avant de mesurer : c'est votre hypothèse. Les mesures diront si elle est juste.
+
 :::
 
-### 4. Accéder aux extensions et installer le Datalogger
+### 5. Choisir le rythme
 
-Cliquez sur le bouton noir **AVANCÉ** en bas de la colonne des groupes de blocs. Des groupes de blocs supplémentaires apparaîtront. En bas, cliquez sur la boîte grise **EXTENSIONS**.
-
-Dans la liste des extensions disponibles, trouvez l'extension **Datalogger** qui sera utilisée pour cette activité. Si elle n'est pas directement visible, utilisez l'outil de recherche. Cliquez sur l'extension souhaitée : un nouveau groupe de blocs apparaîtra sur l'écran principal.
-
-<div style={{display: 'flex', gap: '0.5rem', margin: '1rem 0', maxWidth: '100%', overflow: 'hidden'}}>
-<img src="/img/ressources/lets-steam/r1as15-collecte-donnees/collecter-des-donnees-extensions.png" alt="Extension collecte de données" style={{width: '33%', objectFit: 'contain'}} />
-<img src="/img/ressources/lets-steam/r1as15-collecte-donnees/extensions-menu.png" alt="Menu extensions" style={{width: '33%', objectFit: 'contain'}} />
-<img src="/img/ressources/lets-steam/r1as15-collecte-donnees/lets-steamdatalogger.png" alt="Datalogger" style={{width: '33%', objectFit: 'contain'}} />
-</div>
-
-### 5. Programmer la carte
-
-Dans l'éditeur JavaScript de MakeCode, copiez/collez le code disponible dans la section "Programmer" ci-dessous. Si ce n'est pas déjà fait, pensez à donner un nom à votre projet et cliquez sur le bouton "Télécharger". Copiez le fichier binaire sur le lecteur **DIS_L4IOT** et attendez que la carte finisse de clignoter. Votre datalogger est prêt !
-
-### 6. Utiliser votre datalogger
-
-Le programme enregistre les données dans la mémoire flash (la LED 1 est allumée) jusqu'à ce que vous appuyiez sur le bouton **USER**, ce qui fait s'allumer la LED 2. C'est l'indication que l'enregistrement des données est arrêté et que vous pouvez copier les données sur votre ordinateur.
-
-:::info[Attention]
-Assurez-vous d'avoir arrêté l'enregistrement de vos données avant d'accéder au fichier `log.csv` avec un programme quelconque. Appuyer sur Reset ou débrancher la carte sans avoir mis en pause l'enregistrement avec le bouton USER corrompra le fichier `log.csv` ! Appuyez sur le bouton USER pour arrêter l'enregistrement : le fichier se ferme alors correctement, et vous pouvez copier les données.
-:::
-
-### 7. Obtenir les données
-
-Avec votre câble USB, connectez la carte à votre ordinateur en utilisant le **connecteur USB OTG** (celui de gauche lorsque vous regardez la carte de haut en bas). Lorsque votre projet est enregistré, une nouvelle clé USB devrait apparaître sous le nom de **MAKECODE**. Le répertoire **SPIFLASH** contient les données du programme. Les données de journalisation sont écrites dans un fichier nommé `log.csv`.
-
-Copiez le fichier `log.csv` sur votre disque pour le sauvegarder et le consulter ultérieurement.
-
-**Ressource :** https://en.wikipedia.org/wiki/Serial_Peripheral_Interface
-
-### 8. Visualiser les données
-
-Ouvrez un programme de feuille de calcul tel que Google Sheets, Microsoft Excel, macOS Numbers, etc. Ouvrez le fichier `log.csv`. Le tableur devrait reconnaître le CSV (si votre programme ne le reconnaît pas, vous devrez peut-être préciser que vous essayez d'ouvrir un fichier CSV ou utiliser une fonction d'importation). Dans Google Sheets, le fichier s'ouvre correctement.
-
-**Ressource :** https://en.wikipedia.org/wiki/Comma-separated_values
-
-Les lignes `sep=` et `NAN` peuvent être ignorées si elles apparaissent. La ligne 2 contient les titres des données que vous lisez. D'abord l'heure, puis, pour l'exemple, les relevés de température, de lumière et d'humidité du sol dans chaque colonne.
-
-Les données peuvent s'étendre sur une longue durée puisque l'exemple enregistre toutes les 10 secondes. Vous pouvez enregistrer plus lentement, par exemple toutes les 60 secondes (1 minute) ou toutes les 300 secondes (5 minutes), etc.
-
-Les données peuvent être utilisées à des fins d'analyse ou pour établir un graphique des valeurs sur une période donnée. Pour utiliser la fonction graphique de Google Sheets, appuyez sur le bouton graphique de la barre d'outils : vous obtenez un graphique sans aucun formatage à faire.
-
-### Exécuter, modifier, jouer
-
-Votre programme s'exécutera automatiquement chaque fois que vous le sauvegarderez ou que vous réinitialiserez votre carte (appuyez sur le bouton intitulé **RESET**). Si tout fonctionne bien, votre carte mettra à jour les LED d'état pour montrer que la collecte de données est en cours.
-
-Essayez de comprendre l'exemple et commencez à le modifier en changeant la période entre deux mesures, en ajoutant d'autres données provenant d'autres capteurs de la carte. Essayez d'enregistrer autant de données que vous le souhaitez dans autant d'endroits pour comprendre comment la température, l'humidité et la pression évoluent.
+Un souffle dure quelques secondes : il faut une mesure par seconde. L'air d'une classe change lentement : une mesure par minute suffit. Trop peu de mesures cachent un événement, trop de mesures donnent un fichier difficile à lire.
 
 ---
 
 ## Étape 2 - Programmer
 
-<div style={{display: 'flex', gap: '1.5rem', alignItems: 'flex-start', flexWrap: 'wrap'}}>
-<div style={{flex: '2', minWidth: '350px'}}>
+### Regarder les mesures en direct
+
+Le bloc « toutes les ... ms » est dans **Boucles**. Le bloc « envoyer au graphique », dans **Données**, envoie à l'ordinateur un nom et un nombre. MakeCode trace une courbe pour chaque nom.
+
+<img src="/img/ressources/lets-steam/r1as15-collecte-donnees/01-courbes.webp" alt="Toutes les 1000 ms, envoyer au graphique la température et l'humidité" style={{width: '566px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le même programme en JavaScript</summary>
 
 ```javascript
-// Initier la collecte de données
-let running = 0
-datalogger.setSampleInterval(100)
-datalogger.sendToConsole(true)
-datalogger.setEnabled(true)
-running = 1
-pins.LED.digitalWrite(true)
-pins.LED2.digitalWrite(false)
-
-// Stopper la collecte de données après l'appui sur le bouton
-input.buttonUser.onEvent(ButtonEvent.Click, function () {
-    running = 0
-    datalogger.setEnabled(false)
-    pins.LED.digitalWrite(false)
-    pins.LED2.digitalWrite(true)
-})
-
-// Collecter des données des capteurs toutes les 10 secondes
-forever(function () {
-    if (running == 1) {
-        let temperature = input.temperature(TemperatureUnit.Celsius)
-        let pressure = input.pressure(PressureUnit.HectoPascal)
-        let humidity = input.humidity()
-
-        datalogger.addValue("Temp", temperature)
-        datalogger.addValue("Pressure", pressure)
-        datalogger.addValue("Humidity", humidity)
-        datalogger.addRow()
-    }
-    pause(10000)
+loops.everyInterval(1000, function () {
+    console.logValue("temperature", sensors.temperature())
+    console.logValue("humidite", sensors.humidity())
 })
 ```
 
-</div>
-<div style={{flex: '1', minWidth: '200px'}}>
+</details>
 
-![Capture d'écran MakeCode](/img/ressources/lets-steam/r1as15-collecte-donnees/lets-steam-screenshot.png)
+« toutes les 1000 ms » fait une mesure par seconde, tant que la carte est allumée. Les noms, sans accent, deviennent les titres des courbes.
 
-</div>
-</div>
+**Voir les courbes.** Cliquer sur **Afficher données**, sous la carte simulée. Faire glisser les deux curseurs : les courbes suivent. La flèche bleue enregistre les mesures dans un fichier, la pile de feuilles les copie.
 
-### Fonctionnement du programme
+<img src="/img/ressources/lets-steam/r1as15-collecte-donnees/courbes-makecode.webp" alt="Les deux courbes dans MakeCode, à côté de la carte simulée" style={{width: '760px', maxWidth: '100%', height: 'auto'}} />
 
-#### Initialiser la collecte de données
+**Mesurer pour de vrai.** Télécharger le programme. Un second bouton **Afficher données** apparaît, celui de la vraie carte. Souffler doucement sur le capteur pendant cinq secondes, puis attendre sans rien toucher.
 
-Pour télécharger le fichier sur un ordinateur, il faut arrêter la collecte de données. La variable `running` indique l'état actuel de la collecte : à `0`, la collecte est arrêtée ; à `1`, elle est en cours.
+**Lire une courbe.** Quelle courbe réagit la première ? Laquelle bouge le plus ? Combien de temps faut-il pour revenir au départ ? Le souffle humain est chaud, mais surtout très humide.
 
-Les 3 instructions suivantes configurent le datalogger avec les paramètres suivants :
-- Une virgule est utilisée comme séparateur de champs dans le fichier CSV.
-- L'intervalle minimal entre deux lignes est fixé à 100 ms.
-- Toutes les données sont envoyées à la console MakeCode afin de les afficher directement dans l'éditeur.
+:::info[Mesure et réalité : ne pas conclure trop vite]
 
-Après la configuration, le programme active la collecte et allume le voyant d'état (LED 1) pour montrer qu'elle est en cours.
+La température lue dépasse d'environ 5 degrés celle de la pièce, car la carte chauffe un peu en marchant. Pour suivre une variation, ce n'est pas gênant : l'écart reste presque le même. Notre mesure est utile pour explorer, pas pour certifier.
 
-#### Arrêter la collecte de données après avoir cliqué sur le bouton USER
+:::
 
-Le bouton USER arrête la collecte de données. Quand on clique dessus, le programme désactive le datalogger, met à jour les LED d'état et remet la variable `running` à `0`.
+### Enregistrer sans l'ordinateur
 
-Le clic sur le bouton est asynchrone : il peut se produire à n'importe quelle étape du programme. Pour le prendre en compte, le programme utilise le mécanisme **Event** de MakeCode, qui exécute un ensemble précis d'instructions lorsqu'une condition donnée apparaît. Ici, l'événement est "le bouton USER est cliqué".
+Cette fois, la carte écrit les mesures dans sa propre mémoire. Créer un second projet et la variable `enregistrement`. Le bouton B prépare un fichier vide, le bouton A démarre et arrête les mesures.
 
-Une fois le datalogger désactivé, plus rien ne s'écrit dans le fichier journal : il n'y a donc aucun risque de le corrompre.
+<img src="/img/ressources/lets-steam/r1as15-collecte-donnees/enregistreur.webp" alt="B vide le fichier et écrit les titres, A démarre ou arrête, une ligne est ajoutée toutes les 10 secondes" style={{width: '860px', maxWidth: '100%', height: 'auto'}} />
 
-#### Collecter les données des capteurs toutes les 10 s
+<details>
+<summary>Le même programme en JavaScript</summary>
 
-Dans la boucle principale, il suffit de lire les données et de les envoyer au datalogger si la variable `running` est fixée à `1`. La `pause` à la fin de la boucle fixe la période entre deux mesures. Pour observer une expérience plus longue, on augmentera sans doute cette valeur.
+```javascript
+let enregistrement = false
+usbFile.setName("MESURES", "CSV")
+buttons.onEvent(BoardButton.B, ButtonEvent.Pressed, function () {
+    usbFile.clear()
+    usbFile.writeLine("temps;temperature;humidite")
+})
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    enregistrement = !(enregistrement)
+    if (enregistrement) {
+        leds.setLedRGB(AllColors.Green)
+    } else {
+        leds.setLedRGBOff()
+    }
+})
+loops.everyInterval(10000, function () {
+    if (enregistrement) {
+        usbFile.writeLine("" + Math.round(loops.stopwatch()) + ";" + sensors.temperature() + ";" + sensors.humidity())
+    }
+})
+```
+
+</details>
+
+`enregistrement` vaut vrai ou faux, et « non » le fait changer à chaque appui sur A. Toutes les 10 secondes, si la LED est verte, la carte ajoute une ligne : le temps, la température et l'humidité, séparés par des points-virgules.
+
+### Récupérer le fichier
+
+<img src="/img/ressources/lets-steam/r1as15-collecte-donnees/etapes-fichier.webp" alt="1 enregistrer avec B puis A, 2 redémarrer en débranchant tout, 3 copier MESURES.CSV, 4 tracer dans un tableur" style={{width: '760px', maxWidth: '100%', height: 'auto'}} />
+
+1. Appuyer sur A : la LED s'éteint.
+2. Débrancher le câble **et** la batterie, puis rebrancher la carte.
+3. Ouvrir le lecteur STEAMI et copier `MESURES.CSV` sur l'ordinateur.
+
+:::info[Attention : le bouton B efface tout]
+
+B prépare un fichier vide : il efface toutes les mesures déjà enregistrées.
+
+:::
+
+### Ouvrir le fichier dans un tableur
+
+Avec LibreOffice Calc, choisir le séparateur **point-virgule** et la langue **Anglais (USA)**, car la carte écrit 24.1 et non 24,1. Sélectionner ensuite les colonnes et insérer un graphique de type **XY (dispersion)**.
 
 ---
 
 ## Étape 3 - Améliorer
 
-1. **Ajoutez une batterie externe branchée en USB** à votre carte pour réaliser des expériences sur les capteurs environnementaux dans de nombreux contextes.
-2. **Autorisez la collecte de données à redémarrer** en cliquant à nouveau sur le bouton USER.
-3. **Produisez un graphique** qui compare plusieurs sessions de collecte de données.
-4. **Collectez les données de capteurs distants** en utilisant une carte pour l'enregistrement des données et d'autres cartes positionnées à plusieurs endroits.
-5. **Réalisez une expérience de physique** sur les forces agissant sur une carte lorsqu'elle tourne dans une essoreuse à salade (centrifugeuse). Pouvez-vous deviner ce qui va se passer ? (N'oubliez pas que l'accéléromètre de la carte ne peut lire que des forces allant jusqu'à 2g, soit deux fois la force de gravité de la Terre. Si vous la faites tourner rapidement, elle peut subir des forces trop importantes pour être enregistrées.)
+1. **Emporter la carte** : avec une batterie, mesurer dans la cour, dans un placard ou dans un réfrigérateur. Une mesure par minute suffit pour une matinée.
+2. **Comparer deux séances** : mesurer la classe fenêtres fermées, puis ouvertes. Placer les deux courbes sur un même graphique : que voit-on de plus ?
+3. **Essorer la carte !** Que ressent une carte qui tourne dans une essoreuse à salade ? Enregistrer l'accélération, avec une carte bien calée dans un torchon.
+
+---
+
+:::info[Notes pour l'enseignant·e]
+
+**Une séance possible de 50 minutes**
+
+- 10 min : poser une question, écrire une hypothèse, choisir le rythme des mesures.
+- 15 min : tracer les courbes en direct, souffler sur le capteur, décrire ce que l'on voit.
+- 15 min : programmer l'enregistreur, puis mesurer pendant cinq minutes.
+- 10 min : copier le fichier, tracer le graphique, revenir à l'hypothèse.
+
+**Si cela ne marche pas**
+
+- **`MESURES.CSV` n'apparaît pas** : la carte ne s'est pas éteinte. Débrancher aussi la batterie.
+- **Le graphique est vide ou étrange** : le tableur a lu du texte. Recommencer l'ouverture en Anglais (USA).
+- **Aucune ligne dans le fichier** : la LED doit être verte pendant les mesures.
+
+:::
+
+<details>
+<summary>Réponses et corrigés</summary>
+
+**Le souffle** : l'humidité réagit vite et fortement, la température un peu, puis tout revient lentement au départ.
+
+**À quoi ressemble le fichier ?** Voici un exemple, avec une mesure toutes les 10 secondes. La première colonne compte les secondes. Peu après 20 secondes, quelqu'un souffle sur le capteur : l'humidité monte, puis redescend.
+
+<img src="/img/ressources/lets-steam/r1as15-collecte-donnees/exemple-fichier.webp" alt="Un exemple de fichier MESURES.CSV et la courbe d'humidité" style={{width: '760px', maxWidth: '100%', height: 'auto'}} />
+
+**L'expérience de l'essoreuse.** Au repos, la carte ressent 1 g : c'est la pesanteur. Quand elle tourne, l'accélération augmente. Tester d'abord ce programme en secouant la carte :
+
+<img src="/img/ressources/lets-steam/r1as15-collecte-donnees/03-essoreuse.webp" alt="Toutes les 100 ms, envoyer au graphique l'intensité de l'accélération" style={{width: '618px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>La force en JavaScript</summary>
+
+```javascript
+loops.everyInterval(100, function () {
+    console.logValue("force", sensors.acceleration(BoardAxis.Strength))
+})
+```
+
+</details>
+
+Placer ensuite le bloc « accélération intensité » dans l'enregistreur, à la place de la température, avec une mesure toutes les 1000 ms. Le capteur ne dépasse pas 2 g sur chaque axe : au-delà, la courbe devient plate. Tourner doucement.
+
+</details>
 
 ---
 
 ## Aller plus loin
 
-- **Mémoire flash** : en savoir plus sur la mémoire flash, support de stockage électronique non volatile.
-  https://en.wikipedia.org/wiki/Flash_memory
+### Pour comprendre
 
-- **Gestionnaires d'événements** : découvrez les gestionnaires d'événements (comment associer du code à un événement particulier).
-  https://makecode.microbit.org/reference/event-handler
+- **Enregistreur de données** : où l'on s'en sert, des musées aux camions frigorifiques. https://fr.wikipedia.org/wiki/Enregistreur_de_données
+- **Fichier CSV** : un format très simple, que presque tous les logiciels savent lire. https://fr.wikipedia.org/wiki/Comma-separated_values
 
-- **Make It Log** : enregistrez les données de votre Circuit Playground Express directement dans une feuille de calcul.
-  https://learn.adafruit.com/make-it-data-log-spreadsheet-circuit-playground/logging-via-android-phone
+### Pour s'inspirer
 
-- **Datalogger MakeCode** : utilisez la carte micro:bit comme enregistreur de données sans fil pour enregistrer les données de ses capteurs.
-  https://microbit.org/projects/make-it-code-it/makecode-wireless-data-logger/
+- **Station météorologique** : comment les météorologues mesurent, jour et nuit. https://fr.wikipedia.org/wiki/Station_météorologique
+- **Collecter des données** : la même activité et d'autres idées, sur le [wiki STeaMi](https://wiki.steami.cc/docs/software/blocs/apprendre/mesurer/collecter-donnees/).
+- **D'autres enquêtes à mener** : les fiches du projet [SteamCity](/projets/steamcity).
 
 ---
 
-*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Elle a été adaptée en 2026 à la carte STeaMi. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
