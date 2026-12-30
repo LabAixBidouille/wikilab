@@ -153,7 +153,7 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 <Tabs groupId="langage" defaultValue="micropython">
 <TabItem value="blocs" label="Blocs">
 
-<Blocs sample="inovmicro/i01-led" alt="Programme en blocs Vittascience : définit une variable delai égale à 500, puis répète sans fin l'allumage de la LED bleue, une pause de 500 millisecondes, l'extinction de la LED bleue et une nouvelle pause de 500 millisecondes. La LED est éteinte à l'arrêt du programme." />
+<Blocs sample="inovmicro/i01-led" alt="Programme en blocs Vittascience : définit une variable DELAI égale à 500, puis répète sans fin l'allumage de la LED bleue, une pause de 500 millisecondes, l'extinction de la LED bleue et une nouvelle pause de 500 millisecondes. La LED est éteinte à l'arrêt du programme." />
 
 </TabItem>
 <TabItem value="micropython" label="MicroPython">

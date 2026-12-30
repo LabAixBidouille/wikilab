@@ -173,7 +173,7 @@ Pour recréer cet exemple dans Vittascience, assemblez les blocs dans cet ordre 
 1. Dans la catégorie **Boucles**, placez un bloc « répéter indéfiniment » afin de lire l'état des boutons en continu.
 2. Dans la catégorie **Entrées/Sorties**, ajoutez la lecture des boutons A et B (stockés dans deux variables `a` et `b`) et le bloc qui éteint la LED.
 3. Dans la catégorie **Logique**, insérez un bloc « si ... sinon si » pour tester d'abord si A et B sont appuyés ensemble, puis A seul, puis B seul.
-4. Dans chaque branche, placez le bloc de la catégorie **Entrées/Sorties** qui allume la LED en bleu, en rouge ou en vert, puis ajoutez une pause de 20 ms en fin de boucle.
+4. Dans chaque branche, placez le bloc de la catégorie **Entrées/Sorties** qui allume la LED en bleu, en rouge ou en vert, puis ajoutez une pause en fin de boucle. Sa durée, 20 ms, est rangée avant la boucle dans une variable `PAUSE_MS` (catégorie **Variables**).
 
 En observant le panneau de droite dans Vittascience, vous retrouvez le code de l'onglet MicroPython ci-dessus, à quelques détails près : l'éditeur nomme par exemple les objets `steami_led` et `steami_buttons`, et utilise le module `utime`.
 

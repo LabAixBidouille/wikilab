@@ -191,7 +191,7 @@ while True:
                     steami_screen.scroll('certificat serveur valide')
                 else:
                     print('certificat refuse : ' + str(value))
-                    steami_screen.clear()
+                    steami_screen.rect(steami_screen.u(0), steami_screen.u(13), steami_screen.u(128), steami_screen.u(115), color=(0, 0, 0), fill=True)
                     steami_screen.title('Refuse')
                     steami_screen.show()
         else:

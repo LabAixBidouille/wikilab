@@ -1,8 +1,8 @@
 {
   "inovmicro/i01-led": {
     "page": "inovmicro-exao/decouverte-steami.md",
-    "source": "main-vittascience.py",
-    "empreinte": "5cbff6863fd7410e168323601336218d207cd9d5caa617bfa5c2afac0285f853",
+    "source": "main.py",
+    "empreinte": "9bd4de00f64501994d163989a20da56e90db9c5dfab7f1039d072e4f52ce76f6",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "inovmicro/i02-premier-circuit-breadboard": {
@@ -13,8 +13,8 @@
   },
   "inovmicro/i03-boutons": {
     "page": "inovmicro-exao/i03-boutons.md",
-    "source": "main-vittascience.py",
-    "empreinte": "a5aac9b137dc01a89b76e371feefb0837b31d12fe4fe6ae2526fffd9617c7144",
+    "source": "main.py",
+    "empreinte": "99cad6deb6c8262c8d9a0ce122510762215f9c6252ac014a9a1331228d272924",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "inovmicro/i04-capteur-lumiere": {
@@ -55,14 +55,14 @@
   },
   "inovmicro/i10-texte-ecran": {
     "page": "inovmicro-exao/i10-texte-oled.md",
-    "source": "main-vittascience.py",
-    "empreinte": "1c6337398cd645bab269e710abf42b044e49ce4d1afee78cd9d396d6238cf9cc",
+    "source": "main.py",
+    "empreinte": "af2176f175f1c937b50704cd8ccc87911f34c4d3cfe017645e8b3569882d5553",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "inovmicro/i11-thermometre": {
     "page": "inovmicro-exao/i11-thermometre-lisible.md",
-    "source": "main-vittascience.py",
-    "empreinte": "823cd0808d4b75822a7266ef5cc8846868d7910fb6ec6e1d2b406cc49f4947b5",
+    "source": "main.py",
+    "empreinte": "508e133beea896b7906dbb12a91cd0b23e3d558c83a27374059310b798015e8b",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "inovmicro/i12-alarme-mouvement": {
@@ -103,8 +103,8 @@
   },
   "inovmicro/premier-programme": {
     "page": "inovmicro-exao/t03-decouverte-thonny.md",
-    "source": "main-vittascience.py",
-    "empreinte": "35ef65d6490aa0db70539d8184c2fc0a20a6c5d0f4733c30b5c08f3ae6f1195b",
+    "source": "main.py",
+    "empreinte": "e24fd7a4bb61142284dd0ae4d4f7db1ce2612663141bd9c867994efe081623cd",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "inovmicro/t06-bases-micropython": {
@@ -164,7 +164,7 @@
   "kit-cyber/ch07-coffre-fort": {
     "page": "inovmicro-exao/c07-coffre-fort-radio.md",
     "source": "main-vittascience.py",
-    "empreinte": "0d96bf0b14b2b7e6407663475ae0f58aa8c0ce9359b861b597e96b34989295e7",
+    "empreinte": "08aa85c0f5525c06e1019250bbbd7fa9150eae74dc531d34235195151c7dfafe",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "kit-cyber/ch07-emettrice": {
@@ -182,13 +182,13 @@
   "kit-cyber/ch09-coffre-fort": {
     "page": "inovmicro-exao/c09-hachage-mots-de-passe.md",
     "source": "main-vittascience.py",
-    "empreinte": "c78e0acb74fa161e6c3e77f412da525f136839ad6d7ddd81cbb36aca3ade24b4",
+    "empreinte": "60f99a1d84921681f41397a9527502639de9c375f4bd1ebe8cd50f292088108e",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "kit-cyber/ch09-coffre-fort-depart": {
     "page": "inovmicro-exao/c09-hachage-mots-de-passe.md",
     "source": "main-vittascience.py",
-    "empreinte": "3a95299260c90c67c9791d2d58f657195d00a2be9d53a2525297e47b542109e0",
+    "empreinte": "2a43f7dfbe66748805bae7c74018a3203a9a282fbdf711e9f7a81d4a75ef4463",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "kit-cyber/ch09-emettrice": {
@@ -314,7 +314,7 @@
   "kit-cyber/ch15-client": {
     "page": "inovmicro-exao/c15-autorite-de-certification.md",
     "source": "main-vittascience.py",
-    "empreinte": "2bb024eaee0b8904e45c3d3ca593c5d4f5f6ee02f8ed71a5384f063c6a4f4531",
+    "empreinte": "93452a50d96b107f19f680d17a9ddb9e571b72575eabac85df4ea92140100d42",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "kit-cyber/ch15-client-depart": {
