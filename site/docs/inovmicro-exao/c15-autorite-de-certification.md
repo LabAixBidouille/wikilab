@@ -311,6 +311,8 @@ L'autorité est reprogrammée en carte malveillante, parce que sa clé publique 
 3. Le client affiche le titre `Refuse` : le certificat de Mallory n'est pas signé. Sa console en donne le motif, `certificat refuse : SRV;n e`. Le client reste en attente.
 4. Quand le certificat signé du vrai serveur arrive, environ 5 s après le démarrage du client et sans attendre la fin de la rafale, le client l'accepte et fait défiler `certificat serveur valide`. Appuyer sur le bouton A : le client fait défiler `MDP SAUVEGARDE`, et, d'après le code, Mallory ne reçoit aucun mot de passe : son écran n'en affiche pas.
 
+Si le certificat signé n'arrive toujours pas au bout d'une vingtaine de secondes, la demande du client s'est sans doute perdue pendant la rafale. Le client ne la renvoie pas de lui-même : appuyer sur son bouton RESET pour le relancer.
+
 <figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '640px'}}>
   <video src="/img/ressources/inovmicro-exao/c15-autorite-de-certification/signature.webm" autoPlay loop muted playsInline aria-label="Vidéo de deux V1c côte à côte, le serveur et l'autorité. L'autorité reçoit la demande du serveur, signe son certificat et fait défiler certificat signe : SRV ; le serveur reçoit le certificat signé." style={{width: '100%', height: 'auto'}} />
   <figcaption>L'autorité signe le certificat du serveur.</figcaption>
