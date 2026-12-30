@@ -38,39 +38,6 @@ sidebar_position: 16
 
 - [Collecter des données avec MakeCode](/ressources/lets-steam/r1as15-collecte-donnees)
 
-<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '2rem', marginBottom: '1.5rem'}}>
-
-<div style={{flex: 1}}>
-
-# Collecter des données avec MakeCode
-
-<div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem'}}>
-  <span className="badge badge--primary">Informatique</span>
-  <span className="badge badge--primary">Technologie</span>
-  <span className="badge badge--primary">Sciences</span>
-  <span className="badge badge--info">STeaMi</span>
-  <span className="badge badge--info">Capteur de température</span>
-  <span className="badge badge--info">Capteur d'humidité</span>
-  <span className="badge badge--info">Graphique</span>
-  <span className="badge badge--warning">MakeCode</span>
-</div>
-
-| Projet | Durée | Difficulté | Âge |
-|---|---|---|---|
-| Let's STEAM | 50 minutes | Avancé | 11-15 ans |
-
-## Matériel
-
-- 1 carte programmable STeaMi
-- 1 câble USB-C qui transporte les données
-- 1 ordinateur avec Chrome ou Edge
-- 1 tableur, comme LibreOffice Calc
-- 1 batterie, pour mesurer loin de l'ordinateur (facultatif)
-
-## Prérequis
-
-- [Mesurer la lumière ambiante avec MakeCode](/ressources/lets-steam/r1as04-capteur-lumiere)
-
 <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.5rem'}}>
 <PdfLink href="https://makecode.steami.cc/docs/static/letssteam/LS_R1AS16_Multi_Board_FR_STeaMi.pdf">Télécharger en PDF</PdfLink>
 <PdfLink href="https://www.canva.com/design/DAHfJkEKWHk/ac3NnCR_pZsx3C2c2rZP3Q/view?mode=preview" color="#7d2ae8">Modifier dans Canva</PdfLink>
