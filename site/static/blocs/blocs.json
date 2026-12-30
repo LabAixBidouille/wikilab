@@ -89,6 +89,18 @@
     "empreinte": "d4205fb5980b64102bcfaca6d3619b6d48c77d8e76e5255476a4faba2df43d70",
     "interfaces": "804ddf88646b36546e9dc58fb0122414fd80230d"
   },
+  "inovmicro/i16-station-collectrice": {
+    "page": "inovmicro-exao/i16-station-meteo-radio.md",
+    "source": "main-vittascience.py",
+    "empreinte": "e2e003e427d29321a47770f6f2496512107db51684556c14c5eed8390ac15d79",
+    "interfaces": "804ddf88646b36546e9dc58fb0122414fd80230d"
+  },
+  "inovmicro/i16-station-emettrice": {
+    "page": "inovmicro-exao/i16-station-meteo-radio.md",
+    "source": "main-vittascience.py",
+    "empreinte": "ffe10b94c8cdc0bf404485ef2c17a98eb7ecc8f54eccb157e25fd8a649b936a0",
+    "interfaces": "804ddf88646b36546e9dc58fb0122414fd80230d"
+  },
   "inovmicro/premier-programme": {
     "page": "inovmicro-exao/t03-decouverte-thonny.md",
     "source": "main-vittascience.py",
