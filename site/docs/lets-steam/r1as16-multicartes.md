@@ -54,6 +54,12 @@ Cette fiche est la mise à jour, pour la carte **STeaMi**, de la fiche historiqu
 
 :::
 
+:::info[Version STeaMi / MicroPython]
+
+Cette activité existe aussi en **MicroPython**, pour la même carte, dans le projet I-Novmicro : [Créer une station météo à plusieurs cartes](/ressources/inovmicro-exao/i16-station-meteo-radio).
+
+:::
+
 ## De quoi parle-t-on ?
 
 Une station météo ne travaille jamais seule : des milliers de stations envoient leurs mesures, et c'est en les réunissant qu'on prévoit le temps.

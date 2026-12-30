@@ -603,7 +603,7 @@ Garder la fence ` ```python ` (pas `pycon`, qui n'est pas dans les `additionalLa
 Deux préfixes pour distinguer les deux audiences :
 
 - **`tNN-`** (`t` comme _tutoriel_) : fiches enseignant·es. `t01-t05` couvrent les éditeurs (éditeur web STeaMi, Mu, Thonny, VS Code, Vittascience), `t06` les bases du langage, `t07` les capteurs intégrés.
-- **`iNN-`** : fiches élèves portées de Let's STEAM. **Le numéro `iNN` colle au numéro `r1asNN` de la fiche Let's STEAM source**, ce qui rend la correspondance immédiate (`i04-capteur-lumiere` ↔ `r1as04-capteur-lumiere`, `i10-texte-oled` ↔ `r1as10-ecran-oled`, etc.). 15 fiches portées au total (`i01` à `i15`).
+- **`iNN-`** : fiches élèves portées de Let's STEAM. **Le numéro `iNN` colle au numéro `r1asNN` de la fiche Let's STEAM source**, ce qui rend la correspondance immédiate (`i04-capteur-lumiere` ↔ `r1as04-capteur-lumiere`, `i10-texte-oled` ↔ `r1as10-ecran-oled`, etc.). 16 fiches portées au total (`i01` à `i16`).
 
 Le slug après le numéro est adapté au contenu I-NOVMICRO (qui peut différer du nom Let's STEAM si la pédagogie a évolué).
 
@@ -623,7 +623,7 @@ Si une fonctionnalité spécifique à un éditeur mérite d'être mentionnée (p
 
 ### Une fiche STeaMi se suffit à elle-même
 
-Pour les fiches portées depuis Let's STEAM (slugs `i01` à `i15`), **rédiger la fiche STeaMi comme si Let's STEAM n'existait pas** :
+Pour les fiches portées depuis Let's STEAM (slugs `i01` à `i16`), **rédiger la fiche STeaMi comme si Let's STEAM n'existait pas** :
 
 - Pas de comparaison à la fiche d'origine dans le corps (_« contrairement à la fiche Let's STEAM qui demandait... »_, _« on passe des blocs MakeCode à des fonctions Python »_, etc.).
 - Pas de mention de l'éditeur d'origine (MakeCode) ni du matériel d'origine (Adafruit, breadboard externe...).
