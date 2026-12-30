@@ -214,6 +214,8 @@ En haut du fichier, les constantes `MINUTES_COQUE`, `MINUTES_MOLLET`, `MINUTES_D
 - **`jouer_note(frequence, duree_ms, silence_ms)`** et **`sonner_alarme()`** : affichent `00:00` et le sous-titre `'Temps écoulé !'`, puis répètent trois fois une descente de trois notes (880 Hz, 660 Hz, 440 Hz). Comme `tone()` ne bloque pas, `sleep_ms(duree_ms + silence_ms)` laisse chaque note se terminer et ménage le silence avant la suivante.
 - **La boucle principale (`try: ... finally:`)** : affiche le menu, attend un appui avec `boutons.wait_for_press()`, puis lance `decompter(minutes * 60000)` et `sonner_alarme()` si `minutes > 0`. À l'arrêt du programme (Ctrl-C dans l'éditeur), le bloc `finally` coupe le buzzer avec `no_tone()` et efface l'écran.
 
+En **Blocs**, les six fonctions sont les mêmes, mais les durées 3, 6 et 9 et la pause de 100 ms s'écrivent directement dans les blocs. Le programme ajoute toujours un `0` devant les minutes, ce qui convient jusqu'à 9 minutes.
+
 En Arduino, les mêmes fonctions s'appuient sur `SteamiScreen`, `SteamiButtons`, `millis()`, `delay()` et `tone(SPEAKER, ...)`, avec `setup()` pour l'initialisation et `loop()` pour la boucle principale.
 
 :::info[Pourquoi une boucle toutes les 100 ms plutôt qu'une seule grande pause ?]
@@ -260,7 +262,7 @@ def minutes_choisies(bouton):
     return 0
 ```
 
-La fonction `afficher_temps()` n'a pas besoin de changer : le décompte démarre directement à `25:00`.
+La fonction `afficher_temps()` n'a pas besoin de changer : le décompte démarre directement à `25:00`. En **Blocs**, retirer le `0` placé devant les minutes dans `afficher_temps`, sinon l'écran montre `025:00`.
 
 ### 2. Ajouter un mode pause
 
@@ -334,7 +336,7 @@ La fiche [Composer une mélodie](/ressources/inovmicro-exao/i07-musique) propose
 
 Lancez le minuteur de 3 minutes sur la STeaMi en même temps que le chronomètre d'un téléphone, puis relevez la durée affichée sur le téléphone au moment où l'alarme sonne. Comme `decompter()` recalcule toujours le temps restant depuis `debut`, le minuteur ne dérive pas avec le temps d'affichage : le léger écart constaté vient surtout du temps de réaction au lancement (et du rafraîchissement toutes les 100 ms).
 
-À l'inverse, si l'on soustrayait simplement `PAUSE_MS` à chaque tour de boucle, le temps nécessaire pour dessiner l'écran s'ajouterait à chaque pause de 100 ms. Sur 3 minutes (environ 1 800 tours), quelques millisecondes perdues par tour finiraient par créer plusieurs secondes de retard. Vous pouvez le constater en remplaçant temporairement `restant_ms = duree_ms - ticks_diff(ticks_ms(), debut)` par `restant_ms -= PAUSE_MS`, puis en refaisant la comparaison avec le chronomètre du téléphone.
+À l'inverse, si l'on soustrayait simplement `PAUSE_MS` à chaque tour de boucle, le temps nécessaire pour dessiner l'écran s'ajouterait à chaque pause de 100 ms. Sur 3 minutes (environ 1 800 tours), quelques millisecondes perdues par tour finiraient par créer plusieurs secondes de retard. Vous pouvez le constater en remplaçant temporairement `restant_ms = duree_ms - ticks_diff(ticks_ms(), debut)` par `restant_ms -= PAUSE_MS` (en **Blocs**, retirer 100 à `restant_ms`), puis en refaisant la comparaison avec le chronomètre du téléphone.
 
 ---
 

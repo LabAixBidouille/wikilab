@@ -218,6 +218,8 @@ Le programme MicroPython s'organise en cinq blocs :
 - **Fonction `jouer_note(frequence, duree_ms)`** : elle appelle `tone(frequence, duree_ms)`, qui lance la note et rend aussitôt la main, puis `sleep_ms(duree_ms)` pour attendre la fin de la note avant de continuer.
 - **Boucle `try ... finally`** : tant que le programme tourne (`while True`), la boucle `for frequence, duree in partition:` joue chaque note puis ajoute un silence de 30 ms (`sleep_ms(30)`) afin de détacher les notes. À l'arrêt du programme (Ctrl-C dans l'éditeur), le bloc `finally` appelle `no_tone()` pour couper le buzzer.
 
+En **Blocs**, il n'y a pas de fonction `jouer_note` : dans la boucle, un bloc joue la note, puis deux blocs attendent sa durée et les 30 ms de silence.
+
 En Arduino, la logique reste identique : la partition est stockée dans un tableau `PARTITION` de structures `Note`, la fonction `tone(SPEAKER, frequence, dureeMs)` prend en plus le nom de la broche `SPEAKER`, l'attente passe par `delay()` et la boucle `loop()` assure la répétition.
 
 :::info[Ce que fait `tone()`]

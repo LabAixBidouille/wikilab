@@ -126,13 +126,13 @@ Le dernier calcul donne `2101369601`, dont les 8 derniers chiffres sont `0136960
 | <Bloc type="controls_forEach" /> | Parcourt le texte caractère par caractère.                                     |
 | <Bloc type="variables_set" /> | Range une valeur dans une variable pour la retrouver plus tard.                |
 
-Il n'existe pas de bloc de hachage prêt à l'emploi : la fonction se construit à la main. Le code d'un caractère s'obtient avec le bloc `ord` de la section **Python**, le reste d'une division avec le bloc « reste de » de la catégorie **Maths**, et la taille d'un texte avec « longueur de ».
+Il n'existe pas de bloc de hachage prêt à l'emploi : la fonction se construit à la main. Le code d'un caractère s'obtient avec le bloc « code du caractère » de la catégorie **Texte**, sous-catégorie **Chiffrement**, le reste d'une division avec le bloc « reste de » de la catégorie **Math**, et la taille d'un texte avec « longueur de ».
 
 ---
 
 ## Étape 2 : Les programmes de départ
 
-Deux programmes de départ reprennent ceux de la fiche précédente.
+Deux programmes de départ reprennent ceux de la fiche [Ouvrir un coffre-fort par radio avec un mot de passe](/ressources/inovmicro-exao/c07-coffre-fort-radio).
 
 - Celui de l'**émettrice** envoie encore les mots de passe en clair. La fonction `pad` est déjà écrite : il reste à écrire `simple_hash` et à envoyer son résultat à la place du mot de passe.
 - Celui du **coffre-fort** compare ce qu'il reçoit à une empreinte laissée vide. Il reste à calculer l'empreinte de `password` et à l'écrire à la place du texte vide.
@@ -238,7 +238,7 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 ### Fonctionnement des programmes
 
 - L'émettrice calcule l'empreinte avec `simple_hash` à chaque appui : le bouton A envoie celle de `password`, `77323989`, le bouton B celle de `NIMPORTE QUOI`, `74364386`.
-- Le coffre-fort ne contient plus le mot `password` : seulement l'empreinte `77323989`. Il compare le texte reçu à cette empreinte, comme il comparait le mot de passe à la fiche précédente.
+- Le coffre-fort ne contient plus le mot `password` : seulement l'empreinte `77323989`. Il compare le texte reçu à cette empreinte, comme il comparait le mot de passe dans la première version du coffre-fort.
 - Le coffre-fort ne calcule rien : il compare le texte reçu à l'empreinte qu'il garde. Le calcul se fait sur l'émettrice.
 - En Arduino, `simpleHash` et `pad` donnent les mêmes empreintes que `simple_hash` et `pad` de MicroPython : une émettrice Arduino ouvre un coffre-fort MicroPython, et inversement.
 - Le coffre-fort ne se referme pas seul : appuyer sur RESET pour le refermer.
@@ -248,7 +248,7 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 ## Étape 4 : Tester avec deux cartes
 
 <figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
-  <img src="/img/ressources/inovmicro-exao/c09-hachage-mots-de-passe/echange-empreinte.svg" alt="Deux échanges avec le coffre-fort, qui garde l'empreinte 77323989. Le bouton A de l'émettrice envoie l'empreinte 77323989 : c'est la même, le servo passe à 90 degrés et l'écran affiche ouvert. L'ancien programme de la fiche précédente envoie password en clair : ce n'est pas l'empreinte, le verrou reste fermé." style={{width: '100%', height: 'auto'}} />
+  <img src="/img/ressources/inovmicro-exao/c09-hachage-mots-de-passe/echange-empreinte.svg" alt="Deux échanges avec le coffre-fort, qui garde l'empreinte 77323989. Le bouton A de l'émettrice envoie l'empreinte 77323989 : c'est la même, le servo passe à 90 degrés et l'écran affiche ouvert. L'ancien programme de l'émettrice envoie password en clair : ce n'est pas l'empreinte, le verrou reste fermé." style={{width: '100%', height: 'auto'}} />
   <figcaption>Le coffre-fort s'ouvre avec l'empreinte, pas avec le mot de passe en clair.</figcaption>
 </figure>
 
@@ -266,7 +266,7 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
   <video src="/img/ressources/inovmicro-exao/c09-hachage-mots-de-passe/deux-cartes.webm" autoPlay loop muted playsInline aria-label="Vidéo de deux V1c côte à côte, l'émettrice et le coffre-fort. Après l'appui sur B, l'empreinte reçue ne correspond pas et le coffre-fort reste fermé ; après l'appui sur A, l'empreinte est la bonne et il affiche ouvert." style={{width: '100%', height: 'auto'}} />
   <figcaption>Seule la bonne empreinte ouvre le coffre-fort.</figcaption>
 </figure>
-7. Remplacer le programme de l'émettrice par celui de la fiche précédente, qui envoie `password` en clair, et appuyer sur le bouton A : le coffre-fort reste fermé. Le mot de passe en clair n'est plus accepté.
+7. Remplacer le programme de l'émettrice par celui de la fiche [Ouvrir un coffre-fort par radio avec un mot de passe](/ressources/inovmicro-exao/c07-coffre-fort-radio), qui envoie `password` en clair, et appuyer sur le bouton A : le coffre-fort reste fermé. Le mot de passe en clair n'est plus accepté.
 
 :::info[Partir des programmes de départ]
 Avec les programmes de départ, le coffre-fort reste fermé tant que son empreinte est vide (seul un texte vide reçu par radio l'ouvrirait). Écrire `simple_hash`, faire afficher l'empreinte de `password` par l'émettrice, la copier dans le coffre-fort à la place du texte vide, puis relancer l'essai.
@@ -300,7 +300,7 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 
 - **Angles du coffre-fort.** Comme dans les deux fiches précédentes : 0° fermé, 90° ouvert, à ajuster selon le mécanisme.
 - Les programmes utilisent le groupe 0. Avec plusieurs équipes dans la salle, attribuer un numéro de groupe par équipe avant la séance (bloc « [Radio] choisir le groupe », constante `GROUPE`, ou recompilation en Arduino).
-- Écart au livret : le livret calcule l'empreinte d'un mot de passe choisi par les élèves et l'écrit « en dur » dans le coffre-fort. Les programmes du kit fixent `password`, d'empreinte `77323989` ; les programmes de départ laissent l'empreinte vide pour que les élèves la calculent eux-mêmes. Le programme de départ de l'émettrice est celui de la fiche précédente, avec `pad` déjà écrite.
+- Écart au livret : le livret calcule l'empreinte d'un mot de passe choisi par les élèves et l'écrit « en dur » dans le coffre-fort. Les programmes du kit fixent `password`, d'empreinte `77323989` ; les programmes de départ laissent l'empreinte vide pour que les élèves la calculent eux-mêmes. Le programme de départ de l'émettrice est celui de la fiche [Ouvrir un coffre-fort par radio avec un mot de passe](/ressources/inovmicro-exao/c07-coffre-fort-radio), avec `pad` déjà écrite.
 - Valeurs vérifiées : `password` donne `77323989`, `NIMPORTE QUOI` donne `74364386`, `ab` donne `01369601`, `ba` donne `01370933`. Le programme Arduino donne les mêmes empreintes que le programme MicroPython.
 - `simple_hash` est un jeu d'apprentissage, pas une vraie fonction de hachage : deux mots proches ont des empreintes proches (`password` donne `77323989`, `passwore` donne `77324026`), alors qu'une vraie fonction, comme SHA-256, change entièrement l'empreinte à la moindre différence. Les collisions sont faciles à trouver : `aaa` et `obifw` ont la même empreinte, `50677457`. Le livret nomme aussi la résistance et l'effet avalanche ; la fiche ne les mesure pas.
 - Réponses à « Pour réfléchir » :

@@ -191,6 +191,8 @@ Dans l'onglet MicroPython, le bouton « Simuler » lance le programme sur une ca
 - **La boucle `while True`** : toutes les 20 ms, `boutons.was_pressed('A')` demande si A a été appuyé depuis la dernière fois. Un appui n'est compté qu'une fois : garder le doigt sur le bouton ne déclenche pas de rafale de sons, et un appui fait pendant un signal est joué juste après. `print('.', end='')` écrit le point sans passer à la ligne, ce qui aligne les signaux dans la console.
 - **`try: ... finally: no_tone()`** : quand on arrête le programme (Ctrl-C dans l'éditeur), la partie `finally` coupe le son.
 
+En **Blocs**, il n'y a ni constantes ni fonction `beep` : la fréquence de 440 Hz et les durées de 100 et 300 ms s'écrivent dans les blocs de chaque bouton. Pour changer la note, modifier les deux blocs qui jouent un son ; pour changer une durée, modifier aussi l'attente qui suit.
+
 Le croquis Arduino suit la même logique : `beep()` appelle `tone(SPEAKER, FREQUENCE, dureeMs)` puis `delay(dureeMs)`, et `loop()`, que la carte répète sans fin, teste `boutons.wasPressed(SteamiButton::A)`. Sa console série doit être réglée sur 115200 bauds (la vitesse de la liaison).
 
 ### Envoyer SOS

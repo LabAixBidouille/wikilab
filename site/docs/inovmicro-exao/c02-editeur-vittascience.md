@@ -237,7 +237,7 @@ Le lien « Ouvrir dans Vittascience » ouvre ces blocs dans l'éditeur, pour les
 - Le livret conseille un compte Vittascience pour sauvegarder et partager les projets. L'éditeur de la STeaMi n'en demande pas : le programme se garde avec **Télécharger .py**, ou reste dans la carte. Prévoir un dossier partagé si les élèves doivent reprendre leur travail d'une séance à l'autre.
 - Le premier téléversement sur une carte sans MicroPython l'installe. L'installation efface les fichiers enregistrés sur la carte.
 - Si le bouton Téléverser reste sans effet ou si la carte n'apparaît pas, la page [Dépanner la STeaMi](/ressources/inovmicro-exao/depannage) regroupe les causes les plus fréquentes. Sous Linux, une règle d'accès au port USB est nécessaire : voir [Linux : accès à la carte](https://wiki.steami.cc/docs/software/preparer/linux-udev) sur le wiki STeaMi.
-- Le nom radio affiché par le bloc **nom Bluetooth de la carte** est le même que celui de la fiche précédente : il identifie la carte d'une séance à l'autre. Dans la version actuelle du simulateur, la carte simulée affiche toujours `STeaMi-0000`.
+- Le nom radio affiché par le bloc **[Bluetooth] nom par défaut de la carte** est le même que celui de la fiche précédente : il identifie la carte d'une séance à l'autre. Dans la version actuelle du simulateur, la carte simulée affiche toujours `STeaMi-0000`.
 
 :::
 

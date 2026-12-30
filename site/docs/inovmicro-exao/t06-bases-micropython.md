@@ -218,7 +218,7 @@ Deux erreurs fréquentes à éviter :
 
 ### Les listes
 
-Une **liste** regroupe plusieurs valeurs dans un ordre précis au sein d'une même variable. Le jeu de l'Étape 2 s'en sert pour stocker les couleurs possibles (`COULEURS = ['rouge', 'bleu']`).
+Une **liste** regroupe plusieurs valeurs dans un ordre précis au sein d'une même variable. Le jeu de l'Étape 2 s'en sert pour stocker les couleurs possibles (`COULEURS = ['rouge', 'bleu']`) en MicroPython.
 
 ```python run
 couleurs = ['rouge', 'bleu', 'vert']
@@ -243,7 +243,7 @@ for couleur in couleurs:
 # Une couleur : jaune
 ```
 
-Dans le jeu de l'Étape 2, `choice(COULEURS)` pioche un élément au hasard dans cette liste.
+Dans le jeu de l'Étape 2, `choice(COULEURS)` pioche un élément au hasard dans cette liste. La version en **Blocs** se passe de liste : elle tire le nombre 1 ou 2.
 
 ### Les conditions
 
@@ -358,6 +358,8 @@ Dans l'onglet MicroPython, le bouton « Simuler » lance le programme sur une ca
 2. **`lire_choix()`** : cette fonction boucle avec `while True` et attend un appui grâce à `boutons.wait_for_press()`. Elle renvoie `'rouge'` si le bouton est `'A'`, `'bleu'` s'il s'agit de `'B'`, et ignore tous les autres boutons en poursuivant l'attente.
 3. **`montrer(couleur, duree_ms)`** : elle allume la LED en rouge (`leds.on(Led.RED)`) ou en bleu (`leds.on(Led.BLUE)`), attend `duree_ms` millisecondes avec `sleep_ms`, puis l'éteint avec `leds.off()`.
 4. **Boucle principale et `try ... finally`** : à chaque tour, la console demande `'Rouge (A) ou bleu (B) ?'`, lit `choix = lire_choix()`, l'affiche avec `montrer(choix, DUREE_CHOIX_MS)`, puis tire `tirage = choice(COULEURS)` et l'affiche avec `montrer(tirage, DUREE_TIRAGE_MS)`. Le test `if choix == tirage` affiche `'Gagné !'` ou `'Perdu !'`. Quand on interrompt le programme (`Ctrl+C`), le bloc `finally` appelle `leds.off()` pour éteindre la LED.
+
+En **Blocs**, seule la fonction `montrer` est gardée. La lecture du choix se fait dans la boucle principale, les durées s'écrivent directement dans les blocs, et un nombre tiré entre 1 et 2 donne la couleur : 1 pour rouge, 2 pour bleu.
 
 En Arduino, `SteamiLed` et `SteamiButtons` remplacent `Led` et `Buttons`, `randomSeed(micros())` rend le tirage imprévisible à partir de l'instant d'appui sur le bouton, et `random(2)` remplace `choice(COULEURS)` avec un affichage sur le moniteur série à 115 200 bauds.
 

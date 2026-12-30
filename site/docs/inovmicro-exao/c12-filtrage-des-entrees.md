@@ -199,11 +199,11 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 
 <figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '640px'}}>
   <video src="/img/ressources/inovmicro-exao/c12-filtrage-des-entrees/deux-cartes.webm" autoPlay loop muted playsInline aria-label="Vidéo de deux V1c côte à côte, la carte malveillante et le serveur filtré. Le serveur reçoit l'injection, la refuse et répond erreur, qui défile sur la carte malveillante ; l'écran du serveur ne change pas." style={{width: '100%', height: 'auto'}} />
-  <figcaption>Le filtre refuse l'injection : « erreur » défile chez Mallory, le serveur reste intact.</figcaption>
+  <figcaption>Le filtre refuse l'injection : « erreur » défile sur la carte malveillante, le serveur reste intact.</figcaption>
 </figure>
 
 :::info[Un filtre trop strict]
-Dans le programme du client, remplacer le calcul par `3 + 4`, avec des espaces. Le filtre refuse le texte : un espace n'est pas dans la liste. Ajouter l'espace aux caractères autorisés change ce comportement.
+Dans le programme du client, remplacer le calcul par `3 + 4`, avec des espaces. En **Blocs**, il est écrit à deux endroits : au démarrage et sous le bouton A. Le filtre refuse le texte : un espace n'est pas dans la liste. Ajouter l'espace aux caractères autorisés change ce comportement.
 :::
 
 Pour voir ce qui circule entre les cartes : [Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio).

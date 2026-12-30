@@ -201,6 +201,8 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 4. **Boucle principale** : dans `while True:`, la boucle `for led in leds:` prend les LED une par une ; pour chacune, `led.on()`, puis `sleep_ms(DELAI)`, puis `led.off()`.
 5. **Arrêt** : la boucle est placée dans un bloc `try`. À l'arrêt du programme (Ctrl-C dans l'éditeur), la partie `finally` éteint les trois LED.
 
+En **Blocs**, il n'y a ni liste, ni constante, ni boucle `for` : les blocs « allumer », « attendre » et « éteindre » se répètent pour `P6`, `P7` et `P8`. Pour changer la durée, modifier la valeur 1000 des trois blocs d'attente.
+
 En Arduino, le tableau `BROCHES` remplace la liste : `setup()` configure chaque broche avec `pinMode(broche, OUTPUT)`, puis `loop()`, répétée sans fin, allume et éteint chaque LED avec `digitalWrite` (`HIGH` ou `LOW`) et `delay(DELAI)`.
 
 Si une LED ne s'allume pas, faire ces quatre vérifications :

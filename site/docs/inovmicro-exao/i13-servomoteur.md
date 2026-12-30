@@ -174,6 +174,8 @@ Le bouton « Essayer sur la carte » exécute le programme MicroPython dans la m
 5. **Boucle principale** : à l'intérieur de `try:`, la boucle `while True:` alterne `regler_servo(0)` et `regler_servo(180)`, séparés par `sleep_ms(PAUSE)`. `set_angle()` n'attend pas la fin du mouvement : c'est la pause qui laisse au bras le temps d'arriver.
 6. **Arrêt** : la partie `finally:` s'exécute quand on arrête le programme (Ctrl-C dans l'éditeur). Elle ramène le bras au centre avec `regler_servo(90)`. Le servomoteur continue à tenir cette position.
 
+En **Blocs**, il n'y a ni `PAUSE` ni `regler_servo` : les angles 0°, 180° et 90° et la pause de 1000 ms s'écrivent directement dans les blocs.
+
 En Arduino, `JacdacServo servo(0, 1);` désigne le premier module Servo, sortie 1. `reglerServo` borne l'angle avec `constrain` et l'envoie avec `servo.setAngle(...)`. Les angles s'affichent sur la console série à 115200 bauds. Le croquis n'a pas de partie d'arrêt : il tourne tant que la carte est alimentée.
 
 ### Dépannage : le servomoteur tremble ou ne tourne pas
@@ -184,7 +186,7 @@ Si le servomoteur **tremble, bourdonne sur place ou n'atteint pas sa position**,
 2. **Alimentation** : le chargeur est-il branché sur le module Power, et sur une prise ?
 3. **Branchement** : le servomoteur est-il sur la sortie 1 du module, avec les fils dans le sens indiqué ?
 4. **Obstacle mécanique** : le bras bute-t-il contre quelque chose ? Le dégager, puis relancer le programme sans charge.
-5. **Course** : si le bras force et bourdonne aux deux extrémités, ce servomoteur accepte une course plus courte. Dans `regler_servo`, remplacer `max(0, min(180, angle))` par `max(30, min(150, angle))`.
+5. **Course** : si le bras force et bourdonne aux deux extrémités, ce servomoteur accepte une course plus courte. Dans `regler_servo`, remplacer `max(0, min(180, angle))` par `max(30, min(150, angle))`. En **Blocs**, remplacer 0 par 30 et 180 par 150, dans les blocs du servomoteur et dans ceux de la console.
 
 Au démarrage, le bras part de sa position du moment et rejoint 0° d'un seul coup. Pour qu'il passe d'abord par le centre, insérer ces deux lignes juste avant `try:` :
 
