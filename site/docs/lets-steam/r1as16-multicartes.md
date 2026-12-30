@@ -195,6 +195,18 @@ radio.onReceivedValue(function (name, value) {
 
 Sous la carte simulée, un champ joue le rôle de l'autre carte. Écrire `temp=21` et cliquer sur le bouton à sa droite. Continuer avec `hum=45`, puis `pres=1013`.
 
+### Faire parler deux cartes simulées
+
+Avant de passer aux vraies cartes, l'émettrice et la collectrice peuvent se parler sur un seul ordinateur. L'adresse [makecode.steami.cc/multi](https://makecode.steami.cc/multi) affiche deux éditeurs côte à côte.
+
+1. Ouvrir le programme « Emettrice » à gauche et « Collectrice » à droite, avec le même numéro de groupe. Les programmes faits sur cet ordinateur sont dans « Mes projets ». Pour un essai immédiat, [ouvrir les deux programmes déjà prêts](https://makecode.steami.cc/multi#project:XQAAgABSCAAAAAAAAAA9iImmlGSt1R++5KOWvb8V7D+g6fr7hinanvT8aifKy46gVhwSO+41TiuNWACTNC4eoUAM6wOVav6q69uKfFwcFr3qiEtkCVUarh0LvtzetTbEByr3qQxgFhVokXRAdMQCk0uTXE2lE/wbxYyGDRchgBY2VhRqAiKl/aAVk342Bw8qpjN8ayrBDlmW9uz81ecQ8ZZBLSe1ZpBumMpclWyLibv81/RN2Q7GqIhUXYUSO2FneXZ3664ab6/fZ7orC7SondunsXss7lhvXyWu4OqgeYt3dkJfhKlVDbAG5kMk1CiP9bqWZV/CxFzFqG1/60vPcrdTKg3V7cJs88flaY+alx4dsBqiNvALcNi9124bDTIXBPmH5UV4Mo7mdQ34dsEpRxoNLgQQe0vPE/hl/Z0f6mzdy6VMQaYeuVYK6HF0oMWCuy0t9k9z6xJ/cwtQl6clch+N/h503cKcDgCGmQzYOfO+YpieBdiseDFrEj3FveO5S4rGVtbplaT1/7ZKbWGFyQjbQD/W8+F0sRrrlMsBX7rvwUtw1+ncyCMHNGCBbkIczLMRtWaOHNua2m6j0EDxFBKdz++p8Je9kkpnS/UNTU8WBsdEBWazPtiuDLMOtZD5cwChy0mjG2sPN3qmvwe2UGA/PGXZA2DAToo9VmkRi6lZMrsGxg/IOd7+JWirlJaFUWmAQG9FlILfM2MzhV4A1DU10ltBF9RvdxcXzP8NrvzPmwY2krCjjEyfEk/LQfOK+uzUyaoc6wul4c/j+XTfs7DOncWRlSUf+ijj0+ZGjDcpOgHM67W4dmZ9VFS+AWby+t+G84/WJF4QVh8swtA8DCqzUx954DD+d//WYRpGqBsdjFPtMzg4fxVti4UyW3ZByu0jsFSNErCEQDtES2KbQOic1pGfgN15qAqXWXBRFkfGo9GJjYfDHqb4esVpCrkCimtAVcY6MOaD1Y05lgSqRRmTSYxtIz/mFMMsKxhN4k4cvcv0Yf13plhU4e5PHYpPOhq6nS2ahGucY5M/TSyO2uQqMov2lKAx2bmGkJM08ICngY7Vp3a7xUmfha9uYEwlnOi+NYKJUbXntGX/aK8/AA==:|:project:XQAAgADGHgAAAAAAAAA9iImmlGSt1R++5KOWvb8V7D+g6fr7hinanvT8aifKy46gVhwSO+41TiuNWACTNC4eoUAM6wOVav6q69uKfFwcFr3qiEtkCVUarh0LvtzetTbEByr3qQxgFhVokXRAdMQCk0uTXE2lE/wbxYyGDRchgBY2VhRqAiKl/aAVk342Bw8qpjN8ayrBDlmW9uz81ecQ8ZZBLSe1ZpBumMpclWyLibv81/RN2Q7GqIhUXYUSO2FneXZ3664ab6/fYjdhZq2Y/Lp0JG9rBP8mlXQpY5FHzD0ewTNe1j3fhpKuhQABnQRcZe11wREDNsdJ57w57SyNJ+MF7sIV7Ve7C+0Wh5u7eMoJTPOb9Bk4qHiYMpotmAH4wn29TnpcAvHJ5YgNOZmoGFPj9daS+ybOviefhJI8zOBRhe+HCaT4mqLzD8eTLT/B8Wjc3M6jojTiVPvZWlTvp2Z+8wjCQ+9lnuXRP2chD6PaT3QzzlnhxQgNMteTk87dJAePtrMiVRXED6Mqz0wLY4QtsXsOuAlJCriZ2d76xNEdOrmTwziWJ5n3CNkkz2EnbtBcs1Nvv8OBzyy/ntKYClM3hgLpep1WF7FKsBIk8XXp8ixBo9p/8XoBaMfF0OukGyssCyjJyQeOr/e9h70LQu/cT4OkoKNUP7hEcHtNgMDHz6cotmtr+Pz8tvp3Y+tEHh18SbybGTgKODyTV5C+nLG4au8mWuNjgr7QYPWBKFqqUztMe0B7rp4kqzkdM3D6R7EZUyndhwtAg+d7U7aj3Gb4LHU7l7MN7Miww38+aCysEWhBZcyn+E2IE1mSsLGJ+ViyAqeYtKwvsZ7XO7/L2VkbYIkuzWbDedLUi8K5X2A+amvGTjxJrD2aQZc6m4pXb/FEJOxUIvkdBDAVEN2ElaxBboyxV1dU/WYh6Xig0V1s2vCe/tdgPo3QmwHPDfKW1NOS7XlDU49kzCl/COHCbiaFcyNTcZMusPPZDgNv1wS1lx4ZI/mqCKBFJWmnfUHNr3ElSWhdukrRZEUgm0bg6OnQK+wU+jYFp4fxHdJ5JIQ0w7ApXqWFjrtcPDNcZdkUebtoSZDGmI69X/t/98uSqv7Yg0p0VcLtV26Ube6t0pumAWqdnIp4EmoUBUy3S7k/PbZEmFS0w4wTSFyHVzL35TnMVyz9PIxscDjklI9YLFQfpR7nkyc65SkRHH5WdWjtCU2BeWRzArcqsZb1dSQFEDjEn9F+yfFhZ+0rLN7L80tQXkWmQb8Nfab21v/vJS+ffL9Y2l+S3hngSmTQaT2ctaZLYIs3Rxh5CuZ3acoyxq6v5vBYVvqpoaOD0IBfoSof/XJKt9G++ej91FCQEWGU712Jpx2X7pkl4u8JbkUM7hT/8vg2nZiDC/lQolggxqkjS9VdoW0uRCqFXhKxw2uDEHLbYIHvwbqX2gIMuH3VdjjggOgxcrbRMFcSW9pU4R0I4NHBv7FOqpPnCjSLs72uHigoScBnM3+KGma+X/cu6FfFdWKWc+EofOjdiRB/F7uhPXJ79cStaWGAHi5ceTqQBDZMb2JPEsxb7+FcWWIm5pwFklGSwd9z8S8Gx/YWV2/WmRF3pYUj6cGE5Ho9yY9ZdKbLS70jQiUFMe/LgxyKoOw/awB+AXHxjY3MlhwIq2wP5WBWylAQFs8k+Hbvn3mE+dlTxZriscn5PJZ/9mdKYMoCcnOyVQUpiZUh0/RovLq1nOVf9jhfhYNF7YYcAYVkmdlDYrGlap1PyebhHL29mM0xE/P/8rbN+Q==).
+2. Cliquer sur **Lancer en plein écran**, sous chaque carte simulée. Si le bouton n'apparaît pas, réduire l'affichage avec `Ctrl` et `-`.
+3. Déplacer le curseur de température de l'émettrice : quelques secondes plus tard, la collectrice affiche la nouvelle valeur.
+
+<img src="/img/ressources/lets-steam/r1as16-multicartes/deux-cartes.webp" alt="À gauche, la carte simulée émettrice mesure 22 °C ; à droite, la carte simulée collectrice affiche 22 °C, 0 % et 0 hPa" style={{width: '765px', maxWidth: '100%', height: 'auto'}} />
+
+L'humidité et la pression restent à zéro : le simulateur ne montre que deux cartes à la fois. Remplacer l'émettrice par celle d'une autre équipe pour essayer une autre mesure. La page [Plusieurs cartes](https://wiki.steami.cc/docs/software/blocs/outils/makecode/plusieurs-cartes) du wiki STeaMi donne plus de détails.
+
 ### Réunir la station
 
 Chaque équipe envoie son programme sur sa carte. La première fois, ouvrir le menu `...` à droite de **Télécharger**, choisir **Connecter l'appareil** et suivre les étapes. Cliquer ensuite sur **Télécharger** : les trois mesures arrivent en quelques secondes sur l'écran de la collectrice.
@@ -222,7 +234,7 @@ Un zéro reste affiché ? C'est que cette équipe n'a pas encore été entendue.
 **Une séance possible de 50 minutes**
 
 - 10 min : répartir les rôles, choisir le groupe et les noms, les écrire au tableau.
-- 20 min : programmer chaque carte. La collectrice s'essaie d'abord au simulateur.
+- 20 min : programmer chaque carte. Au simulateur, la collectrice s'essaie seule, puis avec une émettrice dans un second éditeur.
 - 10 min : réunir la station, chercher les pannes ensemble.
 - 10 min : mesurer la portée, puis comparer les résultats des groupes.
 
