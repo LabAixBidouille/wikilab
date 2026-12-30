@@ -127,7 +127,7 @@ Dans l'onglet MicroPython, le bouton « Simuler » lance le programme sur une ca
 <Tabs groupId="langage" defaultValue="micropython">
 <TabItem value="blocs" label="Blocs">
 
-<Blocs sample="inovmicro/i01-led" alt="La variable delai reçoit la valeur 500. Puis, dans une boucle sans fin, la LED bleue s'allume, le programme attend delai millisecondes, la LED s'éteint et le programme attend encore delai millisecondes." />
+<Blocs sample="inovmicro/i01-led" alt="La variable DELAI reçoit la valeur 500. Puis, dans une boucle sans fin, la LED bleue s'allume, le programme attend DELAI millisecondes, la LED s'éteint et le programme attend encore DELAI millisecondes." />
 
 </TabItem>
 <TabItem value="micropython" label="MicroPython">
