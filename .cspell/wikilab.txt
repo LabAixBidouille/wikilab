@@ -888,3 +888,7 @@ millis
 thermometre
 Jacdac
 utime
+Loulie
+Rockmore
+Linea
+Anders

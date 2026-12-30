@@ -1,11 +1,11 @@
 ---
 id: r1as14-minuteur
-title: Fabriquer un minuteur à œufs électronique
+title: "Fabriquer un minuteur à œufs électronique"
 sidebar_label: "Fabriquer un minuteur à œufs électronique"
 sidebar_position: 14
 ---
 
-<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
+<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '2rem', marginBottom: '1.5rem'}}>
 
 <div style={{flex: 1}}>
 
@@ -14,174 +14,281 @@ sidebar_position: 14
 <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem'}}>
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
-  <span className="badge badge--info">STM32 IoT Node</span>
+  <span className="badge badge--info">STeaMi</span>
+  <span className="badge badge--info">Servomoteur</span>
+  <span className="badge badge--info">Jacdac</span>
+  <span className="badge badge--info">Chronomètre</span>
   <span className="badge badge--warning">MakeCode</span>
 </div>
 
 | Projet | Durée | Difficulté | Âge |
 |---|---|---|---|
-| Let's STEAM | 35 minutes | Avancé | 11-15 ans |
+| Let's STEAM | 60 minutes | Avancé | 11-15 ans |
 
 ## Matériel
 
-- 1 carte programmable "STM32 IoT Node Board"
-- 1 câble USB Micro-B
-- 1 mini-servo SG-90 (1,6 kg)
-- Câbles de connexion
-- 1 petite feuille de carton (20 cm x 10 cm)
-- Des bâtons de bois robustes (moins de 10 cm)
+- 1 carte programmable STeaMi
+- 1 câble USB-C qui transporte les données
+- 1 ordinateur avec Chrome ou Edge
+- 1 module Jacdac « Servo » et 1 servomoteur SG-90
+- 1 module Jacdac « Power », son chargeur et 2 câbles Jacdac
+- Du carton, un bâton léger, des ciseaux et du ruban adhésif
 
 ## Prérequis
 
-- [Servomoteurs](/ressources/lets-steam/r1as13-servomoteurs)
+- [Animer avec un servomoteur](/ressources/lets-steam/r1as13-servomoteurs)
 
-<PdfLink href="/pdf/lets-steam/LS_R1AS14_Timer_FR.pdf">Télécharger en PDF</PdfLink>
+<PdfLink href="https://makecode.steami.cc/docs/static/letssteam/LS_R1AS14_Egg_Timer_FR_STeaMi.pdf">Télécharger en PDF</PdfLink>
 
 </div>
 
-<img src="/img/ressources/lets-steam/r1as14-minuteur/icone.svg" alt="Minuteur" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/lets-steam/r1as14-minuteur/icone.svg" alt="Un œuf au plat" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 
 ---
 
+:::info[Fiche mise à jour pour la carte STeaMi]
+
+Cette fiche est la mise à jour, pour la carte **STeaMi**, de la fiche historique du projet Let's STEAM. La première version utilisait la carte STM32 IoT Node, dont l'éditeur MakeCode va être arrêté. Les programmes se créent maintenant sur [makecode.steami.cc](https://makecode.steami.cc/).
+
+:::
+
 :::info[Version STeaMi / MicroPython]
 
-Une version de cette activité portée sur la carte **STeaMi** en **MicroPython** est disponible dans le projet I-Novmicro : [Fabriquer un minuteur électronique](/ressources/inovmicro-exao/i14-minuteur-electronique).
+Cette activité existe aussi en **MicroPython**, pour la même carte, dans le projet I-Novmicro : [Fabriquer un minuteur électronique](/ressources/inovmicro-exao/i14-minuteur-electronique).
 
 :::
 
 ## De quoi parle-t-on ?
 
-Vous allez créer un objet simple mais utile : un minuteur à oeufs ! Cette activité permettra d'appliquer les connaissances acquises sur les servomoteurs à un problème du quotidien.
+Un œuf à la coque trop cuit, et les mouillettes n'ont plus rien à tremper ! Pour réussir, beaucoup de cuisiniers suivent la règle 3-6-9 : 3 minutes pour un œuf à la coque, 6 minutes pour un œuf mollet, 9 minutes pour un œuf dur. On compte à partir du moment où l'œuf plonge dans l'eau bouillante.
+
+Vous allez fabriquer un minuteur qui connaît ces trois cuissons. Un cadran en carton, une aiguille et un servomoteur montrent le temps qui reste, puis la carte sonne.
 
 ## Objectifs d'apprentissage
 
-- Créer un minuteur
-- Utiliser un servomoteur pour afficher des données
-- Calibrer le minuteur pour le rendre plus précis
+À la fin de cette activité, l'élève sera capable de...
 
----
-
-## Introduction
-
-Dans cette activité, vous fabriquez le minuteur avec de la programmation et du bricolage ! Après l'avoir réalisé, vous serez un grand chef ! Pour faire bouillir correctement un oeuf, on utilise la règle appelée **3, 6, 9** ! Cette règle donne la durée correcte de cuisson en minutes d'un oeuf en fonction de vos objectifs :
-
-- **3 minutes** pour les oeufs à la coque
-- **6 minutes** pour les oeufs mollets
-- **9 minutes** pour les oeufs durs
+- **Construire** un objet qui montre une mesure
+- **Convertir** un temps en angle
+- **Utiliser** un chronomètre plutôt qu'une suite de pauses
+- **Prévoir** par le calcul ce que l'aiguille va montrer
+- **Adapter** le minuteur à un autre usage que la cuisine
 
 ---
 
 ## Étape 1 - Construire
 
-### 1. Préparer le matériel électronique
+### 1. Refaire le montage du servomoteur
 
-Câblez correctement votre carte et votre servomoteur en utilisant la fiche d'activité **#R1AS13 - Les servos font bouger les choses !**
+Reprendre le montage de la fiche [Animer avec un servomoteur](/ressources/lets-steam/r1as13-servomoteurs) : relier la carte au module Power, puis au module Servo. Brancher le servomoteur sur la sortie **S1** et le chargeur sur le module Power. Sur [makecode.steami.cc](https://makecode.steami.cc/), créer un projet et ajouter l'extension **jacdac-servo**.
 
-### 2. Créer l'aiguille de l'horloge et la fixer
+### 2. Découper le cadran
 
-Prenez les bâtons de bois robustes et fixez-les au bras du servomoteur.
+:::tip[**Ressource imprimable incluse dans le PDF.**]
 
-:::info[Les bras de servomoteurs]
+- Le cadran à découper, sur la dernière page. Imprimer cette page à 100 %, sans l'ajuster : le cadran mesure alors 16 cm de large.
 
-Les bras de servomoteurs sont des accessoires qui s'adaptent sur l'arbre de sortie et vous permettent de relier mécaniquement la sortie du servomoteur au reste de votre mécanisme. Les servomoteurs sont généralement fournis avec un assortiment de bras de servomoteur.
 :::
 
-Malheureusement, les bras exacts inclus ne sont généralement pas spécifiés et peuvent varier. Comme les arbres de sortie des servomoteurs et leurs cannelures varient, les bras sont souvent incompatibles entre les marques et les modèles de servomoteurs.
+<img src="/img/ressources/lets-steam/r1as14-minuteur/cadran.webp" alt="Le cadran à découper, gradué de 0 à 9 minutes" style={{width: '500px', maxWidth: '100%', height: 'auto'}} />
 
-La façon la plus simple de fixer l'aiguille de votre horloge est d'utiliser un élastique, mais vous pouvez aussi utiliser de la colle chaude ou du scotch.
+Découper le cadran et le coller sur un carton rigide (2). Percer un trou au centre de la cible, juste assez large pour l'axe du servomoteur.
 
-<div style={{display: 'flex', gap: '0.5rem', margin: '1rem 0', maxWidth: '100%', overflow: 'hidden'}}>
-<img src="/img/ressources/lets-steam/r1as14-minuteur/1.jpg" alt="Minuteur étape 1" style={{width: '33%', objectFit: 'contain', borderRadius: '8px'}} />
-<img src="/img/ressources/lets-steam/r1as14-minuteur/2.jpg" alt="Minuteur étape 2" style={{width: '33%', objectFit: 'contain', borderRadius: '8px'}} />
-<img src="/img/ressources/lets-steam/r1as14-minuteur/3.jpg" alt="Minuteur étape 3" style={{width: '33%', objectFit: 'contain', borderRadius: '8px'}} />
-</div>
+### 3. Fixer le servomoteur
 
-### 3. Créer le panneau avant du minuteur
+Passer l'axe dans le trou, par-derrière. Tenir le moteur avec du ruban adhésif (3). L'axe doit dépasser devant et tourner sans frotter contre le carton.
 
-Sur le carton, faites un petit trou de la taille de l'arbre de votre servomoteur. Le trou doit se trouver au milieu du côté le plus long de votre carton.
+### 4. Programmer la carte
 
-Mettez le servomoteur derrière et fixez l'aiguille d'horloge sur l'arbre du servomoteur.
+Assembler le premier programme de l'étape 2, l'essayer sur la carte simulée, puis cliquer sur **Télécharger**. L'axe se place tout seul sur l'angle 0. Attendre qu'il s'arrête.
 
-Tournez le bras en position minimale (angle 0°) et fixez le servomoteur de façon à ce que l'aiguille de l'horloge soit horizontale. Avec un stylo, faites une petite marque pour indiquer 0 seconde. Tournez le bras en position maximum (angle 180°) et faites une petite marque pour indiquer 180 secondes.
+### 5. Poser l'aiguille
 
-<div style={{display: 'flex', gap: '0.5rem', margin: '1rem 0', maxWidth: '100%', overflow: 'hidden'}}>
-<img src="/img/ressources/lets-steam/r1as14-minuteur/4.jpg" alt="Panneau avant" style={{width: '50%', objectFit: 'contain', borderRadius: '8px'}} />
-<img src="/img/ressources/lets-steam/r1as14-minuteur/5.jpg" alt="Résultat final" style={{width: '50%', objectFit: 'contain', borderRadius: '8px'}} />
-</div>
+Coller un bâton léger, de moins de 7 cm, sur un des bras livrés avec le servomoteur. Enfoncer ce bras sur l'axe pour que l'aiguille montre le 0 (5). Ne pas tourner l'axe à la main : cela peut abîmer les engrenages. Si l'aiguille est mal placée, retirer le bras et le poser de nouveau.
 
-### 4. Connecter la carte à l'ordinateur
-
-Avec votre câble USB, connectez la carte à votre ordinateur en utilisant le **connecteur micro-USB ST-LINK** (sur le coin en haut à droite de la carte). Si tout se passe bien, vous devriez voir apparaître sur votre ordinateur un nouveau lecteur appelé **DIS_L4IOT**. Ce lecteur est utilisé pour programmer la carte en copiant simplement un fichier binaire.
-
-### 5. Ouvrir MakeCode
-
-Allez dans l'éditeur MakeCode de Let's STEAM. Sur la page d'accueil, créez un nouveau projet en cliquant sur le bouton "Nouveau projet". Donnez à votre projet un nom plus expressif que "Sans titre" et lancez votre éditeur.
-
-**Ressource :** [makecode.lets-steam.eu](https://makecode.lets-steam.eu)
-
-### 6. Programmer votre carte
-
-Dans l'éditeur JavaScript de MakeCode, copiez/collez le code disponible dans la section "Programmer" ci-dessous. Si ce n'est pas déjà fait, pensez à donner un nom à votre projet et cliquez sur le bouton "Télécharger". Copiez le fichier binaire sur le lecteur **DIS_L4IOT** et attendez que la carte finisse de clignoter. Votre servomoteur commencera à bouger !
-
-Avant d'essayer ce programme sur la carte, vous pouvez l'essayer directement dans le simulateur. Si vous cliquez sur le bouton USER, vous verrez votre minuteur démarrer.
-
-### 7. Exécuter, modifier, jouer
-
-Votre programme s'exécutera automatiquement chaque fois que vous le sauvegarderez ou que vous réinitialiserez votre carte (appuyez sur le bouton intitulé **RESET**). Si tout fonctionne bien, votre servomoteur commencera à bouger.
+<img src="/img/ressources/lets-steam/r1as14-minuteur/bricolage.webp" alt="Trois étapes du bricolage : 2 coller le cadran et percer un trou, 3 scotcher le moteur derrière, 5 poser l'aiguille sur le 0" style={{width: '400px', maxWidth: '100%', height: 'auto'}} />
 
 ---
 
 ## Étape 2 - Programmer
 
+### Lancer trois minutes
+
+Le minuteur retient deux nombres : `duree`, le temps choisi en secondes, et `reste`, le temps qui manque avant la fin. Créer ces deux variables, puis assembler le programme. Le bouton A lance trois minutes.
+
+<img src="/img/ressources/lets-steam/r1as14-minuteur/demarrage.webp" alt="Au démarrage, tourner le servo à 0. Le bouton A met duree à 180 et démarre le chronomètre" style={{width: '690px', maxWidth: '100%', height: 'auto'}} />
+
+<img src="/img/ressources/lets-steam/r1as14-minuteur/boucle.webp" alt="La boucle calcule le temps restant et tourne le servo à reste divisé par 3" style={{width: '712px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le même programme en JavaScript</summary>
+
 ```javascript
-input.buttonUser.onEvent(ButtonEvent.Click, function () {
-    for (let pos = 0; pos <= 179; pos++) {
-        pins.D3.servoWrite(pos)
-        pause(1000)
-    }
-    for (let i = 0; i < 5; i++) {
-        pins.D4.servoWrite(0)
-        pause(1000)
-        pins.D4.servoWrite(180)
-        pause(1000)
-    }
+let duree = 0
+let reste = 0
+modules.servo1.setAngle(0)
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    duree = 180
+    loops.startStopwatch()
+})
+forever(function () {
+    reste = Math.max(duree - loops.stopwatch(), 0)
+    modules.servo1.setAngle(reste / 3)
+    pause(100)
 })
 ```
 
-### Fonctionnement du programme
+</details>
 
-La partie principale du code concerne les interactions avec les boutons. Ces interactions sont gérées avec la fonction `input.buttonUSER.onEvent`.
+<img src="/img/ressources/lets-steam/r1as14-minuteur/trois-cuissons.webp" alt="L'aiguille montre le temps qui reste : 60 degrés pour 3 minutes, 120 pour 6 minutes, 180 pour 9 minutes" style={{width: '760px', maxWidth: '100%', height: 'auto'}} />
 
-Lorsque vous cliquez sur le bouton **USER**, le minuteur démarre : le programme modifie la position du servomoteur d'un degré par seconde.
+À chaque tour de boucle, la carte enlève à `duree` le temps déjà compté par le chronomètre. Le cadran va de 0 à 9 minutes, soit 540 secondes pour 180 degrés. Un degré vaut donc 3 secondes : voilà pourquoi on divise par 3. « max » empêche le reste de passer sous 0.
 
-Une fois le compte de 0 à 179 terminé, le programme déplace rapidement le servomoteur pour signaler que le temps est écoulé.
+**Essayer sans attendre.** Remplacer 180 par 30 : l'aiguille part de 10 degrés et revient à 0 en une demi-minute. Sur la carte simulée, cliquer sur **ADD SIMULATORS** pour voir le servomoteur. Remettre ensuite 180.
+
+:::info[Pourquoi un chronomètre ?]
+
+On pourrait répéter 180 fois une « pause » d'une seconde. Mais les autres blocs prennent aussi un peu de temps : ces petits retards s'ajoutent, et l'œuf cuirait trop longtemps. Le chronomètre, lui, compte les secondes tout seul, pendant que le programme fait autre chose.
+
+:::
+
+### Trois cuissons et une sonnerie
+
+Garder « au démarrage » et le bouton A. Ajouter le bouton B pour 6 minutes et le bouton MENU pour 9 minutes.
+
+<img src="/img/ressources/lets-steam/r1as14-minuteur/boutons.webp" alt="Le bouton B met duree à 360, le bouton MENU à 540" style={{width: '745px', maxWidth: '100%', height: 'auto'}} />
+
+Remplacer enfin la boucle par celle-ci : elle joue un air quand le temps est écoulé.
+
+<img src="/img/ressources/lets-steam/r1as14-minuteur/boucle-sonnerie.webp" alt="La boucle tourne le servo pendant la cuisson, puis joue l'air alarme quand le reste vaut 0" style={{width: '728px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le programme complet en JavaScript</summary>
+
+```javascript
+let duree = 0
+let reste = 0
+modules.servo1.setAngle(0)
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    duree = 180
+    loops.startStopwatch()
+})
+buttons.onEvent(BoardButton.B, ButtonEvent.Pressed, function () {
+    duree = 360
+    loops.startStopwatch()
+})
+buttons.onEvent(BoardButton.Menu, ButtonEvent.Pressed, function () {
+    duree = 540
+    loops.startStopwatch()
+})
+forever(function () {
+    if (duree > 0) {
+        reste = Math.max(duree - loops.stopwatch(), 0)
+        modules.servo1.setAngle(reste / 3)
+        if (reste == 0) {
+            duree = 0
+            music.playTune(Tune.Alarm)
+        }
+    }
+    pause(100)
+})
+```
+
+</details>
+
+Quand `duree` dépasse 0, une cuisson est en cours. Sinon, la carte attend sans rien faire. À la fin, `duree` revient à 0. Ainsi, l'air n'est joué qu'une seule fois.
+
+:::info[Attention : l'eau bouillante]
+
+Un adulte s'occupe de la casserole. La carte, les modules et les fils restent loin de l'eau et de la plaque de cuisson.
+
+:::
+
+**Faire cuire un œuf.** Plonger l'œuf dans l'eau bouillante et appuyer aussitôt sur le bouton.
+
+**Essayer, puis expliquer.** Lancer une cuisson avec A. Une minute plus tard, appuyer sur B : que fait l'aiguille ? Chercher dans le programme le bloc qui explique ce que l'on voit.
+
+**Prévoir avant d'essayer.** Deux minutes après un appui sur B, combien de minutes reste-t-il ? Quel est alors l'angle de l'aiguille ? Faire le calcul, puis vérifier sur la carte simulée.
+
+:::info[Le saviez-vous ?]
+
+Avant les horloges, on mesurait le temps avec ce qui s'écoule : du sable dans un sablier, de l'eau dans une clepsydre. Notre minuteur fait comme eux : il montre ce qui reste.
+
+:::
 
 ---
 
 ## Étape 3 - Améliorer
 
-1. En ajoutant un servomoteur, réalisez un second indicateur permettant de connaître l'état de la cuisson de votre oeuf (*cru, à la coque, cuit, dur*).
-2. Changez l'animation finale du minuteur en ajoutant un buzzer pour faire plus de bruit.
-3. La version actuelle du programme n'est pas calibrée : votre minuteur vous donnera une valeur approximative. Si vous voulez être un cuiseur d'oeufs plus scientifique, vous devez **calibrer** votre minuteur : utilisez une horloge de référence (par exemple l'horloge de votre smartphone) pour mesurer la durée du minuteur. Pour réduire l'incertitude, répétez la mesure de nombreuses fois (dix fois suffisent) pour calculer la valeur moyenne, puis utilisez un produit en croix pour trouver la valeur correcte du délai.
+1. **Régler la durée** : un gros œuf, ou un œuf qui sort du réfrigérateur, demande plus de temps. Avec la croix directionnelle, ajouter 30 secondes à `duree`, ou les retirer.
+2. **Sonner jusqu'à ce qu'on vienne** : dans une cuisine bruyante, un seul air ne suffit pas. Le répéter et faire clignoter la LED tant que personne n'appuie sur un bouton.
+3. **Étalonner le minuteur** : le comparer trois fois au chronomètre d'un téléphone, sur 9 minutes. L'aiguille arrive-t-elle sur 0 au bon moment ? Noter les écarts et calculer leur moyenne.
+
+---
+
+:::info[Notes pour l'enseignant·e]
+
+**Une séance possible de 60 minutes**
+
+- 10 min : refaire le montage du servomoteur et vérifier que l'axe tourne.
+- 15 min : découper le cadran, percer le carton, fixer le servomoteur.
+- 20 min : écrire le premier programme, l'essayer, puis poser l'aiguille.
+- 15 min : ajouter les trois cuissons et la sonnerie, comparer les minuteurs.
+
+**Si cela ne marche pas**
+
+- **L'aiguille va à l'envers** : écrire 180 au démarrage et 180 - reste / 3 dans la boucle.
+- **L'aiguille est décalée** : relancer la carte, attendre l'arrêt, puis replacer le bras sur l'axe.
+
+:::
+
+<details>
+<summary>Réponses et corrigés</summary>
+
+- Deux minutes après B, il reste 4 minutes : 240 / 3 = 80 degrés.
+- Un appui sur B pendant une cuisson fait repartir le chronomètre : l'aiguille saute sur 6 minutes.
+
+Pour aller plus vite, ce programme court montre aussi les minutes et les secondes à l'écran. Il démarre tout seul, pour trois minutes.
+
+<img src="/img/ressources/lets-steam/r1as14-minuteur/03-ecran.webp" alt="Le temps restant à l'écran, en minutes et en secondes" style={{width: '860px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le temps à l'écran en JavaScript</summary>
+
+```javascript
+let duree = 180
+let reste = 0
+forever(function () {
+    reste = Math.max(duree - loops.stopwatch(), 0)
+    modules.servo1.setAngle(reste / 3)
+    screen.clear()
+    screen.value(Math.trunc(reste / 60), "min")
+    screen.subtitle("" + Math.trunc(reste % 60) + " s")
+    pause(500)
+})
+```
+
+</details>
+
+</details>
 
 ---
 
 ## Aller plus loin
 
-- **Modulation de largeur d'impulsion** : en savoir plus sur le signal numérique de modulation de largeur d'impulsion.
-  https://learn.sparkfun.com/tutorials/pulse-width-modulation/all
+### Pour comprendre
 
-- **Comment faire bouillir un oeuf à la perfection** : apprenez combien de temps faire bouillir un oeuf pour obtenir la consistance voulue.
-  https://www.bbcgoodfood.com/howto/guide/how-boil-egg-perfectly
+- **Minuteur** : des ressorts aux applications, tous les objets qui comptent à rebours. https://fr.wikipedia.org/wiki/Minuteur
+- **Sablier** : mesurer le temps avec du sable, en cuisine comme sur les bateaux. https://fr.wikipedia.org/wiki/Sablier
 
-- **Compte à rebours** : créez un compte à rebours et regardez les secondes défiler sur la montre micro:bit.
-  https://makecode.microbit.org/projects/watch/timer
+### Pour s'inspirer
 
-- **Micro:bit Egg Timer** : réalisez un minuteur de cuisson des oeufs avec micro:bit et l'impression 3D.
-  https://www.myminifactory.com/object/3d-print-micro-bit-egg-timer-18361
+- **Œuf à la coque** : l'histoire et la recette d'une cuisson de trois minutes. https://fr.wikipedia.org/wiki/Œuf_à_la_coque
+- **Technique Pomodoro** : découper son travail avec un minuteur de cuisine en forme de tomate. https://fr.wikipedia.org/wiki/Technique_Pomodoro
+- **La suite du parcours** : [Collecter des données avec MakeCode](/ressources/lets-steam/r1as15-collecte-donnees).
 
 ---
 
-*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Elle a été adaptée en 2026 à la carte STeaMi. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*

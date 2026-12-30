@@ -1,11 +1,11 @@
 ---
 id: r1as11-thermometre
-title: Afficher un thermomètre très lisible
+title: "Afficher un thermomètre très lisible"
 sidebar_label: "Afficher un thermomètre très lisible"
 sidebar_position: 11
 ---
 
-<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
+<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '2rem', marginBottom: '1.5rem'}}>
 
 <div style={{flex: 1}}>
 
@@ -15,153 +15,279 @@ sidebar_position: 11
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
   <span className="badge badge--primary">Sciences</span>
-  <span className="badge badge--info">STM32 IoT Node</span>
+  <span className="badge badge--info">STeaMi</span>
+  <span className="badge badge--info">Capteur de température</span>
+  <span className="badge badge--info">Écran</span>
   <span className="badge badge--warning">MakeCode</span>
 </div>
 
 | Projet | Durée | Difficulté | Âge |
 |---|---|---|---|
-| Let's STEAM | 20 minutes | Intermédiaire | 11-15 ans |
+| Let's STEAM | 30 minutes | Intermédiaire | 11-15 ans |
 
 ## Matériel
 
-- 1 carte programmable « STM32 IoT Node Board »
-- 1 câble USB Micro-B
-- 1 écran texte LCD Grove I2C
-- 1 câble de liaison Grove
+- 1 carte programmable STeaMi
+- 1 câble USB-C qui transporte les données
+- 1 ordinateur avec Chrome ou Edge
+- 1 thermomètre, pour comparer
+- Aucun montage : le capteur est sur la carte
 
 ## Prérequis
 
-- [Capteurs de lumière](/ressources/lets-steam/r1as04-capteur-lumiere)
+- [Afficher du texte à l'écran](/ressources/lets-steam/r1as10-ecran-oled)
 
-<PdfLink href="/pdf/lets-steam/LS_R1AS11_Thermometer_FR.pdf">Télécharger en PDF</PdfLink>
+<PdfLink href="https://makecode.steami.cc/docs/static/letssteam/LS_R1AS11_Thermometer_FR_STeaMi.pdf">Télécharger en PDF</PdfLink>
 
 </div>
 
-<img src="/img/ressources/lets-steam/r1as11-thermometre/icone.png" alt="Thermomètre" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/lets-steam/r1as11-thermometre/icone.png" alt="Un thermomètre" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 
 ---
 
+:::info[Fiche mise à jour pour la carte STeaMi]
+
+Cette fiche est la mise à jour, pour la carte **STeaMi**, de la fiche historique du projet Let's STEAM. La première version utilisait la carte STM32 IoT Node, dont l'éditeur MakeCode va être arrêté. Les programmes se créent maintenant sur [makecode.steami.cc](https://makecode.steami.cc/).
+
+:::
+
 :::info[Version STeaMi / MicroPython]
 
-Une version de cette activité portée sur la carte **STeaMi** en **MicroPython** est disponible dans le projet I-Novmicro : [Afficher un thermomètre très lisible](/ressources/inovmicro-exao/i11-thermometre-lisible).
+Cette activité existe aussi en **MicroPython**, pour la même carte, dans le projet I-Novmicro : [Afficher un thermomètre très lisible](/ressources/inovmicro-exao/i11-thermometre-lisible).
 
 :::
 
 ## De quoi parle-t-on ?
 
-Cette activité montre qu'il est facile de lire le capteur de température de la carte et d'afficher sa valeur sur l'écran LCD.
+Un réfrigérateur, un four, une station météo : un capteur de température se cache dans chacun d'eux. Il transforme le chaud et le froid en un nombre que la carte sait lire.
+
+Un nombre seul parle peu. Faut-il mettre un pull à 17 °C ? Dans cette fiche, vous fabriquerez un thermomètre qui se lit d'un coup d'œil, avec une jauge, un nombre et une couleur. Vous verrez aussi pourquoi une mesure se vérifie toujours.
 
 ## Objectifs d'apprentissage
 
-- Lire le capteur de température
-- Utiliser un écran d'affichage LCD
+À la fin de cette activité, l'élève sera capable de...
 
----
-
-## Introduction
-
-La température est une grandeur physique qui exprime le chaud et le froid. C'est la manifestation de l'énergie thermique, présente dans toute matière, qui est à l'origine de l'apparition de la chaleur. Quand deux corps sont en contact, les chocs entre particules transmettent cette énergie cinétique microscopique d'un corps à l'autre. C'est ce transfert d'énergie qui, en sciences physiques, est appelé chaleur.
-
-Dans cette activité, vous découvrez le capteur de température intégré à la carte. Un capteur de température est un dispositif électronique qui mesure la température de son environnement et convertit les données d'entrée en données électroniques pour enregistrer, surveiller ou signaler les changements de température.
+- **Lire** le capteur de température de la carte
+- **Rendre** une mesure facile à comprendre, avec une jauge et des couleurs
+- **Comparer** une mesure à un thermomètre de référence et la corriger
+- **Choisir** des seuils adaptés à un usage
+- **Adapter** le thermomètre à un autre lieu : serre, réfrigérateur
 
 ---
 
 ## Étape 1 - Construire
 
-<img src="/img/ressources/lets-steam/r1as11-thermometre/temperature_step1.png" alt="Schéma de câblage du thermomètre" style={{maxWidth: '300px', float: 'right', marginLeft: '1rem', marginBottom: '1rem'}} />
+### 1. Repérer le capteur et l'écran
 
-### 1. Connecter l'écran à la carte
+Pas de montage : tout est déjà sur la carte STeaMi. Le capteur de température (1) est le petit carré de métal, en haut à droite de l'écran. L'écran rond (2) affichera la mesure.
 
-L'écran LCD Grove se branche sur le bus **I2C** par le câble de liaison Grove, avec la convention suivante :
-
-- **Rouge** pour V+ (3V3)
-- **Violet** pour SDA (D14)
-- **Vert** pour SCL (D15)
+<img src="/img/ressources/lets-steam/r1as11-thermometre/carte.webp" alt="1 capteur de température, 2 écran rond" style={{width: '300px', maxWidth: '100%', height: 'auto'}} />
 
 ### 2. Connecter la carte à l'ordinateur
 
-Avec votre câble USB, connectez la carte à votre ordinateur en utilisant le **connecteur micro-USB ST-LINK** (sur le coin en haut à droite de la carte). Si tout se passe bien, vous devriez voir apparaître sur votre ordinateur un nouveau lecteur appelé **DIS_L4IOT**. Ce lecteur est utilisé pour programmer la carte en copiant simplement un fichier binaire.
+Brancher la carte à l'ordinateur avec le câble USB-C (le connecteur est en haut de la carte). Un nouveau lecteur, **STEAMI**, apparaît sur l'ordinateur.
+
+:::info[Attention : sauvegarder ses fichiers]
+
+MakeCode remplace le programme présent sur la carte et efface ses fichiers. Les copier avant s'ils doivent servir.
+
+:::
 
 ### 3. Ouvrir MakeCode
 
-Allez dans l'éditeur MakeCode de Let's STEAM. Sur la page d'accueil, créez un nouveau projet en cliquant sur le bouton « Nouveau projet ». Donnez à votre projet un nom plus expressif que « Sans titre » et lancez votre éditeur.
-
-**Ressource :** [makecode.lets-steam.eu](https://makecode.lets-steam.eu)
+Avec Chrome ou Edge, aller sur [makecode.steami.cc](https://makecode.steami.cc/). Sur la page d'accueil, cliquer sur **Nouveau projet** et lui donner un nom parlant, par exemple « Thermomètre ».
 
 ### 4. Programmer la carte
 
-Dans l'éditeur JavaScript de MakeCode, copiez/collez le code disponible dans la section « Programmer » ci-dessous. Si ce n'est pas déjà fait, pensez à donner un nom à votre projet et cliquez sur le bouton « Télécharger ». Copiez le fichier binaire sur le lecteur **DIS_L4IOT** et attendez que la carte finisse de clignoter : votre thermomètre est prêt !
+Assembler les blocs de l'étape 2, « Programmer », et les essayer sur la carte simulée, à gauche de l'écran. La première fois, ouvrir le menu `...` à droite de **Télécharger**, choisir **Connecter l'appareil** et suivre les étapes. Cliquer ensuite sur **Télécharger** : le programme est prêt !
+
+Avec un autre navigateur, choisir **Télécharger en tant que fichier**, puis glisser le fichier sur le lecteur STEAMI.
 
 ### 5. Exécuter, modifier, jouer
 
-Votre programme s'exécutera automatiquement chaque fois que vous le sauvegarderez ou que vous réinitialiserez votre carte (appuyez sur le bouton intitulé **RESET**). Si tout fonctionne bien, votre carte changera l'état des LED pour montrer que la collecte de données est en cours. Essayez de comprendre l'exemple et commencez à le modifier en changeant la période entre deux mesures, en ajoutant d'autres données provenant d'autres capteurs de la carte. Essayez d'afficher autant de données que vous le souhaitez à plusieurs endroits pour comprendre comment la température évolue.
+Le programme démarre dès qu'il est arrivé sur la carte, puis à chaque mise sous tension. Pour le relancer, appuyer sur le bouton **RESET**, au dos de la carte.
+
+Poser un doigt sur le capteur, attendre un peu, puis le retirer. Comment la jauge réagit-elle ?
 
 ---
 
 ## Étape 2 - Programmer
 
+### Afficher la mesure
+
+Dans **Variables**, créer la variable `température`. Le bloc « température (°C) » se trouve dans **Capteurs**, la jauge et la valeur dans **Écran**. Sur le bloc de la valeur, le signe **+** fait apparaître l'unité et le nom.
+
+<img src="/img/ressources/lets-steam/r1as11-thermometre/01-thermometre.webp" alt="Lire la température, effacer l'écran, afficher la jauge de 0 à 50 et la valeur, attendre 500 ms" style={{width: '700px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le même programme en JavaScript</summary>
+
 ```javascript
-lcd.clear()
+let température = 0
 forever(function () {
-    lcd.setCursor(0, 0)
-    lcd.ShowValue("T", input.temperature(TemperatureUnit.Celsius))
+    température = sensors.temperature()
+    screen.clear()
+    screen.gauge(température, 0, 50)
+    screen.value(température, "°C", "Température")
     pause(500)
 })
 ```
 
-### Fonctionnement du programme
+</details>
 
-Le code se compose de :
+À chaque tour de la boucle « répéter indéfiniment », la carte lit le capteur et range la mesure dans la variable `température`. Elle efface ensuite l'écran, puis dessine la jauge et écrit le nombre. La jauge va de 0 à 50 : à 25 °C, elle est à moitié pleine. La pause de 500 ms laisse le temps de lire : l'écran change environ deux fois par seconde.
 
-- un bloc **clear screen**
-- un bloc **forever**
-- un bloc **set cursor position**
-- un bloc **show value**
+<img src="/img/ressources/lets-steam/r1as11-thermometre/quatre-temperatures.webp" alt="La jauge à 5 °C dans un réfrigérateur, 15 °C dans une cave, 25 °C par une belle journée, 35 °C pendant une canicule" style={{width: '760px', maxWidth: '100%', height: 'auto'}} />
 
-:::info[Position du curseur LCD]
+**Sur la carte simulée**, déplacer le curseur du thermomètre, de -10 à 50 °C. La jauge suit la mesure. Que montre-t-elle à 0 °C ? Et en dessous ?
 
-L'écran LCD mémorise la position du prochain emplacement d'insertion. Pour afficher quelque chose à l'écran, il faut toujours commencer par définir la position du curseur.
+**Sur la vraie carte**, noter la température affichée. Poser un doigt sur le capteur pendant une minute, puis le retirer. Souffler ensuite doucement dessus. La mesure monte-t-elle plus vite qu'elle ne redescend ? Pourquoi ?
+
+:::info[Le saviez-vous ?]
+
+Tout ce qui nous entoure est fait de particules minuscules, qui bougent sans arrêt. Plus elles s'agitent, plus la température est élevée. Un thermomètre mesure donc une agitation que l'on ne voit pas !
+
 :::
 
-Avant d'écrire, le programme efface l'écran en appelant la fonction `LCD.clear()`.
+### Corriger la mesure et lui donner un sens
 
-À chaque itération de la boucle, avant d'écrire quelque chose, le programme place le curseur au début de l'écran (au premier caractère de la première ligne).
+La carte affiche-t-elle plus que le thermomètre de la classe ? C'est normal : elle chauffe un peu son propre capteur, d'environ 5 °C. La laisser allumée une dizaine de minutes, comparer les deux mesures, puis remplacer 5 par l'écart trouvé. La soustraction est dans **Maths**, le bloc « si ... sinon » dans **Logique**.
 
-`input.temperature(TemperatureUnit.Celsius)` renvoie la valeur entière de la température en degrés Celsius. La valeur est affichée à l'écran avec la fonction `LCD.ShowValue()`. Le premier paramètre de cette fonction donne le nom de la valeur et le second, la valeur à afficher.
+<img src="/img/ressources/lets-steam/r1as11-thermometre/02-confort.webp" alt="La température corrigée choisit la couleur de la jauge : bleue sous 18, rouge au-dessus de 26, verte entre les deux" style={{width: '670px', maxWidth: '100%', height: 'auto'}} />
 
-#### Simulation du capteur de température
+<details>
+<summary>Le même programme en JavaScript</summary>
 
-Vous pouvez jouer avec le capteur simulé en appuyant sur la **petite icône de thermomètre** affichée sur le simulateur de la carte. Vous pouvez modifier la valeur détectée (par exemple, en touchant avec le doigt le capteur physique de la carte), ce qui modifie en conséquence la valeur affichée sur l'écran LCD.
+```javascript
+let température = 0
+forever(function () {
+    température = sensors.temperature() - 5
+    screen.clear()
+    if (température < 18) {
+        screen.gauge(température, 0, 50, 0x00a0ff)
+        screen.subtitle("Trop froid")
+    } else if (température > 26) {
+        screen.gauge(température, 0, 50, 0xff0000)
+        screen.subtitle("Trop chaud")
+    } else {
+        screen.gauge(température, 0, 50, 0x00ff00)
+        screen.subtitle("Confortable")
+    }
+    screen.value(température, "°C")
+    pause(500)
+})
+```
+
+</details>
+
+La carte compare la température à deux seuils, 18 et 26. À chaque tour, une seule des trois branches du bloc « si ... sinon » s'exécute. De loin, la couleur se comprend avant même de lire le nombre.
+
+<img src="/img/ressources/lets-steam/r1as11-thermometre/trois-couleurs.webp" alt="Moins de 18 °C : jauge bleue. De 18 à 26 °C : jauge verte. Plus de 26 °C : jauge rouge" style={{width: '330px', maxWidth: '100%', height: 'auto'}} />
+
+**Régler les seuils.** Une température « confortable » dépend du lieu et de l'usage. Choisir les seuils avec la classe, puis les changer. Quels nombres prendre pour une serre ? Et pour un réfrigérateur ?
+
+:::info[Mesure et réalité : ne pas conclure trop vite]
+
+La correction est la même pour toutes les températures : elle donne une bonne idée, pas une valeur certifiée. Notre mesure est utile pour explorer, pas pour certifier.
+
+:::
+
+:::info[Une échelle à l'envers]
+
+En 1742, le savant suédois Anders Celsius propose une échelle de température de cent degrés. Mais il la range à l'envers : 0 pour l'eau qui bout et 100 pour la glace qui fond ! L'échelle est retournée quelques années plus tard.
+
+:::
 
 ---
 
 ## Étape 3 - Améliorer
 
-1. Essayez de modifier le programme de cette activité pour lire chaque capteur un par un et afficher sa valeur sur l'écran LCD. Familiarisez-vous avec les différents capteurs disponibles. Essayez également d'utiliser des blocs supplémentaires de **LOGIC** ou **LCD** pour afficher du texte ou des valeurs.
+1. **Tracer la courbe de la température** : dans **Écran**, le bloc « ajouter ... au graphique de 10 à 40 » dessine les mesures l'une après l'autre. Avec une pause de 1 000 ms, il montre la dernière minute. Observer ce qui se passe quand une porte s'ouvre.
+2. **Donner l'alerte quand il fait trop chaud** : dans **Capteurs**, le bloc « quand la température (°C) dépasse 30 » peut afficher un message et jouer une note. Attention : il utilise la mesure brute. Ajouter au seuil l'écart trouvé à l'étape 2.
+3. **Comparer plusieurs lieux** : relever la température près d'une fenêtre, au sol, dans le couloir, toujours à la même heure. Échanger les mesures avec une autre école, en France ou à l'étranger, et chercher d'où viennent les différences.
 
-2. Ajoutez une condition qui modifie le rétroéclairage en fonction de la valeur de la température. Par exemple, vous pouvez régler le rétroéclairage en bleu lorsque la température est inférieure à 10 °C et en rouge lorsque la température est supérieure à 20 °C.
+---
 
-3. Placez votre carte à différents endroits dans votre classe pour créer un jeu de données comparables. Si vous le souhaitez, vous pouvez également entrer en contact avec d'autres écoles dans votre pays ou à l'étranger pour élargir votre jeu de données et travailler sur des sujets météorologiques.
+:::info[Notes pour l'enseignant·e]
+
+**Une séance possible de 30 minutes**
+
+- 5 min : chacun écrit la température de la salle, sans regarder. Comparer les réponses, puis lire le thermomètre.
+- 12 min : assembler la jauge, l'essayer avec le curseur simulé, puis télécharger.
+- 13 min : corriger la mesure, choisir les deux seuils et essayer les couleurs.
+
+Brancher les cartes au début du cours : elles seront à leur température normale pour la correction.
+
+**Si cela ne marche pas**
+
+- **La mesure est trop haute** : la carte chauffe son capteur. Vérifier la soustraction de l'étape 2.
+- **Une couleur n'apparaît jamais** : les deux seuils sont inversés, ou `<` a été pris pour `>`.
+- **L'alerte ne part pas** : l'événement se produit au passage du seuil. Laisser d'abord la mesure redescendre.
+
+:::
+
+<details>
+<summary>Réponses et corrigés</summary>
+
+- À 0 °C et en dessous, la jauge est vide. Seul le nombre donne encore la mesure.
+- **Le doigt sur le capteur** : la mesure monte assez vite, car la peau touche le métal et le chauffe directement. Elle redescend plus lentement, car l'air emporte moins bien la chaleur.
+- **Quels seuils ?** Pour une serre, par exemple 10 et 30. Pour un réfrigérateur, environ 2 et 5.
+- **Pourquoi d'autres écoles trouvent-elles autre chose ?** Comparer l'heure, l'altitude, l'orientation de la salle et le chauffage.
+
+La courbe (5 est l'écart trouvé à l'étape 2, chaque groupe met le sien) :
+
+<img src="/img/ressources/lets-steam/r1as11-thermometre/03-courbe.webp" alt="Ajouter la température corrigée au graphique de 10 à 40, toutes les secondes" style={{width: '640px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>La courbe en JavaScript</summary>
+
+```javascript
+forever(function () {
+    screen.clear()
+    screen.addToGraph(sensors.temperature() - 5, 10, 40)
+    pause(1000)
+})
+```
+
+</details>
+
+L'alerte (30 °C dans la salle correspondent à environ 35 °C mesurés : écrire 35 à la place de 30) :
+
+<img src="/img/ressources/lets-steam/r1as11-thermometre/04-alerte.webp" alt="Quand la température dépasse 30, afficher Trop chaud ! et jouer une note" style={{width: '640px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>L'alerte en JavaScript</summary>
+
+```javascript
+sensors.onCrossing(Measure.Temperature, Crossing.Above, 30, function () {
+    screen.clear()
+    screen.text("Trop chaud !", ScreenPlace.Center, 1, 0xff0000)
+    music.playTone(880, 500)
+})
+```
+
+</details>
+
+</details>
 
 ---
 
 ## Aller plus loin
 
-- **Écran à cristaux liquides** : en savoir plus sur l'histoire et les caractéristiques des écrans à cristaux liquides (LCD).
-  https://en.wikipedia.org/wiki/Liquid-crystal_display
+### Pour comprendre
 
-- **Réveil LCD avec de nombreux visages** : y compris beaucoup d'autres horloges LCD1602 trouvées sur des sites de fabricants.
-  https://www.hackster.io/john-bradnam/lcd-alarm-clock-with-many-faces-new-version-9352a2
+- **Température** : ce que mesure vraiment un thermomètre, et les autres échelles. https://fr.wikipedia.org/wiki/Température
+- **Effet Joule** : pourquoi un circuit électrique chauffe quand il est allumé. https://fr.wikipedia.org/wiki/Effet_Joule
+- **Anders Celsius** : le savant suédois qui a donné son nom au degré Celsius. https://fr.wikipedia.org/wiki/Anders_Celsius
 
-- **Le jeu Chrome Dino sur un écran LCD.**
-  https://create.arduino.cc/projecthub/Unsigned_Arduino/the-chrome-dino-game-on-an-lcd-shield-883afb
+### Pour s'inspirer
 
-- **Luminomètre** : mesurez et affichez les niveaux de lumière.
-  https://learn.adafruit.com/light-meter
+- **Un thermomètre très lisible** : la même activité et d'autres idées, sur le [wiki STeaMi](https://wiki.steami.cc/docs/software/blocs/apprendre/mesurer/thermometre/).
+- **Îlot de chaleur urbain** : pourquoi il fait plus chaud en ville que dans les champs. https://fr.wikipedia.org/wiki/Îlot_de_chaleur_urbain
+- **La suite du parcours** : [Collecter des données avec MakeCode](/ressources/lets-steam/r1as15-collecte-donnees), pour garder toutes les mesures.
 
 ---
 
-*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Elle a été adaptée en 2026 à la carte STeaMi. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*

@@ -1,11 +1,11 @@
 ---
 id: r1as02-breadboard
-title: Construire un premier circuit sur breadboard
+title: "Construire un premier circuit sur breadboard"
 sidebar_label: "Construire un premier circuit sur breadboard"
 sidebar_position: 2
 ---
 
-<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
+<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '2rem', marginBottom: '1.5rem'}}>
 
 <div style={{flex: 1}}>
 
@@ -14,183 +14,254 @@ sidebar_position: 2
 <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem'}}>
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
-  <span className="badge badge--info">STM32 IoT Node</span>
+  <span className="badge badge--info">STeaMi</span>
+  <span className="badge badge--info">Breadboard</span>
+  <span className="badge badge--info">Circuit électrique</span>
+  <span className="badge badge--info">LED</span>
   <span className="badge badge--warning">MakeCode</span>
 </div>
 
 | Projet | Durée | Difficulté | Âge |
 |---|---|---|---|
-| Let's STEAM | 15 minutes | Débutant | 11-15 ans |
-
-:::info[Version STeaMi / MicroPython]
-
-Une version de cette activité portée sur la carte **STeaMi** en **MicroPython** est disponible dans le projet I-Novmicro : [Construire un premier circuit sur breadboard](/ressources/inovmicro-exao/i02-premier-circuit-breadboard).
-
-:::
+| Let's STEAM | 40 minutes | Débutant | 11-15 ans |
 
 ## Matériel
 
-- 1 carte programmable « STM32 IoT Node Board »
-- 1 câble USB Micro-B
-- 1 breadboard
-- 1 set de résistances
-- 1 set de LED
-- Câbles de connexion
+- 1 carte programmable STeaMi
+- 1 câble USB-C qui transporte les données
+- 1 ordinateur avec Chrome ou Edge
+- 1 plaque d'essai (breadboard)
+- 3 LED : une rouge, une orange et une verte
+- 3 résistances de 330 ohms
+- 4 fils à pinces crocodile et 4 fils de liaison
 
 ## Prérequis
 
-- [Faisons clignoter une LED](/ressources/lets-steam/r1as01-led)
+- [Faire clignoter une LED](/ressources/lets-steam/r1as01-led)
 
-<PdfLink href="/pdf/lets-steam/LS_R1AS02_Breadboard_FR.pdf">Télécharger en PDF</PdfLink>
+<PdfLink href="https://makecode.steami.cc/docs/static/letssteam/LS_R1AS02_Breadboard_FR_STeaMi.pdf">Télécharger en PDF</PdfLink>
 
 </div>
 
-<img src="/img/ressources/lets-steam/r1as02-breadboard/icone.png" alt="Breadboard : réalisez votre premier circuit électronique !" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/lets-steam/r1as02-breadboard/icone.webp" alt="Trois LED sur une plaque d'essai" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 
 ---
+
+:::info[Fiche mise à jour pour la carte STeaMi]
+
+Cette fiche est la mise à jour, pour la carte **STeaMi**, de la fiche historique du projet Let's STEAM. La première version utilisait la carte STM32 IoT Node, dont l'éditeur MakeCode va être arrêté. Les programmes se créent maintenant sur [makecode.steami.cc](https://makecode.steami.cc/).
+
+:::
+
+:::info[Version STeaMi / MicroPython]
+
+Cette activité existe aussi en **MicroPython**, pour la même carte, dans le projet I-Novmicro : [Construire un premier circuit sur breadboard](/ressources/inovmicro-exao/i02-premier-circuit-breadboard).
+
+:::
 
 ## De quoi parle-t-on ?
 
-Une breadboard est une carte plastique rectangulaire percée d'un grand nombre de petits trous. On y insère facilement des composants électroniques pour créer un prototype de circuit électronique.
+Avant de fabriquer un appareil, les ingénieurs l'essaient sur une plaque d'essai, ou « breadboard ». Ce nom anglais veut dire « planche à pain » : les premiers bricoleurs de radio vissaient leurs composants sur une vraie planche de cuisine ! Ici, rien à visser ni à souder : on enfonce, on essaie, on recommence.
+
+Avec cette plaque, trois LED et la carte STeaMi, vous allez fabriquer un feu de circulation.
 
 ## Objectifs d'apprentissage
 
-- Découvrir les breadboards
-- Réaliser un circuit simple sur une breadboard
-- Réaliser un circuit électronique simple avec des LED et des résistances
+À la fin de cette activité, l'élève sera capable de...
 
----
-
-## Présentation de la breadboard
-
-:::info[La breadboard]
-
-Avant de commencer, vous devez comprendre les différentes parties de la breadboard.
-:::
-
-<img src="/img/ressources/lets-steam/r1as02-breadboard/breadboard-1.png" alt="Schéma d'une breadboard" style={{maxWidth: '300px', float: 'right', marginLeft: '1rem', marginBottom: '1rem'}} />
-
-Les trous d'une breadboard servent à connecter des composants électroniques entre eux. Un circuit électronique a besoin de plusieurs connexions sur le même fil, et la breadboard est organisée pour cela en deux types de rangées ou bandes :
-
-- Les **rangées de bus** sont principalement utilisées pour les connexions d'alimentation et se trouvent sur les deux colonnes extérieures d'une breadboard.
-- Les **rangées de raccordement** sont principalement utilisées pour les composants électroniques et sont connectées ligne par ligne. Chaque rangée est composée de cinq trous ; vous ne pouvez donc connecter que cinq composants au maximum dans une rangée.
-
-Tant qu'un composant possède des fils (longues tiges métalliques dépassant du composant) ou des pattes (tiges métalliques plus courtes), il peut être utilisé avec une breadboard. Pour relier certaines rangées entre elles, on utilise des câbles de liaison.
+- **Câbler** un circuit sur une plaque d'essai
+- **Reconnaître** le sens d'une LED et la valeur d'une résistance
+- **Commander** trois LED avec un programme
+- **Chercher** une panne avec méthode
+- **Imaginer** d'autres montages à partir du même circuit
 
 ---
 
 ## Étape 1 - Construire
 
-### 1. Câbler l'alimentation électrique
+### 1. Débrancher la carte
 
-Avant de connecter les composants électroniques, on ajoute généralement quelques câbles aux rangées de bus pour distribuer l'alimentation (**+5V** et broche **GND**). Prenez deux câbles et effectuez les connexions correspondantes.
+Débrancher le câble USB et la batterie. On ne touche jamais à un montage sous tension : c'est la règle des électroniciens.
 
-### 2. Câbler la première LED
+### 2. Comprendre la plaque
 
-Le circuit est une simple LED connectée à une broche de la carte. Connectez l'anode de la LED sur la broche appelée **A0** (pour Analog 0). Connectez ensuite la cathode à une résistance (330 ohms) et branchez le fil de la résistance non connectée sur la broche appelée **GND**.
+Sous le plastique, des lames de métal relient les trous. Les cinq trous d'une rangée sont reliés entre eux. Sur le bord, la bande bleue est reliée sur toute sa longueur.
 
-:::info[Orientation de la LED]
+<img src="/img/ressources/lets-steam/r1as02-breadboard/reperes.webp" alt="Cinq trous d'une rangée sont reliés ; la patte longue de la LED est le côté plus ; une résistance de 330 ohms porte les anneaux orange, orange, marron" style={{width: '640px', maxWidth: '100%', height: 'auto'}} />
 
-La LED a une orientation. Pour désigner l'orientation correcte, chaque branche a un nom :
-- **Anode** : C'est le « + » de la LED. La branche anodique est plus longue que la branche cathodique.
-- **Cathode** : C'est le « - » de la LED. La branche de la cathode est plus courte que le fil de l'anode.
-:::
+### 3. Placer les LED
 
-### 3. Câbler les autres LED
+Mettre les deux pattes de chaque LED dans deux rangées différentes. La patte longue est le côté +, en haut sur le schéma.
 
-Dupliquez le circuit précédent avec deux LED supplémentaires. L'anode de ces nouvelles LED sera connectée à la broche **A1** et à la broche **A2**.
+### 4. Ajouter les résistances
 
-<img src="/img/ressources/lets-steam/r1as02-breadboard/breadboarding_step4.png" alt="Schéma de câblage complet" style={{maxWidth: '300px', float: 'right', marginLeft: '1rem', marginBottom: '1rem'}} />
+Relier chaque patte courte à la bande bleue par une résistance. Elle limite le courant, pour protéger la LED et la carte.
 
-### 4. Connecter la carte à l'ordinateur
+### 5. Relier la carte
 
-Connectez la carte à votre ordinateur en utilisant le connecteur **micro-USB ST-LINK** (sur le coin en haut à droite de la carte). Si tout se passe bien, vous devriez voir apparaître sur votre ordinateur un nouveau lecteur appelé **DIS_L4IOT**. Ce lecteur est utilisé pour programmer la carte en copiant simplement un fichier binaire.
+Enfoncer un fil de liaison dans la plaque et serrer l'autre bout dans une pince crocodile. Placer les pinces sur **0** (LED verte), **1** (LED orange), **2** (LED rouge) et **GND** (bande bleue). Vérifier, puis rebrancher.
 
-### 5. Ouvrir MakeCode
-
-Allez dans l'éditeur MakeCode de Let's STEAM. Sur la page d'accueil, créez un nouveau projet en cliquant sur le bouton « Nouveau projet ». Donnez à votre projet un nom plus expressif que « Sans titre » et lancez votre éditeur.
-
-**Ressource :** [makecode.lets-steam.eu](https://makecode.lets-steam.eu)
-
-### 6. Programmer la carte
-
-Dans l'éditeur JavaScript de MakeCode, copiez/collez le code disponible dans la section « Programmer » ci-dessous. Si ce n'est pas déjà fait, pensez à donner un nom à votre projet et cliquez sur le bouton **« Télécharger »**. Copiez le fichier binaire sur le lecteur **DIS_L4IOT** et attendez que la carte finisse de clignoter. Votre programme est maintenant en cours d'exécution !
-
-### 7. Exécuter, modifier, jouer
-
-Votre programme s'exécutera automatiquement chaque fois que vous le sauvegarderez ou que vous réinitialiserez votre carte (appuyez sur le bouton intitulé **RESET**). Réalisez ensuite d'autres projets, plus ou moins complexes, avec ce que vous avez appris sur cette fiche, et explorez les fiches d'activité suivantes.
+<img src="/img/ressources/lets-steam/r1as02-breadboard/montage.webp" alt="Le montage complet : chaque LED a son fil et sa résistance" style={{width: '420px', maxWidth: '100%', height: 'auto'}} />
 
 ---
 
 ## Étape 2 - Programmer
 
-<div style={{display: 'flex', gap: '1.5rem', alignItems: 'flex-start', flexWrap: 'wrap'}}>
-<div style={{flex: '1', minWidth: '280px'}}>
+### Allumer les LED l'une après l'autre
 
-![Programme en blocs](/img/ressources/lets-steam/r1as02-breadboard/lets-steam-screenshot-2.png)
+Ouvrir [makecode.steami.cc](https://makecode.steami.cc/), créer un projet « Feu » et assembler ce programme. Les blocs « écrire ... sur la broche » sont dans la catégorie **Broches**, la « pause » dans **Boucles**.
 
-</div>
-<div style={{flex: '1', minWidth: '280px'}}>
+<img src="/img/ressources/lets-steam/r1as02-breadboard/01-chenille.webp" alt="Le programme allume puis éteint les broches P0, P1 et P2, une seconde chacune" style={{width: '300px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le même programme en JavaScript</summary>
 
 ```javascript
 forever(function () {
-    // Faire clignoter la première LED
-    pins.A0.digitalWrite(true)
+    edge.write(EdgePin.P0, 1)
     pause(1000)
-    pins.A0.digitalWrite(false)
-
-    // Faire clignoter la deuxième LED
-    pins.A1.digitalWrite(true)
+    edge.write(EdgePin.P0, 0)
+    edge.write(EdgePin.P1, 1)
     pause(1000)
-    pins.A1.digitalWrite(false)
-
-    // Faire clignoter la troisième LED
-    pins.A2.digitalWrite(true)
+    edge.write(EdgePin.P1, 0)
+    edge.write(EdgePin.P2, 1)
     pause(1000)
-    pins.A2.digitalWrite(false)
-    pause(1000)
+    edge.write(EdgePin.P2, 0)
 })
 ```
 
-</div>
-</div>
+</details>
 
-### Fonctionnement du programme
+<img src="/img/ressources/lets-steam/r1as02-breadboard/suite-chenille.webp" alt="Une seconde pour chaque LED : verte sur la broche 0, orange sur la broche 1, rouge sur la broche 2" style={{width: '560px', maxWidth: '100%', height: 'auto'}} />
 
-Ce programme est une version étendue du programme « Faire clignoter une LED » adapté avec trois LED. Pour chaque LED :
+Le bloc « écrire 1 sur la broche P0 » envoie 3,3 volts sur la pince 0. Le courant traverse la LED, puis la résistance, et revient à la carte par GND. Il faut un chemin complet : c'est un **circuit fermé**. 1 allume la LED, 0 l'éteint. Entre les deux, la pause laisse le temps de la voir.
 
-- le bloc `digitalWrite` éteint ou allume une LED spécifique
-- le bloc `pause` attend un petit moment.
+Cliquer sur **Télécharger**. La LED verte s'allume une seconde, puis l'orange, puis la rouge, et tout recommence.
+
+:::info[Faire une expérience]
+
+Débrancher la carte, retourner une LED, puis rebrancher. Elle ne s'allume plus, mais elle n'est pas abîmée : le courant ne traverse une LED que dans un sens. Débrancher de nouveau et la remettre à l'endroit.
+
+:::
+
+Remplacer ensuite 1000 par 200 dans les trois pauses. À partir de quelle durée ne voit-on plus les LED s'éteindre ?
+
+### Du jeu de lumières au feu de circulation
+
+Un vrai feu ne donne pas le même temps à chaque couleur. Le programme reste le même ; seules la première et la dernière pause changent : le vert et le rouge durent 3 secondes.
+
+<img src="/img/ressources/lets-steam/r1as02-breadboard/02-feu.webp" alt="Le même programme avec 3000 ms pour le vert et le rouge, 1000 ms pour l'orange" style={{width: '300px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le même programme en JavaScript</summary>
+
+```javascript
+forever(function () {
+    edge.write(EdgePin.P0, 1)
+    pause(3000)
+    edge.write(EdgePin.P0, 0)
+    edge.write(EdgePin.P1, 1)
+    pause(1000)
+    edge.write(EdgePin.P1, 0)
+    edge.write(EdgePin.P2, 1)
+    pause(3000)
+    edge.write(EdgePin.P2, 0)
+})
+```
+
+</details>
+
+<img src="/img/ressources/lets-steam/r1as02-breadboard/suite-feu.webp" alt="Vert 3 secondes, orange 1 seconde, rouge 3 secondes" style={{width: '560px', maxWidth: '100%', height: 'auto'}} />
+
+Avant d'allumer une couleur, le programme éteint la précédente. Retirer un bloc « écrire 0 » : que se passe-t-il ? Au carrefour, ce serait dangereux.
+
+### Une LED reste éteinte ?
+
+Débrancher, puis vérifier dans l'ordre :
+
+1. le sens de la LED ;
+2. la rangée de chaque patte ;
+3. la résistance, bien enfoncée dans la bande bleue ;
+4. les pinces.
+
+Pour mener l'enquête, échanger deux LED. Si la panne suit la LED, la LED est en cause. Si elle reste à la même place, chercher du côté des fils. Et si aucune LED ne s'allume, regarder d'abord le fil GND : il est commun aux trois.
 
 ---
 
 ## Étape 3 - Améliorer
 
-1. En changeant l'ordre d'allumage/d'extinction, réalisez une animation simple où les LED sont allumées puis éteintes, l'une après l'autre.
+1. **Faire un aller-retour** : vert, orange, rouge, puis orange et vert. Avec des pauses courtes, la lumière se promène.
+2. **Ajouter un bouton piéton** : le feu reste vert. Quand on appuie sur A, il passe à l'orange, puis au rouge pendant 5 secondes.
+3. **Compter en binaire** : trois LED allumées ou éteintes donnent huit dessins différents. De quoi compter de 0 à 7 !
 
-2. Branchez des LED de différentes couleurs (rouge, vert et jaune) et essayez de simuler un feu de signalisation tricolore.
+---
 
-3. Vous pouvez utiliser les LED pour aborder le **comptage binaire** ! En binaire, on représente les nombres par des suites de 0 et de 1. Découvrez plus d'informations sur le comptage binaire sur le centre de ressources CS Unplugged. Une fois les bases du comptage binaire acquises, transformez ce programme pour afficher les nombres de 0 à 7 en binaire avec les trois LED.
-   **Ressource :** https://csunplugged.org/en/topics/binary-numbers/unit-plan/
+:::info[Notes pour l'enseignant·e]
+
+**Une séance possible de 40 minutes**
+
+- 5 min : découvrir la plaque. Quels trous sont reliés ?
+- 15 min : câbler à deux, l'un lit le schéma, l'autre place les composants.
+- 10 min : programmer les trois LED, observer, retourner une LED.
+- 10 min : régler les durées du feu, puis chercher une amélioration.
+
+**Préparer le matériel**
+
+Écarter doucement les pattes des LED avant la séance. Trier les résistances : 330 ohms se lit orange, orange, marron. Une valeur de 220 à 1 000 ohms convient aussi, la LED brille seulement un peu plus ou un peu moins.
+
+:::
+
+<details>
+<summary>Réponses et corrigés</summary>
+
+- **Accélérer** : en dessous de 20 ms environ, l'œil ne sépare plus les éclairs. Les trois LED semblent allumées ensemble.
+- **Sans un « écrire 0 »** : la LED reste allumée en même temps que la suivante.
+- **Bouton piéton** : mettre l'orange et le rouge dans « quand le bouton A est appuyé », puis revenir au vert. Au démarrage, allumer le vert.
+
+**Compter en binaire.** Chaque LED vaut un nombre : 1 pour la verte, 2 pour l'orange, 4 pour la rouge. On additionne les LED allumées : rouge et verte font 5.
+
+<img src="/img/ressources/lets-steam/r1as02-breadboard/binaire.webp" alt="Les nombres de 0 à 7 avec trois LED" style={{width: '640px', maxWidth: '100%', height: 'auto'}} />
+
+Créer la variable `nombre`. Chaque appui sur A ajoute 1. « reste de ... / 8 » fait revenir à 0 après 7. « tronquer » enlève la partie après la virgule : 5 / 2 donne 2.
+
+<img src="/img/ressources/lets-steam/r1as02-breadboard/binaire-blocs.webp" alt="Le compteur binaire en blocs" style={{width: '640px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le même programme en JavaScript</summary>
+
+```javascript
+let nombre = 0
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    nombre = (nombre + 1) % 8
+    edge.write(EdgePin.P0, nombre % 2)
+    edge.write(EdgePin.P1, Math.trunc(nombre / 2) % 2)
+    edge.write(EdgePin.P2, Math.trunc(nombre / 4))
+    screen.clear()
+    screen.value(nombre, "")
+})
+```
+
+</details>
+
+</details>
 
 ---
 
 ## Aller plus loin
 
-- **Comment utiliser une breadboard** : tutoriel vidéo présentant une introduction aux breadboards et expliquant comment les utiliser dans des projets électroniques pour débutants.
-  https://web.archive.org/web/20260209225821/https://www.sciencebuddies.org/science-fair-projects/references/how-to-use-a-breadboard
+### Pour comprendre
 
-- **Utilisez une vraie breadboard (planche à pain) pour prototyper votre circuit** : prototypage pas à pas avec une breadboard.
-  https://www.instructables.com/Use-a-real-Bread-Board-for-prototyping-your-circui/
+- **Platine d'expérimentation** : de la planche à pain à l'électronique d'aujourd'hui. https://fr.wikipedia.org/wiki/Platine_d'expérimentation
+- **Diode électroluminescente** : comment un cristal minuscule produit de la lumière. https://fr.wikipedia.org/wiki/Diode_électroluminescente
 
-- **Animations de LED simples pour débutants (Arduino)** : tutoriel pour revoir certains concepts sur l'utilisation des LED et créer des effets amusants en utilisant le RedBoard Qwiic pour contrôler les LED individuelles.
-  https://learn.sparkfun.com/tutorials/basic-led-animations-for-beginners-arduino/all
+### Pour s'inspirer
 
-- **10 principes de base de l'électronique** : un aperçu du fonctionnement des breadboards.
-  https://www.youtube.com/watch?v=fq6U5Y14oM4
+- **Feu de circulation** : son histoire commence à Londres, en 1868. https://fr.wikipedia.org/wiki/Feu_de_circulation
+- **Premier circuit** : d'autres montages, sur le [wiki STeaMi](https://wiki.steami.cc/docs/software/blocs/apprendre/montages/premier-circuit/).
+- **La suite du parcours** : [Utiliser des boutons-poussoirs](/ressources/lets-steam/r1as03-boutons), puis [Animer avec un servomoteur](/ressources/lets-steam/r1as13-servomoteurs) pour faire bouger les choses.
 
 ---
 
-*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Elle a été adaptée en 2026 à la carte STeaMi. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*

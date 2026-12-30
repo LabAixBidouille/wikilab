@@ -1,11 +1,11 @@
 ---
 id: r1as05-potentiometre
-title: Contrôler avec un potentiomètre
+title: "Contrôler avec un potentiomètre"
 sidebar_label: "Contrôler avec un potentiomètre"
 sidebar_position: 5
 ---
 
-<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
+<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '2rem', marginBottom: '1.5rem'}}>
 
 <div style={{flex: 1}}>
 
@@ -14,8 +14,10 @@ sidebar_position: 5
 <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem'}}>
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
-  <span className="badge badge--primary">Sciences</span>
-  <span className="badge badge--info">STM32 IoT Node</span>
+  <span className="badge badge--info">STeaMi</span>
+  <span className="badge badge--info">Potentiomètre</span>
+  <span className="badge badge--info">Jacdac</span>
+  <span className="badge badge--info">Écran</span>
   <span className="badge badge--warning">MakeCode</span>
 </div>
 
@@ -23,158 +25,264 @@ sidebar_position: 5
 |---|---|---|---|
 | Let's STEAM | 20 minutes | Intermédiaire | 11-15 ans |
 
-:::info[Version STeaMi / MicroPython]
-
-Une version de cette activité portée sur la carte **STeaMi** en **MicroPython** est disponible dans le projet I-Novmicro : [Contrôler avec un potentiomètre](/ressources/inovmicro-exao/i05-potentiometre).
-
-:::
-
 ## Matériel
 
-- 1 carte programmable "STM32 IoT Node Board"
-- 1 câble USB Micro-B
-- 1 breadboard
-- 1 potentiomètre
-- 1 set de LED
-- 1 set de résistances
-- Câbles de connexion
+- 1 carte programmable STeaMi
+- 1 câble USB-C qui transporte les données
+- 1 ordinateur avec Chrome ou Edge
+- 1 module potentiomètre Jacdac (« Slider ») et son câble
 
 ## Prérequis
 
-- [Faisons clignoter une LED](/ressources/lets-steam/r1as01-led)
-- [Breadboard : premier circuit](/ressources/lets-steam/r1as02-breadboard)
-- [Capteurs de lumière](/ressources/lets-steam/r1as04-capteur-lumiere)
+- [Faire clignoter une LED](/ressources/lets-steam/r1as01-led)
+- [Mesurer la lumière ambiante avec MakeCode](/ressources/lets-steam/r1as04-capteur-lumiere)
 
-<PdfLink href="/pdf/lets-steam/LS_R1AS05_Potentiometer_FR.pdf">Télécharger en PDF</PdfLink>
+<PdfLink href="https://makecode.steami.cc/docs/static/letssteam/LS_R1AS05_Potentiometer_FR_STeaMi.pdf">Télécharger en PDF</PdfLink>
 
 </div>
 
-<img src="/img/ressources/lets-steam/r1as05-potentiometre/icone.svg" alt="Potentiomètre" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/lets-steam/r1as05-potentiometre/icone.webp" alt="Le module potentiomètre à curseur" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 
 ---
 
+:::info[Fiche mise à jour pour la carte STeaMi]
+
+Cette fiche est la mise à jour, pour la carte **STeaMi**, de la fiche historique du projet Let's STEAM. La première version utilisait la carte STM32 IoT Node, dont l'éditeur MakeCode va être arrêté. Les programmes se créent maintenant sur [makecode.steami.cc](https://makecode.steami.cc/).
+
+:::
+
+:::info[Version STeaMi / MicroPython]
+
+Cette activité existe aussi en **MicroPython**, pour la même carte, dans le projet I-Novmicro : [Contrôler avec un potentiomètre](/ressources/inovmicro-exao/i05-potentiometre).
+
+:::
+
 ## De quoi parle-t-on ?
 
-Cette fiche présente le potentiomètre : en programmant la carte, on règle la luminosité d'une LED en tournant un bouton.
+Le volume d'une enceinte, la lumière d'une lampe à variateur, le joystick d'une manette de jeu : derrière ces réglages progressifs se cache souvent un potentiomètre.
+
+Un potentiomètre est une résistance à trois bornes : deux bornes fixes, et un contact mobile que l'on déplace en tournant un bouton ou en faisant glisser un curseur. La position de ce contact règle la tension mesurée : c'est un diviseur de tension réglable. Vous allez l'utiliser pour régler la lumière de l'écran de la carte, comme une lampe.
 
 ## Objectifs d'apprentissage
 
-- Câbler les composants externes à la carte
-- Lire une entrée analogique à l'aide d'un potentiomètre
-- Utiliser une entrée analogique pour écrire une sortie analogique
+À la fin de cette activité, l'élève sera capable de...
+
+- **Brancher** un potentiomètre sur la carte et lire sa position
+- **Convertir** une mesure d'un intervalle vers un autre
+- **Régler** la lumière de l'écran avec un curseur
+- **Expliquer** comment une couleur se compose de rouge, de vert et de bleu
+- **Détourner** le curseur pour régler une vitesse ou un son
 
 ---
 
 ## Étape 1 - Construire
 
-:::info[Concept clé : le potentiomètre]
+### 1. Découvrir le module potentiomètre
 
-Un potentiomètre est une **résistance à trois bornes** avec un contact glissant ou rotatif qui forme un **diviseur de tension** réglable. Si l'on utilise seulement deux bornes, une extrémité et le curseur, il agit comme une résistance variable ou un rhéostat. L'instrument de mesure appelé potentiomètre est essentiellement un diviseur de tension utilisé pour mesurer le potentiel électrique (tension) ; le composant est une mise en oeuvre du même principe, d'où son nom.
+Pas de montage sur breadboard : le potentiomètre est déjà soudé sur un petit module, le **Slider**. Son bouton glisse au lieu de tourner : c'est le curseur (1). Le module mesure sa position et l'envoie à la carte.
 
-Les potentiomètres sont couramment utilisés pour **contrôler des dispositifs électriques** tels que les commandes de volume des équipements audio. Les potentiomètres actionnés par un mécanisme peuvent être utilisés comme transducteurs de position, par exemple dans un joystick.
+<img src="/img/ressources/lets-steam/r1as05-potentiometre/module.webp" alt="Le module potentiomètre : 1 le curseur, 2 les connecteurs Jacdac" style={{width: '460px', maxWidth: '100%', height: 'auto'}} />
 
-Les potentiomètres sont rarement utilisés pour contrôler directement une puissance importante (plus d'un watt) car la puissance dissipée serait comparable à la puissance de la charge contrôlée.
+:::info[Qu'est-ce que Jacdac ?]
 
-**Ressource :** https://en.wikipedia.org/wiki/Potentiometer
+Jacdac est une famille de modules qui se branchent tous avec le même câble. Chaque module annonce à la carte ce qu'il est : il n'y a aucune broche à choisir.
+
 :::
 
-<img src="/img/ressources/lets-steam/r1as05-potentiometre/bitmap.png" alt="Schéma de câblage du potentiomètre" style={{maxWidth: '300px', float: 'right', marginLeft: '1rem', marginBottom: '1rem'}} />
+### 2. Brancher le module à la carte
 
-### 1. Câbler le potentiomètre
-
-Connectez la broche gauche du potentiomètre à **GND**. La broche de droite doit être connectée à **3,3 V**. Connectez celle du milieu à **A0**.
-
-### 2. Câbler la LED
-
-Connectez **l'anode (+)** de la LED sur **D9**. Connectez la **cathode (-)** de la LED à une **résistance (330 ohms)**. Puis connectez le côté non connecté de la résistance à **GND**.
+Enfoncer une extrémité du câble Jacdac dans le connecteur Jacdac de la carte STeaMi, et l'autre dans l'un des deux connecteurs du module (2). Ces deux connecteurs sont identiques : celui qui reste libre peut recevoir un autre module.
 
 ### 3. Connecter la carte à l'ordinateur
 
-Avec votre câble USB, connectez la carte à votre ordinateur en utilisant le **connecteur micro-USB ST-LINK** (sur le coin en haut à droite de la carte). Si tout se passe bien, vous devriez voir apparaître sur votre ordinateur un nouveau lecteur appelé **DIS_L4IOT**. Ce lecteur est utilisé pour programmer la carte en copiant simplement un fichier binaire.
+Brancher la carte à l'ordinateur avec le câble USB-C (le connecteur est en haut de la carte). Un nouveau lecteur, **STEAMI**, apparaît sur l'ordinateur.
 
-### 4. Ouvrir MakeCode
+:::info[Attention : sauvegarder ses fichiers]
 
-Allez dans l'éditeur MakeCode de Let's STEAM. Sur la page d'accueil, créez un nouveau projet en cliquant sur le bouton "Nouveau projet". Donnez à votre projet un nom plus expressif que "Sans titre" et lancez votre éditeur.
+MakeCode remplace le programme présent sur la carte et efface ses fichiers. Les copier avant s'ils doivent servir.
 
-**Ressource :** [makecode.lets-steam.eu](https://makecode.lets-steam.eu)
+:::
 
-### 5. Programmer la carte
+### 4. Ouvrir MakeCode et ajouter l'extension
 
-Dans l'éditeur JavaScript de MakeCode, copiez/collez le code disponible dans la section "Programmer" ci-dessous. Si ce n'est pas déjà fait, pensez à donner un nom à votre projet et cliquez sur le bouton **"Télécharger"**. Copiez le fichier binaire sur le lecteur **DIS_L4IOT** et attendez que la carte finisse de clignoter : votre carte est prête !
+Avec Chrome ou Edge, aller sur [makecode.steami.cc](https://makecode.steami.cc/). Sur la page d'accueil, cliquer sur **Nouveau projet** et lui donner un nom parlant, par exemple « Lampe ».
 
-### 6. Exécuter, modifier, jouer
+Dans la liste des catégories, cliquer sur **Extensions**. Chercher `potentiometer`, en anglais, et choisir **jacdac-potentiometer**. Une nouvelle catégorie, **Modules**, contient maintenant les blocs du potentiomètre.
 
-Votre programme s'exécutera automatiquement chaque fois que vous le sauvegarderez ou que vous réinitialiserez votre carte (appuyez sur le bouton intitulé **RESET**). Essayez de comprendre l'exemple et commencez à le modifier.
+<img src="/img/ressources/lets-steam/r1as05-potentiometre/extension.webp" alt="L'extension jacdac-potentiometer dans les résultats de la recherche" style={{width: '600px', maxWidth: '100%', height: 'auto'}} />
+
+:::info[Une extension par projet]
+
+Une extension ajoute des blocs à MakeCode. Elle ne sert qu'au projet ouvert : il faut l'ajouter de nouveau dans un autre projet.
+
+:::
+
+### 5. Assembler les blocs
+
+Placer ces blocs dans « répéter indéfiniment », dans l'ordre de l'image :
+
+- **Variables** : créer `position` et `lumiere`, puis prendre deux fois « définir ... à » ;
+- **Modules** : glisser « position du potentiomètre 1 (%) » dans le premier ;
+- **Maths** : glisser « convertir » dans le second, puis la variable `position` et les nombres de l'image ;
+- **Écran** : prendre « remplir l'écran en », puis « couleur rouge ... vert ... bleu » avec trois fois `lumiere` ;
+- **Boucles** : prendre « pause » et la régler sur 50 ms.
+
+<img src="/img/ressources/lets-steam/r1as05-potentiometre/01-lampe.webp" alt="Lire la position, la convertir de 0 à 100 vers 0 à 255, remplir l'écran, attendre 50 ms" style={{width: '860px', maxWidth: '100%', height: 'auto'}} />
+
+Essayer d'abord sans la carte : sous la carte simulée, cliquer sur **ADD SIMULATORS**. Un potentiomètre simulé apparaît, avec son curseur.
+
+<img src="/img/ressources/lets-steam/r1as05-potentiometre/exemples.webp" alt="Le but : le curseur règle la lumière de l'écran, du noir à 0 % au blanc à 100 %" style={{width: '640px', maxWidth: '100%', height: 'auto'}} />
+
+### 6. Programmer la carte
+
+La première fois, ouvrir le menu `...` à droite de **Télécharger**, choisir **Connecter l'appareil** et suivre les étapes. Cliquer ensuite sur **Télécharger** : le programme est prêt !
+
+Avec un autre navigateur, choisir **Télécharger en tant que fichier**, puis glisser le fichier sur le lecteur STEAMI.
+
+### 7. Exécuter, modifier, jouer
+
+Faire glisser le curseur de MIN à MAX : l'écran passe du noir au blanc, avec tous les gris entre les deux. Remplacer ensuite un des trois `lumiere` par 0 : de quelle couleur devient la lampe ? À chaque essai, cliquer de nouveau sur **Télécharger**.
+
+Le programme démarre dès qu'il est arrivé sur la carte, puis à chaque mise sous tension. Pour le relancer, appuyer sur le bouton **RESET**, au dos de la carte.
+
+<img src="/img/ressources/lets-steam/r1as05-potentiometre/lampe.webp" alt="La lampe, curseur au milieu, sur la carte simulée" style={{width: '250px', maxWidth: '100%', height: 'auto'}} />
 
 ---
 
 ## Étape 2 - Programmer
 
+Voici le même programme écrit en JavaScript. Pour le voir dans MakeCode, cliquer sur **JavaScript**, en haut de l'écran.
+
 ```javascript
+let position = 0
+let lumiere = 0
 forever(function () {
-    pins.D9.analogWrite(pins.A0.analogRead())
+    position = modules.potentiometer1.position()
+    lumiere = Math.map(position, 0, 100, 0, 255)
+    screen.fill(screen.rgb(lumiere, lumiere, lumiere))
+    pause(50)
 })
 ```
 
-### Fonctionnement du programme
+### Comment cela fonctionne-t-il ?
 
-Le code se compose de trois éléments :
+Les deux premières lignes créent les variables `position` et `lumiere`. Ensuite, la carte exécute sans fin les quatre instructions entre accolades.
 
-- un bloc `forever` ;
-- un bloc `analogRead` ;
-- un bloc `analogWrite`.
+- `position` demande au module où se trouve le curseur, de 0 à 100 %.
+- `Math.map` convertit ce nombre : 0 reste 0, 100 devient 255, et les valeurs entre les deux suivent la même proportion.
+- `screen.rgb` fabrique une couleur avec du rouge, du vert et du bleu, chacun de 0 à 255. `screen.fill` en remplit l'écran.
+- `pause` attend 50 millisecondes avant de recommencer. Une pause trop longue ferait réagir la lampe par à-coups.
 
-Le bloc `forever` répète les instructions en boucle jusqu'à ce que la carte soit éteinte.
+:::info[Du noir au blanc]
 
-Le bloc `analogRead` lit la valeur du potentiomètre sur la broche A0. Cette valeur est un nombre entier compris entre 0 et 1023. En tournant le bouton du potentiomètre, on modifie la valeur.
+Autant de rouge que de vert et de bleu donne du blanc ou du gris. Plus les trois nombres sont grands, plus l'écran est clair : c'est ainsi que la variable `lumiere` règle la lampe.
 
-:::info[Diviseur de tension]
-
-Le potentiomètre agit comme un diviseur de tension réglable. En changeant la position du bouton du potentiomètre, vous modifiez la tension appliquée sur A0. Plus vous le tournez vers la gauche, plus la tension sera proche de 0 V. Plus vous le tournez vers la droite, plus la tension sera proche de 3,3 V.
 :::
 
-:::info[Entrée analogique]
+### Pourquoi convertir ?
 
-Sur une broche d'entrée analogique, on peut lire une valeur comprise entre 0 et 1023. Cette valeur est proportionnelle à la tension appliquée à la broche, qui doit être comprise entre 0 V et 3,3 V.
-:::
+Le potentiomètre donne un nombre de 0 à 100. L'écran, lui, attend un nombre de 0 à 255 pour chaque couleur. Sans conversion, la lampe s'arrêterait à 100 : curseur au maximum, l'écran resterait gris. Passer d'un intervalle à un autre est utile chaque fois qu'un capteur commande un écran, un moteur ou un son.
 
-Le bloc `analogWrite` allume la LED sur D9. Avec ce bloc, la carte peut limiter la tension à une certaine valeur pour rendre la LED plus ou moins brillante. La luminosité est définie par la valeur d'`analogRead` sur la broche A0 : plus la valeur est élevée, plus la LED est lumineuse.
+### Du curseur au nombre
 
-:::info[Modulation de largeur d'impulsion (PWM)]
-
-On peut écrire une valeur analogique sur la broche numérique D9. Comme quelques autres broches de la carte, D9 est compatible avec la **modulation de largeur d'impulsion** (*Pulse Width Modulation* ou PWM). Cette technique utilise des fonctionnements tout ou rien pour simuler différentes tensions et donc différents signaux analogiques. La valeur passée à `analogWrite` doit être comprise entre 0 et 255. 0 correspond à une tension de 0 V et 255 à 3,3 V.
-:::
-
-Comme vous le verrez en utilisant ce programme, vous n'utiliserez pas la gamme complète du potentiomètre. Vous pouvez transformer la plage de valeurs du potentiomètre (0...1023) en plage de valeurs du PWM (0...255) avec la fonction `map`.
+Le curseur peut s'arrêter n'importe où entre ses deux extrémités : sa position est une grandeur **analogique**. Quand il se déplace, la tension sur le contact mobile du potentiomètre varie peu à peu. Le module mesure cette tension, la transforme en nombre, puis envoie ce nombre à la carte par le câble Jacdac.
 
 ---
 
 ## Étape 3 - Améliorer
 
-1. En utilisant la fonction `map`, essayez d'utiliser toute la plage du potentiomètre. Vous pouvez définir deux variables pour être plus précis et séparer la lecture, la transformation et l'écriture dans des cas spécifiques.
+1. **Inverser la lampe** : dans « convertir », remplacer « 0 à 255 » par « 255 à 0 ». L'écran est maintenant blanc quand le curseur est à 0 %. À quelle position les deux lampes, normale et inversée, sont-elles identiques ?
+2. **Régler la vitesse d'un clignotant** : convertir la position en une durée, de 1000 à 100 ms. Allumer la LED de la carte, attendre cette durée, éteindre la LED, puis attendre encore la même durée.
+3. **Jouer avec le son** : convertir la position en une note, de 200 à 1000 Hz, et la placer dans « jouer la note ... sans fin », dans la catégorie **Son**. Comme sur un trombone, la note glisse avec le curseur.
 
-2. Ajoutez une autre LED et inversez la valeur du potentiomètre, de sorte que la deuxième LED s'éteigne lorsque la première s'allume.
+---
 
-3. Utilisez le potentiomètre pour contrôler le volume du son d'un buzzer. Utilisez un potentiomètre pour contrôler la position d'un servomoteur.
+:::info[Notes pour l'enseignant·e]
+
+**Une séance possible de 20 minutes**
+
+- 3 min : chercher des réglages dans la vie courante, comme le volume, le four ou une lampe. Lesquels vont par crans, lesquels glissent ?
+- 10 min : brancher le module, ajouter l'extension, assembler les blocs et les essayer avec le curseur simulé.
+- 7 min : télécharger, régler la lampe, puis changer sa couleur.
+
+Les améliorations demandent une vingtaine de minutes de plus.
+
+**Si cela ne marche pas**
+
+- **La catégorie Modules n'apparaît pas** : ajouter l'extension `jacdac-potentiometer` dans ce projet.
+- **L'écran reste noir** : pousser le curseur vers MAX, puis vérifier que le câble Jacdac est bien enfoncé.
+- **L'écran prend une couleur au lieu de gris** : la variable `lumiere` manque à l'une des trois places.
+
+:::
+
+<details>
+<summary>Réponses et corrigés</summary>
+
+- **Un des trois `lumiere` remplacé par 0** : sans rouge, la lampe devient cyan ; sans vert, magenta ; sans bleu, jaune.
+- **La lampe normale et la lampe inversée** sont identiques quand le curseur est au milieu, à 50 %.
+- **Et sans « convertir » ?** L'écran s'arrête à un gris sombre : il reçoit 100 au plus, alors qu'il attend 255.
+
+Le clignotant réglable :
+
+<img src="/img/ressources/lets-steam/r1as05-potentiometre/03-clignotant.webp" alt="La position devient une durée entre 1000 et 100 ms" style={{width: '860px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le clignotant en JavaScript</summary>
+
+```javascript
+let position = 0
+let duree = 0
+forever(function () {
+    position = modules.potentiometer1.position()
+    duree = Math.map(position, 0, 100, 1000, 100)
+    leds.setLedRGB(AllColors.Red)
+    pause(duree)
+    leds.setLedRGBOff()
+    pause(duree)
+})
+```
+
+</details>
+
+Le son réglable :
+
+<img src="/img/ressources/lets-steam/r1as05-potentiometre/04-son.webp" alt="La position devient une note entre 200 et 1000 Hz" style={{width: '860px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le son en JavaScript</summary>
+
+```javascript
+let position = 0
+let note = 0
+forever(function () {
+    position = modules.potentiometer1.position()
+    note = Math.map(position, 0, 100, 200, 1000)
+    music.ringTone(note)
+    pause(50)
+})
+```
+
+</details>
+
+</details>
 
 ---
 
 ## Aller plus loin
 
-- **Modulation de largeur d'impulsion** : tutoriel Arduino sur l'utilisation d'une sortie analogique (PWM) pour faire clignoter une LED.
-  https://www.arduino.cc/en/Tutorial/Foundations/PWM
+### Pour comprendre
 
-- **Diviseurs de tension** : découvrez comment les diviseurs de tension se comportent.
-  https://learn.sparkfun.com/tutorials/voltage-dividers
+- **Potentiomètre** : ses différentes formes, et comment il est construit. https://fr.wikipedia.org/wiki/Potentiomètre
+- **Diviseur de tension** : le montage qui transforme une position en tension. https://fr.wikipedia.org/wiki/Diviseur_de_tension
 
-- **Jeu de pong Arduino avec une matrice de 24x16 LED avec MAX7219** : construire une petite console de pong.
-  https://www.youtube.com/watch?v=dK9F5AJM2XI
+### Pour s'inspirer
 
-- **Jeu du potentiomètre** : contrôlez le personnage dans un jeu à l'aide d'un potentiomètre.
-  https://www.hackster.io/matejadjukic03/potentiometer-game-05ee93?f=1#
+- **Sans module Jacdac** : régler une LED avec un potentiomètre à trois broches sur une breadboard, sur le [wiki STeaMi](https://wiki.steami.cc/docs/software/blocs/apprendre/montages/potentiometre/).
+- **Table de mixage** : des dizaines de curseurs pour équilibrer les sons d'un concert. https://fr.wikipedia.org/wiki/Table_de_mixage
+- **La suite du parcours** : [Fabriquer un thérémine](/ressources/lets-steam/r1as08-theremine), où une distance devient une note.
 
 ---
 
-*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Elle a été adaptée en 2026 à la carte STeaMi. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*

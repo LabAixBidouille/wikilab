@@ -1,11 +1,11 @@
 ---
 id: r1as06-morse
-title: Envoyer des messages en code Morse
+title: "Envoyer des messages en code Morse"
 sidebar_label: "Envoyer des messages en code Morse"
 sidebar_position: 6
 ---
 
-<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
+<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '2rem', marginBottom: '1.5rem'}}>
 
 <div style={{flex: 1}}>
 
@@ -14,161 +14,274 @@ sidebar_position: 6
 <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem'}}>
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
-  <span className="badge badge--info">STM32 IoT Node</span>
+  <span className="badge badge--info">STeaMi</span>
+  <span className="badge badge--info">Buzzer</span>
+  <span className="badge badge--info">Boutons</span>
+  <span className="badge badge--info">Code Morse</span>
   <span className="badge badge--warning">MakeCode</span>
 </div>
 
 | Projet | Durée | Difficulté | Âge |
 |---|---|---|---|
-| Let's STEAM | 30 minutes | Avancé | 11-15 ans |
+| Let's STEAM | 30 minutes | Intermédiaire | 11-15 ans |
 
 ## Matériel
 
-- 1 carte programmable "STM32 IoT Node Board"
-- 1 câble USB Micro-B
-- 1 breadboard
-- 1 buzzer piézoélectrique ou un haut-parleur
-- 2 boutons
-- Câbles de connexion
+- 1 carte programmable STeaMi
+- 1 câble USB-C qui transporte les données
+- 1 ordinateur avec Chrome ou Edge
+- Aucun montage : les boutons et le buzzer sont sur la carte
 
 ## Prérequis
 
-- [Breadboard : premier circuit](/ressources/lets-steam/r1as02-breadboard)
-- [Boutons et affichage LED](/ressources/lets-steam/r1as03-boutons)
+- [Faire clignoter une LED](/ressources/lets-steam/r1as01-led)
+- [Utiliser des boutons-poussoirs](/ressources/lets-steam/r1as03-boutons)
 
-<PdfLink href="/pdf/lets-steam/LS_R1AS06_Morse_FR.pdf">Télécharger en PDF</PdfLink>
+<PdfLink href="https://makecode.steami.cc/docs/static/letssteam/LS_R1AS06_Morse_FR_STeaMi.pdf">Télécharger en PDF</PdfLink>
 
 </div>
 
-<img src="/img/ressources/lets-steam/r1as06-morse/icone.svg" alt="Code Morse" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/lets-steam/r1as06-morse/icone.svg" alt="Un manipulateur Morse" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 
 ---
 
+:::info[Fiche mise à jour pour la carte STeaMi]
+
+Cette fiche est la mise à jour, pour la carte **STeaMi**, de la fiche historique du projet Let's STEAM. La première version utilisait la carte STM32 IoT Node, dont l'éditeur MakeCode va être arrêté. Les programmes se créent maintenant sur [makecode.steami.cc](https://makecode.steami.cc/).
+
+:::
+
 :::info[Version STeaMi / MicroPython]
 
-Cette activité existe aussi adaptée pour la carte STeaMi en MicroPython : [Code Morse (I-Novmicro)](/ressources/inovmicro-exao/i06-code-morse).
+Cette activité existe aussi en **MicroPython**, pour la même carte, dans le projet I-Novmicro : [Code Morse](/ressources/inovmicro-exao/i06-code-morse).
 
 :::
 
 ## De quoi parle-t-on ?
 
-Le code Morse est une méthode utilisée dans les télécommunications pour coder les caractères d'un texte sous forme de séquences normalisées de deux durées de signal différentes, appelées **points** et **tirets**.
+Avant le téléphone, un message traversait un océan avec deux signaux seulement : un court, le **point**, et un long, le **trait**. C'est le code Morse. Des radioamateurs l'emploient encore aujourd'hui, et le SOS est connu dans le monde entier.
 
-**Ressource :** https://en.wikipedia.org/wiki/Telecommunication
-
-<img src="/img/ressources/lets-steam/r1as06-morse/International_Morse_Code-fr.png" alt="Tableau du code Morse international" style={{maxWidth: '250px'}} />
+Pour l'envoyer, un buzzer suffit. Des fours à micro-ondes aux réveils, on en trouve partout. À l'intérieur, une fine membrane vibre. Le nombre de vibrations par seconde s'appelle la **fréquence** et se mesure en hertz (Hz) : notre oreille entend les sons entre 20 et 20 000 Hz environ. Ici, deux boutons et le buzzer de la carte vont vous servir à communiquer en Morse.
 
 ## Objectifs d'apprentissage
 
-- Câbler et utiliser un buzzer passif
-- Communiquer avec le code Morse
+À la fin de cette activité, l'élève sera capable de...
+
+- **Produire** un son avec deux boutons et le buzzer de la carte
+- **Expliquer** ce que changent la fréquence et la durée d'un son
+- **Communiquer** un mot court en code Morse
+- **Respecter** un rythme pour être compris
+- **Adapter** un message à une personne qui n'entend pas
 
 ---
 
 ## Étape 1 - Construire
 
-:::info[Le buzzer]
+### 1. Repérer les boutons et le buzzer
 
-Les buzzers sont partout autour de nous, dans les micro-ondes comme dans les jeux télévisés : ils signalent quelque chose par un signal sonore. Pour émettre un son (ou un bruit), le buzzer contient une fine membrane (en quartz), qui vibre à une fréquence donnée (entre 20 Hz et 20 000 Hz, qui sont les fréquences audibles). Dans cette fiche d'activité, vous allez fixer quelques boutons et un buzzer à la carte et apprendre à communiquer en **Morse** !
+Pas de montage : tout est déjà sur la carte STeaMi.
 
-**Ressources :** https://en.wikipedia.org/wiki/Buzzer, https://en.wikipedia.org/wiki/Morse_code
+<img src="/img/ressources/lets-steam/r1as06-morse/carte.webp" alt="Les deux faces de la carte : 1 bouton A, 2 bouton B, 3 buzzer au dos" style={{width: '420px', maxWidth: '100%', height: 'auto'}} />
+
+1. **Bouton A** : envoie un point
+2. **Bouton B** : envoie un trait
+3. **Buzzer** : au dos de la carte, à retourner pour le voir
+
+### 2. Connecter la carte à l'ordinateur
+
+Brancher la carte à l'ordinateur avec le câble USB-C (le connecteur est en haut de la carte). Un nouveau lecteur, **STEAMI**, apparaît sur l'ordinateur.
+
+:::info[Attention : sauvegarder ses fichiers]
+
+MakeCode remplace le programme présent sur la carte et efface ses fichiers. Les copier avant s'ils doivent servir.
+
 :::
 
-<img src="/img/ressources/lets-steam/r1as06-morse/montage_buzzer.png" alt="Schéma de câblage du buzzer" style={{maxWidth: '300px', float: 'right', marginLeft: '1rem', marginBottom: '1rem'}} />
+### 3. Ouvrir MakeCode
 
-### 1. Câbler le buzzer
+Avec Chrome ou Edge, aller sur [makecode.steami.cc](https://makecode.steami.cc/). Sur la page d'accueil, cliquer sur **Nouveau projet** et lui donner un nom parlant, par exemple « Morse ».
 
-En théorie, un buzzer ou un haut-parleur n'est pas polarisé (cela signifie qu'il n'y a pas de "+" ni de "-"), mais il y a souvent une paire de fils noir/rouge ou des signes ("+" et/ou "-") sur l'appareil. Si vous êtes dans cette configuration, attachez le fil du côté "+" du buzzer à la broche **D3** et l'autre à la broche **GND**. S'il n'y a pas de couleur ou d'indication, branchez simplement un fil sur la broche **D3** et l'autre sur la broche **GND**.
+### 4. Programmer la carte
 
-### 2. Câbler les boutons
+Assembler les blocs de l'étape 2, « Programmer », et les essayer sur la carte simulée, à gauche de l'écran. La première fois, ouvrir le menu `...` à droite de **Télécharger**, choisir **Connecter l'appareil** et suivre les étapes. Cliquer ensuite sur **Télécharger** : le programme est prêt !
 
-Connectez un côté de chaque bouton à la broche **GND** de la carte. Puis attachez les autres côtés sur la broche **A0** (bouton 1) et la broche **A1** (bouton 2).
+Avec un autre navigateur, choisir **Télécharger en tant que fichier**, puis glisser le fichier sur le lecteur STEAMI.
 
-### 3. Connecter la carte à l'ordinateur
+### 5. Exécuter, modifier, jouer
 
-Avec votre câble USB, connectez la carte à votre ordinateur en utilisant le **connecteur micro-USB ST-LINK** (sur le coin droit de la carte). Si tout se passe bien, vous devriez voir apparaître sur votre ordinateur un nouveau lecteur appelé **DIS_L4IOT**. Ce lecteur est utilisé pour programmer la carte en copiant simplement un fichier binaire.
+Le programme démarre dès qu'il est arrivé sur la carte, puis à chaque mise sous tension. Pour le relancer, appuyer sur le bouton **RESET**, au dos de la carte.
 
-### 4. Ouvrir MakeCode
-
-Allez dans l'éditeur MakeCode de Let's STEAM. Sur la page d'accueil, créez un nouveau projet en cliquant sur le bouton "Nouveau projet". Donnez à votre projet un nom plus expressif que "Sans titre" et lancez votre éditeur.
-
-**Ressource :** [makecode.lets-steam.eu](https://makecode.lets-steam.eu)
-
-### 5. Programmer la carte
-
-Dans l'éditeur JavaScript de MakeCode, copiez/collez le code disponible dans la section "Programmer" ci-dessous. Si ce n'est pas déjà fait, pensez à donner un nom à votre projet et cliquez sur le bouton **"Télécharger"**. Copiez le fichier binaire sur le lecteur **DIS_L4IOT** et attendez que la carte finisse de clignoter. Votre travail est prêt !
-
-### 6. Exécuter, modifier, jouer
-
-Votre programme s'exécutera automatiquement chaque fois que vous le sauvegarderez ou que vous réinitialiserez votre carte (appuyez sur le bouton intitulé **RESET**). Essayez de comprendre l'exemple et commencez à le modifier.
+Appuyer sur A, puis sur B : la différence de durée s'entend-elle ? Changer ensuite la fréquence de 440 Hz. Le son devient-il plus grave ou plus aigu ?
 
 ---
 
 ## Étape 2 - Programmer
 
-```javascript
-// Envoyer un signal court
-input.buttonA0.onEvent(ButtonEvent.Click, function () {
-    music.playTone(440, 100)
-})
+Dans la catégorie **Boutons**, prendre deux fois « quand le bouton A est appuyé » et choisir B dans le second. Dans la catégorie **Son**, glisser « jouer 440 Hz pendant 100 ms » dans chacun, puis remplacer 100 par 300 pour le bouton B.
 
-// Envoyer un signal long
-input.buttonA1.onEvent(ButtonEvent.Click, function () {
-    music.playTone(440, 300)
+<img src="/img/ressources/lets-steam/r1as06-morse/01-morse.webp" alt="Le bouton A joue 440 Hz pendant 100 ms, le bouton B pendant 300 ms" style={{width: '726px', maxWidth: '100%', height: 'auto'}} />
+
+```javascript
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    music.tone(440, 100)
+})
+buttons.onEvent(BoardButton.B, ButtonEvent.Pressed, function () {
+    music.tone(440, 300)
 })
 ```
 
-### Fonctionnement du programme
+### Comment cela fonctionne-t-il ?
 
-Le code est vraiment simple ! Vous pouvez voir les deux fonctions `onEvent` qui permettent de détecter quand un bouton est pressé.
+Le programme réagit à deux événements : un appui sur A, un appui sur B. Chaque fois, `music.tone` joue un son avec deux nombres :
 
-Le programme se contente ensuite d'appeler la fonction `music.playTone`, avec 2 paramètres :
+- **440** est la fréquence en hertz, donc la hauteur du son. C'est un la, la note qui sert à accorder les instruments ;
+- **100 ou 300** est la durée en millisecondes. Un trait dure trois fois plus longtemps qu'un point.
 
-- **440** : la fréquence à jouer
-- **100 ou 300** : la durée de la tonalité en millisecondes (1 seconde = 1 000 millisecondes)
+### Communiquer en Morse
 
-### Signalisation en Morse
+Chaque lettre a son code, à lire dans le tableau : E s'écrit avec un seul point, O avec trois traits.
 
-Chaque caractère est codé par une séquence de **points** et de **tirets**. Un **point** est un signal court tandis qu'un **tiret** est un signal plus long. En combinant plusieurs séquences, on peut transmettre un message composé de plusieurs mots. Le code Morse peut être émis de différentes manières : à l'aide d'une lampe (flash), d'une radio ou d'une carte comme celle que vous avez !
+<img src="/img/ressources/lets-steam/r1as06-morse/code-morse.webp" alt="Le code Morse international, lettres et chiffres" style={{width: '560px', maxWidth: '100%', height: 'auto'}} />
 
-**Règles de base du code Morse international :**
+Le rythme compte aussi. Laisser un silence d'un point entre deux signaux, de trois points entre deux lettres et de sept points entre deux mots. Voici OUI :
 
-1. La longueur d'un point est d'une unité.
-2. Un tiret représente trois unités.
-3. L'espace entre les parties d'une même lettre est d'une unité.
-4. L'espace entre deux lettres est de trois unités.
-5. L'espace entre deux mots est de sept unités.
+<img src="/img/ressources/lets-steam/r1as06-morse/rythme.webp" alt="Le mot OUI en Morse, avec un silence de 300 ms entre deux lettres" style={{width: '560px', maxWidth: '100%', height: 'auto'}} />
 
-Essayez d'envoyer "**SOS**" à quelqu'un !
+Envoyer maintenant SOS, le signal de détresse, à quelqu'un qui a le tableau : trois points, trois traits, trois points, enchaînés comme une seule lettre.
 
 ---
 
 ## Étape 3 - Améliorer
 
-1. Pour aider les personnes malentendantes, ajoutez une LED pour indiquer quand le buzzer se déclenche.
+1. **Montrer aussi le signal aux personnes malentendantes** : dans chaque événement, placer « allumer la LED en rouge » avant le son. Après le son, ajouter une pause de la même durée (100 ou 300 ms), puis « éteindre la LED ».
+2. **Écrire le message à l'écran** : créer une variable `message`. À chaque appui, lui ajouter un point ou un tiret avec « concaténation » (catégorie **Texte**), effacer l'écran, puis l'afficher avec « afficher le texte ». Le bas de la croix directionnelle peut vider la variable et l'écran.
+3. **Lancer un SOS automatique avec le bouton MENU** : « répéter 3 fois » un point et une pause de 200 ms, puis 3 fois un trait et une pause de 400 ms, puis de nouveau 3 points. La pause commence en même temps que le son : elle compte donc la durée du signal, plus 100 ms de silence.
 
-2. Vous pouvez essayer de créer votre musique préférée en jouant plusieurs tonalités lorsqu'un bouton est pressé.
+---
 
-3. Ajoutez d'autres boutons et essayez de jouer une mélodie simple.
+:::info[Notes pour l'enseignant·e]
+
+**Une séance possible de 30 minutes**
+
+- 5 min : envoyer une lettre en frappant sur la table, un coup court, un coup long. Est-ce facile à comprendre ?
+- 10 min : assembler les deux événements, les essayer sur la carte simulée, puis télécharger.
+- 15 min : par deux, dos à dos, l'un envoie un mot de trois lettres, l'autre le décode avec le tableau. Puis on échange.
+
+Les améliorations demandent une vingtaine de minutes de plus.
+
+**Si cela ne marche pas**
+
+- **A et B font le même son** : les deux événements ont gardé la même durée.
+- **Le SOS automatique est un son continu** : les pauses manquent, ou sont plus courtes que les sons.
+- **La salle devient trop bruyante** : baisser le son avec « régler le volume à », dans la catégorie **Son**, ou n'utiliser que la LED.
+
+:::
+
+<details>
+<summary>Réponses et corrigés</summary>
+
+- Une fréquence plus grande que 440 Hz donne un son plus aigu ; une fréquence plus petite, un son plus grave.
+- **Pourquoi des silences ?** Sans eux, on ne sait plus où finit une lettre : deux E de suite ressemblent à un I.
+- **Pourquoi E est-il si court ?** C'est la lettre la plus fréquente en anglais : le code fait gagner du temps.
+
+Le signal lumineux :
+
+<img src="/img/ressources/lets-steam/r1as06-morse/02-led.webp" alt="Chaque bouton allume la LED, joue le son, attend, puis éteint la LED" style={{width: '726px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le signal lumineux en JavaScript</summary>
+
+```javascript
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    leds.setLedRGB(AllColors.Red)
+    music.tone(440, 100)
+    pause(100)
+    leds.setLedRGBOff()
+})
+buttons.onEvent(BoardButton.B, ButtonEvent.Pressed, function () {
+    leds.setLedRGB(AllColors.Red)
+    music.tone(440, 300)
+    pause(300)
+    leds.setLedRGBOff()
+})
+```
+
+</details>
+
+Le message à l'écran :
+
+<img src="/img/ressources/lets-steam/r1as06-morse/03-ecran.webp" alt="Chaque appui ajoute un point ou un tiret au message affiché" style={{width: '860px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le message à l'écran en JavaScript</summary>
+
+```javascript
+let message = ""
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    music.tone(440, 100)
+    message = message + "."
+    screen.clear()
+    screen.text(message, ScreenPlace.Center, 2)
+})
+buttons.onEvent(BoardButton.B, ButtonEvent.Pressed, function () {
+    music.tone(440, 300)
+    message = message + "-"
+    screen.clear()
+    screen.text(message, ScreenPlace.Center, 2)
+})
+buttons.onEvent(BoardButton.Down, ButtonEvent.Pressed, function () {
+    message = ""
+    screen.clear()
+})
+```
+
+</details>
+
+Le SOS automatique :
+
+<img src="/img/ressources/lets-steam/r1as06-morse/04-sos.webp" alt="Trois points, trois traits, trois points" style={{width: '400px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le SOS en JavaScript</summary>
+
+```javascript
+buttons.onEvent(BoardButton.Menu, ButtonEvent.Pressed, function () {
+    for (let index = 0; index < 3; index++) {
+        music.tone(440, 100)
+        pause(200)
+    }
+    for (let index = 0; index < 3; index++) {
+        music.tone(440, 300)
+        pause(400)
+    }
+    for (let index = 0; index < 3; index++) {
+        music.tone(440, 100)
+        pause(200)
+    }
+})
+```
+
+</details>
+
+</details>
 
 ---
 
 ## Aller plus loin
 
-- **Le code Morse** : apprenez-en plus sur l'histoire du code Morse, les représentations, le timing, les vitesses et les méthodes d'apprentissage.
-  https://en.wikipedia.org/wiki/Morse_code
+### Pour comprendre
 
-- **Notions de base sur les buzzers** : technologies, tonalités et circuits de commande.
-  https://www.cuidevices.com/blog/buzzer-basics-technologies-tones-and-driving-circuits
+- **Code Morse international** : son histoire, ses règles et le tableau complet, avec les accents et la ponctuation. https://fr.wikipedia.org/wiki/Code_Morse_international
+- **Son** : d'où viennent les sons, comment ils se propagent et comment nous les entendons. https://fr.wikipedia.org/wiki/Son_(physique)
 
-- **Son** : découvrez les bases de l'acoustique, la physique et la perception des sons.
-  https://en.wikipedia.org/wiki/Sound
+### Pour s'inspirer
 
-- **Piano d'épingles à linge avec micro:bit** : lire un signal analogique (0 à 1023) à partir de la broche.
-  https://browndoggadgets.dozuki.com/Guide/Clothespin+Piano+with+micro:bit/302
+- **SOS** : pourquoi ces trois lettres-là ? https://fr.wikipedia.org/wiki/SOS
+- **Radioamateur** : parler avec des inconnus à l'autre bout du monde, sans Internet. https://fr.wikipedia.org/wiki/Radioamateur
+- **La suite du parcours** : [Composer une mélodie](/ressources/lets-steam/r1as07-musique), puis [Fabriquer un thérémine](/ressources/lets-steam/r1as08-theremine).
 
 ---
 
-*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Elle a été adaptée en 2026 à la carte STeaMi. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*

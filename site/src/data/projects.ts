@@ -51,14 +51,14 @@ export const projectsInfo: Record<Project, ProjectInfo> = {
   'lets-steam': {
     id: 'lets-steam',
     name: "Let's STEAM",
-    subtitle: 'Programmer la carte STM32 sur MakeCode',
+    subtitle: 'Programmer la carte STeaMi avec MakeCode',
     logo: '/img/logos/lets-steam.svg',
     color: '#140e4e',
     colorSecondary: '#62549F',
     colorAccent: '#3BBDD6',
-    summary: 'Programmation embarquée avec MakeCode et la carte STM32 IoT Node.',
+    summary: 'Programmation par blocs avec MakeCode et la carte STeaMi.',
     description:
-      "Let's STEAM est un projet Erasmus+ labellisé « Bonnes pratiques » par la Commission européenne. Il vise à promouvoir l'apprentissage techno-créatif de l'informatique en formant les enseignants du secondaire à l'utilisation de pédagogies actives basées sur le numérique, la programmation et l'Internet des Objets (IoT) dans une approche STEAM. Les élèves découvrent la programmation par blocs avec MakeCode et explorent les capteurs et actionneurs de la carte STM32 IoT Node à travers une série de fiches progressives.",
+      "Let's STEAM est un projet Erasmus+ labellisé « Bonnes pratiques » par la Commission européenne. Il vise à promouvoir l'apprentissage techno-créatif de l'informatique en formant les enseignants du secondaire à l'utilisation de pédagogies actives basées sur le numérique, la programmation et l'Internet des Objets (IoT) dans une approche STEAM. Les élèves découvrent la programmation par blocs avec MakeCode et explorent ses capteurs et ses actionneurs à travers une série de fiches progressives. Écrites à l'origine pour la carte STM32 IoT Node, les fiches ont été mises à jour en 2026 pour la carte STeaMi.",
     objectives: [
       'Développer la pensée computationnelle chez les enseignants, quel que soit leur niveau technique',
       'Utiliser la programmation comme outil au service de la créativité et de la curiosité scientifique',
@@ -90,9 +90,9 @@ export const projectsInfo: Record<Project, ProjectInfo> = {
       { name: 'Universitat Rovira i Virgili', country: 'Espagne', logo: `${P}/urv.png` },
     ],
     photos: [
-      '/img/photos/projets/lets-steam/broche-digital-write.png',
+      '/img/photos/projets/lets-steam/makecode-steami.webp',
       '/img/photos/projets/lets-steam/IMG_20210308_105624.jpg',
-      '/img/photos/projets/lets-steam/lets-steamdatalogger.png.png',
+      '/img/photos/projets/lets-steam/courbes-steami.webp',
     ],
     header: '/img/headersprojects/lets-steam.png',
     externalUrl: 'https://labaixbidouille.wixsite.com/erasmus-lets-steam',

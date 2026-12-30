@@ -1,11 +1,11 @@
 ---
 id: r1as01-led
-title: Faire clignoter une LED
+title: "Faire clignoter une LED"
 sidebar_label: "Faire clignoter une LED"
 sidebar_position: 1
 ---
 
-<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
+<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '2rem', marginBottom: '1.5rem'}}>
 
 <div style={{flex: 1}}>
 
@@ -14,7 +14,9 @@ sidebar_position: 1
 <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem'}}>
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
-  <span className="badge badge--info">STM32 IoT Node</span>
+  <span className="badge badge--info">STeaMi</span>
+  <span className="badge badge--info">LED</span>
+  <span className="badge badge--info">Boucle</span>
   <span className="badge badge--warning">MakeCode</span>
 </div>
 
@@ -22,158 +24,229 @@ sidebar_position: 1
 |---|---|---|---|
 | Let's STEAM | 15 minutes | Débutant | 11-15 ans |
 
-:::info[Version STeaMi / MicroPython]
-
-Une version de cette activité portée sur la carte **STeaMi** en **MicroPython** est disponible dans le projet I-Novmicro : [Faire clignoter une LED](/ressources/inovmicro-exao/i01-led).
-
-:::
-
 ## Matériel
 
-- 1 carte programmable "STM32 IoT Node"
-- 1 câble USB Micro-B
+- 1 carte programmable STeaMi
+- 1 câble USB-C qui transporte les données
+- 1 ordinateur avec Chrome ou Edge
+- Aucun montage : la LED est sur la carte
 
-<PdfLink href="/pdf/lets-steam/LS_R1AS01_LED_FR.pdf">Télécharger en PDF</PdfLink>
+<PdfLink href="https://makecode.steami.cc/docs/static/letssteam/LS_R1AS01_LED_FR_STeaMi.pdf">Télécharger en PDF</PdfLink>
 
 </div>
 
-<img src="/img/ressources/lets-steam/r1as01-led/icone.png" alt="Faisons clignoter une LED" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/lets-steam/r1as01-led/icone.png" alt="Une LED rouge" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 
 ---
 
+:::info[Fiche mise à jour pour la carte STeaMi]
+
+Cette fiche est la mise à jour, pour la carte **STeaMi**, de la fiche historique du projet Let's STEAM. La première version utilisait la carte STM32 IoT Node, dont l'éditeur MakeCode va être arrêté. Les programmes se créent maintenant sur [makecode.steami.cc](https://makecode.steami.cc/).
+
+:::
+
+:::info[Version STeaMi / MicroPython]
+
+Cette activité existe aussi en **MicroPython**, pour la même carte, dans le projet I-Novmicro : [Faire clignoter une LED](/ressources/inovmicro-exao/i01-led).
+
+:::
+
 ## De quoi parle-t-on ?
 
-Une LED est un composant électronique qui produit de la lumière lorsqu'elle est traversée par un courant. Elle peut être utilisée pour éclairer une pièce, ou pour indiquer quelque chose (un réservoir presque vide, une machine allumée, etc.). Les LED existent sous différentes formes et couleurs.
+Le voyant d'un chargeur, la veilleuse d'un téléviseur, le feu arrière d'un vélo : la plupart de ces lumières sont des LED. Une LED (en anglais *light-emitting diode*, diode électroluminescente) est un composant électronique qui produit de la lumière quand un courant la traverse. Elle sert à éclairer, ou à dire quelque chose : la batterie est vide, la machine est allumée.
+
+Celle de la STeaMi est juste au-dessus du bouton MENU. Elle est reliée au microcontrôleur, le petit ordinateur de la carte. Quand le programme fait passer le courant, la LED s'allume ; quand il le coupe, elle s'éteint. Dans cette activité de prise en main, vous allez écrire votre premier programme : la faire clignoter.
 
 ## Objectifs d'apprentissage
 
-- Programmer avec des blocs
-- Apprendre les bases de MakeCode
-- Utiliser la LED intégrée
+À la fin de cette activité, l'élève sera capable de...
+
+- **Assembler** des blocs pour écrire un premier programme dans MakeCode
+- **Essayer** un programme sur la carte simulée, puis l'envoyer sur la vraie carte
+- **Commander** la LED de la carte
+- **Expliquer** à quoi servent les pauses dans un clignotement
+- **Imaginer** d'autres signaux lumineux : feu tricolore, SOS
 
 ---
 
 ## Étape 1 - Construire
 
-:::info[Concept clé : la broche]
-
-Dans cette activité de prise en main, vous allez aborder le concept de **broche**. Une broche est un fil physique connecté directement au microcontrôleur. L'état d'une broche donne des informations sur le passage ou non du courant dans celle-ci. Plus précisément :
-- **LOW** signifie qu'il n'y a pas de courant
-- **HIGH** signifie qu'il y a du courant.
-
-Pour rendre le courant visible, on utilise un composant appelé LED (light-emitting diode) déjà disponible sur la carte, qui s'allumera lorsque le courant passera par la broche.
-:::
-
 ### 1. Connecter la carte à l'ordinateur
 
-Avec votre câble USB, connectez la carte à votre ordinateur en utilisant le connecteur **micro-USB ST-LINK** (en bas à droite de la carte). Vous devriez voir un nouveau lecteur appelé **DIS_L4IOT** sur votre ordinateur. Ce lecteur est utilisé pour programmer la carte en copiant simplement un fichier binaire.
+Brancher la carte à l'ordinateur avec le câble USB-C (le connecteur est en haut de la carte). Un nouveau lecteur, **STEAMI**, apparaît sur l'ordinateur.
+
+:::info[Attention : sauvegarder ses fichiers]
+
+MakeCode remplace le programme présent sur la carte et efface ses fichiers. Les copier avant s'ils doivent servir.
+
+:::
 
 ### 2. Ouvrir MakeCode
 
-Allez dans l'éditeur MakeCode de Let's STEAM. Sur la page d'accueil, créez un nouveau projet en cliquant sur le bouton "Nouveau projet". Donnez à votre projet un nom plus expressif que "Sans titre" et lancez votre éditeur.
+Avec Chrome ou Edge, aller sur [makecode.steami.cc](https://makecode.steami.cc/). Cliquer sur **Nouveau projet**, lui donner un nom parlant, par exemple « Clignotant », puis cliquer sur **Créer**.
 
-**Ressource :** [makecode.lets-steam.eu](https://makecode.lets-steam.eu)
+À gauche, une carte simulée essaie le programme. Au milieu, les catégories rangent les blocs par couleur. À droite, on assemble les blocs.
 
-### 3. Organiser les blocs
+### 3. Assembler les blocs
 
-Pour faire clignoter une LED avec l'éditeur de blocs, suivez les étapes ci-dessous.
+**Trouver la boucle infinie.** La LED doit clignoter sans fin : ses blocs vont dans « répéter indéfiniment ». Ce bloc est déjà dans un nouveau projet, à côté de « au démarrage », qui restera vide. Il se trouve aussi dans la catégorie **Boucles**.
 
-#### Ajouter une boucle infinie
+<img src="/img/ressources/lets-steam/r1as01-led/nouveau-projet.webp" alt="Un nouveau projet dans MakeCode, avec les blocs au démarrage et répéter indéfiniment" style={{width: '760px', maxWidth: '100%', height: 'auto'}} />
 
-Comme on veut que le programme fasse clignoter la LED indéfiniment, la première étape consiste à ajouter le bloc **"toujours"**. Il est présent par défaut à l'ouverture de l'éditeur, mais vous pouvez également le trouver dans le sous-menu **BOUCLES**.
+**Allumer la LED.** Ouvrir la catégorie **LED** et faire glisser le bloc « allumer la LED en rouge » à l'intérieur de « répéter indéfiniment ». Sur la carte simulée, la LED s'allume aussitôt. Le petit menu du bloc permet de choisir une autre couleur.
 
-![Ajouter une boucle forever](/img/ressources/lets-steam/r1as01-led/Ajouter-une-boucle-forever.png)
+<img src="/img/ressources/lets-steam/r1as01-led/categorie-led.webp" alt="La catégorie LED et le bloc allumer la LED en rouge" style={{width: '760px', maxWidth: '100%', height: 'auto'}} />
 
-#### Allumer la LED
+**Créer le clignotement.** Dans la catégorie **Boucles**, prendre le bloc « pause » et le placer sous « allumer la LED en rouge ». Le régler sur 500 ms : 500 millisecondes font une demi-seconde.
 
-Contrôler une LED est une tâche simple car elle ne peut être qu'allumée (le courant la traverse) ou éteinte (le courant ne circule pas). Pour cela, il faut définir l'état de la broche (plus communément appelée *pin*) où la LED est connectée. Ici, mettre l'état de la broche sur **HIGH** allume la LED, et le mettre sur **LOW** l'éteint. Dans MakeCode, pour contrôler l'état d'une broche, sélectionnez le sous-menu **BROCHES**, puis faites glisser le bloc **digital write** à l'intérieur de la boucle **toujours**.
+<img src="/img/ressources/lets-steam/r1as01-led/categorie-boucles.webp" alt="La catégorie Boucles et le bloc pause" style={{width: '760px', maxWidth: '100%', height: 'auto'}} />
 
-![Broche digital write](/img/ressources/lets-steam/r1as01-led/broche-digital-write.png)
+Dans la catégorie **LED**, prendre « éteindre la LED » et le placer sous la pause. Ajouter dessous une deuxième pause de 500 ms. Sans elle, la LED se rallumerait aussitôt et on ne la verrait pas s'éteindre.
 
-#### Créer le clignotement
+:::info[Gagner du temps]
 
-Pour qu'on voie la LED clignoter, elle doit rester allumée puis éteinte pendant des durées similaires. Cela se fait en deux étapes :
+Pour copier un bloc déjà réglé, faire un clic droit dessus, puis choisir **Dupliquer**.
 
-**1) Créer une pause lorsque la LED est allumée pour voir la lumière :** avant d'éteindre la LED, il faut attendre un petit temps, par exemple une demi-seconde (500 millisecondes), avec la lumière allumée. Pour ce faire, ajoutez le bloc **pause** (à l'intérieur du sous-menu **BOUCLES**), et définissez la valeur à 500 (pour 500 millisecondes).
-
-![Créer une pause](/img/ressources/lets-steam/r1as01-led/creer-une-pause.png)
-
-:::info[Astuce]
-Vous pouvez choisir une valeur dans la liste, ou saisir directement une valeur personnalisée.
 :::
 
-**2) Éteindre la lumière pendant une durée similaire pour créer le clignotement :** jusqu'à présent, vous avez fait la moitié du travail ! Ajoutez un autre bloc **digital write** et un autre bloc **pause** pour éteindre la LED et attendre à nouveau 500 ms. Avec la boucle infinie, on voit ce clignotement se répéter à l'infini.
+Sur la carte simulée, la LED reste allumée une demi-seconde, puis éteinte une demi-seconde, et recommence sans fin.
 
-![Éteindre la lumière](/img/ressources/lets-steam/r1as01-led/eteindre-la-lumiere.png)
-
-:::info[Astuce]
-Au lieu de choisir des blocs dans les sous-menus, vous pouvez cliquer avec le bouton droit de la souris sur un bloc et le "dupliquer".
-:::
-
-Grâce à cette activité facile, vous avez découvert comment créer un morceau de code en utilisant la programmation par blocs. Vous pouvez jeter un coup d'oeil à l'éditeur JavaScript pour voir le code généré tel qu'il est indiqué dans la section "Programmer" ci-dessous. Dans les prochaines fiches d'activité, vous pouvez copier/coller directement dans l'éditeur JavaScript de MakeCode le code fourni pour voir le résultat en blocs.
+<img src="/img/ressources/lets-steam/r1as01-led/programme-termine.webp" alt="Le programme terminé : la LED clignote sur la carte simulée" style={{width: '760px', maxWidth: '100%', height: 'auto'}} />
 
 ### 4. Programmer la carte
 
-Si ce n'est pas déjà fait, pensez à donner un nom à votre projet et cliquez sur le bouton **"Télécharger"**. Copiez le fichier binaire sur le lecteur **DIS_L4IOT** et attendez que la carte finisse de clignoter. Votre premier programme est maintenant en cours d'exécution et la LED intégrée devrait clignoter !
+La première fois, ouvrir le menu `...` à droite de **Télécharger**, choisir **Connecter l'appareil** et suivre les étapes. Cliquer ensuite sur **Télécharger** : le programme est copié sur la carte et la LED se met à clignoter.
+
+Avec un autre navigateur, choisir **Télécharger en tant que fichier**, puis glisser le fichier sur le lecteur STEAMI.
 
 ### 5. Exécuter, modifier, s'amuser
 
-Votre programme s'exécutera automatiquement chaque fois que vous le sauvegarderez ou que vous réinitialiserez votre carte (en appuyant sur le bouton RESET). Essayez de comprendre le code et commencez à le modifier en changeant la période entre deux clignotements. Vous pouvez aussi essayer de faire clignoter la LED à différents rythmes ou de faire un SOS visuel en morse.
+Le programme démarre dès qu'il est arrivé sur la carte, puis à chaque mise sous tension. Pour le relancer, appuyer sur le bouton **RESET**, au dos de la carte.
 
-**Ressource :** https://en.wikipedia.org/wiki/SOS
+Changer maintenant les durées : que se passe-t-il avec 100 ms ? avec 2 000 ms ? Essayer aussi deux pauses différentes, puis une autre couleur. À chaque essai, cliquer de nouveau sur **Télécharger**.
 
 ---
 
 ## Étape 2 - Programmer
 
-<div style={{display: 'flex', gap: '1.5rem', alignItems: 'flex-start', flexWrap: 'wrap'}}>
-<div style={{flex: '1', minWidth: '280px'}}>
+<img src="/img/ressources/lets-steam/r1as01-led/clignoter.webp" alt="Répéter indéfiniment : allumer la LED en rouge, pause 500 ms, éteindre la LED, pause 500 ms" style={{width: '273px', maxWidth: '100%', height: 'auto'}} />
 
-![Programme complet en blocs](/img/ressources/lets-steam/r1as01-led/lets-steam-screenshot-1.png)
+### Comment cela fonctionne-t-il ?
 
-</div>
-<div style={{flex: '1', minWidth: '280px'}}>
+La carte exécute les blocs de haut en bas, puis recommence. MakeCode sait aussi montrer ce programme sous forme de texte, en JavaScript : il suffit de cliquer sur **JavaScript**, en haut de l'écran.
 
 ```javascript
 forever(function () {
-    pins.LED.digitalWrite(true)
+    leds.setLedRGB(AllColors.Red)
     pause(500)
-    pins.LED.digitalWrite(false)
+    leds.setLedRGBOff()
     pause(500)
 })
 ```
 
-### Fonctionnement du programme
+- `forever` correspond à « répéter indéfiniment » : la carte exécute les instructions entre accolades, puis recommence.
+- `setLedRGB` allume la LED dans la couleur choisie.
+- `pause` attend le nombre de millisecondes indiqué.
+- `setLedRGBOff` éteint la LED.
 
-Voici la traduction en JavaScript du programme en blocs. Les mots-clés sont un peu différents : la fonction `digitalWrite` prend un paramètre booléen (`true` ou `false`). La traduction est facile : `true` signifie **HIGH** et `false` signifie **LOW**.
+:::info[Copier un programme dans MakeCode]
 
-</div>
-</div>
+Dans toutes les fiches, le code JavaScript peut se coller dans l'éditeur : cliquer sur **JavaScript**, coller, puis revenir à **Blocs**. Les blocs apparaissent assemblés.
+
+:::
 
 ---
 
 ## Étape 3 - Améliorer
 
-Tentez de créer un feu de signalisation ferroviaire en utilisant l'autre LED intégrée appelée **LED2**.
+1. **Créer un feu tricolore** : vert pendant 3 secondes, jaune (pour l'orange) pendant 1 seconde, puis rouge pendant 3 secondes. Il suffit de trois couleurs et de trois pauses.
+2. **Lancer un SOS en Morse** : trois éclats courts, trois longs, trois courts, puis une longue pause. La fiche [Envoyer des messages en code Morse](/ressources/lets-steam/r1as06-morse) apprend à envoyer d'autres messages.
+
+---
+
+:::info[Notes pour l'enseignant·e]
+
+**Une séance possible de 15 minutes**
+
+- 3 min : brancher la carte et ouvrir MakeCode. Un groupe déjà prêt aide ses voisins.
+- 7 min : assembler les blocs, regarder la carte simulée, puis télécharger le programme.
+- 5 min : changer les durées. Avant chaque essai, demander : « Que va faire la LED ? »
+
+Les améliorations demandent une dizaine de minutes de plus.
+
+**Si cela ne marche pas**
+
+- **La LED reste allumée** : il manque la seconde pause, ou le bloc « éteindre la LED ».
+- **Rien ne change sur la carte** : le nouveau programme n'a pas été téléchargé.
+- **Un élève est sensible aux flashs** : garder des pauses de 200 ms ou plus.
+
+:::
+
+<details>
+<summary>Réponses et corrigés</summary>
+
+- Avec 100 ms, la LED s'allume 5 fois par seconde. Avec 2 000 ms, un cycle complet dure 4 secondes.
+- Avec deux pauses différentes, la première règle le temps allumé, la seconde le temps éteint.
+- Sans la seconde pause, la LED semble toujours allumée : elle se rallume trop vite pour nos yeux.
+
+Le feu tricolore :
+
+```javascript
+forever(function () {
+    leds.setLedRGB(AllColors.Green)
+    pause(3000)
+    leds.setLedRGB(AllColors.Yellow)
+    pause(1000)
+    leds.setLedRGB(AllColors.Red)
+    pause(3000)
+})
+```
+
+Le SOS, avec une fonction qui évite de répéter les mêmes blocs :
+
+```javascript
+function flash(ms: number) {
+    leds.setLedRGB(AllColors.White)
+    pause(ms)
+    leds.setLedRGBOff()
+    pause(200)
+}
+forever(function () {
+    for (let i = 0; i < 3; i++) {
+        flash(200)
+    }
+    pause(400)
+    for (let i = 0; i < 3; i++) {
+        flash(600)
+    }
+    pause(400)
+    for (let i = 0; i < 3; i++) {
+        flash(200)
+    }
+    pause(1200)
+})
+```
+
+La pause de 1 200 ms sépare deux messages.
+
+</details>
 
 ---
 
 ## Aller plus loin
 
-- **Diode électroluminescente** : apprenez-en plus sur l'histoire des LED, les principes physiques qui les sous-tendent, les typologies et les couleurs.
-  https://en.wikipedia.org/wiki/Light-emitting_diode
+### Pour comprendre
 
-- **Derrière MakeCode - LED sur micro:bit** : comment les LED fonctionnent-elles sur la carte micro:bit ? Apprenez tout cela avec Shawn Hymel (en anglais).
-  https://www.youtube.com/watch?v=qqBmvHD5bCw
+- **Diode électroluminescente** : l'histoire des LED, leur fonctionnement et leurs couleurs. https://fr.wikipedia.org/wiki/Diode_électroluminescente
+- **Courant électrique** : ce qui se déplace dans un circuit et comment on le mesure. https://fr.wikipedia.org/wiki/Courant_électrique
 
-- **Courant et tension - Bases de l'électricité** : tutoriel à destination des débutants en électronique pour explorer le courant, la tension, leur différence et leur fonctionnement.
-  https://www.codrey.com/dc-circuits/current-and-voltage/
+### Pour s'inspirer
 
-- **Boucles** : apprenez-en plus sur les boucles dans MakeCode.
-  https://www.youtube.com/watch?v=wxds6MAtUQ0
+- **La LED en blocs** : d'autres programmes pour la LED de la carte, sur le [wiki STeaMi](https://wiki.steami.cc/docs/software/blocs/apprendre/premiers-programmes/led/).
+- **La suite du parcours** : [Utiliser des boutons-poussoirs](/ressources/lets-steam/r1as03-boutons), pour que la LED réponde à un geste.
 
 ---
 
-*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Elle a été adaptée en 2026 à la carte STeaMi. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*

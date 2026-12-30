@@ -1,11 +1,11 @@
 ---
 id: r1as13-servomoteurs
-title: Animer avec un servomoteur
+title: "Animer avec un servomoteur"
 sidebar_label: "Animer avec un servomoteur"
 sidebar_position: 13
 ---
 
-<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '2rem', marginBottom: '1.5rem'}}>
+<div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '2rem', marginBottom: '1.5rem'}}>
 
 <div style={{flex: 1}}>
 
@@ -14,163 +14,280 @@ sidebar_position: 13
 <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem'}}>
   <span className="badge badge--primary">Informatique</span>
   <span className="badge badge--primary">Technologie</span>
-  <span className="badge badge--info">STM32 IoT Node</span>
+  <span className="badge badge--primary">Ingénierie</span>
+  <span className="badge badge--info">STeaMi</span>
+  <span className="badge badge--info">Servomoteur</span>
+  <span className="badge badge--info">Jacdac</span>
   <span className="badge badge--warning">MakeCode</span>
 </div>
 
 | Projet | Durée | Difficulté | Âge |
 |---|---|---|---|
-| Let's STEAM | 25 minutes | Intermédiaire | 11-15 ans |
-
-:::info[Version STeaMi / MicroPython]
-
-Une version de cette activité portée sur la carte **STeaMi** en **MicroPython** est disponible dans le projet I-Novmicro : [Animer avec un servomoteur](/ressources/inovmicro-exao/i13-servomoteur).
-
-:::
+| Let's STEAM | 45 minutes | Intermédiaire | 11-15 ans |
 
 ## Matériel
 
-- 1 carte programmable "STM32 IoT Node Board"
-- 1 câble USB Micro-B
-- 1 mini-servo SG-90 (1,6 kg)
-- Câbles de connexion
+- 1 carte programmable STeaMi
+- 1 câble USB-C qui transporte les données
+- 1 ordinateur avec Chrome ou Edge
+- 1 module Jacdac « Servo » et 1 servomoteur SG-90
+- 1 module Jacdac « Power », son chargeur et 2 câbles Jacdac
 
 ## Prérequis
 
-- [Boutons et affichage LED](/ressources/lets-steam/r1as03-boutons)
+- [Utiliser des boutons-poussoirs](/ressources/lets-steam/r1as03-boutons)
 
-<PdfLink href="/pdf/lets-steam/LS_R1AS13_Servos_FR.pdf">Télécharger en PDF</PdfLink>
+<PdfLink href="https://makecode.steami.cc/docs/static/letssteam/LS_R1AS13_Servos_FR_STeaMi.pdf">Télécharger en PDF</PdfLink>
 
 </div>
 
-<img src="/img/ressources/lets-steam/r1as13-servomoteurs/icone.png" alt="Servomoteurs" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
+<img src="/img/ressources/lets-steam/r1as13-servomoteurs/icone.png" alt="Un servomoteur" style={{width: '225px', height: '225px', objectFit: 'contain', flexShrink: 0}} />
 
 </div>
 
 ---
+
+:::info[Fiche mise à jour pour la carte STeaMi]
+
+Cette fiche est la mise à jour, pour la carte **STeaMi**, de la fiche historique du projet Let's STEAM. La première version utilisait la carte STM32 IoT Node, dont l'éditeur MakeCode va être arrêté. Les programmes se créent maintenant sur [makecode.steami.cc](https://makecode.steami.cc/).
+
+:::
+
+:::info[Version STeaMi / MicroPython]
+
+Cette activité existe aussi en **MicroPython**, pour la même carte, dans le projet I-Novmicro : [Animer avec un servomoteur](/ressources/inovmicro-exao/i13-servomoteur).
+
+:::
 
 ## De quoi parle-t-on ?
 
-Le servomoteur est un moteur pilotable en position. Il permet de conserver un angle précisément. Il convient pour contrôler un système dont l'angle peut changer au cours du fonctionnement et doit maintenir cette position.
+Une barrière qui se lève, un gouvernail qui s'oriente, un bras de robot qui pose une pièce : chaque fois, il faut atteindre un angle précis et y rester. C'est le travail du **servomoteur**.
+
+Un moteur ordinaire tourne tant qu'il est alimenté. Le servomoteur, lui, mesure sa position, la corrige, et s'arrête à l'angle demandé, entre 0 et 180 degrés.
 
 ## Objectifs d'apprentissage
 
-- Mettre un objet en mouvement
+À la fin de cette activité, l'élève sera capable de...
 
----
-
-## Introduction
-
-Un servomoteur est un moteur doté d'un ensemble de systèmes de contrôle automatique, qui se compose d'un **moteur ordinaire à courant continu** (moteur électrique rotatif qui convertit l'énergie électrique en énergie mécanique), d'un réducteur, d'un **potentiomètre** (diviseur de tension utilisé pour mesurer le potentiel ou la tension électrique) et d'un circuit de contrôle. Il peut définir l'angle de rotation de l'arbre de sortie en envoyant des signaux. En général, un servomoteur a un angle de rotation maximal (par exemple, 180 degrés).
-
-Les servomoteurs sont commandés par l'intermédiaire d'un **câble électrique à trois fils** qui permet d'alimenter le moteur et de lui transmettre des consignes de position sous forme d'un signal codé en largeur d'impulsion, plus communément appelé PWM. Cela signifie que c'est la durée des impulsions qui détermine l'angle absolu de l'axe de sortie et donc la position du bras de commande du servomoteur. Le cycle d'un signal de référence servomoteur est de 20 ms. Sur le servomoteur proposé, la position du bras varie de 0 à 180°, pour des largeurs d'impulsion allant de 1 à 2 ms (respectivement).
-
-**Ressources :** https://en.wikipedia.org/wiki/DC_motor, https://en.wikipedia.org/wiki/Potentiometer
+- **Placer** un axe à un angle précis
+- **Expliquer** pourquoi un moteur a sa propre alimentation
+- **Commander** un mouvement avec deux boutons
+- **Borner** une valeur pour ne pas forcer le moteur
+- **Imaginer** un objet animé par un servomoteur
 
 ---
 
 ## Étape 1 - Construire
 
-<img src="/img/ressources/lets-steam/r1as13-servomoteurs/servo-1.png" alt="Schéma de câblage du servomoteur" style={{maxWidth: '300px', float: 'right', marginLeft: '1rem', marginBottom: '1rem'}} />
+### 1. Brancher le servomoteur
 
-### 1. Connecter le servomoteur à la carte
+Brancher le servomoteur sur la sortie **S1** du module Servo (1). Suivre les couleurs écrites sur le module : *Brown* pour le fil marron, *Red* pour le rouge, *Orange* pour l'orange. N'accrocher rien à l'axe pour le moment.
 
-La broche de contrôle du servomoteur peut se connecter à n'importe quelle broche de sortie analogique (broches PWM) de votre carte. Cet exemple utilise la broche **D4**. Le servomoteur sera connecté comme suit :
+### 2. Relier les modules à la carte
 
-- **Noir** pour GND
-- **Rouge** pour V+ (3V3)
-- **Orange** pour SIG (D4)
+Un câble Jacdac va de la carte au module Power, un autre du module Power au module Servo (2). Brancher enfin le chargeur sur le port USB-C du module Power (3) : un servomoteur demande plus de courant que la carte n'en donne. Poser les modules sur du bois ou du papier, sans qu'ils se touchent.
 
-### 2. Connecter la carte à l'ordinateur
+<img src="/img/ressources/lets-steam/r1as13-servomoteurs/montage.webp" alt="Le montage, sans breadboard : 1 sortie S1, 2 câbles Jacdac, 3 alimentation du servomoteur" style={{width: '420px', maxWidth: '100%', height: 'auto'}} />
 
-Avec votre câble USB, connectez la carte à votre ordinateur en utilisant le **connecteur micro-USB ST-LINK** (sur le coin en haut à droite de la carte). Si tout se passe bien, vous devriez voir apparaître sur votre ordinateur un nouveau lecteur appelé **DIS_L4IOT**. Ce lecteur est utilisé pour programmer la carte en copiant simplement un fichier binaire.
+### 3. Connecter la carte à l'ordinateur
 
-### 3. Ouvrir MakeCode
+Brancher la carte à l'ordinateur avec le câble USB-C (le connecteur est en haut de la carte). Un nouveau lecteur, **STEAMI**, apparaît sur l'ordinateur.
 
-Allez dans l'éditeur MakeCode de Let's STEAM. Sur la page d'accueil, créez un nouveau projet en cliquant sur le bouton "Nouveau projet". Donnez à votre projet un nom plus expressif que "Sans titre" et lancez votre éditeur.
+:::info[Attention : sauvegarder ses fichiers]
 
-**Ressource :** [makecode.lets-steam.eu](https://makecode.lets-steam.eu)
+MakeCode remplace le programme présent sur la carte et efface ses fichiers. Les copier avant s'ils doivent servir.
 
-![MakeCode Editor servomoteur](/img/ressources/lets-steam/r1as13-servomoteurs/MakeCode-Editor.png)
+:::
 
-### 4. Programmer la carte
+### 4. Ouvrir MakeCode et ajouter l'extension
 
-Dans l'éditeur JavaScript de MakeCode, copiez/collez le code disponible dans la section "Programmer" ci-dessous.
+Avec Chrome ou Edge, aller sur [makecode.steami.cc](https://makecode.steami.cc/). Sur la page d'accueil, cliquer sur **Nouveau projet** et lui donner un nom parlant, par exemple « Servo ».
 
-Avant d'essayer ce programme sur la carte, vous pouvez l'essayer directement dans le simulateur. Si vous changez les valeurs 0 et 180, vous verrez directement le résultat.
+Dans la liste des catégories, cliquer sur **Extensions**, puis sur **jacdac-servo** : la catégorie **Modules** apparaît, avec les blocs du servomoteur.
 
-Si ce n'est pas déjà fait, pensez à donner un nom à votre projet et cliquez sur le bouton "Télécharger". Copiez le fichier binaire sur le lecteur **DIS_L4IOT** et attendez que la carte finisse de clignoter. Votre servomoteur commencera à bouger !
+### 5. Programmer la carte
 
-<div style={{display: 'flex', gap: '1rem', margin: '1rem 0', maxWidth: '100%', overflow: 'hidden'}}>
-<img src="/img/ressources/lets-steam/r1as13-servomoteurs/servos.png" alt="Servomoteur" style={{width: '50%', objectFit: 'contain'}} />
-<img src="/img/ressources/lets-steam/r1as13-servomoteurs/servos2.png" alt="Détails servomoteur" style={{width: '50%', objectFit: 'contain'}} />
-</div>
+Assembler les blocs de l'étape 2, « Programmer », et les essayer sur la carte simulée, à gauche de l'écran. La première fois, ouvrir le menu `...` à droite de **Télécharger**, choisir **Connecter l'appareil** et suivre les étapes. Cliquer ensuite sur **Télécharger** : l'axe se met à bouger.
 
-### 5. Exécuter, modifier, jouer
+Avec un autre navigateur, choisir **Télécharger en tant que fichier**, puis glisser le fichier sur le lecteur STEAMI.
 
-Votre programme s'exécutera automatiquement chaque fois que vous le sauvegarderez ou que vous réinitialiserez votre carte (appuyez sur le bouton intitulé **RESET**).
-
-Si tout fonctionne bien, votre servomoteur va commencer à bouger. Essayez de comprendre l'exemple et commencez à le modifier en changeant la période entre les deux mouvements.
+Le programme démarre dès qu'il est arrivé sur la carte, puis à chaque mise sous tension. Pour le relancer, appuyer sur le bouton **RESET**, au dos de la carte.
 
 ---
 
 ## Étape 2 - Programmer
 
+### Faire un demi-tour, puis revenir
+
+Dans **Modules**, prendre deux fois « tourner le servo 1 à ... ° » : écrire 0 dans le premier et 180 dans le second. Ajouter une « pause » de **Boucles** après chacun. Placer le tout dans « répéter indéfiniment ».
+
+<img src="/img/ressources/lets-steam/r1as13-servomoteurs/01-balayage.webp" alt="Tourner le servo à 0 degré, attendre une seconde, le tourner à 180 degrés, attendre une seconde" style={{width: '320px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le même programme en JavaScript</summary>
+
 ```javascript
-// aller de 0 à 180 degrés
 forever(function () {
-    // dire au servomoteur d'aller à la position 180 degrés
-    pins.D4.servoWrite(180)
-    // attendre que le servomoteur atteigne la position
+    modules.servo1.setAngle(0)
     pause(1000)
-    // dire au servomoteur d'aller à la position 0 degré
-    pins.D4.servoWrite(0)
-    // attendre que le servomoteur atteigne la position
+    modules.servo1.setAngle(180)
     pause(1000)
 })
 ```
 
-### Fonctionnement du programme
+</details>
 
-Cet exemple est assez simple puisqu'il s'agit du classique clignotement adapté à un servomoteur.
+<img src="/img/ressources/lets-steam/r1as13-servomoteurs/demi-tour.webp" alt="L'axe va de 0 à 180 degrés, puis revient, avec une seconde d'attente" style={{width: '760px', maxWidth: '100%', height: 'auto'}} />
 
-L'instruction principale est `pins.D4.servoWrite(XXX)`. Cette instruction demande au servomoteur de tourner jusqu'à un angle de XXX degrés, à choisir selon votre projet.
+« Tourner le servo » donne un ordre, mais n'attend pas que le bras soit arrivé : le programme continue tout de suite. La pause laisse au bras le temps de finir son demi-tour. Sans elle, l'ordre suivant arriverait en plein mouvement.
 
-Pour passer d'une position à l'autre, le servomoteur prend un certain temps. Il faut donc toujours ajouter un délai avant de commencer un autre mouvement.
+**Sur la carte simulée**, cliquer sur **ADD SIMULATORS** : un servomoteur simulé apparaît, avec son angle. Remplacer ensuite 1000 par 200 dans les deux pauses : le bras a-t-il encore le temps d'aller au bout ?
 
-Ce programme ne fait que balayer de gauche à droite sans s'arrêter !
+<img src="/img/ressources/lets-steam/r1as13-servomoteurs/simulateur.webp" alt="La carte simulée et le servomoteur simulé" style={{width: '255px', maxWidth: '100%', height: 'auto'}} />
 
-:::info[Servomoteur vs moteur à courant continu]
+**Sur la vraie carte**, télécharger le programme : l'axe fait un demi-tour, attend, puis revient. Fixer alors un bras léger sur l'axe. Ne le tourner jamais à la main : cela peut abîmer les engrenages. Le côté du 0 dépend du servomoteur.
 
-Par rapport à un moteur à courant continu ordinaire, un servomoteur ne tourne que dans une certaine plage d'angles, alors qu'un moteur à courant continu ordinaire (CC) tourne sur un cercle complet.
+:::info[Le saviez-vous ?]
 
-Un moteur CC ordinaire ne peut pas fournir de retour sur l'angle de rotation, mais un servomoteur peut le faire. Leurs utilisations sont donc différentes.
+Un servomoteur reçoit son ordre sous forme d'impulsions, 50 fois par seconde. Leur durée donne l'angle : environ 0,5 milliseconde pour 0°, 1,5 pour 90° et 2,5 pour 180°.
 
-Les moteurs CC ordinaires s'utilisent comme source d'énergie rotative, tandis que les servomoteurs s'utilisent pour donner un certain angle à un objet qu'ils contrôlent, comme faire bouger une articulation de robot.
+:::
+
+### Commander le bras avec deux boutons
+
+Le bras va maintenant obéir : le bouton A le tourne de 15 degrés d'un côté, le bouton B de 15 degrés de l'autre. Créer la variable `angle` : elle retient où se trouve le bras. L'écran l'affiche ; « effacer l'écran » retire l'ancien nombre avant d'écrire le nouveau.
+
+<img src="/img/ressources/lets-steam/r1as13-servomoteurs/02-telecommande.webp" alt="A retire 15 degrés, B ajoute 15 degrés, l'écran affiche l'angle" style={{width: '860px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le même programme en JavaScript</summary>
+
+```javascript
+let angle = 90
+modules.servo1.setAngle(angle)
+screen.value(angle, "°")
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    angle = Math.max(angle - 15, 0)
+    modules.servo1.setAngle(angle)
+    screen.clear()
+    screen.value(angle, "°")
+})
+buttons.onEvent(BoardButton.B, ButtonEvent.Pressed, function () {
+    angle = Math.min(angle + 15, 180)
+    modules.servo1.setAngle(angle)
+    screen.clear()
+    screen.value(angle, "°")
+})
+```
+
+</details>
+
+<img src="/img/ressources/lets-steam/r1as13-servomoteurs/pas-de-15.webp" alt="Le bras part de 90 degrés et avance par pas de 15" style={{width: '300px', maxWidth: '100%', height: 'auto'}} />
+
+**Des bornes pour ne pas forcer.** À 180°, le bras est au bout de sa course. « min de angle + 15 et 180 » garde le plus petit des deux nombres : l'angle ne dépasse jamais 180. De même, « max de angle - 15 et 0 » l'empêche de descendre sous 0.
+
+**Essayer, puis modifier.** Combien d'appuis sur B faut-il pour aller de 90 à 180 degrés ? Remplacer ensuite 15 par 5 : le geste devient plus précis, mais il faut trois fois plus d'appuis.
+
+**Prévoir avant d'essayer.** Le bras est à 150 degrés et l'on appuie trois fois sur B. Quel angle l'écran affiche-t-il ? Et si l'on retirait « min » du programme ? Noter sa réponse sur une feuille, puis la vérifier sur la carte simulée.
+
+:::info[Comme un modèle réduit]
+
+Le gouvernail d'un modèle réduit obéit de la même façon : le pilote pousse une manette, la radio envoie un angle, et un servomoteur oriente le gouvernail.
+
 :::
 
 ---
 
 ## Étape 3 - Améliorer
 
-1. Essayez de réduire autant que possible la valeur de la pause pour supprimer tout arrêt dans le mouvement.
-2. Ajoutez des instructions pour faire un arrêt court en position médiane. Adaptez le délai de la pause pour être sûr que l'arrêt soit très court.
-3. Transformez ce programme pour réaliser une minuterie avec un servomoteur. À chaque pas, déplacez le servo de 3 degrés. Adaptez le délai de sorte que chaque étape prenne approximativement 1 s.
-4. Démarrer le mouvement de balayage uniquement lorsque le bouton USER a été enfoncé.
+1. **Régler un essuie-glace** : dans le premier programme, faire aller le bras de 30 à 150 degrés. Changer les pauses : pluie fine, puis averse. Quelle est la pause la plus courte qui le laisse finir son mouvement ?
+2. **Faire saluer une marionnette** : coller une main en papier sur le bras. Avec le capteur de distance de la carte, elle s'agite dès que quelqu'un s'approche à moins de 20 cm.
+3. **Fabriquer une aiguille des secondes** : une boucle « pour index variant de 0 à 60 » avance le bras de 3 degrés chaque seconde. Il traverse le cadran en une minute. C'est l'idée de la fiche suivante !
+
+---
+
+:::info[Notes pour l'enseignant·e]
+
+**Une séance possible de 45 minutes**
+
+- 5 min : chercher ensemble des objets dont une pièce tourne puis s'arrête à un endroit précis.
+- 10 min : brancher les modules et le servomoteur, sans fixer de bras.
+- 10 min : écrire le premier programme, l'essayer sur la carte simulée, puis sur la vraie.
+- 15 min : ajouter les boutons ; les équipes rapides choisissent une amélioration.
+- 5 min : comparer les réponses et ranger, en débranchant d'abord le chargeur.
+
+**Si cela ne marche pas**
+
+- **Rien ne bouge** : le chargeur du module Power est-il branché ? Sans lui, les modules restent éteints.
+- **Les voyants sont allumés, mais le bras est immobile** : vérifier le sens de la prise du servomoteur.
+- **Le bras vibre ou grogne** : il force au bout de sa course. Rester entre 10 et 170 degrés.
+- **Le bras tourne à l'envers** : c'est normal, le côté du 0 change d'un modèle à l'autre.
+
+:::
+
+<details>
+<summary>Réponses et corrigés</summary>
+
+- Avec des pauses de 200 ms, le bras fait demi-tour trop tôt : il lui faut environ un tiers de seconde pour parcourir 180 degrés.
+- De 90 à 180 degrés, il faut 6 appuis.
+- À partir de 150 degrés, trois appuis mènent à 180 et non à 195, grâce à « min ».
+
+La marionnette salue quand on s'approche, puis revient au centre :
+
+<img src="/img/ressources/lets-steam/r1as13-servomoteurs/03-salut.webp" alt="Si un objet est à moins de 200 mm, tourner le servo à 60 puis à 120 degrés, sinon à 90" style={{width: '393px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>La marionnette en JavaScript</summary>
+
+```javascript
+forever(function () {
+    if (sensors.isNear(200)) {
+        modules.servo1.setAngle(60)
+        pause(300)
+        modules.servo1.setAngle(120)
+        pause(300)
+    } else {
+        modules.servo1.setAngle(90)
+    }
+    pause(50)
+})
+```
+
+</details>
+
+L'aiguille des secondes : 60 pas de 3 degrés font 180 degrés.
+
+<img src="/img/ressources/lets-steam/r1as13-servomoteurs/04-minuterie.webp" alt="Pour index variant de 0 à 60, tourner le servo à index fois 3 degrés" style={{width: '528px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>L'aiguille en JavaScript</summary>
+
+```javascript
+for (let index = 0; index <= 60; index++) {
+    modules.servo1.setAngle(index * 3)
+    pause(1000)
+}
+```
+
+</details>
+
+</details>
 
 ---
 
 ## Aller plus loin
 
-- **Servomoteur** : apprenez-en plus sur le mécanisme et le fonctionnement du servomoteur.
-  https://en.wikipedia.org/wiki/Servomotor
+### Pour comprendre
 
-- **Servomoteurs sur micro:bit** : tout sur les servomoteurs et leur utilisation dans MakeCode avec Shawn Hymel.
-  https://www.youtube.com/watch?v=okxooamdAP4&t=200s
+- **Servomoteur** : ce que cache le petit boîtier, un moteur, des engrenages et un capteur d'angle. https://fr.wikipedia.org/wiki/Servomoteur
+- **Modulation de largeur d'impulsion** : comment une simple durée peut transporter un ordre. https://fr.wikipedia.org/wiki/Modulation_de_largeur_d'impulsion
 
-- **Bras robotique trieur de couleurs DIY** : apprenez à fabriquer votre propre bras robotique de triage des couleurs à l'aide de capteurs ultrasoniques et IR.
-  https://thestempedia.com/project/diy-color-sorting-robotic-arm/
+### Pour s'inspirer
+
+- **Robot industriel** : des bras articulés qui soudent, peignent ou emballent dans les usines. https://fr.wikipedia.org/wiki/Robot_industriel
+- **Le servomoteur en blocs** : d'autres programmes, sur le [wiki STeaMi](https://wiki.steami.cc/docs/software/blocs/apprendre/montages/servomoteur/).
+- **La suite du parcours** : [Fabriquer un minuteur à œufs électronique](/ressources/lets-steam/r1as14-minuteur).
 
 ---
 
-*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+*Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Elle a été adaptée en 2026 à la carte STeaMi. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
