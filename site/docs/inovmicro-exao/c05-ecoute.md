@@ -98,7 +98,7 @@ La carte qui écoute n'envoie rien. Elle fait deux choses.
 
 | Bloc                                              | Ce qu'il fait                                                                                   |
 | ------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| <Bloc type="communication_steami_radio_onValueReceived" /> | Exécute ses instructions à chaque message reçu. Le nom et la valeur sont rangés dans deux variables. |
+| <Bloc type="communication_steami_onRadioValueReceived" /> | Exécute ses instructions à chaque message reçu. Le nom et la valeur sont rangés dans deux variables. |
 | <Bloc type="communication_serialWrite" /> | Écrit un texte dans la console de l'ordinateur.                                                 |
 | <Bloc type="text_join" /> | Assemble plusieurs morceaux de texte en un seul.                                                |
 | <Bloc type="variables_set" /> | Range une valeur dans une variable pour la retrouver plus tard.                                 |
