@@ -33,7 +33,7 @@ sidebar_position: 20
 - 3 cartes STeaMi par équipe (V1b ou V1c), reliées chacune à un ordinateur ou à une alimentation USB
 - 1 câble USB de données par carte (micro-USB pour une STeaMi V1a ou V1b, USB-C pour une V1c)
 - 1 ordinateur avec un navigateur récent pour l'éditeur Vittascience
-- 1 servomoteur à 3 fils par équipe, pour la partie III (rouge sur 3V, noir sur GND, jaune sur P10). P10 est un petit contact du connecteur de bord, trop étroit pour une pince crocodile : le relier par une carte d'extension du connecteur de bord compatible micro:bit, qui ressort les broches
+- Pour la partie III, par équipe : 1 servomoteur à 3 fils, les modules Servo et Power du kit Jacdac B de KittenBot et 1 chargeur USB pour le module Power
 
 </div>
 
@@ -62,7 +62,7 @@ Chaque programme existe dans trois langages, au choix de l'élève ou de l'ensei
 Dans chaque fiche, le bouton « Essayer sur la carte » envoie le programme du rôle sur la carte branchée : en MicroPython il s'exécute dans la mémoire de la carte sans être enregistré, en Arduino il est installé sur la carte et y reste.
 
 :::info[Source du kit]
-Le kit reprend les activités du livret de Vittascience écrit pour la carte micro:bit. Les scénarios, les rôles et les noms des requêtes restent ceux du livret. Seul ce que la carte impose change : radio Bluetooth Low Energy, écran rond, servomoteur sur la broche P10.
+Le kit reprend les activités du livret de Vittascience écrit pour la carte micro:bit. Les scénarios, les rôles et les noms des requêtes restent ceux du livret. Seul ce que la carte impose change : radio Bluetooth Low Energy, écran rond, servomoteur sur un module Jacdac.
 :::
 
 ---
@@ -149,7 +149,7 @@ La série suit les six parties du livret. Chaque ligne indique les chapitres, le
 - **Salle à plusieurs équipes.** Le groupe radio filtre la réception, pas l'encombrement : toutes les cartes de la salle partagent le même espace radio. Avant la partie V, faire un essai dans la salle avec au moins six cartes qui émettent en même temps. Les fiches de cette partie le rappelleront.
 - **Difficulté.** Le livret indique 1 étoile sur 3 pour les parties I et II et 1,5 pour la partie III. Les pages lues du livret ne donnent pas de niveau pour les parties IV et V : les niveaux de ce tableau sont une estimation d'après le contenu (exécution de code à distance, puis chiffrement à clé publique et certificats).
 - **Cartes compatibles.** Le kit vise les cartes V1b et V1c de série. Une carte dont la puce n'a que 256 Kio de mémoire flash ne peut pas recevoir MicroPython, donc ni le parcours MicroPython ni celui en blocs.
-- **Écart au livret.** Le servomoteur se branche sur la broche P10, et non P0 comme sur la micro:bit.
+- **Écart au livret.** Le servomoteur se branche sur un module Jacdac, et non sur la broche P0 comme avec la micro:bit.
 
 :::
 
@@ -173,4 +173,4 @@ La série suit les six parties du livret. Chaque ligne indique les chapitres, le
 
 _Cette série fait partie du projet [I-Novmicro #2 : Action EXAO](/projets/inovmicro-exao). Informations basées sur la [documentation officielle STeaMi](https://wiki.steami.cc/)._
 
-_Adapté du livret *Kit cybersécurité* de Vittascience (A. Escriva, P. Flores), licence [CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr), disponible sur [le site de Vittascience](https://fr.vittascience.com/). Modifications : parcours regroupés en fiches par partie, activités transposées de la micro:bit à la carte STeaMi (radio, écran, servomoteur sur P10) et proposées en blocs, en MicroPython et en Arduino._
+_Adapté du livret *Kit cybersécurité* de Vittascience (A. Escriva, P. Flores), licence [CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr), disponible sur [le site de Vittascience](https://fr.vittascience.com/). Modifications : parcours regroupés en fiches par partie, activités transposées de la micro:bit à la carte STeaMi (radio, écran, servomoteur sur un module Jacdac) et proposées en blocs, en MicroPython et en Arduino._

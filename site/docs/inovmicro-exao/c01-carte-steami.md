@@ -47,7 +47,7 @@ sidebar_position: 21
 
 Avant une partie de jeu vidéo, on prend la manette en main : quel bouton fait sauter, lequel ouvre le menu. Avant de conduire une voiture inconnue, on cherche les phares et le klaxon. La STeaMi demande le même petit tour avant de s'en servir.
 
-Dans les activités du kit, une équipe espionne une conversation, casse un mot de passe ou fabrique un faux certificat. Chaque rôle est tenu par une carte : un client, un serveur, une carte malveillante. Presque tout repose sur quelques éléments de la carte : l'écran qui montre ce qui se passe, les boutons qui déclenchent les actions, le connecteur de bord qui accueille le servomoteur et la radio par laquelle les cartes se parlent.
+Dans les activités du kit, une équipe espionne une conversation, casse un mot de passe ou fabrique un faux certificat. Chaque rôle est tenu par une carte : un client, un serveur, une carte malveillante. Presque tout repose sur quelques éléments de la carte : l'écran qui montre ce qui se passe, les boutons qui déclenchent les actions, le connecteur Jacdac qui accueille le servomoteur et la radio par laquelle les cartes se parlent.
 
 Cette fiche fait repérer ces éléments sur une photo, puis sur la vraie carte. Elle se termine par deux petits programmes déjà écrits, lancés d'un clic : le premier affiche le nom radio de la carte, le second fait sonner son buzzer. La présentation complète de la carte, capteurs compris, se trouve dans [Découvrir la carte STeaMi](/ressources/inovmicro-exao/decouverte-steami).
 
@@ -81,7 +81,7 @@ Le kit reprend les activités du livret de Vittascience écrit pour la carte mic
 La photo montre les deux faces d'une STeaMi V1c. Les numéros ne marquent que les éléments dont le kit se sert. Prendre sa carte en main et retrouver chaque numéro dessus, en la retournant pour la face arrière.
 
 <figure style={{ margin: '1rem auto', textAlign: 'center' }}>
-  <img src="/img/ressources/inovmicro-exao/c01-carte-steami/carte-v1c-reperes.webp" alt="Photo des deux faces d'une STeaMi V1c avec des repères jaunes numérotés. Face avant : 1 l'écran rond, 2 le bouton A, 3 le bouton B, 4 la LED RGB, 5 le petit contact P10 du connecteur de bord, entre les anneaux 1 et 2, 6 l'anneau 3V, 7 l'anneau GND. Face arrière : 8 le port USB, 9 la zone de l'antenne radio en haut, 10 le buzzer au centre, 11 le bouton Reset à sa droite." style={{ maxWidth: '100%', height: 'auto', margin: '0 auto' }} />
+  <img src="/img/ressources/inovmicro-exao/c01-carte-steami/carte-v1c-reperes.webp" alt="Photo des deux faces d'une STeaMi V1c avec des repères jaunes numérotés. Face avant : 1 l'écran rond, 2 le bouton A, 3 le bouton B, 4 la LED RGB, 5 les deux connecteurs Jacdac, sur les côtés gauche et droit. Face arrière : 6 le port USB, 7 la zone de l'antenne radio en haut, 8 le buzzer au centre, 9 le bouton Reset à sa droite." style={{ maxWidth: '100%', height: 'auto', margin: '0 auto' }} />
   <figcaption style={{ margin: 0 }}>Photos : <a href="https://wiki.steami.cc/docs/hardware">wiki STeaMi</a>, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>, repères ajoutés.</figcaption>
 </figure>
 
@@ -91,15 +91,13 @@ La photo montre les deux faces d'une STeaMi V1c. Les numéros ne marquent que le
 | 2   | Bouton A                    | Déclenche l'action principale : envoyer un message, une requête, un mot de passe.                              |
 | 3   | Bouton B                    | Déclenche une seconde action dans certains programmes.                                                         |
 | 4   | LED RGB                     | Une lumière qui change de couleur. Les programmes du kit ne s'en servent pas, mais elle peut servir de signal. |
-| 5   | Contact P10                 | Le petit contact du milieu, entre les anneaux 1 et 2 : il commande le servomoteur (fil jaune).                 |
-| 6   | Anneau 3V                   | Alimente le servomoteur (fil rouge).                                                                           |
-| 7   | Anneau GND                  | La masse, le retour du courant (fil noir du servomoteur).                                                      |
-| 8   | Port USB                    | Relie la carte à l'ordinateur : il l'alimente et transporte les programmes.                                    |
-| 9   | Antenne radio               | La zone de l'antenne (pistes gravées sur la carte). Elle envoie et capte les messages radio des autres cartes. |
-| 10  | Buzzer                      | Joue des bips et des notes.                                                                                    |
-| 11  | Bouton Reset (redémarrage)  | Redémarre la carte et relance le programme qu'elle contient.                                                   |
+| 5   | Connecteurs Jacdac          | Un de chaque côté. L'un d'eux reçoit le câble des modules qui commandent et alimentent le servomoteur.         |
+| 6   | Port USB                    | Relie la carte à l'ordinateur : il l'alimente et transporte les programmes.                                    |
+| 7   | Antenne radio               | La zone de l'antenne (pistes gravées sur la carte). Elle envoie et capte les messages radio des autres cartes. |
+| 8   | Buzzer                      | Joue des bips et des notes.                                                                                    |
+| 9   | Bouton Reset (redémarrage)  | Redémarre la carte et relance le programme qu'elle contient.                                                   |
 
-Les anneaux 6 et 7 sont voisins sur la bande dorée : ne jamais les relier par un fil ou une pince, cela met l'alimentation de la carte en court-circuit. Le servomoteur ne sert qu'à partir de la partie III du kit.
+Sur la bande dorée du bas, les anneaux `3V` et `GND` sont voisins : ne jamais les relier par un fil ou une pince, cela met l'alimentation de la carte en court-circuit. Le servomoteur ne sert qu'à partir de la partie III du kit.
 
 La carte a d'autres boutons (MENU et une croix de direction sous l'écran) et de nombreux capteurs. Le kit ne s'en sert pas.
 
@@ -117,7 +115,7 @@ Le livret d'origine présente la micro:bit avec le même genre de schéma. Le ta
 | --------------------------- | ------------------------------------------------------------------------------------------------ |
 | Matrice de 25 LED           | Un écran rond qui affiche du texte entier, en couleur sur la V1c                                 |
 | Boutons A et B              | Boutons A et B, au même usage                                                                    |
-| Connecteur pour accessoires | Connecteur de bord au même format, le servomoteur se branche sur P10 au lieu de P0               |
+| Connecteur pour accessoires | Connecteur de bord au même format ; le servomoteur se branche sur un module Jacdac, et non sur P0|
 | Radio et Bluetooth          | Radio Bluetooth Low Energy, qui diffuse les messages à toutes les cartes à portée                |
 | Buzzer, bouton reset        | Buzzer et bouton Reset, sur la face arrière                                                      |
 
@@ -184,7 +182,7 @@ Pour ne pas se mélanger avec la table voisine, chaque équipe choisit un **grou
 - Le nom radio `STeaMi-XXXX` est tiré de l'adresse de la carte : il ne change pas d'une séance à l'autre. Une étiquette collée au dos évite les confusions quand trois cartes d'une équipe sont posées côte à côte. Si le nom reste vide, la radio de la carte n'a pas sa pile radio, le programme qui la pilote : voir [La pile radio](https://wiki.steami.cc/docs/software/preparer/pile-radio) sur le wiki STeaMi.
 - La carte ne peut pas émettre et écouter en même temps. Un envoi bloque la carte quelques secondes, ce qui rend les échanges plus lents que sur une micro:bit : le kit est prévu pour cette cadence.
 - Le kit vise les cartes V1b et V1c de série. Les cartes dont la puce n'a que 256 Kio de mémoire flash ne peuvent pas recevoir MicroPython, donc ni le parcours MicroPython ni le parcours en blocs.
-- Le contact P10 fait partie des petits contacts du connecteur, trop rapprochés pour une pince crocodile : le relier au servomoteur par une carte d'extension pour micro:bit, qui ressort les broches. Le servomoteur arrive dans la partie III.
+- Le servomoteur arrive dans la partie III. Il se branche sur les modules Servo et Power du kit Jacdac B de KittenBot, sans fil à relier aux contacts de la bande dorée. Les deux connecteurs Jacdac de la carte s'utilisent indifféremment.
 - Réponses à « Pour réfléchir » : toutes les cartes du même groupe radio, à portée, entendent le message. Le nom radio n'est pas une preuve d'identité : la partie V du kit montre comment une carte malveillante se fait passer pour le serveur avec un faux certificat, puis comment une autorité de confiance l'en empêche.
 
 :::

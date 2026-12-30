@@ -4965,7 +4965,7 @@ export const resources: Resource[] = [
     project: 'inovmicro-exao',
     section: 'Entrées et sorties',
     summary:
-      'Câbler un mini-servomoteur avec une alimentation 5 V externe et le faire tourner de -90° à +90° avec la STeaMi. Introduit la commande par impulsions.',
+      'Brancher un mini-servomoteur sur le module Jacdac Servo et le faire tourner de 0° à 180° avec la STeaMi. Introduit la commande par impulsions.',
     disciplines: ['informatique', 'technologie', 'sciences'],
     tools: ['steami'],
     software: ['python', 'vittascience'],
@@ -4982,6 +4982,7 @@ export const resources: Resource[] = [
       'blocs',
       'servomoteur',
       'SG-90',
+      'Jacdac',
       'PWM',
       'angle',
       'robotique',
@@ -5327,7 +5328,7 @@ export const resources: Resource[] = [
     project: 'inovmicro-exao',
     section: 'Kit cybersécurité/III. Mots de passe',
     summary:
-      "Construire un coffre-fort numérique : une carte STeaMi commande un servomoteur qui joue le verrou et s'ouvre quand elle reçoit par radio le bon mot de passe, envoyé par une carte émettrice. Câblage du servomoteur sur la broche P10, comparaison exacte du texte, en blocs, en MicroPython ou en Arduino.",
+      "Construire un coffre-fort numérique : une carte STeaMi commande un servomoteur qui joue le verrou et s'ouvre quand elle reçoit par radio le bon mot de passe, envoyé par une carte émettrice. Servomoteur branché sur un module Jacdac, comparaison exacte du texte, en blocs, en MicroPython ou en Arduino.",
     disciplines: ['informatique', 'technologie'],
     tools: ['steami'],
     software: ['python', 'vittascience'],

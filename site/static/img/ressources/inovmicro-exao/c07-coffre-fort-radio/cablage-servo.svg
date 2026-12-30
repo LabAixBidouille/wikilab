@@ -1,50 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 270" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#1f2328">
-  <title>Câblage du servomoteur sur la STeaMi : rouge sur 3V, noir sur GND, jaune sur P10</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 402" width="800" height="402"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le verrou du coffre-fort : fermé à 0°, ouvert à 90°</title>
+  <desc id="desc">La carte STeaMi, le module Servo et le module Power sont sur un même câble. Le servomoteur est sur la sortie 1 du module Servo, le chargeur sur le module Power. En bas, le servomoteur dans ses deux positions : à 0 degré, le bras est couché, le verrou est fermé ; à 90 degrés, le bras est dressé, le verrou est ouvert.</desc>
+  <defs><clipPath id="sc"><path d="M297.65 7.09 A212.27 212.27 0 0 1 500.07 155.45 A3.5 3.5 0 0 1 496.73 160 L459.25 160 A7.25 7.25 0 0 0 459.25 174.5 L498.35 174.5 A6.3 6.3 0 0 1 504.65 180.8 L504.65 226.2 A6.3 6.3 0 0 1 498.35 232.5 L459.25 232.5 A7.25 7.25 0 0 0 459.25 247 L501.1 247 A3.5 3.5 0 0 1 504.6 250.59 A141 141 0 0 1 482.89 322.25 A117.2 117.2 0 0 0 465.16 393.93 L479.78 581.2 A16.7 16.7 0 0 1 463.13 599.2 L132.16 599.2 A16.7 16.7 0 0 1 115.51 581.2 L130.13 393.93 A117.2 117.2 0 0 0 112.4 322.25 A141 141 0 0 1 90.69 250.59 A3.5 3.5 0 0 1 94.19 247 L136.05 247 A7.25 7.25 0 0 0 136.05 232.5 L96.95 232.5 A6.3 6.3 0 0 1 90.65 226.2 L90.65 180.8 A6.3 6.3 0 0 1 96.95 174.5 L136.05 174.5 A7.25 7.25 0 0 0 136.05 160 L98.56 160 A3.5 3.5 0 0 1 95.22 155.45 A212.27 212.27 0 0 1 297.65 7.09 Z"/></clipPath><g id="steami" transform="translate(-297.65 -218.67)"><g transform="translate(252 14) rotate(-14)"><rect x="-32" y="-26" width="64" height="46" rx="8" fill="currentColor" stroke="#8b9096" stroke-width="3"/></g><path d="M297.65 7.09 A212.27 212.27 0 0 1 500.07 155.45 A3.5 3.5 0 0 1 496.73 160 L459.25 160 A7.25 7.25 0 0 0 459.25 174.5 L498.35 174.5 A6.3 6.3 0 0 1 504.65 180.8 L504.65 226.2 A6.3 6.3 0 0 1 498.35 232.5 L459.25 232.5 A7.25 7.25 0 0 0 459.25 247 L501.1 247 A3.5 3.5 0 0 1 504.6 250.59 A141 141 0 0 1 482.89 322.25 A117.2 117.2 0 0 0 465.16 393.93 L479.78 581.2 A16.7 16.7 0 0 1 463.13 599.2 L132.16 599.2 A16.7 16.7 0 0 1 115.51 581.2 L130.13 393.93 A117.2 117.2 0 0 0 112.4 322.25 A141 141 0 0 1 90.69 250.59 A3.5 3.5 0 0 1 94.19 247 L136.05 247 A7.25 7.25 0 0 0 136.05 232.5 L96.95 232.5 A6.3 6.3 0 0 1 90.65 226.2 L90.65 180.8 A6.3 6.3 0 0 1 96.95 174.5 L136.05 174.5 A7.25 7.25 0 0 0 136.05 160 L98.56 160 A3.5 3.5 0 0 1 95.22 155.45 A212.27 212.27 0 0 1 297.65 7.09 Z" fill="#1a1a1a"/><g clip-path="url(#sc)" fill="#d2b827"><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(122.68 135.72) rotate(-154)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(142.16 103.47) rotate(-143)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(167.5 75.59) rotate(-132)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(197.76 53.13) rotate(-121)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(397.53 53.13) rotate(-59)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(427.79 75.59) rotate(-48)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(453.14 103.47) rotate(-37)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(472.61 135.72) rotate(-26)"/><path d="M116 580 H480" stroke="#d2b827" stroke-width="42" stroke-dasharray="8 4"/><path d="M129.9 553.5 a16.5 16.5 0 0 1 33 0 V603 h-33 Z"/><path d="M201.9 553.5 a16.5 16.5 0 0 1 33 0 V603 h-33 Z"/><path d="M281.9 553.5 a16.5 16.5 0 0 1 33 0 V603 h-33 Z"/><path d="M362.1 553.5 a16.5 16.5 0 0 1 33 0 V603 h-33 Z"/><path d="M433.1 553.5 a16.5 16.5 0 0 1 33 0 V603 h-33 Z"/><rect x="97" y="188" width="45" height="7.5" rx="3.7"/><rect x="453" y="188" width="45" height="7.5" rx="3.7"/><rect x="97" y="199.5" width="45" height="7.5" rx="3.7"/><rect x="453" y="199.5" width="45" height="7.5" rx="3.7"/><rect x="97" y="211" width="45" height="7.5" rx="3.7"/><rect x="453" y="211" width="45" height="7.5" rx="3.7"/></g><g fill="#ffffff"><circle cx="146.4" cy="553.7" r="11"/><circle cx="218.4" cy="553.7" r="11"/><circle cx="298.4" cy="553.7" r="11"/><circle cx="378.6" cy="553.7" r="11"/><circle cx="449.6" cy="553.7" r="11"/></g><rect x="220" y="260" width="156" height="131" rx="3" fill="#bdbdb9"/><circle cx="297.7" cy="218.7" r="144.4" fill="#bdbdb9"/><circle cx="297.7" cy="218.7" r="131.4" fill="#0b0b0c"/><rect x="278.6" y="412" width="38" height="38" rx="4" fill="#f3f3f3"/><circle cx="297.6" cy="431" r="12" fill="#d5d8dc"/><g transform="translate(187 476) rotate(45)"><rect x="-20.5" y="-20.5" width="41" height="41" rx="4" fill="#9a9da1"/><circle r="11.9" fill="#050505"/></g><g transform="translate(297.6 482.6) rotate(0)"><rect x="-18.0" y="-18.0" width="36" height="36" rx="4" fill="#9a9da1"/><circle r="10.4" fill="#050505"/></g><g transform="translate(379.3 481.8) rotate(-39.3)"><rect x="-17.5" y="-17.5" width="35" height="35" rx="4" fill="#9a9da1"/><circle r="10.1" fill="#050505"/></g><g transform="translate(413.6 454.9) rotate(-39.3)"><rect x="-17.5" y="-17.5" width="35" height="35" rx="4" fill="#9a9da1"/><circle r="10.1" fill="#050505"/></g><g transform="translate(437 146) rotate(-19)"><rect x="-9" y="-17" width="18" height="34" rx="2" fill="#3a3a40"/><path d="M-7 -14 h14 v11 h-14 Z M-7 3 h14 v11 h-14 Z" fill="#d6a03a"/></g></g></defs>
   <defs>
-    <g id="carte">
-      <rect width="48" height="58" rx="8" fill="#1f4e79"/>
-      <circle cx="24" cy="24" r="15" fill="#e8f1fb"/>
-      <circle cx="13" cy="48" r="3.5" fill="#f2c94c"/>
-      <circle cx="35" cy="48" r="3.5" fill="#f2c94c"/>
-    </g>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .cable  { fill: none; stroke: #00796b; stroke-width: 4; stroke-linecap: round; }
+      .fil    { fill: none; stroke: #57606a; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
   </defs>
-  <rect x="1" y="1" width="798" height="268" rx="12" fill="#ffffff" stroke="#d0d7de"/>
 
-  <!-- STeaMi -->
-  <use href="#carte" x="60" y="90"/>
-  <text x="84" y="168" text-anchor="middle" font-weight="bold">STeaMi</text>
-  <text x="84" y="185" text-anchor="middle" font-size="13" fill="#57606a">connecteur de bord</text>
+  <rect class="fond" x="0.5" y="0.5" width="799" height="401" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Le verrou du coffre-fort : fermé à 0°, ouvert à 90°</text>
+  <path class="cable" d="M276 100 H524"/>
+  <rect class="carte" x="221" y="58" width="110" height="92" rx="12"/>
+  <g transform="translate(276 85.5) rotate(0) scale(0.1)" color="#c9cdd3"><use href="#steami"/></g>
 
-  <!-- Carte d'extension -->
-  <rect x="230" y="40" width="230" height="190" rx="10" fill="#f6f8fa" stroke="#57606a" stroke-width="2"/>
-  <text x="345" y="66" text-anchor="middle" font-weight="bold">Carte d'extension</text>
-  <text x="345" y="84" text-anchor="middle" font-size="13" fill="#57606a">compatible micro:bit</text>
-  <line x1="132" y1="119" x2="230" y2="119" stroke="#57606a" stroke-width="3"/>
-
-  <!-- Bornes -->
-  <g font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="bold">
-    <rect x="400" y="110" width="44" height="26" rx="5" fill="#ffffff" stroke="#57606a"/>
-    <text x="422" y="128" text-anchor="middle">3V</text>
-    <rect x="400" y="150" width="44" height="26" rx="5" fill="#ffffff" stroke="#57606a"/>
-    <text x="422" y="168" text-anchor="middle">GND</text>
-    <rect x="400" y="190" width="44" height="26" rx="5" fill="#ffffff" stroke="#57606a"/>
-    <text x="422" y="208" text-anchor="middle">P10</text>
-  </g>
-
-  <!-- Fils -->
-  <g stroke-width="5" stroke-linecap="round" fill="none">
-    <path d="M444 123 H560" stroke="#c92a2a"/>
-    <path d="M444 163 H560" stroke="#1f2328"/>
-    <path d="M444 203 H560" stroke="#e0a800"/>
-  </g>
-  <text x="502" y="114" text-anchor="middle" font-size="13" fill="#c92a2a">rouge</text>
-  <text x="502" y="154" text-anchor="middle" font-size="13" fill="#1f2328">noir</text>
-  <text x="502" y="194" text-anchor="middle" font-size="13" fill="#8a6d00">jaune</text>
-
-  <!-- Servomoteur -->
-  <rect x="560" y="100" width="150" height="120" rx="10" fill="#dbeafe" stroke="#1f4e79" stroke-width="2"/>
-    <circle cx="672" cy="160" r="16" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
-  <rect x="650" y="152" width="52" height="16" rx="8" fill="#ffffff" stroke="#1f4e79" stroke-width="2"/>
-  <text x="635" y="242" text-anchor="middle" font-weight="bold">Servomoteur</text>
-  <text x="635" y="258" text-anchor="middle" font-size="13" fill="#57606a">SG90, trois fils</text>
+  <text class="detail" x="276" y="141" text-anchor="middle">carte STeaMi</text>
+  <rect class="gris" x="345" y="58" width="110" height="92" rx="8"/>
+  <rect x="383" y="81" width="34" height="20" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/><circle cx="393" cy="81" r="6" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><path d="M393 81 L410 71" fill="none" stroke="#1f2328" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="400" y="123" text-anchor="middle">module</text>
+  <text class="detail" x="400" y="139" text-anchor="middle">Servo</text>
+  <path class="fil" d="M400 150 V166"/>
+  <text class="detail" x="400" y="181" text-anchor="middle" style="fill:#1f2328">servomoteur</text>
+  <text class="detail" x="400" y="197" text-anchor="middle" style="fill:#1f2328">sur la sortie 1</text>
+  <rect class="gris" x="469" y="58" width="110" height="92" rx="8"/>
+  <path d="M528 69 L514 89 H524 L520 103 L534 82 H524 Z" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="detail" x="524" y="123" text-anchor="middle">module</text>
+  <text class="detail" x="524" y="139" text-anchor="middle">Power</text>
+  <path class="fil" d="M524 150 V166"/>
+  <text class="detail" x="524" y="181" text-anchor="middle" style="fill:#1f2328">chargeur</text>
+  <line class="sep" x1="24" y1="212" x2="776" y2="212"/>
+  <path d="M304 306 A54 54 0 0 0 196 306" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M299.0 306.0 L309.0 306.0" stroke="#57606a" stroke-width="2"/>
+  <path d="M250.0 257.0 L250.0 247.0" stroke="#57606a" stroke-width="2"/>
+  <path d="M201.0 306.0 L191.0 306.0" stroke="#57606a" stroke-width="2"/>
+  <rect x="235" y="294" width="30" height="40" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M250 306 L292.0 306.0" stroke="#cf222e" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="250" cy="306" r="7" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <text class="nom" x="250" y="358" text-anchor="middle">0° : fermé</text>
+  <path d="M604 306 A54 54 0 0 0 496 306" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M599.0 306.0 L609.0 306.0" stroke="#57606a" stroke-width="2"/>
+  <path d="M550.0 257.0 L550.0 247.0" stroke="#57606a" stroke-width="2"/>
+  <path d="M501.0 306.0 L491.0 306.0" stroke="#57606a" stroke-width="2"/>
+  <rect x="535" y="294" width="30" height="40" rx="3" fill="#8c959f" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M550 306 L550.0 264.0" stroke="#1a7f37" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="550" cy="306" r="7" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <text class="nom" x="550" y="358" text-anchor="middle">90° : ouvert</text>
+  <path class="fleche" d="M340 282 H460" marker-end="url(#fl)"/>
+  <text class="detail" x="400" y="272" text-anchor="middle">bon mot de passe</text>
 </svg>

@@ -118,7 +118,7 @@ Un clic sur une catégorie de la boîte à outils déplie ses blocs. La petite f
 | Communication › Radio | <Bloc type="communication_steami_radioConfig" /> <Bloc type="communication_steami_radioSendString" /> <Bloc type="communication_steami_onRadioDataReceived" /> | toutes        |
 | Communication › Bluetooth      | <Bloc type="communication_steami_bleGetName" /> | toutes        |
 | Texte › Chiffrement            | <Bloc type="text_caesar_cipher" /> | II            |
-| Actionneurs › Moteurs          | <Bloc type="actuators_setServoAngle" /> | III           |
+| Actionneurs › Moteurs          | <Bloc type="actuators_steami_setJacdacServoAngle" /> | III           |
 | Texte › Chiffrement (clés RSA) | <Bloc type="math_RSA_generate_keys" /> <Bloc type="math_RSA_cipher_message" /> <Bloc type="math_RSA_decipher_message" /> | V             |
 
 Pour trouver un bloc sans connaître sa catégorie, taper un mot de son nom dans **Rechercher** (8) : la boîte à outils ne garde que les catégories où il apparaît.

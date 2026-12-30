@@ -1,12 +1,12 @@
 from steami import Radio
-import machine
+from jacdac import Servo
 from steami import Screen
 import utime
 
 steami_screen = Screen()
 steami_screen.begin()
 steami_radio = Radio()
-servo_p10 = machine.PWM(machine.Pin('P10'), freq=50, duty_u16=0)
+jacdac_servo_1 = Servo(output=1)
 
 def steami_radio_take(want):
     if not steami_radio_pending:
@@ -48,10 +48,10 @@ def afficher(etat):
     steami_screen.show()
 
 steami_radio.set_group(0)
-FERME = -90
-OUVERT = 0
+FERME = 0
+OUVERT = 90
 hash_mdp = '77323989'
-servo_p10.duty_u16(int((1550 + min(max(FERME, -90), 90) * 950 / 90) * 65535 / 20000))
+jacdac_servo_1.set_angle(FERME)
 afficher('fermé')
 steami_radio.show_activity(steami_screen)
 
@@ -59,6 +59,6 @@ while True:
     stringData = steami_radio_take(0)
     if stringData != None:
         if stringData == hash_mdp:
-            servo_p10.duty_u16(int((1550 + min(max(OUVERT, -90), 90) * 950 / 90) * 65535 / 20000))
+            jacdac_servo_1.set_angle(OUVERT)
             afficher('ouvert')
     utime.sleep_ms(50)

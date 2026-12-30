@@ -60,7 +60,7 @@ Cette fiche modifie le coffre-fort : il ne connaît plus `password`, mais son em
 </figure>
 
 :::info[Servomoteur du coffre-fort]
-Le coffre-fort est celui des deux fiches précédentes : servomoteur sur P10, rouge sur 3V, noir sur GND, jaune sur P10. Le câblage est décrit dans [Ouvrir un coffre-fort par radio avec un mot de passe](/ressources/inovmicro-exao/c07-coffre-fort-radio).
+Le coffre-fort est celui des deux fiches précédentes : servomoteur sur la sortie 1 du module Jacdac Servo, avec le module Power et son chargeur. Le branchement est décrit dans [Ouvrir un coffre-fort par radio avec un mot de passe](/ressources/inovmicro-exao/c07-coffre-fort-radio).
 :::
 
 ### Glossaire
@@ -165,7 +165,7 @@ Il n'y a pas de programme de départ en Arduino. La correction se trouve plus ba
 <Tabs groupId="langage" defaultValue="blocs">
 <TabItem value="blocs" label="Blocs">
 
-<Blocs sample="kit-cyber/ch09-coffre-fort-depart" alt="Programme de départ de la carte coffre-fort. Au démarrage : la radio est configurée sur le groupe 0, les variables FERME et OUVERT prennent les valeurs -90 et 0, la variable hash_mdp prend un texte vide, le servomoteur de la broche P10 est placé à l'angle FERME, l'écran affiche fermé et l'icône d'activité radio est activée. En boucle : si une chaîne est reçue et qu'elle est égale à hash_mdp, le servomoteur est placé à l'angle OUVERT et l'écran affiche ouvert ; une courte attente termine chaque tour." />
+<Blocs sample="kit-cyber/ch09-coffre-fort-depart" alt="Programme de départ de la carte coffre-fort. Au démarrage : la radio est configurée sur le groupe 0, les variables FERME et OUVERT prennent les valeurs 0 et 90, la variable hash_mdp prend un texte vide, le servomoteur de la sortie 1 du module Jacdac Servo est placé à l'angle FERME, l'écran affiche fermé et l'icône d'activité radio est activée. En boucle : si une chaîne est reçue et qu'elle est égale à hash_mdp, le servomoteur est placé à l'angle OUVERT et l'écran affiche ouvert ; une courte attente termine chaque tour." />
 
 </TabItem>
 <TabItem value="micropython" label="MicroPython">
@@ -216,7 +216,7 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 <Tabs groupId="langage" defaultValue="blocs">
 <TabItem value="blocs" label="Blocs">
 
-<Blocs sample="kit-cyber/ch09-coffre-fort" alt="Programme en blocs de la carte coffre-fort avec empreinte. Au démarrage : la radio est configurée sur le groupe 0, les variables FERME et OUVERT prennent les valeurs -90 et 0, la variable hash_mdp prend la valeur 77323989, le servomoteur de la broche P10 est placé à l'angle FERME, l'écran affiche fermé et l'icône d'activité radio est activée. En boucle : si une chaîne est reçue et qu'elle est égale à hash_mdp, le servomoteur est placé à l'angle OUVERT et l'écran affiche ouvert ; une courte attente termine chaque tour." />
+<Blocs sample="kit-cyber/ch09-coffre-fort" alt="Programme en blocs de la carte coffre-fort avec empreinte. Au démarrage : la radio est configurée sur le groupe 0, les variables FERME et OUVERT prennent les valeurs 0 et 90, la variable hash_mdp prend la valeur 77323989, le servomoteur de la sortie 1 du module Jacdac Servo est placé à l'angle FERME, l'écran affiche fermé et l'icône d'activité radio est activée. En boucle : si une chaîne est reçue et qu'elle est égale à hash_mdp, le servomoteur est placé à l'angle OUVERT et l'écran affiche ouvert ; une courte attente termine chaque tour." />
 
 </TabItem>
 <TabItem value="micropython" label="MicroPython">
@@ -248,7 +248,7 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 ## Étape 4 : Tester avec deux cartes
 
 <figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
-  <img src="/img/ressources/inovmicro-exao/c09-hachage-mots-de-passe/echange-empreinte.svg" alt="Deux échanges avec le coffre-fort, qui garde l'empreinte 77323989. Le bouton A de l'émettrice envoie l'empreinte 77323989 : c'est la même, le servo passe à 0 degré et l'écran affiche ouvert. L'ancien programme de la fiche précédente envoie password en clair : ce n'est pas l'empreinte, le verrou reste fermé." style={{width: '100%', height: 'auto'}} />
+  <img src="/img/ressources/inovmicro-exao/c09-hachage-mots-de-passe/echange-empreinte.svg" alt="Deux échanges avec le coffre-fort, qui garde l'empreinte 77323989. Le bouton A de l'émettrice envoie l'empreinte 77323989 : c'est la même, le servo passe à 90 degrés et l'écran affiche ouvert. L'ancien programme de la fiche précédente envoie password en clair : ce n'est pas l'empreinte, le verrou reste fermé." style={{width: '100%', height: 'auto'}} />
   <figcaption>Le coffre-fort s'ouvre avec l'empreinte, pas avec le mot de passe en clair.</figcaption>
 </figure>
 
@@ -298,7 +298,7 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 
 :::info[Notes pour l'enseignant·e]
 
-- **Angles du coffre-fort à confirmer.** Comme dans les deux fiches précédentes, les angles (-90° fermé, 0° ouvert) et la tenue du servomoteur sur 3 V restent à valider au banc avec un servomoteur SG90.
+- **Angles du coffre-fort.** Comme dans les deux fiches précédentes : 0° fermé, 90° ouvert, à ajuster selon le mécanisme.
 - Les programmes utilisent le groupe 0. Avec plusieurs équipes dans la salle, attribuer un numéro de groupe par équipe avant la séance (bloc « [Radio] choisir le groupe », constante `GROUPE`, ou recompilation en Arduino).
 - Écart au livret : le livret calcule l'empreinte d'un mot de passe choisi par les élèves et l'écrit « en dur » dans le coffre-fort. Les programmes du kit fixent `password`, d'empreinte `77323989` ; les programmes de départ laissent l'empreinte vide pour que les élèves la calculent eux-mêmes. Le programme de départ de l'émettrice est celui de la fiche précédente, avec `pad` déjà écrite.
 - Valeurs vérifiées : `password` donne `77323989`, `NIMPORTE QUOI` donne `74364386`, `ab` donne `01369601`, `ba` donne `01370933`. Le programme Arduino donne les mêmes empreintes que le programme MicroPython.
@@ -337,4 +337,4 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 
 _Cette fiche fait partie du projet [I-Novmicro #2 : Action EXAO](/projets/inovmicro-exao). Informations basées sur la [documentation officielle STeaMi](https://wiki.steami.cc/)._
 
-_Adapté du livret *Kit cybersécurité* de Vittascience (A. Escriva, P. Flores), licence [CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr), disponible sur [le site de Vittascience](https://fr.vittascience.com/). Modifications : messages radio de la STeaMi avec un groupe radio, écran rond de la carte, servomoteur sur la broche P10 avec des angles de -90° et 0°, mot de passe et empreinte fixés à `password` et `77323989`, programmes de départ en blocs et en MicroPython, versions MicroPython et Arduino des programmes._
+_Adapté du livret *Kit cybersécurité* de Vittascience (A. Escriva, P. Flores), licence [CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr), disponible sur [le site de Vittascience](https://fr.vittascience.com/). Modifications : messages radio de la STeaMi avec un groupe radio, écran rond de la carte, servomoteur commandé par un module Jacdac, mot de passe et empreinte fixés à `password` et `77323989`, programmes de départ en blocs et en MicroPython, versions MicroPython et Arduino des programmes._

@@ -33,7 +33,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 ## Matériel
 
-- 2 cartes STeaMi : le coffre-fort de la fiche [Ouvrir un coffre-fort par radio avec un mot de passe](/ressources/inovmicro-exao/c07-coffre-fort-radio), servomoteur branché, et une carte attaquante
+- 2 cartes STeaMi : le coffre-fort de la fiche [Ouvrir un coffre-fort par radio avec un mot de passe](/ressources/inovmicro-exao/c07-coffre-fort-radio), avec ses modules Jacdac, son servomoteur et son chargeur, et une carte attaquante
 - 1 câble USB de données par carte (micro-USB pour une STeaMi V1a ou V1b, USB-C pour une V1c). Attention : un câble qui ne sert qu'à charger un téléphone ne fonctionnera pas.
 - 1 ordinateur avec le navigateur Chrome, Edge ou un autre navigateur basé sur Chromium
 - Un éditeur : Vittascience pour les blocs et MicroPython (voir la fiche [Ouvrir l'éditeur Vittascience pour le kit cybersécurité](/ressources/inovmicro-exao/c02-editeur-vittascience)), ou l'Arduino IDE, installé et configuré comme dans la page [Installer l'Arduino IDE](https://wiki.steami.cc/docs/software/arduino/outils/arduino-ide), avec la [bibliothèque STeaMi](https://wiki.steami.cc/docs/software/arduino/installation)
@@ -194,7 +194,7 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 
 :::info[Notes pour l'enseignant·e]
 
-- **Angles du coffre-fort à confirmer.** Cette fiche réutilise le coffre-fort de la fiche précédente, dont les angles (-90° fermé, 0° ouvert) et la tenue du servomoteur sur 3 V restent à valider au banc.
+- **Angles du coffre-fort.** Cette fiche réutilise le coffre-fort de la fiche précédente : 0° fermé, 90° ouvert, à ajuster selon le mécanisme.
 - Durée de l'attaque : un envoi bloque la carte environ 0,8 s par mot court (une trame radio), plus la pause de 50 ms. Les 50 mots demandent donc environ 41 s (mesuré en MicroPython sur deux V1c : les 50 mots reçus, et le coffre-fort ouvert 0,3 s après le début de l'envoi de `password`), alors que la micro:bit les envoyait en quelques secondes. Si d'autres cartes émettent en même temps, chaque envoi peut durer jusqu'à 3 s de plus : l'attaque devient alors beaucoup plus longue. Pour un essai rapide en classe, raccourcir la liste ou mettre le bon mot de passe en tête.
 - Le dictionnaire est celui du livret, gardé en entier. La pause de 50 ms est aussi celle du livret ; sur la STeaMi, la durée de l'envoi la rend peu visible.
 - Les programmes utilisent le groupe 0. Avec plusieurs équipes dans la salle, attribuer un numéro de groupe par équipe avant la séance (bloc « [Radio] choisir le groupe », constante `GROUPE`, ou recompilation en Arduino), sans quoi l'attaque d'une équipe ouvre le coffre-fort d'une autre.
