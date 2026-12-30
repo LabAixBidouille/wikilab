@@ -152,8 +152,8 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 2. Vérifier que les deux cartes sont dans le même groupe radio.
 3. Démarrer d'abord le coffre-fort : il affiche « fermé ».
 4. Démarrer l'attaquante : son écran affiche le titre « Attaquante », avec les icônes d'activité radio en haut.
-5. Après quelques secondes, le coffre-fort s'ouvre : le servomoteur tourne et son écran affiche « ouvert ». Le mot `password` vient d'être envoyé.
-6. Attendre la fin de l'attaque : l'attaquante affiche « terminé » au bout d'environ 35 secondes.
+5. Après environ 6 secondes, le coffre-fort s'ouvre : le servomoteur tourne et son écran affiche « ouvert ». Le mot `password` vient d'être envoyé.
+6. Attendre la fin de l'attaque : l'attaquante affiche « terminé » au bout d'environ 41 secondes.
 7. Appuyer sur RESET sur le coffre-fort pour le refermer.
 
 <figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '640px'}}>
@@ -166,7 +166,7 @@ Le bouton « Essayer sur la carte » exécute le programme dans la mémoire de l
 Dans le programme du coffre-fort, remplacer `password` par un mot de passe qui n'est pas dans la liste, par exemple un mot inventé avec un chiffre et un signe. Relancer l'attaque : l'attaquante envoie les 50 mots, affiche « terminé », et le coffre-fort reste fermé.
 
 :::info[Raccourcir l'essai]
-Un envoi bloque la carte environ 0,6 s. Pour un essai plus court, retirer des mots de la liste de l'attaquante, ou mettre `password` en tête : le coffre-fort s'ouvre alors dès le premier envoi.
+Un envoi bloque la carte environ 0,8 s. Pour un essai plus court, retirer des mots de la liste de l'attaquante, ou mettre `password` en tête : le coffre-fort s'ouvre alors dès le premier envoi.
 :::
 
 Pour voir ce qui circule entre les cartes : [Écouteur radio](/ressources/inovmicro-exao/ecouteur-radio).
@@ -195,7 +195,7 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 :::info[Notes pour l'enseignant·e]
 
 - **Angles du coffre-fort à confirmer.** Cette fiche réutilise le coffre-fort de la fiche précédente, dont les angles (-90° fermé, 0° ouvert) et la tenue du servomoteur sur 3 V restent à valider au banc.
-- Durée de l'attaque : un envoi bloque la carte environ 0,6 s par mot court (une trame radio), plus la pause de 50 ms. Les 50 mots demandent donc environ 35 s, alors que la micro:bit les envoyait en quelques secondes. Si d'autres cartes émettent en même temps, chaque envoi peut durer jusqu'à 3 s de plus : l'attaque devient alors beaucoup plus longue. Pour un essai rapide en classe, raccourcir la liste ou mettre le bon mot de passe en tête.
+- Durée de l'attaque : un envoi bloque la carte environ 0,8 s par mot court (une trame radio), plus la pause de 50 ms. Les 50 mots demandent donc environ 41 s (mesuré en MicroPython sur deux V1c : les 50 mots reçus, et le coffre-fort ouvert 0,3 s après le début de l'envoi de `password`), alors que la micro:bit les envoyait en quelques secondes. Si d'autres cartes émettent en même temps, chaque envoi peut durer jusqu'à 3 s de plus : l'attaque devient alors beaucoup plus longue. Pour un essai rapide en classe, raccourcir la liste ou mettre le bon mot de passe en tête.
 - Le dictionnaire est celui du livret, gardé en entier. La pause de 50 ms est aussi celle du livret ; sur la STeaMi, la durée de l'envoi la rend peu visible.
 - Les programmes utilisent le groupe 0. Avec plusieurs équipes dans la salle, attribuer un numéro de groupe par équipe avant la séance (bloc « [Radio] choisir le groupe », constante `GROUPE`, ou recompilation en Arduino), sans quoi l'attaque d'une équipe ouvre le coffre-fort d'une autre.
 - Réponses à « Pour réfléchir » :

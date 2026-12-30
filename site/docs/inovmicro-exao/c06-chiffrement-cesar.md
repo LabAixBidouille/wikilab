@@ -291,7 +291,7 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 - Valeurs vérifiées sur les cartes : le client affiche les mêmes soldes qu'en clair (`abcdef` donne « cent vingt cinq »), le serveur répond « erreur » à un identifiant inconnu, et la carte qui écoute ne voit que du texte chiffré (`fhqw ylqjw flqt` pour « cent vingt cinq »). Un serveur Arduino répond à un client MicroPython (vérifié sur cartes).
 - Écart au livret : dans la correction, le serveur répond `erreur` à un identifiant inconnu, là où la fiche précédente répondait `-999`. Le chiffre de César ne changeant pas les chiffres, un `-999` aurait voyagé en clair. Le programme de départ du serveur garde `-999` : l'élève peut le constater et le corriger.
 - En MicroPython, le programme de départ n'a pas la fonction de César, alors que le livret fournit un bloc : les élèves peuvent l'écrire eux-mêmes ou lire la correction. En blocs, le bloc existe déjà.
-- Un envoi bloque la carte de 1,6 à 3 s, et jusqu'à 3 s de plus si d'autres cartes émettent. Les programmes testent « a été appuyé » : inviter à appuyer une seule fois et à patienter.
+- Un envoi bloque la carte de 0,8 à 2 s selon la longueur du message, et jusqu'à 3 s de plus si d'autres cartes émettent. Les programmes testent « a été appuyé » : inviter à appuyer une seule fois et à patienter.
 - Réponses à « Pour réfléchir » :
   - Sans chiffrer le nom, la carte qui écoute devinerait de quoi parle chaque message, et une demande qui reste en clair se reconnaît.
   - Avec des décalages différents, le serveur ne retrouve pas `demande_solde` après déchiffrement, ignore la demande et le client ne reçoit aucune réponse.

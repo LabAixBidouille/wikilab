@@ -143,7 +143,7 @@ La série suit les six parties du livret. Chaque ligne indique les chapitres, le
 :::info[Notes pour l'enseignant·e]
 
 - **Un groupe radio par équipe.** Les programmes corrigés utilisent le groupe 0. Avant de jouer dans une salle partagée, changer le groupe, de 0 à 255, sur les trois cartes de chaque équipe.
-- **L'envoi prend du temps.** La carte n'entend rien pendant qu'elle émet. Un envoi la bloque environ 0,6 s par trame, et jusqu'à 3 s de plus si d'autres cartes émettent en même temps. Les programmes testent donc « le bouton a été appuyé » plutôt que « est appuyé ». Prévoir des échanges plus lents qu'avec la micro:bit.
+- **L'envoi prend du temps.** La carte n'entend rien pendant qu'elle émet. Un envoi la bloque environ 0,8 s pour un message court, puis 0,6 s par trame en plus, et jusqu'à 3 s de plus si d'autres cartes émettent en même temps. Les programmes testent donc « le bouton a été appuyé » plutôt que « est appuyé ». Prévoir des échanges plus lents qu'avec la micro:bit.
 - **Messages courts.** Les messages du kit ne dépassent pas 128 octets.
 - **Pas de radio dans le simulateur.** Le simulateur de l'éditeur ne simule pas plusieurs cartes : il ne permet pas d'essayer une communication radio. Les activités se jouent avec de vraies cartes.
 - **Salle à plusieurs équipes.** Le groupe radio filtre la réception, pas l'encombrement : toutes les cartes de la salle partagent le même espace radio. Avant la partie V, faire un essai dans la salle avec au moins six cartes qui émettent en même temps. Les fiches de cette partie le rappelleront.

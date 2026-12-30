@@ -163,7 +163,7 @@ En Arduino, la console est le moniteur série de l'Arduino IDE, réglé sur 1152
   <figcaption>Le client, le serveur et la carte qui écoute pendant le même échange : l'écoute ne change rien chez les deux autres.</figcaption>
 </figure>
 
-Le client n'a rien fait de différent et le serveur non plus : ils ne savent pas qu'une carte les écoute. Comme à la fiche précédente, le client et le serveur sont bloqués de 1,6 à 3 s pendant qu'ils envoient ; la carte qui écoute, elle, n'émet jamais.
+Le client n'a rien fait de différent et le serveur non plus : ils ne savent pas qu'une carte les écoute. Comme à la fiche précédente, le client et le serveur sont bloqués de 0,8 à 2 s pendant qu'ils envoient ; la carte qui écoute, elle, n'émet jamais.
 
 :::info[Essayer un autre compte]
 Changer l'identifiant du client (par exemple `ghijkl`) et refaire l'essai : le texte qui défile sur la carte qui écoute devient `ghijkl : quarante six`.

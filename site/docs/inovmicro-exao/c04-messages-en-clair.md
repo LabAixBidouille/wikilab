@@ -213,7 +213,7 @@ Le serveur n'a pas de bouton : il attend. Pour chaque message reçu :
   <figcaption>Le client demande, le serveur répond : le solde défile chez le client.</figcaption>
 </figure>
 
-Un envoi bloque la carte de 1,6 à 3 s, car le message compte plusieurs trames de [environ 0,6 s chacune](/ressources/inovmicro-exao/c03-premier-programme-radio). Le client ne regarde plus ses boutons pendant ce temps, et le serveur, lui non plus, ne peut pas écouter pendant qu'il répond. Appuyer une seule fois sur A et attendre la réponse.
+Un envoi bloque la carte environ 0,8 s pour la demande, qui tient dans [une seule trame](/ressources/inovmicro-exao/c03-premier-programme-radio), et jusqu'à 2 s pour la réponse, qui en compte une à trois selon le solde écrit en lettres. Le client ne regarde plus ses boutons pendant ce temps, et le serveur, lui non plus, ne peut pas écouter pendant qu'il répond. Appuyer une seule fois sur A et attendre la réponse.
 
 :::info[Essayer un autre compte]
 Pour interroger un autre compte, changer l'identifiant du client : `ghijkl` donne « quarante six ». Avec un identifiant que le serveur ne connaît pas, le client reçoit `-999`.
@@ -244,7 +244,7 @@ Le programme Arduino de la page est déjà compilé et fixé sur le groupe 0, av
 
 - Le livret d'origine demande aux élèves de construire eux-mêmes le client et le serveur, avec une correction. Cette fiche donne la consigne de chaque programme puis la correction : pour garder l'exercice, laisser les élèves écrire leur programme avant d'ouvrir l'onglet de correction.
 - Les programmes utilisent le groupe 0. Avec plusieurs équipes dans la salle, attribuer un numéro par équipe (bloc « [Radio] choisir le groupe », constante `GROUPE` en MicroPython, ou recompilation en Arduino). Deux équipes sur le même numéro se répondent mutuellement.
-- Un envoi bloque la carte de 1,6 à 3 s, et jusqu'à 3 s de plus si d'autres cartes émettent. Les programmes testent « a été appuyé » : le bouton garde la trace d'un appui même si la carte était occupée. Inviter à appuyer une seule fois et à patienter.
+- Un envoi bloque la carte de 0,8 à 2 s selon la longueur du message, et jusqu'à 3 s de plus si d'autres cartes émettent. Les programmes testent « a été appuyé » : le bouton garde la trace d'un appui même si la carte était occupée. Inviter à appuyer une seule fois et à patienter.
 - Valeurs vérifiées sur les cartes : l'identifiant `abcdef` donne « cent vingt cinq », `ghijkl` donne « quarante six », un identifiant inconnu donne `-999`.
 - Réponses à « Pour réfléchir » :
   - Le serveur répond `-999` pour que le client ne reste pas sans nouvelles et pour signaler l'erreur au lieu de se taire.

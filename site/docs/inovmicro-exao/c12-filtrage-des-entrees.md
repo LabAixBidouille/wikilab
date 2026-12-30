@@ -239,7 +239,7 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 - Le filtre contrôle les caractères, pas le sens du calcul. Avec des chiffres et des opérateurs, on peut encore envoyer un calcul très long à effectuer (des puissances en cascade avec `**` en MicroPython, par exemple) qui occupe le serveur. C'est une piste de discussion sur les limites d'un filtre et sur l'intérêt de limiter aussi la taille et la durée du calcul.
 - Les espaces sont refusés par le filtre, en MicroPython comme en Arduino : `estValide` a la même liste de caractères dans les deux langages. Seul l'interpréteur de la fiche précédente accepte les espaces, parce qu'il n'est pas filtré.
 - Cadre à rappeler aux élèves : l'objectif est de se protéger. Ne tester une injection que sur les cartes de l'équipe, jamais sur le système d'autrui (articles 323-1 et suivants du Code pénal).
-- Un envoi bloque la carte de 1,6 à 3 s, et jusqu'à 3 s de plus si d'autres cartes émettent. Les programmes testent « a été appuyé » : inviter à appuyer une seule fois et à patienter.
+- Un envoi bloque la carte environ 0,8 s pour un calcul court, 2 s pour le message injecté, et jusqu'à 3 s de plus si d'autres cartes émettent. Les programmes testent « a été appuyé » : inviter à appuyer une seule fois et à patienter.
 - Réponses à « Pour réfléchir » :
   - Une liste d'interdits est toujours incomplète : il suffit d'oublier un caractère ou une instruction pour ouvrir la faille. Une liste de permis ferme tout ce qu'on n'a pas prévu.
   - L'attaquant peut mettre l'instruction en première ligne, à la place du calcul : il faut vérifier le contenu, pas seulement la forme.
