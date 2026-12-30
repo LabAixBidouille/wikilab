@@ -37,7 +37,12 @@ sidebar_position: 5
 - [Faire clignoter une LED](/ressources/lets-steam/r1as01-led)
 - [Mesurer la lumière ambiante avec MakeCode](/ressources/lets-steam/r1as04-capteur-lumiere)
 
+<div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.5rem'}}>
 <PdfLink href="https://makecode.steami.cc/docs/static/letssteam/LS_R1AS05_Potentiometer_FR_STeaMi.pdf">Télécharger en PDF</PdfLink>
+<PdfLink href="https://www.canva.com/design/DAHfI8lvzgM/LRJ8eTHeWknMs51Le4dq7Q/view?mode=preview" color="#7d2ae8">Modifier dans Canva</PdfLink>
+</div>
+
+Le bouton Canva ouvre un modèle : chaque enseignant·e modifie sa propre copie, avec un compte Canva.
 
 </div>
 

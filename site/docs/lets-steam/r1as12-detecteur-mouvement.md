@@ -38,7 +38,12 @@ sidebar_position: 12
 - [Fabriquer un thérémine](/ressources/lets-steam/r1as08-theremine)
 - [Mesurer l'inclinaison avec l'accéléromètre](/ressources/lets-steam/r1as09-accelerometre)
 
+<div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.5rem'}}>
 <PdfLink href="https://makecode.steami.cc/docs/static/letssteam/LS_R1AS12_Alarm_FR_STeaMi.pdf">Télécharger en PDF</PdfLink>
+<PdfLink href="https://www.canva.com/design/DAHfJVSLqcU/2DOqqvqUpWctLWcygdD86w/view?mode=preview" color="#7d2ae8">Modifier dans Canva</PdfLink>
+</div>
+
+Le bouton Canva ouvre un modèle : chaque enseignant·e modifie sa propre copie, avec un compte Canva.
 
 </div>
 
