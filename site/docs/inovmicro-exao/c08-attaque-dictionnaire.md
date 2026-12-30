@@ -99,7 +99,7 @@ Le dictionnaire du programme contient 50 mots de passe courants, de `123456` jus
 | Bloc                                                | Ce qu'il fait                                                                                           |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | <Bloc type="controls_forEach" /> | Refait les blocs qui sont dedans pour chaque élément d'une liste : la variable prend chaque élément à son tour. |
-| <Bloc type="communication_steami_radio_sendString" /> | Envoie un texte, de 128 octets au plus, à toutes les cartes du groupe.                                  |
+| <Bloc type="communication_steami_radioSendString" /> | Envoie un texte, de 128 octets au plus, à toutes les cartes du groupe.                                  |
 
 La liste des mots de passe est une variable de type liste, rangée au démarrage avec le bloc <Bloc type="variables_set" />. Le bloc « liste avec les éléments » se trouve dans la catégorie **Listes**.
 
@@ -197,7 +197,7 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 - **Angles du coffre-fort à confirmer.** Cette fiche réutilise le coffre-fort de la fiche précédente, dont les angles (-90° fermé, 0° ouvert) et la tenue du servomoteur sur 3 V restent à valider au banc.
 - Durée de l'attaque : un envoi bloque la carte environ 0,6 s par mot court (une trame radio), plus la pause de 50 ms. Les 50 mots demandent donc environ 35 s, alors que la micro:bit les envoyait en quelques secondes. Si d'autres cartes émettent en même temps, chaque envoi peut durer jusqu'à 3 s de plus : l'attaque devient alors beaucoup plus longue. Pour un essai rapide en classe, raccourcir la liste ou mettre le bon mot de passe en tête.
 - Le dictionnaire est celui du livret, gardé en entier. La pause de 50 ms est aussi celle du livret ; sur la STeaMi, la durée de l'envoi la rend peu visible.
-- Les programmes utilisent le groupe 0. Avec plusieurs équipes dans la salle, attribuer un numéro de groupe par équipe avant la séance (bloc « configurer Groupe », constante `GROUPE`, ou recompilation en Arduino), sans quoi l'attaque d'une équipe ouvre le coffre-fort d'une autre.
+- Les programmes utilisent le groupe 0. Avec plusieurs équipes dans la salle, attribuer un numéro de groupe par équipe avant la séance (bloc « [Radio] choisir le groupe », constante `GROUPE`, ou recompilation en Arduino), sans quoi l'attaque d'une équipe ouvre le coffre-fort d'une autre.
 - Réponses à « Pour réfléchir » :
   - Les gens choisissent souvent les mêmes mots de passe, donc une courte liste en contient beaucoup.
   - L'attaquante essaie vite, sans se fatiguer, et le coffre-fort accepte autant d'essais qu'elle en envoie : rien ne la ralentit.

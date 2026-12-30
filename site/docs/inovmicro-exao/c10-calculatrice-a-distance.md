@@ -239,7 +239,7 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 
 :::info[Notes pour l'enseignant·e]
 
-- Les programmes utilisent le groupe 0. Avec plusieurs équipes dans la salle, attribuer un numéro de groupe par équipe avant la séance (bloc « configurer Groupe », constante `GROUPE`, ou recompilation en Arduino).
+- Les programmes utilisent le groupe 0. Avec plusieurs équipes dans la salle, attribuer un numéro de groupe par équipe avant la séance (bloc « [Radio] choisir le groupe », constante `GROUPE`, ou recompilation en Arduino).
 - Valeurs vérifiées sur les cartes : le client envoie `3*(2+7)` au démarrage et à chaque appui sur le bouton A, le serveur répond 27 et le client le fait défiler. Un serveur Arduino répond à un client MicroPython, et réciproquement (vérifié sur cartes). Les autres réponses de cette fiche découlent du code.
 - Écart au livret : le client renvoie aussi son calcul quand le bouton A a été appuyé, alors que le livret n'envoie le calcul qu'au démarrage. Cela permet de relancer l'essai sans redémarrer la carte.
 - Écart au livret : en Arduino, le serveur ne peut pas exécuter de Python. Un mini-interpréteur (`calculatrice.h`) joue ce rôle : il accepte l'arithmétique sur la première ligne, puis quelques instructions reconnues. Il est volontairement naïf ici (il exécute tout ce qu'il comprend) et filtré à la fiche [Filtrer les entrées d'un programme](/ressources/inovmicro-exao/c12-filtrage-des-entrees). Hors des calculs du kit, il refuse ce qu'il ne connaît pas : `**`, `//`, `%` et les nombres décimaux donnent `erreur`, alors que Python les accepte.

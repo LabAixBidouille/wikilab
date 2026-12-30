@@ -239,7 +239,7 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 :::info[Notes pour l'enseignant·e]
 
 - **Angles à confirmer.** Les angles « fermé » (-90°) et « ouvert » (0°) sont ceux des programmes ; ils restent à valider au banc avec un servomoteur SG90, de même que la tenue du servomoteur sur l'alimentation 3 V de la carte. Cette page n'a pas encore de photo du montage. En attendant, ajuster `FERME` et `OUVERT` au mécanisme réel (un loquet, un volet) si le servomoteur ne place pas le verrou comme attendu.
-- Les programmes utilisent le groupe 0 et le mot de passe `password`. Avec plusieurs équipes dans la salle, attribuer un numéro de groupe par équipe avant la séance (bloc « configurer Groupe », constante `GROUPE`, ou recompilation en Arduino).
+- Les programmes utilisent le groupe 0 et le mot de passe `password`. Avec plusieurs équipes dans la salle, attribuer un numéro de groupe par équipe avant la séance (bloc « [Radio] choisir le groupe », constante `GROUPE`, ou recompilation en Arduino).
 - Écarts au livret : sur la micro:bit, le servomoteur est sur la broche P0 et ses angles sont 0° (fermé) et 90° (ouvert). Sur la STeaMi il est sur P10 et ses angles sont -90° et 0°, car le bloc de servo va de -90° à 90°. Le câblage se fait par une carte d'extension du connecteur de bord, la pince crocodile ne tenant pas sur P10.
 - Le coffre-fort ne se referme pas seul : c'est le programme qui le veut, pas le livret. Le bouton RESET referme le verrou. Les élèves peuvent chercher à le refermer par programme.
 - Un envoi bloque la carte environ 0,6 s par trame, et jusqu'à 3 s de plus si d'autres cartes émettent. Les programmes testent « a été appuyé » : inviter à appuyer une seule fois et à patienter.

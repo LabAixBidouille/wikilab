@@ -287,7 +287,7 @@ Les programmes Arduino de la page sont déjà compilés et fixés sur le groupe 
 
 :::info[Notes pour l'enseignant·e]
 
-- Les programmes utilisent le groupe 0 et un décalage de 3. Avec plusieurs équipes dans la salle, attribuer un numéro de groupe par équipe avant la séance (bloc « configurer Groupe », constante `GROUPE`, ou recompilation en Arduino). Le décalage peut aussi varier d'une équipe à l'autre, tant que le client et le serveur de l'équipe sont d'accord.
+- Les programmes utilisent le groupe 0 et un décalage de 3. Avec plusieurs équipes dans la salle, attribuer un numéro de groupe par équipe avant la séance (bloc « [Radio] choisir le groupe », constante `GROUPE`, ou recompilation en Arduino). Le décalage peut aussi varier d'une équipe à l'autre, tant que le client et le serveur de l'équipe sont d'accord.
 - Valeurs vérifiées sur les cartes : le client affiche les mêmes soldes qu'en clair (`abcdef` donne « cent vingt cinq »), le serveur répond « erreur » à un identifiant inconnu, et la carte qui écoute ne voit que du texte chiffré (`fhqw ylqjw flqt` pour « cent vingt cinq »). Un serveur Arduino répond à un client MicroPython (vérifié sur cartes).
 - Écart au livret : dans la correction, le serveur répond `erreur` à un identifiant inconnu, là où la fiche précédente répondait `-999`. Le chiffre de César ne changeant pas les chiffres, un `-999` aurait voyagé en clair. Le programme de départ du serveur garde `-999` : l'élève peut le constater et le corriger.
 - En MicroPython, le programme de départ n'a pas la fonction de César, alors que le livret fournit un bloc : les élèves peuvent l'écrire eux-mêmes ou lire la correction. En blocs, le bloc existe déjà.

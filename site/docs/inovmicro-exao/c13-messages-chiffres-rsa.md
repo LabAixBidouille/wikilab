@@ -107,11 +107,11 @@ Dans le bloc qui génère les clés, le nombre de bits est la taille de chaque n
 | <Bloc type="math_RSA_generate_keys" /> | Fabrique une liste de deux clés : la publique en premier, la privée en second.         |
 | <Bloc type="lists_getIndex" /> | Sort la clé publique (élément 0) ou la clé privée (élément 1) de la liste.             |
 | <Bloc type="variables_force_type" /> | Réglé sur « texte », écrit la clé en texte, pour l'envoyer par radio.                                       |
-| <Bloc type="communication_steami_keyFromText" /> | Relit un texte reçu pour refaire la clé. Refuse tout ce qui n'est pas une clé.         |
+| <Bloc type="text_steami_getKeyFromText" /> | Relit un texte reçu pour refaire la clé. Refuse tout ce qui n'est pas une clé.         |
 | <Bloc type="math_RSA_cipher_message" /> | Transforme un texte en une suite de nombres, avec une clé publique.                    |
 | <Bloc type="math_RSA_decipher_message" /> | Retrouve le texte d'origine, avec la clé privée qui correspond.                        |
 
-Les blocs de chiffrement se trouvent dans la catégorie Maths, sous « Chiffrement ».
+Les blocs de chiffrement se trouvent dans la catégorie **Texte**, sous-catégorie **Chiffrement**.
 
 ---
 

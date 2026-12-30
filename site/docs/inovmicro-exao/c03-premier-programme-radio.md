@@ -79,31 +79,31 @@ L'écran, les boutons et la radio sont déjà sur la STeaMi. Aucun montage à fa
 
 ## Étape 1 : Découvrir les blocs de radio
 
-Dans l'éditeur, les blocs de radio se trouvent dans la catégorie **Communication**, sous-catégorie **Radio intégrée**. Voici ceux du premier programme et leurs voisins.
+Dans l'éditeur, les blocs de radio se trouvent dans la catégorie **Communication**, sous-catégorie **Radio**. Voici ceux du premier programme et leurs voisins.
 
 | Bloc                                           | Ce qu'il fait                                                                                  |
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| <Bloc type="communication_steami_radio_config" /> | Choisit le groupe radio de la carte, de 0 à 255.                                               |
-| <Bloc type="communication_steami_radio_sendString" /> | Envoie un texte, de 128 octets au plus, à toutes les cartes du groupe.                         |
-| <Bloc type="communication_steami_radio_sendNumber" /> | Envoie un nombre.                                                                              |
-| <Bloc type="communication_steami_radio_sendValue" /> | Envoie un nom et sa valeur, par exemple « température = 21 ».                                  |
-| <Bloc type="communication_steami_radio_onStringReceived" /> | Exécute ses instructions quand un texte arrive. Le texte est rangé dans la variable indiquée.  |
-| <Bloc type="communication_steami_radio_onNumberReceived" /> | Même chose pour un nombre.                                                                     |
-| <Bloc type="communication_steami_radio_onValueReceived" /> | Même chose pour un nom et sa valeur, rangés dans deux variables.                               |
-| <Bloc type="communication_steami_radio_showActivity" /> | Montre en haut de l'écran une petite icône quand la carte envoie ou reçoit.                    |
+| <Bloc type="communication_steami_radioConfig" /> | Choisit le groupe radio de la carte, de 0 à 255.                                               |
+| <Bloc type="communication_steami_radioSendString" /> | Envoie un texte, de 128 octets au plus, à toutes les cartes du groupe.                         |
+| <Bloc type="communication_steami_radioSendNumber" /> | Envoie un nombre.                                                                              |
+| <Bloc type="communication_steami_radioSendValue" /> | Envoie un nom et sa valeur, par exemple « température = 21 ».                                  |
+| <Bloc type="communication_steami_onRadioDataReceived" /> | Exécute ses instructions quand un texte arrive. Le texte est rangé dans la variable indiquée.  |
+| <Bloc type="communication_steami_onRadioNumberReceived" /> | Même chose pour un nombre.                                                                     |
+| <Bloc type="communication_steami_onRadioValueReceived" /> | Même chose pour un nom et sa valeur, rangés dans deux variables.                               |
+| <Bloc type="communication_steami_radioShowActivity" /> | Montre en haut de l'écran une petite icône quand la carte envoie ou reçoit.                    |
 
-Le bloc « configurer » ne règle qu'une chose, le groupe. Le livret d'origine, écrit pour la micro:bit, demandait aussi un canal, une puissance et une taille de données : la STeaMi ne propose que le groupe.
+Le bloc « choisir le groupe » ne règle qu'une chose, le groupe. Le livret d'origine, écrit pour la micro:bit, demandait aussi un canal, une puissance et une taille de données : la STeaMi ne propose que le groupe.
 
 ### Les blocs de base du programme
 
 - **Au démarrage** exécute ses instructions une seule fois, quand la carte s'allume. **Répéter indéfiniment** les exécute en boucle, sans s'arrêter.
-- <Bloc type="io_steami_buttonWasPressed" /> est vrai si le bouton a été appuyé depuis le dernier test, même brièvement. Son voisin <Bloc type="io_steami_buttonPressed" /> n'est vrai que si le bouton est enfoncé à l'instant précis du test. Pendant qu'une carte envoie, elle ne regarde plus ses boutons : seul « a été appuyé » garde la trace de l'appui.
+- <Bloc type="io_steami_getButtonState" /> teste un bouton. Sa seconde liste choisit la question posée. Avec « est appuyé », la réponse est oui seulement si le bouton est enfoncé à l'instant précis du test. Avec « a été appuyé », elle est oui si le bouton a été appuyé depuis le dernier test, même brièvement. Pendant qu'une carte envoie, elle ne regarde plus ses boutons : seul « a été appuyé » garde la trace de l'appui.
 
 <figure style={{margin: '1rem auto', textAlign: 'center', maxWidth: '800px'}}>
   <img src="/img/ressources/inovmicro-exao/c03-premier-programme-radio/appui-pendant-envoi.svg" alt="Chronogramme. En haut, la carte est occupée par un envoi pendant lequel elle ne lit pas ses boutons. En dessous, le bouton A est appuyé puis relâché pendant cet envoi. Quand le programme teste le bouton, après l'envoi, « est appuyé » répond non car le bouton est déjà relâché, et « a été appuyé » répond oui car l'appui a été retenu." style={{width: '100%', height: 'auto'}} />
   <figcaption>Un appui fait pendant un envoi : seul « a été appuyé » s'en souvient.</figcaption>
 </figure>
-- <Bloc type="display_steami_scroll" /> fait passer un texte de droite à gauche au milieu de l'écran, jusqu'au bout.
+- <Bloc type="display_steami_scrollText" /> fait passer un texte de droite à gauche au milieu de l'écran, jusqu'au bout.
 - <Bloc type="communication_serialWrite" /> (non utilisé ici) envoie un texte à l'ordinateur plutôt qu'à l'écran de la carte, utile pour surveiller un programme.
 
 ### Pourquoi un groupe par équipe ?
@@ -166,8 +166,8 @@ Ce programme, écrit à la main, fait la même chose que les blocs. Le bouton «
 
 ### Fonctionnement du programme
 
-- Le programme commence par régler le groupe radio sur 0. C'est la seule chose à changer pour qu'une équipe ait son propre groupe : le bloc « configurer Groupe » en blocs, la constante `GROUPE` en MicroPython et en Arduino.
-- Le titre « Premier programme » et le nom radio de la carte (le bloc « nom Bluetooth de la carte ») s'affichent. Ce nom, de la forme `STeaMi-XXXX`, est propre à chaque carte et permet de les reconnaître sur la table.
+- Le programme commence par régler le groupe radio sur 0. C'est la seule chose à changer pour qu'une équipe ait son propre groupe : le bloc « [Radio] choisir le groupe » en blocs, la constante `GROUPE` en MicroPython et en Arduino.
+- Le titre « Premier programme » et le nom radio de la carte (le bloc « [Bluetooth] nom par défaut de la carte ») s'affichent. Ce nom, de la forme `STeaMi-XXXX`, est propre à chaque carte et permet de les reconnaître sur la table.
 - Pour l'envoi, le test porte sur le bouton A « a été appuyé ». Il retient un appui même si la carte était occupée à ce moment-là, ce qui compte puisqu'un envoi la bloque environ 0,6 s.
 - Chaque chaîne reçue défile sur l'écran. Les nombres et les valeurs, qui existent aussi, ne servent pas ici.
 
@@ -217,7 +217,7 @@ Le programme Arduino de la page est déjà compilé et fixé sur le groupe 0 : p
 
 :::info[Notes pour l'enseignant·e]
 
-- Tous les programmes du kit utilisent le groupe 0 dans leur version de correction. Pour plusieurs équipes dans la même salle, attribuer un numéro par équipe avant la séance, à régler sur les trois cartes (bloc « configurer Groupe » ou constante `GROUPE` en MicroPython ; en Arduino, voir la note suivante). Deux équipes sur le même numéro se perturbent, ce qui illustre aussi l'écoute.
+- Tous les programmes du kit utilisent le groupe 0 dans leur version de correction. Pour plusieurs équipes dans la même salle, attribuer un numéro par équipe avant la séance, à régler sur les trois cartes (bloc « [Radio] choisir le groupe » ou constante `GROUPE` en MicroPython ; en Arduino, voir la note suivante). Deux équipes sur le même numéro se perturbent, ce qui illustre aussi l'écoute.
 - Un envoi bloque la carte environ 0,6 s par trame (un des petits paquets radio dans lesquels un message est découpé) : « Bonjour ! » en fait une seule. Il bloque jusqu'à 3 s de plus si d'autres cartes émettent en même temps. Un appui sur A reste donc sans effet visible pendant ce temps : inviter à appuyer une seule fois et à patienter.
 - « Est appuyé » ne regarde que l'état du bouton à l'instant du test, alors que « a été appuyé » retient tout appui depuis le test précédent. La carte étant bloquée pendant un envoi, le premier raterait des appuis, d'où le second dans tous les programmes du kit.
 - Le simulateur ne simule pas plusieurs cartes. Une séance de radio demande de vraies cartes, au moins deux.

@@ -113,8 +113,8 @@ Pour répondre, le serveur cherche la position de l'identifiant reçu, puis lit 
 
 | Bloc                                                   | Ce qu'il fait                                                                                    |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| <Bloc type="communication_steami_radio_sendValue" /> | Envoie un message avec un nom et une valeur (voir la fiche précédente).                          |
-| <Bloc type="communication_steami_radio_onValueReceived" /> | Exécute ses instructions quand un message arrive. Le nom et la valeur sont rangés dans deux variables. |
+| <Bloc type="communication_steami_radioSendValue" /> | Envoie un message avec un nom et une valeur (voir la fiche précédente).                          |
+| <Bloc type="communication_steami_onRadioValueReceived" /> | Exécute ses instructions quand un message arrive. Le nom et la valeur sont rangés dans deux variables. |
 | <Bloc type="lists_indexOf" /> | Donne la position d'un élément dans une liste. Si l'élément n'y est pas, c'est une erreur.        |
 | <Bloc type="lists_getIndex" /> | Donne l'élément qui se trouve à une position.                                                    |
 | <Bloc type="exception_try" /> | Exécute la première partie ; si une erreur survient, exécute la seconde au lieu d'arrêter la carte. |
@@ -243,7 +243,7 @@ Le programme Arduino de la page est déjà compilé et fixé sur le groupe 0, av
 :::info[Notes pour l'enseignant·e]
 
 - Le livret d'origine demande aux élèves de construire eux-mêmes le client et le serveur, avec une correction. Cette fiche donne la consigne de chaque programme puis la correction : pour garder l'exercice, laisser les élèves écrire leur programme avant d'ouvrir l'onglet de correction.
-- Les programmes utilisent le groupe 0. Avec plusieurs équipes dans la salle, attribuer un numéro par équipe (bloc « configurer Groupe », constante `GROUPE` en MicroPython, ou recompilation en Arduino). Deux équipes sur le même numéro se répondent mutuellement.
+- Les programmes utilisent le groupe 0. Avec plusieurs équipes dans la salle, attribuer un numéro par équipe (bloc « [Radio] choisir le groupe », constante `GROUPE` en MicroPython, ou recompilation en Arduino). Deux équipes sur le même numéro se répondent mutuellement.
 - Un envoi bloque la carte de 1,6 à 3 s, et jusqu'à 3 s de plus si d'autres cartes émettent. Les programmes testent « a été appuyé » : le bouton garde la trace d'un appui même si la carte était occupée. Inviter à appuyer une seule fois et à patienter.
 - Valeurs vérifiées sur les cartes : l'identifiant `abcdef` donne « cent vingt cinq », `ghijkl` donne « quarante six », un identifiant inconnu donne `-999`.
 - Réponses à « Pour réfléchir » :
