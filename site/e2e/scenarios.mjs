@@ -112,6 +112,17 @@ export const SCENARIOS = {
     },
   },
 
+  // Un son long de plus de 200 ms, puis le silence : un trait, la lettre T.
+  'projets/morse-micro': {
+    async jouer({ carte }) {
+      await expect(carte.texte).toContainText("J'écoute");
+      await regler(carte, 'Bruit', '90');
+      await pause(600);
+      await regler(carte, 'Bruit', '40');
+      await expect(carte.texte).toContainText('Lettre : T');
+    },
+  },
+
   'inovmicro/t06-bases-micropython': {
     async jouer({ carte }) {
       await expect(carte.texte).toContainText('Rouge (A) ou bleu (B) ?');
