@@ -31,6 +31,7 @@ sidebar_position: 6
 - 1 câble USB-C qui transporte les données
 - 1 ordinateur avec Chrome ou Edge
 - Aucun montage : les boutons et le buzzer sont sur la carte
+- En option, pour le décodeur de l'étape 3 : 1 deuxième carte STeaMi
 
 ## Prérequis
 
@@ -79,6 +80,7 @@ Pour l'envoyer, un buzzer suffit. Des fours à micro-ondes aux réveils, on en t
 - **Communiquer** un mot court en code Morse
 - **Respecter** un rythme pour être compris
 - **Adapter** un message à une personne qui n'entend pas
+- **Expliquer** comment une machine reconnaît une lettre à partir de sons
 
 ---
 
@@ -163,6 +165,103 @@ Envoyer maintenant SOS, le signal de détresse, à quelqu'un qui a le tableau : 
 1. **Montrer aussi le signal aux personnes malentendantes** : dans chaque événement, placer « allumer la LED en rouge » avant le son. Après le son, ajouter une pause de la même durée (100 ou 300 ms), puis « éteindre la LED ».
 2. **Écrire le message à l'écran** : créer une variable `message`. À chaque appui, lui ajouter un point ou un tiret avec « concaténation » (catégorie **Texte**), effacer l'écran, puis l'afficher avec « afficher le texte ». Le bas de la croix directionnelle peut vider la variable et l'écran.
 3. **Lancer un SOS automatique avec le bouton MENU** : « répéter 3 fois » un point et une pause de 200 ms, puis 3 fois un trait et une pause de 400 ms, puis de nouveau 3 points. La pause commence en même temps que le son : elle compte donc la durée du signal, plus 100 ms de silence.
+4. **Faire décoder le message par une deuxième carte** : la première envoie, la seconde écoute avec son microphone et affiche la lettre. Le programme est donné ci-dessous.
+
+### Une carte qui comprend le Morse
+
+Il faut deux cartes. La première garde le programme de l'étape 2 : c'est l'**émettrice**. La seconde reçoit le programme suivant : c'est la **réceptrice**.
+
+Au démarrage, la réceptrice mesure le bruit de la pièce :
+
+<img src="/img/ressources/lets-steam/r1as06-morse/05a-depart.webp" alt="Au démarrage, la carte attend une seconde de silence, puis ajoute 15 dB au bruit de la pièce" style={{width: '414px', maxWidth: '100%', height: 'auto'}} />
+
+Ensuite, elle mesure la durée de chaque son et cherche la lettre :
+
+<img src="/img/ressources/lets-steam/r1as06-morse/05b-boucle.webp" alt="La carte mesure la durée du son, range un point ou un trait, puis affiche la lettre après une seconde de silence" style={{width: '848px', maxWidth: '100%', height: 'auto'}} />
+
+<details>
+<summary>Le décodeur en JavaScript</summary>
+
+```javascript
+let debut = 0
+let duree = 0
+let fin = 0
+let signes = ""
+let place = 1
+let lettres = "??ETIANMSURWDKGOHVF?L?PJBXCYZQ??"
+screen.text("Silence...")
+pause(1000)
+let seuil = sensors.soundLevel() + 15
+sensors.setSoundWindow(20)
+screen.clear()
+screen.text("J'écoute")
+forever(function () {
+    debut = control.millis()
+    while (sensors.soundLevel() > seuil) {
+        pause(10)
+    }
+    duree = control.millis() - debut
+    if (duree > 30) {
+        if (duree < 200) {
+            signes = signes + "."
+            place = place * 2
+        } else {
+            signes = signes + "-"
+            place = place * 2 + 1
+        }
+        fin = control.millis()
+        screen.clear()
+        screen.text(signes, ScreenPlace.Center, 2)
+    } else if (place > 1 && control.millis() - fin > 1000) {
+        screen.clear()
+        screen.title(signes)
+        screen.text(lettres.charAt(Math.min(place, 31)), ScreenPlace.Center, 5)
+        signes = ""
+        place = 1
+    }
+    pause(10)
+})
+```
+
+</details>
+
+1. Poser les deux cartes l'une à côté de l'autre.
+2. Allumer la réceptrice et se taire pendant une seconde. Elle affiche « J'écoute ».
+3. Sur l'émettrice, appuyer sur A, puis sur B. La réceptrice affiche un point et un trait.
+4. Attendre. Après une seconde de silence, la lettre A apparaît en grand.
+
+<img src="/img/ressources/lets-steam/r1as06-morse/lettre.webp" alt="L'écran de la réceptrice : un point, un trait et la lettre A" style={{width: '190px', maxWidth: '100%', height: 'auto'}} />
+
+Envoyer ensuite un mot, en comptant deux secondes entre les lettres. La carte est moins rapide qu'une oreille entraînée !
+
+### Comment la carte reconnaît-elle un point ou un trait ?
+
+Tout son qui dépasse le bruit de la pièce de 15 décibels (dB) compte comme un signal. La carte mesure sa durée :
+
+| Durée du son | Ce que la carte comprend |
+| --- | --- |
+| 30 ms ou moins | un bruit, ignoré |
+| entre 30 et 200 ms | un point |
+| 200 ms ou plus | un trait |
+
+Un silence de plus d'une seconde termine la lettre.
+
+### Comment trouve-t-elle la lettre ?
+
+Les lettres sont rangées dans un arbre. On part du sommet : à gauche pour un point, à droite pour un trait. Pour un point puis un trait, on arrive à A.
+
+<img src="/img/ressources/lets-steam/r1as06-morse/arbre-morse.webp" alt="L'arbre du Morse : chaque lettre a un numéro de place, et le chemin vers A passe par les places 1, 2 et 5" style={{width: '740px', maxWidth: '100%', height: 'auto'}} />
+
+La carte ne voit pas ce dessin. Elle calcule le numéro de la place :
+
+- pour un **point**, elle double la place ;
+- pour un **trait**, elle double la place et ajoute 1.
+
+Pour A, 1 devient 2, puis 2 × 2 + 1 = 5. Elle lit alors la lettre à la place 5 du texte `lettres`, en comptant à partir de 0.
+
+**À vous de calculer** : à quelle place arrive-t-on avec un trait, un point et un trait ? Quelle est cette lettre ?
+
+La carte connaît les lettres de A à Z, sans les chiffres. Pour un code inconnu, elle affiche « ? ».
 
 ---
 
@@ -174,13 +273,18 @@ Envoyer maintenant SOS, le signal de détresse, à quelqu'un qui a le tableau : 
 - 10 min : assembler les deux événements, les essayer sur la carte simulée, puis télécharger.
 - 15 min : par deux, dos à dos, l'un envoie un mot de trois lettres, l'autre le décode avec le tableau. Puis on échange.
 
-Les améliorations demandent une vingtaine de minutes de plus.
+Les trois premières améliorations demandent une vingtaine de minutes de plus. Pour le décodeur, prévoir deux cartes par groupe et une séance à part.
 
 **Si cela ne marche pas**
 
 - **A et B font le même son** : les deux événements ont gardé la même durée.
 - **Le SOS automatique est un son continu** : les pauses manquent, ou sont plus courtes que les sons.
 - **La salle devient trop bruyante** : baisser le son avec « régler le volume à », dans la catégorie **Son**, ou n'utiliser que la LED.
+- **Le décodeur affiche des signes tout seul** : la pièce est plus bruyante qu'au démarrage. Appuyer sur RESET et refaire la seconde de silence, ou augmenter 15.
+- **Le décodeur n'entend rien** : rapprocher les cartes et appuyer sur RESET, dans le silence. Sinon, diminuer 15.
+- **Le décodeur affiche « ? » pour SOS** : c'est normal. SOS s'envoie comme une seule lettre, que la carte ne connaît pas. Pour lire S, O, S, attendre deux secondes entre les lettres.
+- **Plusieurs groupes dans la même salle** : chaque réceptrice entend aussi les voisins. Éloigner les groupes ou les faire passer tour à tour.
+- **Sur la carte simulée** : le curseur du microphone remplace le son. Le geste est plus lent : remplacer 200 par 600, par exemple.
 
 :::
 
@@ -190,6 +294,9 @@ Les améliorations demandent une vingtaine de minutes de plus.
 - Une fréquence plus grande que 440 Hz donne un son plus aigu ; une fréquence plus petite, un son plus grave.
 - **Pourquoi des silences ?** Sans eux, on ne sait plus où finit une lettre : deux E de suite ressemblent à un I.
 - **Pourquoi E est-il si court ?** C'est la lettre la plus fréquente en anglais : le code fait gagner du temps.
+- **Trait, point, trait** : 1, 3, 6, puis 13. À la place 13 se trouve K.
+- **Pourquoi 200 ms ?** C'est le milieu entre un point (100 ms) et un trait (300 ms).
+- **Pourquoi pas les chiffres ?** Ils ont cinq signes : l'arbre aurait un étage de plus, et le texte serait deux fois plus long.
 
 Le signal lumineux :
 
