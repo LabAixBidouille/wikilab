@@ -38,7 +38,12 @@ sidebar_position: 15
 
 - [Mesurer la lumière ambiante avec MakeCode](/ressources/lets-steam/r1as04-capteur-lumiere)
 
+<div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.5rem'}}>
 <PdfLink href="https://makecode.steami.cc/docs/static/letssteam/LS_R1AS15_Datalogger_FR_STeaMi.pdf">Télécharger en PDF</PdfLink>
+<PdfLink href="https://www.canva.com/design/DAHfJsZVmkg/89nesvcgim4PXljBFIQ2xA/view?mode=preview" color="#7d2ae8">Modifier dans Canva</PdfLink>
+</div>
+
+Le bouton Canva ouvre un modèle : chaque enseignant·e modifie sa propre copie, avec un compte Canva.
 
 </div>
 

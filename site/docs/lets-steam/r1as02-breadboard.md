@@ -39,7 +39,12 @@ sidebar_position: 2
 
 - [Faire clignoter une LED](/ressources/lets-steam/r1as01-led)
 
+<div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.5rem'}}>
 <PdfLink href="https://makecode.steami.cc/docs/static/letssteam/LS_R1AS02_Breadboard_FR_STeaMi.pdf">Télécharger en PDF</PdfLink>
+<PdfLink href="https://www.canva.com/design/DAHfJiWu5Dc/sVxWwK9pMmWMSd9QOpAlOQ/view?mode=preview" color="#7d2ae8">Modifier dans Canva</PdfLink>
+</div>
+
+Le bouton Canva ouvre un modèle : chaque enseignant·e modifie sa propre copie, avec un compte Canva.
 
 </div>
 

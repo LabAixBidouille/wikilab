@@ -38,7 +38,12 @@ sidebar_position: 7
 - [Utiliser des boutons-poussoirs](/ressources/lets-steam/r1as03-boutons)
 - [Envoyer des messages en code Morse](/ressources/lets-steam/r1as06-morse)
 
+<div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.5rem'}}>
 <PdfLink href="https://makecode.steami.cc/docs/static/letssteam/LS_R1AS07_Music_FR_STeaMi.pdf">Télécharger en PDF</PdfLink>
+<PdfLink href="https://www.canva.com/design/DAHfJFpoCcU/_7y653B7hAICcjAmDZV50Q/view?mode=preview" color="#7d2ae8">Modifier dans Canva</PdfLink>
+</div>
+
+Le bouton Canva ouvre un modèle : chaque enseignant·e modifie sa propre copie, avec un compte Canva.
 
 </div>
 

@@ -40,7 +40,12 @@ sidebar_position: 8
 - [Mesurer la lumière ambiante avec MakeCode](/ressources/lets-steam/r1as04-capteur-lumiere)
 - [Envoyer des messages en code Morse](/ressources/lets-steam/r1as06-morse)
 
+<div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.5rem'}}>
 <PdfLink href="https://makecode.steami.cc/docs/static/letssteam/LS_R1AS08_Theremin_FR_STeaMi.pdf">Télécharger en PDF</PdfLink>
+<PdfLink href="https://www.canva.com/design/DAHfJL1F86k/4DU992hbr13BFKFjFjE16g/view?mode=preview" color="#7d2ae8">Modifier dans Canva</PdfLink>
+</div>
+
+Le bouton Canva ouvre un modèle : chaque enseignant·e modifie sa propre copie, avec un compte Canva.
 
 </div>
 
