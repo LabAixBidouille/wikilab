@@ -273,6 +273,7 @@ Placer ensuite le bloc « accélération intensité » dans l'enregistreur, à
 
 - **Station météorologique** : comment les météorologues mesurent, jour et nuit. https://fr.wikipedia.org/wiki/Station_météorologique
 - **Collecter des données** : la même activité et d'autres idées, sur le [wiki STeaMi](https://wiki.steami.cc/docs/software/blocs/apprendre/mesurer/collecter-donnees/).
+- **Mesurer à plusieurs** : la suite du parcours, [Créer une station météo à plusieurs cartes](/ressources/lets-steam/r1as16-multicartes), relie quatre cartes par radio.
 - **D'autres enquêtes à mener** : les fiches du projet [SteamCity](/projets/steamcity).
 
 ---
