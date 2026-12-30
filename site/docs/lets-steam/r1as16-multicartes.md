@@ -288,3 +288,5 @@ forever(function () {
 ---
 
 *Cette fiche fait partie du projet [Let's STEAM](/projets/lets-steam), financé par le programme Erasmus+. Elle a été adaptée en 2026 à la carte STeaMi. Contenu sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
+*La radio de la carte STeaMi est issue du projet [Magnetics](/projets/magnetics), financé par le ministère de l'Éducation nationale dans le cadre du dispositif Edu-up.*
