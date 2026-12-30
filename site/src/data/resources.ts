@@ -5327,7 +5327,7 @@ export const resources: Resource[] = [
     project: 'inovmicro-exao',
     section: 'Kit cybersécurité/III. Mots de passe',
     summary:
-      "Construire un coffre-fort numérique : une carte STeaMi commande un servomoteur qui joue le verrou et s'ouvre quand elle reçoit par radio le bon mot de passe, envoyé par une carte émettrice. Câblage du servomoteur sur la broche P10, comparaison exacte du texte, en blocs, en MicroPython ou en Arduino.",
+      "Construire un coffre-fort numérique : une carte STeaMi commande un servomoteur qui joue le verrou et s'ouvre quand elle reçoit par radio le bon mot de passe, envoyé par une carte émettrice. Servomoteur branché sur un module Jacdac, comparaison exacte du texte, en blocs, en MicroPython ou en Arduino.",
     disciplines: ['informatique', 'technologie'],
     tools: ['steami'],
     software: ['python', 'vittascience'],
