@@ -30,7 +30,7 @@ sidebar_position: 3
 - 1 LED, 1 ampoule ou 1 petit moteur
 - 1 petite cellule photovoltaïque
 
-<PdfLink href="/pdf/thedexterlab/PR3-TDL_Feuille_Travail_Vierge_A3.pdf">Télécharger la feuille de travail</PdfLink>
+<PdfLink href="https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR03_Lumiere_Energie_FR_STeaMi.pdf">Télécharger la fiche STeaMi en PDF</PdfLink>
 
 </div>
 
@@ -47,6 +47,8 @@ Dans ce protocole, on va montrer avec des panneaux solaires que la lumière poss
 :::
 
 :::info[Une version avec la carte STeaMi]
+Le PDF de cette fiche est sa version pour la carte **STeaMi** : déroulé pour l'enseignant·e, programmes MakeCode, repères scientifiques et feuille à imprimer pour l'élève. Le texte de cette page est celui de la fiche d'origine, écrite pour la carte STM32 IoT Node.
+
 Les pages [Ensoleillement](https://wiki.steami.cc/docs/software/pour-la-classe/exao/ensoleillement) et [Lumière et distance](https://wiki.steami.cc/docs/software/pour-la-classe/exao/inverse-carre) du wiki STeaMi reprennent cette idée avec la carte STeaMi : montage, programme prêt à lancer et exploitation des mesures. Les mesures données en exemple y sont simulées.
 :::
 
