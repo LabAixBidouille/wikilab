@@ -1,181 +1,181 @@
 {
   "actuators_steami_setJacdacServoAngle": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "[Servo Jacdac] mettre la sortie 1 à l'angle 90 °",
     "page": "inovmicro-exao/c02-editeur-vittascience.md"
   },
   "actuators_steami_tone": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "[Buzzer STeaMi] jouer 440 Hz pendant 500 ms",
     "page": "inovmicro-exao/c02-editeur-vittascience.md"
   },
   "communication_serialWrite": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "écrire dans la console Bonjour !",
     "page": "inovmicro-exao/c03-premier-programme-radio.md"
   },
   "communication_steami_bleGetName": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "[Bluetooth] nom par défaut de la carte",
     "page": "inovmicro-exao/c02-editeur-vittascience.md"
   },
   "communication_steami_onRadioDataReceived": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "[Radio] si un texte est reçu dans stringData",
     "page": "inovmicro-exao/c02-editeur-vittascience.md"
   },
   "communication_steami_onRadioNumberReceived": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "[Radio] si un nombre est reçu dans numberData",
     "page": "inovmicro-exao/c03-premier-programme-radio.md"
   },
   "communication_steami_onRadioValueReceived": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "[Radio] si une valeur est reçue dans name = value",
     "page": "inovmicro-exao/c03-premier-programme-radio.md"
   },
   "communication_steami_radioConfig": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "[Radio] choisir le groupe 1",
     "page": "inovmicro-exao/c02-editeur-vittascience.md"
   },
   "communication_steami_radioSendNumber": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "[Radio] envoyer le nombre 42",
     "page": "inovmicro-exao/c03-premier-programme-radio.md"
   },
   "communication_steami_radioSendString": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "[Radio] envoyer le texte Bonjour !",
     "page": "inovmicro-exao/c02-editeur-vittascience.md"
   },
   "communication_steami_radioSendValue": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "[Radio] envoyer la valeur temp = 25",
     "page": "inovmicro-exao/c03-premier-programme-radio.md"
   },
   "communication_steami_radioShowActivity": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "[Radio] afficher l'activité de la radio sur l'écran",
     "page": "inovmicro-exao/c03-premier-programme-radio.md"
   },
   "controls_forEach": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "pour chaque élément i dans la liste",
     "page": "inovmicro-exao/c08-attaque-dictionnaire.md"
   },
   "controls_repeat": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "répéter 10 fois",
     "page": "inovmicro-exao/c14-faux-certificat.md"
   },
   "display_steami_clearOledScreen": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
-    "texte": "[Écran] effacer l'écran",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
+    "texte": "effacer l'écran",
     "page": "inovmicro-exao/c02-editeur-vittascience.md"
   },
   "display_steami_refreshScreen": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
-    "texte": "[Écran] actualiser l'écran",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
+    "texte": "actualiser l'écran",
     "page": "inovmicro-exao/c02-editeur-vittascience.md"
   },
   "display_steami_scrollText": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
-    "texte": "[Écran] faire défiler le texte Bonjour ! pause 80 ms couleur",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
+    "texte": "80 faire défiler le texte Bonjour !",
     "page": "inovmicro-exao/c02-editeur-vittascience.md"
   },
   "display_steami_showSubtitle": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
-    "texte": "[Écran] afficher le sous-titre Bonjour ! couleur",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
+    "texte": "afficher le sous-titre Bonjour !",
     "page": "inovmicro-exao/c02-editeur-vittascience.md"
   },
   "display_steami_showTitle": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
-    "texte": "[Écran] afficher le titre STeaMi couleur",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
+    "texte": "afficher le titre STeaMi",
     "page": "inovmicro-exao/c02-editeur-vittascience.md"
   },
   "exception_try": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "essayer en cas d'exception dans tous les cas",
     "page": "inovmicro-exao/c04-messages-en-clair.md"
   },
   "io_steami_exec": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "[STeaMi] exécuter le code Python print(6 * 7)",
     "page": "inovmicro-exao/c10-calculatrice-a-distance.md"
   },
   "io_steami_getButtonState": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "le bouton A est appuyé",
     "page": "inovmicro-exao/c02-editeur-vittascience.md"
   },
   "lists_getIndex": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "dans la liste liste obtenir l'élément",
     "page": "inovmicro-exao/c04-messages-en-clair.md"
   },
   "lists_indexOf": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "dans la liste liste trouver la première occurrence de l’élément",
     "page": "inovmicro-exao/c04-messages-en-clair.md"
   },
   "math_RSA_cipher_message": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "Chiffrer le message avec la clé",
     "page": "inovmicro-exao/c02-editeur-vittascience.md"
   },
   "math_RSA_decipher_message": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "Déchiffrer le message avec la clé",
     "page": "inovmicro-exao/c02-editeur-vittascience.md"
   },
   "math_RSA_generate_keys": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "générer des clés RSA avec 16 bits",
     "page": "inovmicro-exao/c02-editeur-vittascience.md"
   },
   "procedures_defreturn": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "définir retour",
     "page": "inovmicro-exao/c09-hachage-mots-de-passe.md"
   },
   "procedures_simple_return": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "retour",
     "page": "inovmicro-exao/c09-hachage-mots-de-passe.md"
   },
   "text_caesar_cipher": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "chiffrement César de Bonjour ! avec un décalage de 3 en mode chiffrer",
     "page": "inovmicro-exao/c02-editeur-vittascience.md"
   },
   "text_indexOf": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "dans le texte texte trouver la première occurrence de la chaîne abc",
     "page": "inovmicro-exao/c12-filtrage-des-entrees.md"
   },
   "text_join": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "créer le texte",
     "page": "inovmicro-exao/c05-ecoute.md"
   },
   "text_split": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "séparer le texte avec ;",
     "page": "inovmicro-exao/c14-faux-certificat.md"
   },
   "text_steami_getKeyFromText": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "convertir le texte (33, 7) en clé (n, e)",
     "page": "inovmicro-exao/c13-messages-chiffres-rsa.md"
   },
   "variables_force_type": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "convertir en entier (int)",
     "page": "inovmicro-exao/c13-messages-chiffres-rsa.md"
   },
   "variables_set": {
-    "interfaces": "6761083e129cad5020c46800c027df9127383d77",
+    "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013",
     "texte": "affecter à led la valeur broche P0 en sortie",
     "page": "inovmicro-exao/c05-ecoute.md"
   }

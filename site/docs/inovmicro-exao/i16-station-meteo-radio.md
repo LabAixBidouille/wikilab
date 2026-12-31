@@ -100,7 +100,7 @@ Voici le programme de l'équipe température. Remplacez 1 par le numéro de votr
 <Tabs groupId="langage" defaultValue="blocs">
 <TabItem value="blocs" label="Blocs">
 
-<Blocs sample="inovmicro/i16-station-emettrice" alt="Programme en blocs de la carte émettrice. Au démarrage : la radio est configurée sur le groupe 1 et son activité s'affiche à l'écran. En boucle : la température arrondie est rangée dans la variable mesure, affichée à l'écran avec le nom temp et le nom radio de la carte, puis envoyée par radio sous le nom temp. La carte attend ensuite entre 4000 et 6000 millisecondes, au hasard." />
+<Blocs sample="inovmicro/i16-station-emettrice" alt="Programme en blocs de la carte émettrice. Au démarrage : les variables GROUPE, NOM, PAUSE_MIN_MS et PAUSE_MAX_MS reçoivent 1, temp, 4000 et 6000, puis la radio est configurée sur ce groupe et son activité s'affiche à l'écran. En boucle : la température arrondie est rangée dans la variable mesure, affichée à l'écran avec NOM et le nom radio de la carte, puis envoyée par radio sous ce nom. La carte attend ensuite un temps au hasard entre les deux pauses." />
 
 </TabItem>
 <TabItem value="micropython" label="MicroPython">
