@@ -34,7 +34,7 @@ sidebar_position: 10
 - Des câbles de connexion
 - 1 câble USB - micro B
 
-<PdfLink href="/pdf/thedexterlab/PR10-TDL_Feuille_Travail_Vierge_A3.pdf">Télécharger la feuille de travail</PdfLink>
+<PdfLink href="https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR10_Acceleration_Corps_FR_STeaMi.pdf">Télécharger la fiche STeaMi en PDF</PdfLink>
 
 </div>
 
@@ -51,6 +51,8 @@ L'accélération est souvent considérée en relation avec la force, puisque la 
 :::
 
 :::info[Une version avec la carte STeaMi]
+Le PDF de cette fiche est sa version pour la carte **STeaMi** : déroulé pour l'enseignant·e, programmes MakeCode, repères scientifiques et feuille à imprimer pour l'élève. Le texte de cette page est celui de la fiche d'origine, écrite pour la carte STM32 IoT Node.
+
 La page [Accélération du corps](https://wiki.steami.cc/docs/software/pour-la-classe/exao/acceleration-corps) du wiki STeaMi reprend cette idée avec la carte STeaMi : montage, programme prêt à lancer et exploitation des mesures. Les mesures données en exemple y sont simulées.
 :::
 

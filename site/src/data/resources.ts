@@ -3267,7 +3267,7 @@ export const resources: Resource[] = [
     formats: ['experimentation', 'programmation'],
     categories: ['exploration-scientifique'],
     keywords: ['accéléromètre', 'accélération', 'mouvement', 'gravité', 'Newton', 'corps'],
-    pdf: '/pdf/thedexterlab/PR10-TDL_Feuille_Travail_Vierge_A3.pdf',
+    pdf: 'https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR10_Acceleration_Corps_FR_STeaMi.pdf',
     thumbnail: '/img/ressources/thedexterlab/corps-acceleration/icone.png',
   },
   {
@@ -3327,7 +3327,7 @@ export const resources: Resource[] = [
     formats: ['experimentation', 'programmation'],
     categories: ['exploration-scientifique'],
     keywords: ['temps de réaction', 'LED', 'buzzer', 'stimulus', 'sécurité', 'cycliste'],
-    pdf: '/pdf/thedexterlab/PR13-TDL_Feuille_Travail_Vierge_A3.pdf',
+    pdf: 'https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR13_Temps_Reaction_FR_STeaMi.pdf',
     thumbnail: '/img/ressources/thedexterlab/temps-reaction-demi-seconde/icone.png',
   },
   {
@@ -3347,7 +3347,7 @@ export const resources: Resource[] = [
     formats: ['experimentation', 'programmation'],
     categories: ['exploration-scientifique'],
     keywords: ['temps de réaction', 'distraction', 'attention', 'LED', 'buzzer', 'sécurité'],
-    pdf: '/pdf/thedexterlab/PR14-TDL_Feuille_Travail_Vierge_A3.pdf',
+    pdf: 'https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR14_Distraction_FR_STeaMi.pdf',
     thumbnail: '/img/ressources/thedexterlab/distraction-temps-reaction/icone.png',
   },
   {
@@ -3367,7 +3367,7 @@ export const resources: Resource[] = [
     formats: ['experimentation', 'bricolage'],
     categories: ['exploration-scientifique'],
     keywords: ['vent', 'éolien', 'anémomètre', 'poulie', 'mécanique', 'énergie'],
-    pdf: '/pdf/thedexterlab/PR15-TDL_Feuille_Travail_Vierge_A3.pdf',
+    pdf: 'https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR15_Machine_Vent_FR_STeaMi.pdf',
     thumbnail: '/img/ressources/thedexterlab/machine-vent-poids/icone.png',
   },
   {
@@ -3454,7 +3454,7 @@ export const resources: Resource[] = [
     formats: ['experimentation', 'programmation'],
     categories: ['exploration-scientifique'],
     keywords: ['son', 'atténuation', 'isolation phonique', 'décibel', 'microphone', 'matériau'],
-    pdf: '/pdf/thedexterlab/PR19-TDL_Feuille_Travail_Vierge_A3.pdf',
+    pdf: 'https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR19_Attenuation_Son_FR_STeaMi.pdf',
     thumbnail: '/img/ressources/thedexterlab/attenuation-son-materiau/icone.png',
   },
   {
@@ -3474,7 +3474,7 @@ export const resources: Resource[] = [
     formats: ['experimentation', 'programmation'],
     categories: ['exploration-scientifique'],
     keywords: ['pendule', 'temps', 'oscillation', 'gravité', 'Fizziq', 'effet Hall'],
-    pdf: '/pdf/thedexterlab/PR20-TDL_Feuille_Travail_Vierge_A3.pdf',
+    pdf: 'https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR20_Pendule_FR_STeaMi.pdf',
     thumbnail: '/img/ressources/thedexterlab/mesurer-temps-pendule/icone.png',
   },
   {

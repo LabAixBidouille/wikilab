@@ -40,7 +40,7 @@ sidebar_position: 20
 - 1 calculatrice
 - Feuilles de papier et stylos pour l'enregistrement de données
 
-<PdfLink href="/pdf/thedexterlab/PR20-TDL_Feuille_Travail_Vierge_A3.pdf">Télécharger la feuille de travail</PdfLink>
+<PdfLink href="https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR20_Pendule_FR_STeaMi.pdf">Télécharger la fiche STeaMi en PDF</PdfLink>
 
 </div>
 
@@ -57,6 +57,8 @@ Avant l'invention des horloges et des montres, comment pensez-vous que les humai
 :::
 
 :::info[Une version avec la carte STeaMi]
+Le PDF de cette fiche est sa version pour la carte **STeaMi** : déroulé pour l'enseignant·e, programmes MakeCode, repères scientifiques et feuille à imprimer pour l'élève. Le texte de cette page est celui de la fiche d'origine, écrite pour la carte STM32 IoT Node.
+
 La page [Période d'un pendule](https://wiki.steami.cc/docs/software/pour-la-classe/exao/pendule) du wiki STeaMi reprend cette idée avec la carte STeaMi : montage, programme prêt à lancer et exploitation des mesures. Les mesures données en exemple y sont simulées.
 :::
 
