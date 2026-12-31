@@ -83,7 +83,7 @@ Chaque programme du kit, dans les fiches suivantes, a aussi un lien **Vittascien
 
 L'éditeur tient en une page. Les numéros de la capture repèrent ses parties.
 
-![L'éditeur Vittascience de la STeaMi, avec 17 pastilles numérotées : en haut les boutons Annuler et Rétablir, Téléverser et son menu, plein écran, paramètres, les trois modes et le simulateur ; à gauche la recherche et les catégories de blocs ; au centre l'espace de travail avec un programme, le sac à dos, les outils de zoom et la corbeille ; en bas la console, ses boutons, la zone de message et les boutons Exporter, Variables, Fichiers et REPL](/img/ressources/inovmicro-exao/c02-editeur-vittascience/interface.webp)
+![L'éditeur Vittascience de la STeaMi, avec 18 pastilles numérotées : en haut les boutons Annuler et Rétablir, Ouvrir et Enregistrer le projet, Téléverser et son menu, plein écran, paramètres, les trois modes et le simulateur ; à gauche la recherche et les catégories de blocs ; au centre l'espace de travail avec un programme, le sac à dos, les outils de zoom et la corbeille ; en bas la console, ses boutons, la zone de message et les boutons Exporter, Variables, Fichiers et REPL](/img/ressources/inovmicro-exao/c02-editeur-vittascience/interface.webp)
 
 _Capture : [wiki STeaMi](https://wiki.steami.cc/docs/software/blocs/outils/), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
 
@@ -92,15 +92,16 @@ Le kit se sert surtout de ces parties :
 | N°   | Partie                        | À quoi elle sert                                                                       |
 | ---- | ----------------------------- | -------------------------------------------------------------------------------------- |
 | 1    | **Annuler**, **Rétablir**     | Revenir sur la dernière modification des blocs, ou la refaire.                         |
-| 2    | **Téléverser**                | Envoyer le programme sur la carte (étape 6).                                           |
-| 3    | Menu de **Téléverser**        | Télécharger le programme sur l'ordinateur, installer MicroPython, libérer la carte.    |
-| 6    | **Modes**                     | Afficher les blocs, le code, ou les deux (étape 4).                                    |
-| 7    | **Démarrer le simulateur**    | Essayer le programme sans carte (étape 5).                                             |
-| 8    | **Rechercher**                | Trouver un bloc en tapant un mot de son nom.                                           |
-| 9    | **Catégories**                | La boîte à outils : les blocs rangés par catégories (étape 3).                         |
-| 10   | **Espace de travail**         | Là où le programme s'assemble.                                                         |
-| 13   | **Corbeille**                 | Supprimer un bloc en l'y glissant.                                                     |
-| 14   | **Console**                   | Lire ce que la carte écrit (étape 7).                                                  |
+| 2    | **Ouvrir**, **Enregistrer**   | Rouvrir un projet gardé sur l'ordinateur, ou y enregistrer celui-ci.                   |
+| 3    | **Téléverser**                | Envoyer le programme sur la carte (étape 6).                                           |
+| 4    | Menu de **Téléverser**        | Télécharger le programme sur l'ordinateur, installer MicroPython, libérer la carte.    |
+| 7    | **Modes**                     | Afficher les blocs, le code, ou les deux (étape 4).                                    |
+| 8    | **Démarrer le simulateur**    | Essayer le programme sans carte (étape 5).                                             |
+| 9    | **Rechercher**                | Trouver un bloc en tapant un mot de son nom.                                           |
+| 10   | **Catégories**                | La boîte à outils : les blocs rangés par catégories (étape 3).                         |
+| 11   | **Espace de travail**         | Là où le programme s'assemble.                                                         |
+| 14   | **Corbeille**                 | Supprimer un bloc en l'y glissant.                                                     |
+| 15   | **Console**                   | Lire ce que la carte écrit (étape 7).                                                  |
 
 À l'ouverture, l'espace de travail contient déjà deux blocs verts (la capture les montre ici avec le premier programme du wiki STeaMi). **Au démarrage** exécute ses blocs une seule fois, quand la carte s'allume. **Répéter indéfiniment** les exécute en boucle, sans fin. Un bloc posé à côté, sans être emboîté dans l'un des deux, ne fait rien.
 
@@ -121,7 +122,7 @@ Un clic sur une catégorie de la boîte à outils déplie ses blocs. La petite f
 | Actionneurs › Moteurs          | <Bloc type="actuators_steami_setJacdacServoAngle" /> | III           |
 | Texte › Chiffrement (clés RSA) | <Bloc type="math_RSA_generate_keys" /> <Bloc type="math_RSA_cipher_message" /> <Bloc type="math_RSA_decipher_message" /> | V             |
 
-Pour trouver un bloc sans connaître sa catégorie, taper un mot de son nom dans **Rechercher** (8) : la boîte à outils ne garde que les catégories où il apparaît.
+Pour trouver un bloc sans connaître sa catégorie, taper un mot de son nom dans **Rechercher** (9) : la boîte à outils ne garde que les catégories où il apparaît.
 
 La forme d'un bloc dit où il se place. Un bloc avec une encoche en haut et une languette en bas, comme <Bloc type="display_steami_clearOledScreen" />, est une instruction : il s'empile avec les autres. Un bloc arrondi aux deux bouts, comme <Bloc type="communication_steami_bleGetName" />, donne une valeur : il se glisse dans le trou d'un autre bloc.
 
@@ -145,9 +146,9 @@ Le mode hybride est le plus simple pour faire le lien entre les deux : les fiche
 
 ## Étape 5 : Essayer sans carte avec le simulateur
 
-Le bouton **Démarrer le simulateur** (7), le triangle en haut à droite, ouvre une carte dessinée qui exécute le programme. Il fonctionne dans tous les navigateurs, puisqu'il ne passe pas par le câble USB.
+Le bouton **Démarrer le simulateur** (8), le triangle en haut à droite, ouvre une carte dessinée qui exécute le programme. Il fonctionne dans tous les navigateurs, puisqu'il ne passe pas par le câble USB.
 
-![Le simulateur de l'éditeur : (1) la carte STeaMi dessinée, dont l'écran affiche Bonjour et 20 °C ; (2) le choix de la révision, V1c ; (3) Lecture, (4) Pause, (5) Recharger, (6) Débogage, (7) Variables, (8) Plein écran ; (9) le module Température avec son curseur ; (10) réduire le panneau, (11) mode câblage, (12) décrire l'état de la carte](/img/ressources/inovmicro-exao/c02-editeur-vittascience/simulateur.webp)
+![Le simulateur de l'éditeur : (1) la carte STeaMi dessinée, dont l'écran affiche Bonjour et 20.0 °C ; (2) le choix de la révision, V1c ; (3) Lecture, (4) Pause, (5) Recharger, (6) Débogage, (7) Variables, (8) Plein écran ; (9) le module Température avec son curseur ; (10) réduire le panneau, (11) mode câblage, (12) décrire l'état de la carte](/img/ressources/inovmicro-exao/c02-editeur-vittascience/simulateur.webp)
 
 _Capture : [wiki STeaMi](https://wiki.steami.cc/docs/software/blocs/outils/simulateur), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
 
@@ -162,7 +163,7 @@ Le simulateur reproduit une seule carte, seule sur les ondes. Les messages des b
 ## Étape 6 : Téléverser sur la carte
 
 1. Brancher la carte à l'ordinateur avec le câble USB.
-2. Cliquer sur **Téléverser** (2). La première fois, le navigateur ouvre une fenêtre qui liste les ports : choisir **STeaMi CMSIS-DAP**, puis **Connexion**.
+2. Cliquer sur **Téléverser** (3). La première fois, le navigateur ouvre une fenêtre qui liste les ports : choisir **STeaMi CMSIS-DAP**, puis **Connexion**.
 
    <img src="/img/ressources/inovmicro-exao/c02-editeur-vittascience/choix-port.webp" alt="Fenêtre du navigateur « vittascience.steami.cc tente de se connecter à un port de série » : la liste contient STeaMi CMSIS-DAP, avec les boutons Annuler et Connexion" style={{width: '100%', maxWidth: '340px', height: 'auto'}} />
 
@@ -179,7 +180,7 @@ Si aucune carte n'apparaît dans la fenêtre, le câble ne transporte peut-être
 
 ## Étape 7 : Lire la console
 
-La console (14), sous l'espace de travail, affiche ce que la carte écrit pour l'ordinateur : les messages de l'éditeur pendant le téléversement, ce qu'écrit le bloc **écrire dans la console**, et les erreurs. Une erreur arrête le programme et s'affiche en anglais, sur quelques lignes qui finissent par le nom de l'erreur.
+La console (15), sous l'espace de travail, affiche ce que la carte écrit pour l'ordinateur : les messages de l'éditeur pendant le téléversement, ce qu'écrit le bloc **écrire dans la console**, et les erreurs. Une erreur arrête le programme et s'affiche en anglais, sur quelques lignes qui finissent par le nom de l'erreur.
 
 Dans le kit, la console sert surtout à surveiller un programme sans encombrer l'écran de la carte : par exemple, afficher chaque message reçu pour comprendre pourquoi un mot de passe est refusé.
 
@@ -187,13 +188,15 @@ Dans le kit, la console sert surtout à surveiller un programme sans encombrer l
 
 ## Étape 8 : Garder son programme
 
-La petite flèche à droite de **Téléverser** (3) ouvre un menu.
+Le bouton **Enregistrer le projet** (2), la disquette, demande un nom, puis télécharge un fichier `.py` qui contient le programme et ses blocs. **Ouvrir un projet**, le dossier juste à côté, le rouvre plus tard, sur cet ordinateur ou sur un autre. Le fichier se partage avec un camarade, par exemple par la messagerie de l'établissement.
+
+La petite flèche à droite de **Téléverser** (4) ouvre un menu.
 
 <img src="/img/ressources/inovmicro-exao/c02-editeur-vittascience/menu-televerser.webp" alt="Le menu de Téléverser : Télécharger .py, Installer MicroPython, Télécharger .bin et Déconnecter" style={{width: '100%', maxWidth: '340px', height: 'auto'}} />
 
 _Capture : [wiki STeaMi](https://wiki.steami.cc/docs/software/blocs/outils/televerser), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
 
-- **Télécharger .py** enregistre le programme dans un fichier sur l'ordinateur. Pour le rouvrir plus tard, passer en mode code et y coller le texte du fichier : en revenant aux blocs, l'éditeur le traduit. Le même fichier se partage avec un camarade, par exemple par la messagerie de l'établissement.
+- **Télécharger .py** enregistre le même fichier que la disquette.
 - **Déconnecter** libère la carte, pour qu'un autre outil puisse s'en servir.
 
 Le programme téléversé reste aussi dans la carte : le bouton **Fichiers**, sous la console, ouvre son fichier `main.py`.
