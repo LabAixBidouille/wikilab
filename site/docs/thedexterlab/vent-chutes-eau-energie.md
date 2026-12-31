@@ -34,7 +34,7 @@ sidebar_position: 4
 
 *Optionnel : accès à une imprimante 3D pour imprimer une turbine*
 
-<PdfLink href="/pdf/thedexterlab/PR4-TDL_Feuille_Travail_Vierge_A3.pdf">Télécharger la feuille de travail</PdfLink>
+<PdfLink href="https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR04_Vent_Eau_FR_STeaMi.pdf">Télécharger la fiche STeaMi en PDF</PdfLink>
 
 </div>
 
@@ -46,6 +46,10 @@ sidebar_position: 4
 
 :::info
 L'énergie contenue dans le vent et les chutes d'eau peut être convertie en énergie électrique utilisable pour alimenter les foyers et les entreprises. Les éoliennes sont utilisées pour capter l'énergie du vent, tandis que les centrales hydroélectriques utilisent l'énergie potentielle des chutes d'eau pour produire de l'électricité. Cette forme d'énergie qui utilise des phénomènes naturels est appelée énergie renouvelable. Elle est considérée comme une alternative plus durable aux sources d'énergies carbonées telles que le pétrole et le charbon. Mettre au point des technologies plus efficaces pour capter, transformer et utiliser ces formes d'énergie compte beaucoup dans le passage à une économie à faible émission de carbone.
+:::
+
+:::info[Une version avec la carte STeaMi]
+Le PDF de cette fiche est sa version pour la carte **STeaMi** : déroulé pour l'enseignant·e, programmes MakeCode, repères scientifiques et feuille à imprimer pour l'élève. Le texte de cette page est celui de la fiche d'origine, écrite pour la carte STM32 IoT Node.
 :::
 
 ## Déroulé de l'activité

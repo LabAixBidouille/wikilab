@@ -3113,7 +3113,7 @@ export const resources: Resource[] = [
     formats: ['experimentation'],
     categories: ['exploration-scientifique'],
     keywords: ['énergie', 'photovoltaïque', 'lumière', 'renouvelable', 'LED', 'moteur'],
-    pdf: '/pdf/thedexterlab/PR3-TDL_Feuille_Travail_Vierge_A3.pdf',
+    pdf: 'https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR03_Lumiere_Energie_FR_STeaMi.pdf',
     thumbnail: '/img/ressources/thedexterlab/lumiere-energie/icone.png',
   },
   {
@@ -3133,7 +3133,7 @@ export const resources: Resource[] = [
     formats: ['experimentation', 'bricolage'],
     categories: ['exploration-scientifique', 'environnement-nature'],
     keywords: ['énergie', 'éolienne', 'turbine', 'hydraulique', 'renouvelable', 'générateur'],
-    pdf: '/pdf/thedexterlab/PR4-TDL_Feuille_Travail_Vierge_A3.pdf',
+    pdf: 'https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR04_Vent_Eau_FR_STeaMi.pdf',
     thumbnail: '/img/ressources/thedexterlab/vent-chutes-eau-energie/icone.png',
   },
   {
@@ -3160,7 +3160,7 @@ export const resources: Resource[] = [
       'servomoteur',
       'régulation',
     ],
-    pdf: '/pdf/thedexterlab/PR5-TDL_Feuille_Travail_Vierge_A3.pdf',
+    pdf: 'https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR05_Reduire_Energie_FR_STeaMi.pdf',
     thumbnail: '/img/ressources/thedexterlab/reduire-energie/icone.png',
   },
   {
