@@ -42,7 +42,7 @@ sidebar_position: 15
 - Poids de 50 g (ou un objet de ce poids)
 - Crochet ou petit conteneur pour contenir le poids
 
-<PdfLink href="/pdf/thedexterlab/PR15-TDL_Feuille_Travail_Vierge_A3.pdf">Télécharger la feuille de travail</PdfLink>
+<PdfLink href="https://makecode.steami.cc/docs/static/thedexterlab/TDL_PR15_Machine_Vent_FR_STeaMi.pdf">Télécharger la fiche STeaMi en PDF</PdfLink>
 
 </div>
 
@@ -57,6 +57,8 @@ Depuis l'Antiquité, l'humanité se sert du vent : les voiliers des Phéniciens 
 :::
 
 :::info[Une version avec la carte STeaMi]
+Le PDF de cette fiche est sa version pour la carte **STeaMi** : déroulé pour l'enseignant·e, programmes MakeCode, repères scientifiques et feuille à imprimer pour l'élève. Le texte de cette page est celui de la fiche d'origine, écrite pour la carte STM32 IoT Node.
+
 Les pages [Vitesse d'une éolienne](https://wiki.steami.cc/docs/software/pour-la-classe/exao/eolienne-tours) et [Puissance d'une éolienne](https://wiki.steami.cc/docs/software/pour-la-classe/exao/eolienne-levage) du wiki STeaMi reprennent cette idée avec la carte STeaMi : montage, programme prêt à lancer et exploitation des mesures. Les mesures données en exemple y sont simulées.
 :::
 
