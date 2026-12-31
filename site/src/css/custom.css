@@ -1258,11 +1258,87 @@ aside input[type='checkbox'] {
   .wikilab-projects-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  /* Texte et image côte à côte, comme l'en-tête des fiches : l'un passe sous l'autre au lieu
+     de déborder de l'écran. */
+  .markdown div:is([style*='space-between'], [style*='flex-start']):has(> img) {
+    flex-wrap: wrap;
+  }
+
+  .markdown div:is([style*='space-between'], [style*='flex-start']):has(> img) > div {
+    flex: 1 1 100% !important;
+  }
+
+  .markdown div:is([style*='space-between'], [style*='flex-start']) > img {
+    margin: 0 auto;
+  }
+
+  /* Galeries de quatre ou cinq images : deux par ligne. */
+  .markdown div:is([style*='repeat(4'], [style*='repeat(5']) {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
 }
 
 @media (max-width: 996px) {
-  main > .container > div[style*='grid'] {
+  main > .container > div[style*='grid'],
+  main.container > div[style*='grid'] {
     grid-template-columns: 1fr !important;
+  }
+
+  .wikilab-machines-layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* Le texte placé à côté d'une image peut rétrécir. */
+  .markdown div:is([style*='space-between'], [style*='flex-start']):has(> img) > div {
+    min-width: 0;
+  }
+
+  /* Une largeur en pixels écrite dans une fiche reste un maximum, sans dépasser la page. */
+  .markdown img[style*='320px'] {
+    max-width: min(100%, 320px) !important;
+  }
+
+  .markdown img[style*='340px'] {
+    max-width: min(100%, 340px) !important;
+  }
+
+  .markdown img[style*='400px'] {
+    max-width: min(100%, 400px) !important;
+  }
+
+  .markdown img[style*='440px'] {
+    max-width: min(100%, 440px) !important;
+  }
+
+  .markdown img[style*='450px'] {
+    max-width: min(100%, 450px) !important;
+  }
+
+  .markdown img[style*='500px'] {
+    max-width: min(100%, 500px) !important;
+  }
+
+  .markdown img[style*='600px'] {
+    max-width: min(100%, 600px) !important;
+  }
+
+  .markdown img[style*='640px'] {
+    max-width: min(100%, 640px) !important;
+  }
+
+  .markdown img[style*='720px'] {
+    max-width: min(100%, 720px) !important;
+  }
+
+  .markdown img[style*='800px'] {
+    max-width: min(100%, 800px) !important;
+  }
+
+  /* Un tableau trop large défile seul, sans élargir la page. */
+  .markdown table {
+    display: block;
+    overflow-x: auto;
   }
 
   aside .card {
